@@ -13,7 +13,7 @@
 \setlength\emergencystretch{3em}
 \title{Joint fractional divisor moments at shifts zero and two}
 \author{\small \href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
-\date{Public working paper\quad 25 November 2026}
+\date{Public working paper\quad revised 26 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,6 +28,12 @@ vanishes on a fixed corner. The marginal estimates use the
 Bombieri--Vinogradov theorem for the M\"obius function. The corner
 estimate is an application of a quantitative correlation theorem
 of Tao and Ter\"av\"ainen.
+On the product $n(n+2)$ a single critical order near two recovers the
+twin-prime term with a computable absolute error. Under the associated
+positive weights the two factor counts have independent Gaussian limits
+and the two least prime factors have explicit independent limiting laws.
+We also obtain exact prime-detection identities for mixed integer moments
+and a sharp sublevel growth rate for their divisor sums.
 \end{abstract}
 
 \section{The two-site limit}
@@ -343,8 +349,554 @@ zero limiting signed density. The terms with one genuine prime
 remain. The sign of $K$ off this rectangle and a positive lower
 bound for the twin-prime count remain open here.
 
+\section{An order-two detector on the product}
+
+In this and the following sections put $N=n(n+2)=nm$. The odd sites
+are coprime. Write $V_X(z)=2R_X\sum_n Q_{2+z/H}(N)$.
+
+\begin{theorem}\label{product-critical}
+For fixed real $z$,
+\[
+ 2R_X\sum_{\omega(N)\ge3}|Q_{2+z/H}(N)|
+ \longrightarrow |1-e^{-z}|.
+\]
+Along a further subsequence of any sequence $X\to\infty$,
+\[
+ V_X(z)\longrightarrow \tau-z\int_0^1 e^{-zv}k_0(v)\,dv
+\]
+locally uniformly on compact complex $z$-sets, for some real density
+$|k_0|\le1$ and subsequential twin mass $\tau$. On the good scales
+in the preceding section one has $k_0=0$ almost everywhere on
+$(1-\gamma,1)$.
+\end{theorem}
+
+\begin{proof}
+For $\omega(N)\ge3$ the divisor finite differences annihilate all
+polynomials through degree two. Subtracting the quadratic Taylor
+polynomial in the Mellin integral, initially for $2<\Re\alpha<3$,
+gives $Q_\alpha(N)=\Gamma(-\alpha)^{-1}\int_0^\infty
+h_{t/\log N}(N)t^{-1-\alpha}\,dt$. Its integral converges for
+$0<\Re\alpha<3$ and continues the identity across the two removable
+integer orders. Since the sites are coprime the weight is a product.
+Let $B_X(t)=R_X\sum_{\omega(N)\ge3}g_{t/\log N}(N)$.
+The proof of Lemma~\ref{pos} gives $B_X(t)\ll t^3,t^2,L^2$
+on $(0,1],[1,L],[L,\infty)$, respectively. In the first range
+take out a factor $t$ for each of three bases before applying the
+same sieve, with local probabilities $\log p/L$ at both sites.
+In the middle range retain the two factors with parameter $t/L$.
+
+When $t=L^v$ and $0<v<1$, the positive Euler calculation in
+Lemma~\ref{pos} with $s=d=t/(2L)$ gives
+$B_X(L^v)/L^{2v}\to1/4$. Constant multiples of the interior powers
+are allowed in that proof. Here $\log N=2L+O(1)$ and the same
+logarithmic derivative bound applies. The excluded two-base rows
+are twins or contain a proper prime power; their normalized count
+is $O(1)$. At a twin with $x=\log n/\log N=1/2+O(1/(XL))$,
+$Q_\alpha(N)=1-x^\alpha-(1-x)^\alpha$, giving $2Q_{2+z/H}(N)=1+o(1)$.
+The rows with a proper prime power at either site contribute $o(1)$
+to the signed moment by the divisor bound. For complex $z$ on
+compacts, $2H/\Gamma(-2-z/H)\to-4z$. The two Mellin tails cost
+$O(1/H)$, and the fixed sign gives the absolute limit as in
+Theorem~\ref{main}. The signed density is the weak-star limit of
+$4R_X\sum_{\omega(N)\ge3}h_{L^v/\log N}(N)/L^{2v}$. For the last
+assertion apply the uniform correlation theorem above with the same
+parameter at both sites, using $v>1-\gamma$ fixed; for large $X$,
+$L^{v-1}/2$ lies in its permitted range. This gives a genuine
+one-dimensional vanishing statement along the diagonal.
+\end{proof}
+
+For fixed $k\ge1$ the combination
+$\sum_{j=1}^k(-1)^{j+1}\binom kj V_X(j)$ differs from $\tau_X$
+in limiting absolute value by at most $(1-e^{-1})^k$ and by at
+most $(1-e^{-(1-\gamma)})^k$ on the good scales. This follows by
+integrating the nonnegative kernel $ke^{-v}(1-e^{-v})^{k-1}$
+against $k_0$.
+
+\section{Factor counts and least prime factors}
+
+For $s=L^{v-1}$ and $d=L^{w-1}$, give the odd pairs $(n,m)$
+probability proportional to $g_s(n)g_d(m)$. Let $P^-(a)$ be the
+least prime factor of $a>1$.
+
+\begin{theorem}\label{gaussian}
+For fixed $0<v,w<1$, the vector
+\[
+ \left(\frac{\omega(n)-vH}{\sqrt{vH}},
+       \frac{\omega(m)-wH}{\sqrt{wH}},
+       s\log P^-(n),\ d\log P^-(m)\right)
+\]
+converges in distribution to independent random variables. The
+first two are standard normal. Each of the last two has survival
+function
+\[
+ \Pr(U>y)=\exp\left(-\int_0^y(1-e^{-t})\,\frac{dt}{t}\right)
+ \qquad(y\ge0).
+\]
+On the row $p+2$ with $X<p\le2X$ prime and weight $g_s(p+2)$,
+the analogous two coordinates converge to an independent normal
+and $U$. This also holds on the row $p-2$. Fixed positive constants
+multiplying $s$ or $d$ do not change the statement when the
+least-prime coordinates use the actual parameters.
+\end{theorem}
+
+\begin{proof}
+Fix $B>2$ and put $Y=\exp(L/H^B)$. First use the undamped weights
+$G_s(a)=\prod_{p\mid a}(1-p^{-s})$ in place of $g_s(a)$.
+In the proof of Lemma~\ref{pos}, the divisor coefficient for $G_s$
+is $-p^{-s}$ at $p$ and zero at higher prime powers. Its local ratio
+to the extracted zeta factors has the same limit, since each
+$f_s(p^j)$ with $j\ge2$ tends to zero as $s\downarrow0$.
+Thus the total undamped and damped masses are asymptotic, and
+$0\le g_s\le G_s$ gives $o(1)$ total variation after normalization.
+For the prime row this same fact is proved in \cite{OneSite}.
+Primes above $Y$ change the undamped weight pointwise by at most
+$O(L\exp(-\min(s,d)\log Y))$.
+
+Consider any test of absolute value at most one on the divisibility
+bits for all odd primes $p\le Y$ at the two sites. Without the
+weights, the comparison experiment takes independent three-way
+choices indexed by $p$, with probabilities $1/p,1/p,1-2/p$.
+To compare a test times the truncated positive weights with its
+expectation in this model, expand it on partial assignments of prime
+hits by Boolean inversion. The coefficient of a specified assignment
+on a squarefree modulus $e$ is at most $2^{\omega(e)}$, by the
+alternating sum over its subassignments; there are $2^{\omega(e)}$
+assignments of sites. A prime cannot hit both sites. Truncate at
+$e\le X^{1/20}$. The CRT error, after summing the absolute
+coefficients, is $O(X^{1/20}L^{O(1)})$. In the model the omitted
+expectation is bounded by $\sum_{e>X^{1/20},\,P^+(e)\le Y}
+\mu^2(e)4^{\omega(e)}/e\ll e^{-H^B/20}L^{O(1)}$ by Rankin's
+trick with exponent $1/\log Y$.
+On the actual sequence an omitted assignment forces a $Y$-smooth
+divisor exceeding $X^{1/40}$ at one of the two sites. The exceptional
+density is $O(e^{-H^B/40}L^{O(1)})$ by the one-integer Rankin bound
+in Lemma~\ref{pos}. The sum of the absolute coefficients on a fixed
+pair is at most $3^{\omega(n)+\omega(m)}$. Cauchy--Schwarz and the
+usual fixed divisor moments bound the omitted physical expectation
+by $O_A(L^{-A})$ for every $A$. This avoids estimating occurrences
+of a joint modulus larger than the dyadic length by $X/e$.
+After dividing by the positive mean $\asymp sd$, these estimates
+give $o(1)$ total variation, uniformly in the test.
+
+In the tilted comparison model, the two hit probabilities for $p$
+are
+\[
+ \pi_{1,p}=\frac{1-p^{-s}}{p-p^{-s}-p^{-d}},\qquad
+ \pi_{2,p}=\frac{1-p^{-d}}{p-p^{-s}-p^{-d}} .
+\]
+For the prime row, Ford's valuation theorem \cite{Ford} through $Y$
+has error $O_A(L^{-A}+\exp(-cH^B\log H))$ before weighting, as
+$\log X/\log Y=H^B$. The undamped normalization is $\asymp s$.
+Thus the independent tilted one-row model has hit probabilities
+$(1-p^{-s})/(p-1-p^{-s})$ with the same $o(1)$ total-variation
+conclusion.
+
+We must still count prime factors exceeding $Y$. Above $X^{1/20}$
+there are $O(1)$ deterministically. For $Y<p\le X^{1/20}$, write
+$n=pa$ and bound the two weights on $a,pa+2$ by their undamped
+products through $X^{1/100}$, omitting the prime $p$. Sieve in
+$a$ with level $X^{1/4}$; the two roots modulo each remaining odd
+prime are distinct. The main upper bound is
+$\ll (X/p)sd$, by the two local harmonic bounds in Lemma~\ref{pos}.
+The error is $O(X^{1/4}L)$ per marked prime, and its total is
+$o(Xsd)$. The other site is identical with shift $-2$.
+On the shifted-prime row use one mandatory exclusion for $pa\mp2$
+prime and the weighted exclusion on $a$; the main bound becomes
+$\ll(X/p)s/L$, with the same negligible total error. Thus the
+expected number of larger factors in each case is
+$O(1+\sum_{Y<p\le X^{1/20}}1/p)=O(\log H)$.
+
+In the model, the first count through $Y$ has mean and variance
+$\log(s\log Y)+O(1)=vH-B\log H+O(1)$, by Mertens' estimate,
+splitting at $\exp(1/s)$. The sum of squared hit probabilities is
+bounded. The same statements hold on the other site and in the
+prime-row model. Moreover $\sum_{p\le Y}\pi_{1,p}\pi_{2,p}=o(1)$
+by dominated convergence against $O(p^{-2})$. Replacing the two
+exclusive choices at each prime by independent Bernoulli variables
+of those marginals costs at most twice this sum in total variation.
+The Lindeberg theorem for bounded independent summands gives the
+normal limits; the omitted counts above $Y$ are $o_{\Pr}(\sqrt H)$
+by the expectation bound.
+
+For fixed $y>0$, the sum of hit probabilities for $s\log p\le y$
+tends to $\int_0^y(1-e^{-t})dt/t$ and their squared sum tends to
+zero. For intervals bounded away from zero this follows from
+partial summation and the prime number theorem; the omitted
+$s\log p\le\eta$ range contributes $O(\eta)$ using
+$s\sum_{p\le\exp(\eta/s)}(\log p)/p\ll\eta$. Hence the no-hit
+probability tends to the displayed survival function. Removing
+each site's fixed low range changes its normalized count by
+$o_{\Pr}(1)$ and makes the remaining Gaussian count independent
+of that no-hit event in the comparison model. Varying the fixed
+cutoffs proves the stated joint convergence.
+\end{proof}
+
+There is an observable form of the mixture. On the shifted-prime
+row with weight $R_X|Q_{1+c/H}(p+2)|$, restricted to $\omega(p+2)
+\ge2$, the pair
+\[
+ (\omega(p+2)/H,\ \log\log P^-(p+2)/H)
+\]
+has limiting finite measure $ce^{-cv}dv$ on $(v,1-v)$,
+$0<v<1$. After normalization by its mass $1-e^{-c}$, the quantity
+\[
+ \frac{\omega(p+2)-H+\log\log P^-(p+2)}
+      {\sqrt{H-\log\log P^-(p+2)}}
+\]
+tends to a standard normal independent of $v$; define it arbitrarily
+when the denominator is nonpositive. Indeed, at a fixed interior
+scale, $\log(s\log P^-)$ is tight by Theorem~\ref{gaussian}.
+The Mellin integrand for the absolute value has positive sign,
+and the one-site envelope supplies domination. The same argument
+with Theorem~\ref{product-critical} gives mixing measure
+$ce^{-cv}dv$ on the pair of factor-count coordinates $(v,v)$ and
+the least-prime logarithmic coordinates $(1-v,1-v)$, when the
+weight is $2R_X|Q_{2+c/H}(N)|$ restricted to $\omega(N)\ge3$.
+Conditionally on $v$ in this limiting mixture, the normalized
+difference of the counts is standard normal with denominator
+$\sqrt{2vH}$, in the sense of joint convergence of bounded
+continuous tests. The parameter $v$ in that denominator can
+equivalently be replaced by $1-\log\log P^-(n)/H$. Discrete parity
+of the count difference is still the undetermined sign in
+Theorem~\ref{product-critical}.
+
+\section{Fixed integer orders and a damping by factor count}
+
+For $0<q<q'<1$ put $M_{j,q}=2R_X\sum_n q^{\omega(N)-2}Q_j(N)$.
+For integer $J\ge3$ define
+\[
+ W_{J,q}=\sum_{j=1}^J(-1)^{j+1}\binom Jj M_{j+2,q}.
+\]
+All moments used here have order at least three.
+
+\begin{theorem}
+One has $\limsup_{X\to\infty}|W_{J,q}-\tau_X|
+\ll_{q,q'}J^{-2+2q'}$.
+\end{theorem}
+
+\begin{proof}
+Write $Q[f](a)=\sum_{d\mid a}\mu(d)f(\log(a/d)/\log a)$.
+For squarefree $N$ complementation of divisors gives
+$Q[f(1-\cdot)](N)=\mu(N)Q[f](N)$. With
+$f_J(x)=x^2(1-(1-x)^J)$, we obtain
+\[
+ Q_2(N)-Q[f_J](N)=\mu(N)(Q_{J+2}-2Q_{J+1}+Q_J)(N).
+\]
+The identity $2Q_2(N)=1+o(1)$ on twins follows from their two
+logarithmic shares. This weight is zero when $\omega(N)>2$. Rows
+of rank two containing a proper prime power are negligible.
+
+For any fixed polynomial of degree $D$, $Q[f](N)$ vanishes when
+$\omega(N)>D$ and otherwise is bounded by
+$C_f\prod_{p\mid N}(\log p/\log N)$. This follows by writing the
+iterated finite difference as an integral of $f^{(\omega(N))}$.
+The total absolute contribution of nonsquarefree $N$ for fixed
+$J$ is $o(1)$ in $R_X$ units. To see this, mark $p^2\mid n$ or
+$p^2\mid m$. For $p\le X^{1/20}$, writing the marked site as
+$p^2a$, apply the upper sieve on $a,p^2a\pm2$ up to $X^{1/100}$,
+with local weights $\log\ell/L$ and omitting $p$. The marked
+factor contributes $\ll\min(1,\log p/L)$, and the other factors
+give an upper bound $\ll (X/p^2)L^{-2}+O(X^{1/4}L)$.
+Sum over $p$ using $\sum_p(\log p)/p^2<\infty$. Larger squares
+occur $O(X^{19/20}+\sqrt X)$ times, and the polynomial weight is
+bounded for fixed $J$.
+
+For squarefree $N$ write $x_i=\log p_i/\log N$. In $J$ draws
+with label probabilities $x_i$, $Q_J$ is the probability of
+having observed every label. If precisely one label $i$ remains
+unseen, its contribution to the conditional second difference is
+$-x_i^2$. If precisely two remain unseen it is $2x_ix_j$; all
+other conditional contributions vanish. For a specified missing
+set $I$ of size one or two write $B=(1-\sum_{i\in I}x_i)^{-1}$.
+When the denominator is zero the specified event is impossible.
+Otherwise its probability is at most
+\[
+ 2B^{-J}\prod_{i\notin I}(1-e^{-2JB x_i}).
+\]
+Condition on avoiding $I$; replacing the number of further draws
+by a Poisson variable of mean $2J$ gives this bound by monotonicity,
+since the variable is at least $J$ with probability at least $1/2$
+for $J\ge8$. Such Poissonization makes the remaining category counts
+independent. In the range $2^h\le B<2^{h+1}$ use
+$B^{-J}\le2^{-hJ/2}\exp(-J\sum_{i\in I}x_i/2)$.
+For $a=1,2$, $y^a e^{-y/2}\ll1-e^{-y}$ on $y\ge0$.
+Restoring the missing factors and summing over choices of $I$
+therefore bounds the absolute second difference by
+\[
+ \ll J^{-2}(1+\omega(N))^2
+ \sum_{h\ge0}2^{-hJ/2}\prod_{p\mid N}
+        (1-e^{-4J2^h\log p/\log N}).
+\]
+Finally $q^j(1+j)^2\ll_{q,q'}(q')^j$. With this damping the
+randomized sieve in Lemma~\ref{pos} gives, for all $t\ge1$,
+\[
+ R_X\sum_n (q')^{\omega(N)}
+ \prod_{p\mid N}(1-p^{-t/\log N})\ll_{q'}(1+t)^{2q'} .
+\]
+Indeed the sum in the exponent for each site is bounded by
+$q'\log(2t)+O(1)$, including when $t>L$. Therefore the $h$-tail
+converges geometrically for $J\ge8$, proving the claimed power.
+The finitely many smaller $J$ follow from the fixed-degree bound
+and the sieve with the weights $\log p/L$.
+\end{proof}
+
+The same damping bounds
+$2R_X\sum_{\omega(N)\ge3}q^{\omega(N)-2}|Q_{2+\epsilon}(N)|
+\ll_{q,q'}|\epsilon|$ uniformly when $2+\epsilon$ ranges over a
+fixed compact interval in $(2q,3)$ containing $2$ (choose $q'$
+sufficiently close to $q$ for that interval). In the Mellin
+integral the upper bounds are $O(t^3)$ below one and
+$O((1+t)^{2q'})$ above; the reciprocal gamma function supplies
+the zero at $\epsilon=0$. The theorem approximates the twin
+mass from damped moments; evaluating those moments is additional
+arithmetic work.
+
+\section{A cubic observable with a separated prime value}
+
+For $j\ge1$ define the fair-site moments
+\[
+ U_j(n,m)=\sum_{d\mid n,e\mid m}\mu(d)\mu(e)
+       \left(1-\frac{\log_n d+\log_m e}{2}\right)^j,\qquad
+ Z=\tfrac43 U_3 .
+\]
+Here $\log_a b=\log b/\log a$. In one round of $j$ draws, each draw
+chooses the site uniformly and a prime base there with probability
+$\log p/\log(\text{site})$, retaining any leftover probability as
+a blank. Inclusion--exclusion shows that $U_j$ is the probability
+of observing all bases on both sites.
+
+\begin{theorem}
+The cubic $Z$ equals one on twins and lies in $[0,5/8]$ on all
+other rows. On nontwins for which neither site is a proper prime
+power it is at most $1/4$. For every odd pair,
+\[
+ \ind_{\PP}(n)\ind_{\PP}(m)
+ =\frac{32}{15}\mu^2(N)U_3(n,m)\{2U_3(n,m)-U_4(n,m)\}.
+\]
+\end{theorem}
+\begin{proof}
+The binomial expansion gives $Z=(Q_1(n)Q_2(m)+Q_2(n)Q_1(m))/2$.
+At a single base of exponent $e$, the two weights are $1/e$ and
+$2/e-1/e^2$. At two bases $Q_1=0$ and $Q_2=2xy\le1/2$ for their
+log shares $x+y\le1$; both weights vanish above two bases. The
+single-base case decreases in each exponent and the maximum off
+$(1,1)$ is attained at $(1,2)$ or $(2,1)$. This gives the two
+bounds. For the identity, nonsquarefree rows are removed by
+$\mu^2(N)$. At two prime labels of fair weights $1/2,1/2$ one has
+$U_3=3/4,\ U_4=7/8$. At three labels $U_3=6xyz$ and
+$U_4=12xyz(x+y+z)=2U_3$. At four or more labels $U_3=0$.
+\end{proof}
+
+In particular, for $A>0$ and
+$k=\lceil(A+3)H/\log(8/5)\rceil$, the dyadic twin sum with
+weight $\log m$ differs from $\sum_n Z^k\log m$ by
+$O_A(X/L^A)$. A fixed-degree alternative uses Chebyshev polynomials
+$T_k$. The two polynomials
+\[
+ Z\,\frac{Z-1/4}{3/4}\left(\frac{T_k(8Z-1)}{T_k(7)}\right)^2,
+ \qquad Z\left(\frac{T_k(8Z-1)}{T_k(7)}\right)^2
+\]
+sandwich the prime indicator on $[0,1/4]\cup\{1\}$, with pointwise
+width $\ll Z/T_k(7)^2$ there. For fixed $k$ the proper-power rows
+are negligible. The normalized mean of $Z$ is bounded by the
+finite-difference bound of the preceding section (applied with
+fair shares and at most three labels). Hence the limiting width
+is $O((7+4\sqrt3)^{-2k})$.
+
+For a conditional comparison, suppose the normalized semiprime
+shape measure on each of the two prime/semiprime orientations has
+density $(2-\tau)\,dy/(2y(1-y))$ along a subsequence
+$\tau_X\to\tau$; this hypothesis concerns symmetric tests of the
+two unordered log shares. Then the normalized $Z^k$ mean tends to
+$\tau+(2-\tau)\mathrm B(k,k)$, since $Z=y(1-y)$ there. Convergence
+for tests supported away from the endpoints suffices: freeze the
+smaller prime $p\le X^\eta$ at the semiprime site $pa$ and upper
+sieve $a,pa\pm2$ as above. The contribution for $Z^k$ is
+$\ll_k\sum_{p\le X^\eta}(\log p/L)^k/p\ll_k\eta^k$. Repeated
+bases have the negligible weighted mass proved above. The
+comparison does not supply the required shape law.
+
+\subsection{Divisor terms on short and long modulus ranges}
+
+Write $x_p=\log p/(2\log n)$ or $\log p/(2\log m)$ according to the
+site. In a cubic round the probabilities of hitting all labels of
+one-, two-, and three-element subsets are
+\[
+ c_1(x)=1-(1-x)^3,\quad c_2(x,y)=3xy(2-x-y),\quad
+ c_3(x,y,z)=6xyz .
+\]
+Higher hit probabilities vanish. Put $c_0=1$. For $D=\rad(de)$,
+where $d\mid n,\ e\mid m$ are squarefree, define
+\[
+ H_k(D)=\sum_{\substack{I\subseteq\{p:p\mid D\}\\|I|\le3}}
+                 (-1)^{|I|}\,c_{|I|}((x_p)_{p\in I})^k.
+\]
+It is the probability that every marked label misses at least one
+of $k$ independent rounds. A further inclusion--exclusion yields
+$Z^k=(4/3)^k\sum_{d\mid n,e\mid m}\mu(d)\mu(e)H_k(\rad(de))$.
+The constant term and all singleton terms vanish identically in
+the complete outer sum over divisors because each pair has at least
+two different bases. After deleting them, each coefficient, including
+$(4/3)^k$, has size $O((1+\omega(de))^3)$ uniformly in $k$. Indeed
+$(4/3)c_2\le1$ with equality only at $x=y=1/2$, and
+$(4/3)c_3\le1/4$ since at least two marks share one site's half mass.
+
+For each fixed $0<\eta<1$ the absolute sum of these remaining marked
+terms with $de\le X^{2-\eta}$ over the whole dyad is
+$O_\eta(X L^C e^{-c_\eta k})$. A pair of marks both exceeding
+$X^{1-\eta/3}$ would violate the modulus cutoff. For all remaining
+pairs one share is bounded away from $1/2$, or both are on one
+site, and their normalized hit probability is at most $1-c_\eta$.
+Triple marks have the preceding $1/4$ bound. Summation of the
+fixed powers of divisor functions costs $O(XL^C)$. On the
+complement the only marks avoiding exponential suppression are two
+large opposite-site primes. Writing $n=ap,m=bq$, the complete
+unmarked divisor sums at fixed such $p,q$ equal
+$\ind_{a=1}\ind_{b=1}$. On fixed $a,b$, when $k\sim2sL$, the
+double-mark coefficient tends to $(ab)^{-s}$; this follows by
+raising $(1-A)(1-B)(1+(A+B)/2)$ to the $k$th power, where
+$A=\log a/\log n$, $B=\log b/\log m$.
+
+There is an explicit contrast if the modulus cutoff is applied
+\emph{before} deleting singletons. For $f\in C_c^\infty(0,1)$
+nonnegative and nonzero, set $b=\sup\operatorname{supp}f$ and
+\[
+ D_{k,f}=R_X(4/3)^k\sum_n\sum_{d\mid n,e\mid m}
+ \mu(d)\mu(e)H_k(\rad(de)) f(\log(de)/L).
+\]
+For fixed $k$, its limit equals
+\begin{equation}\label{panel}
+ (4/3)^k\left[f''(0)+
+ \sum_{j=1}^3\frac{2^j}{j!}
+ \int_{(0,\infty)^j}
+ c_j(t_1/2,\ldots,t_j/2)^k f''(\textstyle\sum_i t_i)
+ \prod_{i=1}^j\frac{dt_i}{t_i}\right].
+\end{equation}
+To verify the normalization, keep $d,e$ fixed and coprime. Partial
+summation in their odd CRT class replaces the dyadic sum, with
+the slowly varying marked weights at $n,n+2$, by an integral of
+density $1/(2de)$. For fixed $k$ the error, summed absolutely over
+$d e\le X^b$, is $O_{k,f}(X^b L^C)$ by the divisor bound on average
+and bounded variation of the finitely many marked hit polynomials
+(the log denominators vary monotonically). The same bound holds with
+up to $(1+\omega(de))^3$ choices of marks. For $j$ unordered
+marked primes with product $u$, the two signs from marking and
+from the M\"obius coefficient cancel. Their remaining harmonic
+Dirichlet series, with odd parity included, is
+\[
+ A_u(s)=\tfrac12\!\prod_{p>2}(1-2p^{-1-s})
+                  \prod_{p\mid u}(1-2p^{-1-s})^{-1}.
+\]
+It has Taylor expansion $2C_2\prod_{p\mid u}(1-2/p)^{-1}s^2+
+O(s^3)$ uniformly for at most three removed primes on a fixed
+small disk, by extracting $\zeta(1+s)^{-2}$. Against the Fourier
+inversion of $f(t+\log u/L)$ on $\Re s=1/L$ this gives the leading
+term $2C_2L^{-2}\prod_{p\mid u}(1-2/p)^{-1}f''(\log u/L)$ with
+error $O_f(L^{-3})$. Indeed take $s=(1+iy)/L$; expand for
+$|y|<cL$, and on the complement use rapid decay of the transform
+and the absolute Euler bound $L^{O(1)}$. The translation
+$0\le\log u/L\le b$ preserves the seminorms. Summing the errors
+against $1/u$ costs $O(H^3)$. Summing the leading terms by
+log-weighted Mertens gives \eqref{panel}: for each mark $t_i=\log
+p_i/L$ there are two site choices; the factors
+$L/(2\log n),L/(2\log(n+2))$ in the principal integral tend
+uniformly to $1/2$. The local finite corrections tend to one on
+interior panels. At a small face the bound $c_j\ll\prod_i t_i$
+gives an integrable majorant; repeated marks in the limiting product
+measure have vanishing contribution, first on compact interior
+panels and then by this face estimate.
+
+In particular
+\[
+ \lim_{k\to\infty}(\lim_{X\to\infty}D_{k,f})^{1/k}
+ =\tfrac43[1-(1-b/2)^3].
+\]
+For the singleton term integrate twice by parts. On the compact
+support the second derivative of $c_1(t/2)^k/t$ is positive and
+comparable to $k^2 c_1(t/2)^k/t$ for large $k$, because the
+logarithmic slope of $c_1(t/2)$ is bounded below. The $k$th root
+of its integral against $f$ tends to $c_1(b/2)$. For $j\ge2$ the
+maximum of $c_j$ on the supported simplex is at most
+$c_1(b/(2j))<c_1(b/2)$, by selecting its smallest mark; the remaining
+integrals cost $O(1)$ after reserving one power for the small faces.
+Thus the full sublevel contribution before deletion may grow
+exponentially in $k$ even though $Z^k\le1$ on each row.
+
+\section{Overlap cells in the angular reference measure}
+
+The angular rank measure used in \cite{OneSite} is the reciprocal
+simplex measure $\prod dx_i/x_i$ on logarithmic shares summing to
+one, with the final coordinate eliminated and a factor $1/r!$ on
+the rank-$r$ simplex. Consider $s\ge1$ divisor selections at a site.
+Each prime label lies in the cell $I\subseteq[s]$ specifying the
+selections containing it. A smooth test can depend on the total
+log mass in each cell. The product of M\"obius signs assigns
+$\epsilon_I=(-1)^{|I|}$ to each label there. Weighting every
+rank by an additional $(-1)^r$ reverses every $\epsilon_I$.
+
+Let the total log mass vary and integrate with measure $dy/y$.
+For positive Laplace variables $z_I$ the one-label transform,
+with assignments combined before integration, is
+\[
+ \int_0^\infty\sum_I\epsilon_I e^{-z_I x}\frac{dx}{x}
+       =-\sum_I\epsilon_I\log z_I .
+\]
+Here $\sum_I\epsilon_I=0$. Convolution of $r$ labels gives the
+$r$th power divided by $r!$ by the simplex change of variables.
+Adding the mass one at the origin and summing over ranks exponentiates.
+For the parity-weighted reference, the resulting transform is
+\[
+ \frac{\prod_{|I|\ {\rm even}}z_I}{\prod_{|I|\ {\rm odd}}z_I}.
+\]
+In particular all even cells have distributions $\delta'_0$ and
+all odd cells have Lebesgue measure on the half-line. In the
+unperturbed reference the two roles are reversed. This argument
+also identifies the distributions on smooth compact tests. After
+exponential damping, the combined one-label Fourier integrand is
+$O_s(\min(1,(1+\|\xi\|)x))$ near zero. Its absolute integral against
+$dx/x$ up to one is $O_s(\log(2+\|\xi\|))$. Thus the exponentiated
+series is polynomially bounded in Fourier space and a smooth test
+allows termwise integration. The restriction to total one can be
+defined by testing functions of the cell ratios with a smooth compact
+cutoff in the positive total and using homogeneity.
+
+For two selections, write $P,Q$ for the complementary mass profiles
+with $P(0)=Q(0)=0$. The one-site ordinary and parity-weighted kernels
+are, respectively,
+\[
+ \int_0^1P'(t)Q'(t)\,dt,\qquad
+ -\int_0^1P'(t)Q'(1-t)\,dt.
+\]
+One direct check for polynomials uses monomials $x^i,x^j$ with
+$i,j\ge1$. Introduce two exponential generating variables $u,v$
+and a Laplace variable $a$ for the total mass. The one-label
+factor for the product of the two moments is
+$(e^{ux}-1)(e^{vx}-1)$, so exponential convolution gives
+$(a-u)(a-v)/(a(a-u-v))$; the alternating-rank transform is its
+reciprocal. The respective $u^iv^j$ coefficients, after subtracting
+the constant and multiplying by $i!j!a^{i+j}/(i+j-1)!$, are
+$ij/(i+j-1)$ and $-i!j!/(i+j-1)!$. These prove the formulas for
+polynomials and by smooth approximation for smooth profiles
+(via the finite-order distributions above). For two sites receiving
+half of the total weight each, apply the one-site kernels in each
+coordinate to $P((u+v)/2)$ and $Q((u+v)/2)$. The chain rule gives
+the factors $1/4$ in each mixed derivative, hence
+\[
+ \frac1{16}\int_0^1 \kappa(t)P''(t)Q''(t)\,dt,\qquad
+ \frac1{16}\int_0^1 \kappa(t)P''(t)Q''(1-t)\,dt,\qquad
+ \kappa(t)=4\min(t,1-t).
+\]
+These are reference integrals. For $P=Q=2t^3-t^4$, both equal
+$33/80$ by integrating the polynomial against the triangular
+density. Under a factor-shape hypothesis assigning density
+$1+(-1)^{j+k}(\tau-1)$ to the interior at site ranks $j,k$,
+with endpoint control for the tested polynomial, the normalized
+square moment would therefore be $(33/80)\tau$. The exact
+pointwise identity for the fair moments above is unconditional.
+The reference distribution places all polynomial prime mass in cells with an odd selection count for the parity response on a site. It assigns no value to the error in applying this reference
+to actual primes at the largest moduli.
 \section*{Sources and attribution}
-The results were extracted from entries 308CP--CQ of the
+The results were extracted from entries 308CP--CQ and 308CS--CX of the
 \href{https://github.com/cosmosgeek0/Twin-Prime/tree/main/history}
 {Twin Prime research archive}. The project used ChatGPT and Codex
 for research, drafting and internal checks. The applications above
@@ -352,6 +904,9 @@ use the cited distribution theorems. Literature priority and
 independent specialist review remain open.
 
 \begin{thebibliography}{9}
+\bibitem{Ford} K. Ford, \emph{Poisson approximation of prime divisors of
+shifted primes}, \href{https://arxiv.org/abs/2408.03803}{arXiv:2408.03803},
+Theorem~1.
 \bibitem{OneSite} 
 \emph{Absolute error of fractional von Mangoldt approximants on
 shifted primes}, \href{https://github.com/cosmosgeek0/Twin-Prime}

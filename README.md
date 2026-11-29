@@ -29,7 +29,7 @@ For every fixed pattern without a pair two apart, one set can reproduce the pred
 
 - **A folded divisor correlation and the weighted twin count.** The November 14 calculation now gives the weighted squarefree Titchmarsh formula, its range from Fiorilli’s theorem and the explicit twin-prime-constant term before composite cancellation. [PDF](folded-divisor-correlation.pdf) · [LaTeX](folded-divisor-correlation.tex)
 - **A uniform negative bound for a two-form semiprime sieve score.** The signed Apollonian calculation and the affine rescaling test explain the restrictions on a proposed transfer to a gap of two. [PDF](two-form-semiprime-score.pdf) · [LaTeX](two-form-semiprime-score.tex)
-- **Two-site fractional divisor moments outside exceptional scales.** [PDF](two-site-fractional-moments.pdf) · [LaTeX](two-site-fractional-moments.tex)
+- **Two-site fractional divisor moments outside exceptional scales.** The revised paper includes factor-count fluctuations, the joint Gaussian laws under the stated weighted sampling, and the high-order damping estimates. [PDF](two-site-fractional-moments.pdf) · [LaTeX](two-site-fractional-moments.tex)
 - **One- and two-site laws for the last marked prime factor.** [PDF](last-prime-factor.pdf) · [LaTeX](last-prime-factor.tex)
 - **Paired Jacobsthal cleanup and a conditional divergence statement.** For every fixed cutoff there are arbitrarily high disjoint intervals where the truncated formula gives odd parity although all candidate endpoints are composite. [PDF](paired-jacobsthal.pdf) · [LaTeX](paired-jacobsthal.tex)
 
