@@ -10,7 +10,8 @@
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 \title{A conductor correction for class-number tests of twin-prime neighbors}
 \author{\small \href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
-\date{Public research draft, November 2026}
+\date{Working paper, revised 2 December 2026}
+\hypersetup{pdftitle={A conductor correction for class-number tests of twin-prime neighbors},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -31,6 +32,9 @@ $48\bmod96$. We give an infinite family of composite neighbors for
 which a square-index mock-theta coefficient takes the twin residue.
 A second family shows that a nonzero class-number trace at the
 correct square index can come entirely from other trace coordinates.
+A mean-square estimate allows the auxiliary twists to be averaged over
+primes of polylogarithmic size. For nonsquarefree inputs, successive
+parity tests remove odd prime powers one binary exponent digit at a time.
 \end{abstract}
 
 \section{The two order class numbers}
@@ -318,6 +322,165 @@ $q-1=6$, whereas $6\ell+1\equiv6\bmod7$. Thus both exponents
 equal one. The converse follows directly from the lemma.
 \end{proof}
 
+\section{Auxiliary twists of polylogarithmic size}
+\label{sec:twist-average}
+Write $n=m-1\equiv5\bmod6$, $n\ge5$, and $M=n(n+2)$.
+For a prime $\ell>5$ with $\ell\nmid M$ and $\ell\equiv3M\bmod8$,
+one has $\ell\equiv1\bmod4$ and $\ell M\equiv3\bmod8$.
+If $M$ is squarefree, every representation of $\ell M$ is primitive.
+Thus Gauss's formula reads $r_3(\ell M)=24h(-\ell M)$.
+Put $e=1$ for $n\equiv3,5\bmod8$ and $e=0$ otherwise.
+Let $G_{\ell,e}$ be the set of residues $u\bmod\ell$ with
+$u(u+2)\ne0$ for which both $u,u+2$ are quadratic nonresidues if
+$e=0$, and at least one is a nonresidue if $e=1$.
+
+\begin{proposition}\label{prop:twist-gate}
+For squarefree $M$ and a prime $\ell$ as above,
+\[
+r_3(\ell M)\equiv32\bmod64
+\quad\Longleftrightarrow\quad
+n,n+2\text{ are prime and } n\bmod\ell\in G_{\ell,e}.
+\]
+For fixed $n,n+2$ prime there exists such an $\ell$.
+\end{proposition}
+\begin{proof}
+A composite neighbor would give at least four distinct primes in
+$\ell M$, so genus theory forces $8\mid h(-\ell M)$. For prime
+neighbors $p=n,q=n+2$, the symbol $\leg{q}{p}=\leg{2}{p}$ has
+additive bit $e$. Since $\ell\equiv1\bmod4$, reciprocity identifies
+the other two bits in Lemma~\ref{lem:redei} with the nonresidue bits
+of $p,q$ modulo $\ell$. The lemma gives precisely $G_{\ell,e}$.
+The Chinese remainder theorem and Dirichlet's theorem supply a prime
+in the required class modulo $8$ which is a nonresidue at both $p,q$.
+\end{proof}
+
+Let $\delta_{\ell,e}=|G_{\ell,e}|/\ell$ and $c=\leg{2}{\ell}$.
+Then
+\[
+ \ell\delta_{\ell,0}=(\ell-3+2c)/4,\qquad
+ \ell\delta_{\ell,1}=(3\ell-5+2c)/4 .
+\]
+Indeed, off $0,-2$ the sums of the characters of $u$ and $u+2$
+are both $-c$. Their product sums to $-1$: the equation
+$v^2=(u+1)^2-1$ has $\ell-1$ solutions $(u,v)$ by factoring
+$(u+1-v)(u+1+v)=1$. Expanding the two nonresidue indicators,
+or complementing the two residue indicators, gives the formulas.
+
+\begin{proposition}\label{prop:shorttwist}
+Put $L=\log X$ and $M_n=n(n+2)$. For each of the four classes
+$n\equiv5\bmod6$ modulo $24$, let $\mathcal P_n$ consist of the primes
+$\ell\in[L^B,2L^B]$ with $\ell\equiv3M_n\bmod8$, and let
+$k_n=|\mathcal P_n|$. For any $A>0$ and fixed $B>2A+3$,
+\begin{align*}
+\sum_{\substack{X<n\le2X\\ n,n+2\ {\rm prime}}}\log(n+2)
+={}&
+\sum_{\substack{X<n\le2X,\ n\equiv5\bmod6\\M_n\ {\rm squarefree}}}
+ \frac{\log(n+2)}{k_n}
+ \sum_{\substack{\ell\in\mathcal P_n,\ \ell\nmid M_n\\
+          r_3(\ell M_n)\equiv32\bmod64}}
+ \frac1{\delta_{\ell,e}}+O_{A,B}(X/L^A).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Work in one class modulo $24$, where $e$, $\mathcal P_n$ and $k_n=k$
+are fixed. For every integer $n$ there put
+$Z_\ell(n)={\bf1}_{G_{\ell,e}}(n)/\delta_{\ell,e}-1$.
+This function has mean zero modulo $\ell$ and is uniformly bounded for
+large $X$. For distinct primes $\ell,\ell'$ the product has mean zero
+over a complete period $\ell\ell'$ in the progression, by the Chinese
+remainder theorem. The incomplete period contributes $O(\ell\ell')$.
+The diagonal contributes $O(X)$ per prime. Hence
+\[
+ \sum_{\substack{X<n\le2X\\ n\ {\rm in\ the\ class}}}
+ \left|k^{-1}\sum_{\ell\in\mathcal P_n}Z_\ell(n)\right|^2
+ \ll X/k+L^{2B}.
+\]
+The prime number theorem in progressions modulo $8$ gives
+$k\gg_B L^B/\log L$. Cauchy--Schwarz bounds the absolute error on
+any subset of the progression, with the logarithmic weight, by
+$O_B(L\sqrt{X(X/k+L^{2B})})$. Sum over the four classes and apply
+Proposition~\ref{prop:twist-gate}. The estimate controls the averaged
+error; it supplies no lower bound for the twin count.
+\end{proof}
+
+\section{Removing odd prime powers by successive parity tests}
+Keep $M=n(n+2)$ and the twist congruence above. Here $M$ may have
+square factors. Require both $\leg{n}{\ell}$ and $\leg{n+2}{\ell}$
+to equal $-1$ and set $N=\ell M$. Write $r_3^*(N)$ for the primitive
+count, and for $j\ge1$ put
+\[
+ B_j(N)=\sum_{t^{2j}\mid N}r_3^*(N/t^{2j}).
+\]
+
+\begin{theorem}\label{th:dyadic-twist}
+The congruence $r_3^*(N)\equiv32\bmod64$ holds exactly when
+$n=p^{2a+1}$ and $n+2=q^{2b+1}$ for distinct odd primes $p,q$.
+On these inputs,
+\[
+ \frac{B_j(N)}{32}\equiv
+ (\lfloor a/j\rfloor+1)(\lfloor b/j\rfloor+1)\pmod2.
+\]
+Consequently $B_{2^i}(N)/32$ is odd for every $0\le i<k$ exactly
+when $2^k$ divides both $a$ and $b$. Among $X<n\le2X$ the number
+of surviving composite-neighbor inputs is
+$O_k(X^{1/(2^{k+1}+1)}\log X)$, counting an input once regardless
+of its number of witnesses $\ell$. If $2^{k+1}>\log_2(2X+2)$
+there are no such inputs.
+\end{theorem}
+\begin{proof}
+Write $N=Df^2$ with $D$ squarefree. Here $\ell\mid D$ and each
+neighbor contributes a distinct prime of odd valuation, since it
+is a nonresidue modulo $\ell$. Hence $D>3$, $D\equiv3\bmod8$.
+Gauss's primitive formula used in Lemma~\ref{lem:primitive} gives
+$r_3^*(N)=24h(-Df^2)$. Genus theory supplies $2^{\omega(D)-1}$
+in $h(-D)$; every prime in $f$ outside $D$ adds another factor of
+two in \eqref{eq:order}. Thus $2^{\omega(N)-1}\mid h(-Df^2)$.
+A successful test forces exactly three prime bases, one of them
+$\ell$. The symbol conditions force the exponents of the other two
+to be odd. Conversely these bases have opposite residues modulo four,
+and $\ell$ is a nonresidue at both. Lemma~\ref{lem:redei} gives
+$h(-\ell pq)\equiv4\bmod8$. Both conductor primes, if present,
+are ramified. Their multipliers in \eqref{eq:order} are odd.
+
+For $t^{2j}\mid N$ the prime $\ell$ cannot divide $t$. Writing
+$t=p^u q^v$ leaves $0\le u\le\lfloor a/j\rfloor$ and
+$0\le v\le\lfloor b/j\rfloor$. Every remaining discriminant has the
+same squarefree part and odd conductor multiplier, so each summand
+divided by $32$ is an odd integer. This proves the formula.
+For $j=2^i$, the two factors are odd exactly when bit $i$ of each
+of $a,b$ is zero. Any surviving nonprime is therefore a perfect
+power of exponent at least $2^{k+1}+1$. Each exponent gives at most
+$(2X+2)^{1/(2^{k+1}+1)}$ possible bases, there are $O(\log X)$
+exponents, and either neighbor could supply the power.
+\end{proof}
+
+For example $n=125$, $\ell=97$ passes the primitive test.
+At $N=1{,}539{,}875$ the primitive count is $10{,}080$, whereas
+$B_1(N)=r_3(N)=12{,}096$ is divisible by $64$. The first parity
+test already removes this cube. The equality $B_1=r_3$ follows by
+grouping triples by their coordinate gcd. The test still requires
+representation counts at the specified integers.
+
+\paragraph{The shifted square index.}
+For $S(q)=\sum_{j\ge0}q^{(2j+1)^2}$, all coordinates in a
+representation of $N\equiv3\bmod8$ are odd, so
+$r_3(N)=8[q^N]S(q)^3$. The twist samples $\ell(m^2-1)$, a shift of the
+square index $\ell m^2$. The literal series multiplier $q^\ell$
+implementing this shift is transcendental over $\mathbb F_2(j(q))$.
+Indeed $j=1/\Delta$ after reduction modulo two and Jacobi's identity
+gives $\Delta=S$ over $\mathbb F_2$. The language of binary expansions
+of odd squares is not regular. For a deterministic finite automaton
+accepting these expansions, take $k$ large and consider $(2^k+1)^2
+=2^{2k}+2^{k+1}+1$. A repeated state in the first long run of zeros
+permits inserting $2s$ zeros for some $s>0$. The resulting integer is
+$2^{2(k+s)}+2^{k+1}+1$, strictly between $(2^{k+s})^2$ and
+$(2^{k+s}+1)^2$. This contradicts acceptance. Christol's theorem
+\cite{christol} now gives transcendence of $\Delta$ over
+$\mathbb F_2(q)$. An algebraic relation between $q^\ell$ and $j$
+would give one between $q$ and $\Delta$. This observation concerns
+the literal multiplier and gives no obstruction to other approaches
+to nonvanishing.
+
 \section{A mock-theta coefficient at square indices}
 Let $v(n)=[z^n]V_1(z)$ for the eighth-order mock theta function
 \[
@@ -519,7 +682,17 @@ construction. Codex checked the arithmetic and prepared the extension.
 The recovered derivation is available in the
 \href{https://github.com/cosmosgeek0/Twin-Prime/blob/main/history/hosted-proofs-supplement.md}{project source supplement, part 1}.
 
-\begin{thebibliography}{9}
+The polylogarithmic twist average, the tests on prime powers and the
+shifted-index observation are from the original project's
+\href{https://github.com/cosmosgeek0/Twin-Prime/tree/main/history}{archived research record},
+sections 308DR--308DS. The representation counts in the numerical
+example were checked by enumerating the triples.
+
+\begin{thebibliography}{10}
+\bibitem{christol} G. Christol, T. Kamae, M. Mendès France and
+G. Rauzy, \emph{Suites alg\'ebriques, automates et substitutions},
+Bull. Soc. Math. France 108 (1980), 401--419.
+\href{https://doi.org/10.24033/bsmf.1926}{doi:10.24033/bsmf.1926}.
 \bibitem{stev} P. Stevenhagen, \emph{R\'edei reciprocity, governing
 fields, and negative Pell}, \S\S2--3, Theorem 3.1.
 \href{https://arxiv.org/abs/1806.06250}{arXiv:1806.06250}.

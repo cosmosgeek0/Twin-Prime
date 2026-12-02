@@ -2,7 +2,7 @@
 
 **False positives in Fermat tests for semiprimes and for pairs two apart.** [Read the manuscript](Twin%20Prime.pdf) · [LaTeX source](Twin%20Prime.tex)
 
-All thirteen working papers are available here as PDFs with editable LaTeX. The [research archive](history/twin-prime-research-history-2026-11-25.tar.xz) and [original chat records](history/hosted-research-responses-2026-11-25.md) are preserved in this repository. A [source supplement](history/hosted-proofs-supplement.md) preserves two later mathematical replies on primitive three-square counts and the parity of divisor cutoffs, together with their verification status.
+The working papers are available as PDFs with editable LaTeX. The [research archive](history/twin-prime-research-history-2026-11-25.tar.xz) and [original chat records](history/hosted-research-responses-2026-11-25.md) are preserved in this repository. A [source supplement](history/hosted-proofs-supplement.md) preserves two later mathematical replies on primitive three-square counts and the parity of divisor cutoffs, together with their verification status.
 
 ## Featured manuscript — Large prime divisors of Fermat congruences and semiprime pseudoprimes
 
@@ -20,6 +20,8 @@ For every fixed pattern without a pair two apart, one set can reproduce the pred
 
 ## Supporting sieve notes
 
+- **Divisor sizes and sparse couplings of rough neighbors.** For integers two apart whose prime factors exceed a fixed power of the scale, the paper bounds how often divisors of prescribed sizes occur together. It applies these estimates to whole-site sharing and paths with determinant two. [PDF](rough-neighbor-divisor-geometry.pdf) · [LaTeX](rough-neighbor-divisor-geometry.tex).
+
 - **Real quadratic midpoint discriminants.** A first moment for positive fundamental discriminants in fixed progressions yields an explicit Euler product, a power-saving error and a weighted geodesic mean. [PDF](real-quadratic-midpoints.pdf) · [LaTeX](real-quadratic-midpoints.tex)
 
 - **A long-divisor sign classification on three-prime products and an upper sieve for their shift by two.** Bounds a contribution where the neighboring integer satisfies specified factorization conditions. [PDF](shift-two-sieve.pdf) · [LaTeX](shift-two-sieve.tex)
@@ -35,7 +37,7 @@ For every fixed pattern without a pair two apart, one set can reproduce the pred
 - **One- and two-site laws for the last marked prime factor.** [PDF](last-prime-factor.pdf) · [LaTeX](last-prime-factor.tex)
 - **Paired Jacobsthal cleanup and a conditional divergence statement.** For every fixed cutoff there are arbitrarily high disjoint intervals where the truncated formula gives odd parity although all candidate endpoints are composite. [PDF](paired-jacobsthal.pdf) · [LaTeX](paired-jacobsthal.tex)
 
-- **Class-number criteria and Pell–Hurwitz false positives.** Includes the ramified-conductor case and a fixed-midpoint auxiliary-prime density. The new proof gives a primitive three-square congruence on a specified progression of prime centres, and a composite counterexample to the uncorrected mock-theta test on that same progression. [PDF](class-number-criteria.pdf) · [LaTeX](class-number-criteria.tex)
+- **Class-number criteria and Pell–Hurwitz false positives.** Includes the ramified-conductor case and a fixed-midpoint auxiliary-prime density. The new proof gives a primitive three-square congruence on a specified progression of prime centres, and a composite counterexample to the uncorrected mock-theta test on that same progression. The revised paper averages auxiliary twists over primes of polylogarithmic size and gives successive parity tests that remove odd prime-power false positives. [PDF](class-number-criteria.pdf) · [LaTeX](class-number-criteria.tex)
 
 [admin@cosmosgeek.org](mailto:admin@cosmosgeek.org) · [b321014@iiit-bh.ac.in](mailto:b321014@iiit-bh.ac.in)
 

@@ -1,0 +1,1033 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Divisor sizes and sparse couplings of rough neighbors},
+pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Leb}{Leb}
+\newcommand{\Rough}{\mathcal R}
+\newcommand{\Exc}{\mathcal E}
+\newcommand{\ee}[1]{\exp(2\pi i #1)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\allowdisplaybreaks
+\title{Divisor sizes and sparse couplings of rough neighbors}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]
+\texttt{b321014@iiit-bh.ac.in}}
+\date{Working paper, 2 December 2026}
+\setlength{\emergencystretch}{4em}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\ttdefault}{\rmdefault}
+\ifdefined\XeTeXversion
+  \suppressfontnotfounderror=1
+  \font\listfont="Menlo" at 7.8pt
+  \ifx\listfont\nullfont\font\listfont="Latin Modern Mono" at 7.8pt\fi
+  \suppressfontnotfounderror=0
+  \ifx\listfont\nullfont\else
+    \makeatletter\def\verbatim@font{\listfont}\makeatother
+  \fi
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix \(0<\beta<1/10\). We study actual odd neighboring integers
+\(m,m+2\) whose prime factors exceed a fixed power of their size.
+Every pair of prescribed proper-divisor dyads contains
+\(O_\beta(X/\log^4 X)\) divisor incidences over \(X<m\le 2X\).
+After normalization by \(\log^2X/X\), every weak limit of the joint
+divisor-exponent measures has bounded interior density, with separate
+edge and corner terms. We then show that only \(O_\beta(X/\log^3X)\)
+receiving rows admit a whole site of a different rough neighboring
+pair as a divisor of \(m(m+2)\), allowing every source scale compatible
+with divisibility. Finally, a single set of
+\(O_\beta(X\log\log X/\log^3X)\) rows in each dyadic interval meets
+every three-edge chain of distinct rough neighboring pairs formed
+from four positive odd columns with consecutive determinants
+\(\pm2\). The argument combines classical complete Kloosterman
+bounds and an upper-bound sieve with an explicit fourth local
+exclusion and an elementary determinant recurrence. Prime powers
+are allowed. These are sparsity results for specified multiplicative
+relations; they do not prove a twin-prime lower bound or a general
+parity obstruction.
+\end{abstract}
+
+\section{Introduction and relation to earlier work}
+A factorization of two odd neighbors can be written as
+\[
+ m=ac,\qquad m+2=bs,\qquad bs-ac=2.
+\]
+Multiplicative arguments often relate two or more such factorizations
+by sharing factors. A useful preliminary question is how many
+\emph{physical rows}, meaning integers \(m\) representing the pair
+\(\{m,m+2\}\), can participate in a prescribed relation. This paper
+answers that question for a whole shared site and for a path of three
+determinant-two relations. All counting bounds concern the actual
+integer rows, rather than a probabilistic model of their prime factors.
+
+The first tool is a joint divisor-size upper bound on polynomially
+rough neighboring integers. Its proof uses classical estimates for
+modular hyperbolas: Shparlinski \cite[Section 3.1, equation (10)]{Shp}
+records the fixed-rectangle estimate with modulus-\(q\) error
+\(q^{1/2+o(1)}\). We
+derive the needed version with additional residue conditions from
+the complete Kloosterman bound, keeping the dependence on both
+rectangle lengths and a composite modulus. The upper sieve is
+classical; compare Ford \cite[Theorems 2.4 and 3.6]{FordSieve}.
+For clarity we include a Selberg-weight derivation and the complete
+sum of the errors used here. Neither the square-root bound nor
+the sieve dimension calculation by itself is claimed as new
+analytic machinery.
+
+Ford's rough-divisor theorem \cite[Theorem 1]{FordRough} counts
+individual rough integers having a divisor in one prescribed
+interval. The present counting tool imposes a second rough site at
+the fixed shift \(2\), and localizes a divisor on each site.
+General Nair--Tenenbaum estimates, including Henriot's
+discriminant-uniform theorem \cite[Theorem 3]{Henriot}, provide
+important related bounds for polynomial values. A divisor count
+restricted to a proper dyad does not automatically satisfy their
+multiplicative growth hypothesis: it may vanish at \(1\) and become
+positive after multiplication. Replacing it by a full divisor
+envelope loses the local interval factors needed below.
+
+Fixed-determinant matrix sieves supply another natural comparison.
+Nevo--Sarnak \cite[Theorem 1.1]{NS} bound prime polynomial values
+on such matrices ordered by a fixed norm. That statement does not
+directly supply the anisotropic divisor boxes, the extra shared-site
+condition at arbitrary source scales, or the exceptional set meeting
+every path considered here. The elementary path recurrence is part
+of familiar Farey geometry: the linear map
+\[
+ (a,b)\longmapsto ((a-b)/2,(a+b)/2)
+\]
+takes primitive odd columns to primitive opposite-parity columns
+and divides their determinants by two. See Short--Walker
+\cite[Section 1]{SW} for this classical setting.
+
+The additional content asserted here is the quantitative
+whole-site receiver theorem and its three-edge consequence,
+including uniformity over the relative sizes of the pairs.
+The literature comparison above has not identified the same
+statements; it is not a conclusive priority determination.
+The manuscript develops Sections 308EE, 308FE and 308FF of the
+research record specified in Appendix~\ref{app:provenance}.
+It complements the existing public rough-neighbor manuscript,
+which treats subpower roughness and signed shape laws, by treating
+fixed polynomial roughness and positive incidence bounds.
+
+\section{Statements and conventions}
+Write \(P^-(n)\) for the least prime factor of \(n>1\), and set
+\(P^-(1)=+\infty\). All logarithms are natural. A dyad is an interval
+\((D,2D]\); replacing it by an interval between fixed multiples of
+\(D\) changes only absolute constants. A proper divisor of \(n\)
+means \(1<d<n\). The functions \(\omega,\Omega,\tau,\mu,\varphi\)
+have their usual meanings, with \(\Omega\) counting multiplicities.
+Throughout, \(\beta\) is fixed before any size parameter tends to
+infinity. Thresholds for sufficiently large size may depend on
+\(\beta\).
+Define
+\[
+ \Rough_\beta(X)=
+ \{n\in\mathbb Z: X<n\le2X,\ n\text{ odd},\
+                       P^-(n(n+2))>X^\beta\}.
+\]
+
+\begin{theorem}[Local divisor incidences]\label{thm:dyads}
+Fix \(0<\beta<1/10\) and put \(L=\log X\). Uniformly over \(D,E>0\),
+\[
+ \sum_{n\in\Rough_\beta(X)}
+ \ \sum_{\substack{d\mid n,\ 1<d<n\\D<d\le2D}}
+ \ \sum_{\substack{e\mid n+2,\ 1<e<n+2\\E<e\le2E}}1
+ \ll \frac{X}{\beta^4L^4}.                       \tag{2.1}\label{eq:dyads}
+\]
+If exactly one divisor is proper and restricted to a dyad, while
+the other is specified to be \(1\) or its entire site, the bound is
+\(O(X/(\beta^3L^3))\). For each specified choice of two endpoint
+divisors the bound is \(O(X/(\beta^2L^2))\).
+The implied constants are absolute for sufficiently large
+\(X\ge X_0(\beta)\). Prime powers are permitted.
+\end{theorem}
+
+Count every numerical divisor incidence, without restricting the
+factorization type, in the finite measure
+\[
+ \mu_{X,\beta}=
+ \frac{L^2}{X}\sum_{n\in\Rough_\beta(X)}
+       \sum_{d\mid n}\sum_{e\mid n+2}
+ \delta_{(\log d/\log n,\ \log e/\log(n+2))}
+ \quad\text{on }[0,1]^2.
+\]
+\begin{corollary}[Exponent measures and balanced divisors]\label{cor:measure}
+For intervals \(I,J\subset(0,1)\), the contribution \(\mu^\circ_{X,\beta}\)
+from two proper divisors satisfies
+\[
+ \mu^\circ_{X,\beta}(I\times J)
+ \ll \beta^{-4}(|I|+L^{-1})(|J|+L^{-1}).          \tag{2.2}\label{eq:window}
+\]
+Each open edge has the analogous bound
+\(O(\beta^{-3}(|I|+L^{-1}))\), and each corner has mass
+\(O(\beta^{-2})\).
+The measures have bounded total mass at fixed \(\beta\), and every
+weak limit satisfies
+\[
+ \mu\le C\beta^{-4}
+    (\Leb_{[0,1]}+\delta_0+\delta_1)^{\otimes2}.   \tag{2.3}\label{eq:measure}
+\]
+If an arbitrary complex weight of modulus at most one is assigned
+to every incidence, each weak limit of the resulting signed measures
+has total variation dominated by the same right side.
+For every fixed \(A>0\), the number of \(n\in\Rough_\beta(X)\)
+admitting proper \(d\mid n,e\mid n+2\) with
+\[
+ L^{-A}\le d/e\le L^A
+\]
+is \(O_{\beta,A}(X\log\log X/L^3)\).
+\end{corollary}
+In particular every weak limit assigns zero mass to every planar
+Lebesgue-null Borel set in the interior, including the interior diagonal.
+Endpoint atoms remain present. No assertion of independence,
+cancellation of signs, or convergence to a specified measure is made.
+
+\begin{definition}[Receiver]\label{def:receiver}
+A row \(m\in\Rough_\beta(M)\) is a receiver if there are an odd
+integer \(u\ge3\) and \(\Delta\in\{-2,2\}\) such that
+\[
+ \begin{gathered}
+ u+\Delta\ge3,\qquad u\mid m(m+2),\\
+ \{u,u+\Delta\}\ne\{m,m+2\},\qquad
+ P^-(u(u+\Delta))>\tfrac12 u^\beta .
+ \end{gathered}                                  \tag{2.4}\label{eq:receiver}
+\]
+The source is the unordered neighboring pair \(\{u,u+\Delta\}\).
+\end{definition}
+\begin{theorem}[Sparse whole-site receivers]\label{thm:receiver}
+For fixed \(0<\beta<1/10\), the number of receivers in
+\((M,2M]\) is
+\[
+ O_\beta\!\left(\frac{M}{\log^3 M}\right).          \tag{2.5}\label{eq:receivers}
+\]
+There is no restriction on the source scale beyond
+\eqref{eq:receiver}. In particular \(u\) need not be comparable
+with \(m\). No squarefreeness is assumed.
+\end{theorem}
+For a statement independent of a chosen dyadic interval, put
+\[
+ \Rough_\beta=\{m\ge3:\ m\text{ odd},\
+                          P^-(m(m+2))>m^\beta\}.
+\]
+\begin{theorem}[A sparse set meeting three-edge paths]\label{thm:path}
+For each \(0<\beta<1/10\) there is a set
+\(\Exc_\beta\subset\Rough_\beta\) with
+\[
+ \#(\Exc_\beta\cap(M,2M])
+   \ll_\beta \frac{M\log\log M}{\log^3 M}
+ \qquad (M\ge3)                                  \tag{2.6}\label{eq:exception}
+\]
+having the following property. Let \(v_i=(a_i,b_i)\), \(0\le i\le3\),
+be positive odd integer columns, with
+\[
+ |\det(v_i,v_{i+1})|=2\qquad(0\le i\le2).
+\]
+Suppose the three unordered pairs
+\[
+ \{a_i b_{i+1},a_{i+1}b_i\}=\{m_i,m_i+2\}
+\]
+are distinct and \(m_i\in\Rough_\beta\).
+Then at least one \(m_i\) belongs to \(\Exc_\beta\).
+There is no comparison assumption on \(m_0,m_1,m_2\).
+\end{theorem}
+One may equivalently require sufficiently large edge scales and
+omit finitely many rows from the definition of \(\Exc_\beta\).
+The conclusion counts rows, not the number of column presentations
+or paths.
+\begin{corollary}[Few unshared prime labels]\label{cor:labels}
+There is a set of \(O_\beta(M/\log^3 M)\) rows in each interval
+\((M,2M]\) that meets every pair of distinct rows \(n,m\in\Rough_\beta\)
+for which \(n(n+2)\) and \(m(m+2)\) are squarefree and the symmetric
+difference of their prime-factor sets has size at most three.
+\end{corollary}
+
+\section{Two classical counting ingredients}
+\subsection{A rectangle with a composite inverse modulus}
+\begin{lemma}\label{lem:rectangle}
+Let \(d,q\ge1\), \((d,q)=1\), and \((h,d)=1\). Let \(I,J\) be
+bounded half-open real intervals of lengths \(E,S\). For arbitrary
+classes \(a,b\bmod q\), the count of integer pairs satisfying
+\[
+ e\in I,\quad s\in J,\quad
+ e\equiv a\pmod q,\quad s\equiv b\pmod q,\quad es\equiv h\pmod d
+\]
+equals
+\[
+ \frac{ES\varphi(d)}{q^2d^2}
+ +O\!\left(\tau(d)\log^2(2d)
+       \left[\sqrt d+\frac{E+S}{qd}+1\right]\right).       \tag{3.1}\label{eq:rectangle}
+\]
+The constant is absolute and independent of the interval locations
+and residue classes.
+\end{lemma}
+\begin{proof}
+For \(d=1\) this follows from direct progression counting.
+For \(d>1\), put
+\[
+ F(t)=\sum_{\substack{e\in I\cap\mathbb Z\\e\equiv a\ (q)}}
+                 \ee{-te/d},
+ \qquad
+ G(t)=\sum_{\substack{s\in J\cap\mathbb Z\\s\equiv b\ (q)}}
+                 \ee{-ts/d}.
+\]
+Here \(F(0)=E/q+O(1)\), \(G(0)=S/q+O(1)\).
+For \(t\not\equiv0\bmod d\), the geometric sum gives
+\[
+ |F(t)|\le \min(F(0),(2\norm{tq/d})^{-1}).
+\]
+Since multiplication by \(q\) permutes the residues divisible by
+each \(r\mid d\), we have
+\[
+ A_r:=\sum_{\substack{t\bmod d\\t\ne0,\ r\mid t}}|F(t)|
+        \ll \frac d r\log(2d),                   \tag{3.2}\label{eq:fourier}
+\]
+and the same bound for \(B_r\), defined using \(G\).
+This estimate remains valid when the intervals contain complete
+periods of the progression.
+Write
+\[
+ S(j,k;d)=\sum_{x\bmod d}^{*}\ee{(jx+k\bar x)/d}.
+\]
+Fourier inversion expresses the required count as
+\[
+ \frac1{d^2}\sum_{j,k\bmod d}F(j)G(k)S(j,hk;d).
+\]
+We use the classical complete Kloosterman estimate
+\[
+ |S(j,hk;d)|\le \tau(d)\sqrt d\,(j,k,d)^{1/2};      \tag{3.3}\label{eq:kloosterman}
+\]
+see \cite[Corollary 11.12, equation (11.16)]{IK}.
+The fact that \(h\) is a unit removes it from the gcd.
+For \(j,k\ne0\), use
+\((j,k,d)^{1/2}\le\sum_{r\mid(j,k,d)}r^{1/2}\)
+and \eqref{eq:fourier}. Their total contribution is at most
+\[
+ \frac{\tau(d)\sqrt d}{d^2}
+       \sum_{r\mid d}r^{1/2}A_rB_r
+ \ll \tau(d)\sqrt d\,\log^2(2d)
+          \sum_{r\mid d}r^{-3/2}
+ \ll \tau(d)\sqrt d\,\log^2(2d).
+\]
+For exactly one zero frequency, use the Ramanujan sum bound
+\(|S(j,0;d)|=|c_d(j)|\le(j,d)\). Since
+\((j,d)=\sum_{r\mid(j,d)}\varphi(r)\),
+\[
+ \sum_{j\ne0}|F(j)c_d(j)|
+ \le \sum_{r\mid d}\varphi(r)A_r
+ \ll d\,\tau(d)\log(2d).
+\]
+Both single-zero contributions together are
+\[
+ \ll \tau(d)\log(2d)
+          \left(\frac{E+S}{qd}+\frac2d\right).
+\]
+The zero-zero term is \(F(0)G(0)\varphi(d)/d^2\);
+replacing it by \(ES\varphi(d)/(q^2d^2)\) costs
+\(O((E+S)/(qd)+1/d)\). This proves the lemma, including rounding
+at both interval endpoints.
+\end{proof}
+
+\subsection{An explicit upper sieve}
+The next lemma is a convenient elementary form of the classical
+Selberg upper sieve. It fixes the support and error weights used
+later, so that no unspecified level of distribution enters.
+\begin{lemma}\label{lem:sieve}
+Let \(z\ge3\), and let \(P\) be the product of the odd primes at most \(z\).
+For a finite family of objects, attach a bad event to each
+prime \(p\mid P\). For squarefree \(q\mid P\), suppose the number
+of objects satisfying all bad events at primes dividing \(q\) is
+\[
+ A_q=N_0g(q)+r_q ,
+\]
+where \(N_0\ge0\), \(g\) is multiplicative, \(0<g(p)\le8/9\), and
+\[
+ \sum_{p\mid P}g(p)\log p\le5\log z.
+\]
+Put \(H=z^{100}\) and \(V(z)=\prod_{p\mid P}(1-g(p))\).
+Then the number satisfying no bad event is at most
+\[
+ \frac{10}{9}N_0V(z)
+       +\sum_{\substack{q\le H\\q\mid P}}120^{\omega(q)}|r_q|.       \tag{3.4}\label{eq:sieve}
+\]
+\end{lemma}
+\begin{proof}
+Put \(R=z^{50}\), \(h_0(p)=g(p)/(1-g(p))\), extending
+multiplicatively on squarefree integers, and
+\[
+ G(R)=\sum_{\substack{r\le R\\r\mid P}}h_0(r).
+\]
+For real weights supported on \(l\le R,l\mid P\), with
+\(\lambda_1=1\), the sifted indicator is bounded above by the
+square of the sum of the \(\lambda_l\) over the simultaneous bad
+divisibilities of the object. The principal quadratic form is
+\[
+ Q(\lambda)=\sum_{l_1,l_2}\lambda_{l_1}\lambda_{l_2}
+                      g([l_1,l_2])
+           =\sum_{r\mid P}\frac{y_r^2}{h_0(r)},
+ \qquad y_r=\sum_{r\mid l}\lambda_lg(l).            \tag{3.5}\label{eq:selberg}
+\]
+The identity follows prime by prime from
+\(1/g(p)=1+1/h_0(p)\). Also
+\(\lambda_1=\sum_r\mu(r)y_r\). Taking
+\(y_r=\mu(r)h_0(r)/G(R)\) for \(r\le R\) and zero otherwise
+gives \(Q(\lambda)=1/G(R)\) and \(\lambda_1=1\).
+Möbius inversion gives explicitly
+\[
+ \lambda_l=\mu(l)
+       \prod_{p\mid l}(1-g(p))^{-1}\frac{G_l(R/l)}{G(R)},\qquad
+ G_l(t)=\sum_{\substack{r\le t,\ r\mid P\\(r,l)=1}}h_0(r).
+\]
+Thus \(|\lambda_l|\le9^{\omega(l)}\le10^{\omega(l)}\).
+Expanding the square, its coefficient at
+\(A_q\), where \(q=[l_1,l_2]\le R^2=H\), has absolute value at
+most \(120^{\omega(q)}\): at each prime the three possibilities
+contribute at most \(10+10+100\).
+The finite Euler weights \(h_0(r)\), normalized by
+\(\prod_{p\mid P}(1+h_0(p))=V(z)^{-1}\), form a probability
+distribution. A prime is selected with probability \(g(p)\);
+hence the expected value of \(\log r\) is at most \(5\log z\).
+Markov's inequality shows that at least \(9/10\) of the mass has
+\(r\le z^{50}\). Consequently \(G(R)\ge(9/10)V(z)^{-1}\).
+Inserting these weights in the square proves \eqref{eq:sieve}.
+\end{proof}
+
+\subsection{All summed errors for the inverse-congruence sieves}
+We record a common calculation. Fix \(0<\eta\le\beta<1/10\), take
+\[
+ z=X^{\eta/10000},\quad H=z^{100}=X^{\eta/100},
+ \quad d\ll\sqrt X,\quad P^-(d)>X^\beta,
+ \quad ES\asymp X,\quad\min(E,S)\gg X^\beta.         \tag{3.6}\label{eq:parameters}
+\]
+The fixed constants in the comparisons in this paper are absolute.
+Suppose, for each odd \(p\le z\), at most \(4p\) pairs of classes
+\((e,s)\bmod p\) are bad. Let their exact count be \(\rho(p)\)
+and \(g(p)=\rho(p)/p^2\). The Chinese remainder theorem and
+Lemma~\ref{lem:rectangle} give
+\[
+ N_0=\frac{ES\varphi(d)}{d^2},\qquad
+ |r_q|\ll \rho(q)\tau(d)\log^2(2d)
+      \left(\sqrt d+\frac{E+S}{qd}+1\right).
+\]
+Since \(\rho(q)\le4^{\omega(q)}q\), the entire error in
+\eqref{eq:sieve} is
+\[
+ \ll \tau(d)(1+\log X)^{C}
+       \left((\sqrt d+1)H^2+\frac{E+S}{d}H\right),   \tag{3.7}\label{eq:error}
+\]
+for an absolute \(C\). Indeed \(480^{\omega(q)}\le\tau_{480}(q)\)
+on squarefree \(q\), and
+\(\sum_{q\le H}\tau_{480}(q)\ll H(1+\log H)^{479}\);
+this last elementary estimate follows by summing the ordered
+factorizations and bounding each harmonic sum by \(1+\log H\).
+Roughness gives \(\Omega(d)\ll1/\beta\) and
+\(\tau(d)\le2^{\Omega(d)}\ll_\beta1\).
+For sufficiently large \(X\), the prefactor in \eqref{eq:error}
+is bounded by \(X^{\eta/100}\), with a threshold depending on
+\(\beta,\eta\). Relative to \(X/d\), the three resulting terms
+are bounded by constants times
+\[
+ X^{-1/4+3\eta/100},\quad
+ X^{-1/2+3\eta/100},\quad
+ X^{-\beta+2\eta/100}.                            \tag{3.8}\label{eq:errorpowers}
+\]
+Each exponent is less than \(-\eta/2\).
+Here we used \(E+S\ll X^{1-\beta}\), which follows from
+\eqref{eq:parameters}. Thus the full remainder is
+\[
+ O_{\beta,\eta}\big((X/d)X^{-\eta/2}\big).           \tag{3.9}\label{eq:errorsaved}
+\]
+The same argument at \(d=1\) follows from direct rectangle counting.
+We use two local densities:
+\[
+ \begin{aligned}
+ g_3(p)&=\frac{3p-2}{p^2},
+ &1-g_3(p)&=(1-1/p)(1-2/p),\\
+ g_4(p)&=\frac{4p-4}{p^2},
+ &1-g_4(p)&=(1-2/p)^2 .
+ \end{aligned}                                   \tag{3.10}\label{eq:densities}
+\]
+Both satisfy \(0<g(p)\le8/9\).
+The elementary prime harmonic estimates give
+\(\sum_{2<p\le z}g_j(p)\log p=(j+o(1))\log z\), and
+Mertens' product estimate gives
+\[
+ V_j(z)\ll(\log z)^{-j}\qquad(j=3,4).              \tag{3.11}\label{eq:products}
+\]
+All constants here are absolute. Consequently a rectangle with
+either local density contains
+\[
+ \ll \frac{X}{d(\eta\log X)^j}                    \tag{3.12}\label{eq:rectsieve}
+\]
+sifted solutions of \(es\equiv h\bmod d\) for \(h=\pm2\)
+under \eqref{eq:parameters}.
+\begin{lemma}[A rough harmonic sum]\label{lem:harmonic}
+Uniformly for \(X^\beta/2\le D\ll X\),
+\[
+ \sum_{\substack{D<d\le2D\\P^-(d)>X^\beta}}\frac1d
+       \ll\frac1{\beta\log X}.                    \tag{3.13}\label{eq:harmonic}
+\]
+\end{lemma}
+\begin{proof}
+Sieve the integers in \((D,2D]\) by odd primes at most
+\(z=X^{\beta/10000}\). The density is \(g(p)=1/p\),
+and the error for a squarefree index is \(O(1)\).
+Lemma~\ref{lem:sieve}, Mertens' estimate, and
+\(\sum_{q\le H}120^{\omega(q)}\ll H(1+\log H)^{119}\),
+where \(H=X^{\beta/100}\), give a count
+\(O(D/(\beta\log X))\). The error is smaller than that
+quantity since \(D\ge X^\beta/2\). Multiply by \(1/D\).
+\end{proof}
+
+\section{Divisor incidences: proof of Theorem~\ref{thm:dyads}}
+\subsection{Two proper divisors}
+Replace a divisor above its site's square root by the actual
+complementary divisor on that same site. This operation is used
+only in a positive upper bound. It has multiplicity at most two
+on each site. As \(n\) ranges in \((X,2X]\), an original divisor
+dyad maps into a bounded number of complementary dyads.
+We can therefore assume
+\[
+ X^\beta<d\le\sqrt{2X+2},\qquad
+ X^\beta<e\le\sqrt{2X+2}.
+\]
+Write \(n=dr,\ n+2=es\). Fix the rough odd \(d\).
+If \(e\) is in its chosen dyad, all admissible \(s\) lie in a
+bounded number of positive rectangles of side lengths \(E,S\)
+with \(ES\asymp X\) and \(\min(E,S)\gg X^\beta\).
+Keeping all points of these rectangles, even when \(dr\) falls
+outside the original interval, is a valid upper bound.
+The congruence is \(es\equiv2\bmod d\). At an odd sieving prime
+\(p\le X^{\beta/10000}\), the required rough quantities
+are \(e,s,r=(es-2)/d\); since \(p\nmid d\), the forbidden
+classes are the two axes and \(es=2\).
+There are exactly
+\[
+ (2p-1)+(p-1)=3p-2
+\]
+bad ordered pairs. Apply \eqref{eq:rectsieve} with
+\(\eta=\beta,j=3\). For this fixed \(d\) the count is
+\[
+ \ll \frac{X}{d(\beta L)^3}.
+\]
+Summing over its rough dyad using \eqref{eq:harmonic} proves
+\eqref{eq:dyads}. A common prime factor of \(d\) and \(r\)
+has never been excluded. Likewise prime powers in any factor
+are allowed. Only the coprimalities forced by \(es-dr=2\)
+and oddness have been used.
+
+\subsection{Edges and corners}
+Suppose only \(d\mid n\) is proper. Complement it if needed,
+so \(d\ll\sqrt X\), and fix it. The free variable \(r\)
+has an interval of length \(O(X/d)\); the two required
+rough forms are \(r,dr+2\). For every odd sieving prime
+not dividing \(d\) they exclude two distinct residue classes.
+Direct progression counting gives
+\(A_q=(X'/q)2^{\omega(q)}+O(2^{\omega(q)})\),
+where \(X'\ll X/d\) is the exact interval length.
+The dimension-two version of
+Lemma~\ref{lem:sieve}, with the same small cutoff and level,
+therefore gives \(O(X/(d(\beta L)^2))\). Its full summed
+remainder is \(O(H(1+\log H)^C)\), negligible because
+\(X/d\gg\sqrt X\). Summing the rough \(d\)-dyad proves
+the edge bound. Exchanging the two physical sites changes
+the shift to \(-2\) and gives the other edges.
+At a specified corner there is precisely one incidence per row.
+Sieve \(n,n+2\) directly: there are two forbidden classes at
+every odd prime, and the interval length is \(X\). The
+same argument gives \(O(X/(\beta L)^2)\).
+Omitting the prime \(2\) only enlarges all these upper bounds.
+This completes the proof of Theorem~\ref{thm:dyads}.
+
+\subsection{Moving exponent windows and weak limits}
+If \(\log d/\log n\) belongs to an interval of width \(w\),
+then its allowed logarithmic sizes range over length
+at most \(wL+O(1)\), uniformly for \(X<n\le2X\).
+It follows that \(d\) lies in \(O(1+wL)\) numerical dyads.
+The same assertion uses \(\log(n+2)\) on the second site;
+replacing these moving logarithms by \(L\) without this
+endpoint allowance would not be an exact equality.
+Theorem~\ref{thm:dyads} now gives \eqref{eq:window}
+and the stated bounds on edges and corners.
+At fixed \(\beta\), a proper divisor and its proper complement
+both exceed \(X^\beta\). Their exponent coordinates therefore
+stay a positive distance from \(0,1\) for large \(X\).
+Interior mass cannot migrate onto the edges, nor edge mass
+onto a corner. On each stratum the interval or rectangle
+bounds, applied to open enlargements and then to finite
+unions, imply the corresponding domination for a weak limit.
+Approximating Borel sets by open sets proves \eqref{eq:measure}.
+There is an absolute total-mass bound \(O(\beta^{-4})\),
+so subsequential weak limits exist.
+For weights of modulus at most one, the finite-\(X\)
+total variation is dominated by \(\mu_{X,\beta}\);
+testing against continuous functions and taking a joint
+subsequence proves the asserted limiting domination.
+Finally, if \(L^{-A}\le d/e\le L^A\), their dyadic indices
+differ by \(O_A(\log L)\). There are \(O(L)\) choices for
+one dyad and hence \(O_A(L\log L)\) pairs. Summing
+\eqref{eq:dyads}, which counts incidences and thus bounds
+the number of rows, proves Corollary~\ref{cor:measure}.
+
+\section{Whole-site receivers: proof of Theorem~\ref{thm:receiver}}
+The two sites \(m,m+2\) are coprime. Thus any \(u\mid m(m+2)\)
+has a unique split \(u=ab\) with
+\[
+ m=ac,\qquad m+2=bs,\qquad u=ab.                  \tag{5.1}\label{eq:split}
+\]
+All four factors are odd. Every nonunit factor is larger than
+\(M^\beta\). In particular \(u>M^\beta\), and the source
+roughness in \eqref{eq:receiver} exceeds
+\(M^{\beta^2}/2\). This makes the common cutoff
+\[
+ z=M^{\beta^2/10000},\qquad H=M^{\beta^2/100}       \tag{5.2}\label{eq:receiverlevel}
+\]
+legitimate at every source scale. It also implies that both
+source sites grow with \(M\), without an additional scale
+summation.
+
+\subsection{Four nonunit factors}
+Freeze \(k=\min(a,c)\le\sqrt{2M}\). In fixed dyads for \(k,b\),
+the relation \(bs=m+2\asymp M\) fixes the \(s\)-dyad up to
+bounded multiplicity. Cover by rectangles with \(BS\asymp M\)
+and \(\min(B,S)\gg M^\beta\).
+The congruence is \(bs\equiv2\bmod k\).
+For an odd prime \(p\le z\), the frozen \(k\) is a unit.
+The old three nonvanishing requirements are
+\[
+ b\ne0,\quad s\ne0,\quad bs-2\ne0\pmod p.
+\]
+The extra rough source site gives two cases.
+If \(k=a\), require \(kb+\Delta\ne0\bmod p\).
+Without this condition there are \((p-1)(p-2)\) good pairs.
+Exactly one nonzero \(b\) is now forbidden, eliminating
+\(p-2\) of them. The good count is
+\[
+ (p-2)^2.                                        \tag{5.3}\label{eq:good4}
+\]
+If \(k=c\), multiply the extra source site by \(k\);
+the fourth nonvanishing requirement becomes
+\[
+ b^2s-2b+\Delta k\ne0\pmod p.
+\]
+For each \(b\ne0\), the excluded \(s\)-values are
+\[
+ 0,\qquad 2/b,\qquad (2b-\Delta k)/b^2.
+\]
+The last equals zero for exactly one nonzero \(b\), and never
+equals \(2/b\). Hence the good count is
+\((p-1)(p-3)+1=(p-2)^2\), also when \(p=3\).
+The density is therefore exactly \(g_4(p)\) in
+\eqref{eq:densities}.
+Use \eqref{eq:rectsieve} with \(X=M,\eta=\beta^2,j=4\).
+For fixed \(k\), the count is \(O_\beta(M/(k\log^4M))\).
+The composite-modulus errors have already been summed in
+\eqref{eq:error}--\eqref{eq:errorsaved}; no primality or
+squarefreeness of \(k\) is needed.
+Lemma~\ref{lem:harmonic} on one rough \(k\)-dyad supplies
+another \(1/\log M\). There are \(O(\log^2M)\)
+independent choices of the \(k\)- and \(b\)-dyads.
+Consequently all four-nonunit configurations contribute
+\[
+ O_\beta(M/\log^3M).                              \tag{5.4}\label{eq:interiorreceivers}
+\]
+This is an upper bound on presentations and therefore on
+physical receivers, even when a row has several admissible sources.
+
+\subsection{Exactly one unit}
+For \(a=1\), the variables \(b,s\) must make
+\[
+ b,\quad s,\quad bs-2,\quad b+\Delta
+\]
+nonzero at the sieving primes. For \(c=1\), the last expression
+is \(b(bs-2)+\Delta\). Both counts are the preceding calculation
+with \(k=1\). If \(b=1\) or \(s=1\), exchange the sites.
+For completeness the same calculation with a general
+fixed shift \(h\in\{-2,2\}\) excludes
+\[
+ b,\ s,\ bs-h,\ kb+\Delta
+ \quad\hbox{or}\quad
+ b,\ s,\ bs-h,\ b^2s-hb+\Delta k .
+\]
+The third root in the second case is
+\((hb-\Delta k)/b^2\); it equals zero once and never equals
+\(h/b\). Thus \eqref{eq:good4} holds in all four orientations.
+For a pair of classes modulo \(q\), ordinary rectangle counting
+has main term \(BS/q^2\) and error
+\(O((B+S)/q+1)\). Summing the errors with
+\(\rho(q)\le4^{\omega(q)}q\) and the weights of
+Lemma~\ref{lem:sieve} costs
+\[
+ O\big((1+\log M)^C((B+S)H+H^2)\big),
+\]
+which is a fixed power smaller than \(M\), since
+\(\min(B,S)\gg M^\beta\) and \(H=M^{\beta^2/100}\).
+The main bound is \(O_\beta(M/\log^4M)\) per \(b\)-dyad.
+There are \(O(\log M)\) such dyads, proving the required
+\(O_\beta(M/\log^3M)\) bound.
+
+\subsection{Two or more units}
+The six choices of two unit slots in \((a,c,b,s)\) exhaust
+the possibilities; additional units cannot create a new case.
+The choices \(a=c=1\) and \(b=s=1\) force a physical site
+to be \(1\), impossible here. The choice \(a=b=1\) forces
+\(u=1\), which is excluded. The choices \(a=s=1\) and
+\(b=c=1\) give \(u=m+2\) and \(u=m\), respectively.
+The source is then either the same pair, explicitly excluded,
+or gives three successive odd integers with step two.
+One is divisible by \(3\); this contradicts the roughness
+hypotheses for sufficiently large \(M\).
+The remaining case is \(c=s=1\), so \(u=m(m+2)\).
+The extra source site is
+\[
+ u+2=(m+1)^2+1
+ \quad\hbox{or}\quad
+ u-2=(m+1)^2-3.                                  \tag{5.5}\label{eq:corners}
+\]
+The minus case is impossible modulo \(3\): avoiding \(3\)
+in \(m,m+2\) forces \(m\equiv2\bmod3\), so \(u-2\equiv0\bmod3\).
+For the plus case sieve
+\[
+ m,\quad m+2,\quad (m+1)^2+1.
+\]
+For every odd prime \(p\), the third polynomial has
+\(1+\chi_{-4}(p)\) roots; none equals \(0\) or \(-2\).
+The union has \(\rho(p)=3+\chi_{-4}(p)\) roots, with
+\(0<\rho(p)<p\). Direct progression counting gives
+\[
+ A_q=M\,\frac{\rho(q)}q+O(\rho(q)).
+\]
+Mertens' estimates in the fixed residue classes modulo four
+give
+\[
+ \prod_{2<p\le z}(1-\rho(p)/p)\ll(\log z)^{-3},
+ \qquad
+ \sum_{2<p\le z}\frac{\rho(p)}p\log p=(3+o(1))\log z.
+\]
+These use only the standard prime number theorem in fixed
+arithmetic progressions, not a growing-modulus distribution
+estimate. Lemma~\ref{lem:sieve}, with \eqref{eq:receiverlevel},
+has full error \(O(H(1+\log H)^C)=o(M/\log^3 M)\)
+and proves \(O_\beta(M/\log^3M)\).
+Combining all cases proves Theorem~\ref{thm:receiver}.
+
+\subsection{The squarefree corollary}
+For squarefree products \(D_n=n(n+2)\) and \(D_m=m(m+2)\),
+an unshared prime belongs to exactly one of the four physical
+sites. If at most three such primes exist, one site contains
+none. Squarefreeness then implies that this entire site divides
+the other product. The pairs are distinct; thus one row is
+a receiver. If the chosen source site is \(n+2\), its original
+roughness \(>n^\beta\) is \(>(n+2)^\beta/2\) for \(n\ge3\).
+The same is immediate for source site \(n\).
+Taking the receiver condition globally on \(\Rough_\beta\)
+and applying Theorem~\ref{thm:receiver} in each dyad proves
+Corollary~\ref{cor:labels}. The use of squarefreeness here is
+essential: shared prime support alone does not control valuations.
+
+\section{Three-edge paths: proof of Theorem~\ref{thm:path}}
+\subsection{Definition of one exceptional set}
+For \(m\in\Rough_\beta\), let \(M=2^j\) be its unique dyadic
+base, \(M<m\le2M\), and write \(L=\log M\).
+Include all sufficiently small rows in \(\Exc_\beta\).
+For large rows include the following three sets, each defined
+without reference to a particular path.
+First include all global receivers, using \eqref{eq:receiver}
+with no restriction on \(u\). Theorem~\ref{thm:receiver}
+bounds these by \(O_\beta(M/L^3)\) on each dyad.
+Second include rows with proper \(d\mid m,e\mid m+2\) such that
+\[
+ L^{-10}\le d/e\le L^{10}.                         \tag{6.1}\label{eq:balanced}
+\]
+Corollary~\ref{cor:measure} bounds these by
+\(O_\beta(M\log L/L^3)\).
+The third set consists of rows admitting positive odd integers
+\(x,y,a,b,c,d\) satisfying
+\[
+ \begin{gathered}
+ \{ad,bc\}=\{m,m+2\},\quad |ad-bc|=2,\quad (a,b)=1,\\
+ a,b\ge M^\beta,\quad ab\le3M,\quad
+ |ay-bx|=2,\quad
+ x\le C_\beta a/L^{10},\quad
+ y\le C_\beta b/L^{10}.
+ \end{gathered}                                  \tag{6.2}\label{eq:shortpredecessor}
+\]
+Choose once and for all a sufficiently large constant \(C_\beta\)
+as justified below. No roughness is imposed on the auxiliary
+factors when bounding this set.
+Here is its count. Fix \(a\asymp A,b\asymp B\), with
+\(A,B\gg M^\beta\) and \(AB\ll M\).
+If \(A\le B\), there are \(O_\beta(A^2/L^{10})\)
+choices for \(a,x\), for large \(M\).
+An odd solution of \(ay-bx=\pm2\) must have \((a,x)=1\).
+Thus \(b\) lies in at most two residue classes modulo \(a\),
+giving \(O(B/A+1)=O(B/A)\) choices in its dyad.
+There are consequently \(O_\beta(AB/L^{10})\) triples
+\((a,x,b)\), and \(y\) is determined after the sign is chosen.
+If \(A>B\), exchange the two coordinates.
+For a primitive \((a,b)\), solutions of \(ad-bc=\pm2\)
+are contained in two translates of the integer multiples
+of \((a,b)\). Restricting \(ad,bc\) to \((M,2M+2]\)
+leaves \(O(1+M/(AB))\) outgoing columns \((c,d)\).
+Since \(AB\ll M\), the count per dyad pair is
+\(O_\beta(M/L^{10})\). Summing \(O(L^2)\) dyad pairs
+gives
+\[
+ O_\beta(M/L^8)                                  \tag{6.3}\label{eq:shortcount}
+\]
+presentations, and therefore at most this many physical rows.
+The union of the three sets has the required bound on the
+disjoint dyadic intervals. An arbitrary interval \((M,2M]\)
+intersects at most two of those intervals, of comparable size,
+so \eqref{eq:exception} follows there as well.
+
+\subsection{Units and the determinant recurrence}
+Consider a path satisfying Theorem~\ref{thm:path}, and suppose
+none of its rows is in \(\Exc_\beta\). Its edge scales are then
+large by construction.
+If one column contains a unit, choose an incident edge whose
+other column is one of the two interior columns. This is
+always possible in a path of four columns.
+One physical site on that edge equals an entry \(u\)
+of the interior column; it is at least \(3\) because both
+physical sites of the edge are large.
+That entry divides the product of the next edge incident
+to the interior column. The two physical pairs are distinct.
+The source edge has roughness \(>u^\beta/2\), since its
+smaller site is \(u\) or \(u-2\).
+The next edge is therefore a receiver, a contradiction.
+We may assume all entries exceed \(1\). Every \(a_i\) and
+\(a_{i+1}\) is then a proper divisor on opposite physical
+sites of their common edge. Exclusion of \eqref{eq:balanced}
+shows that their ratio is either greater than
+\((\log M_i)^{10}\) or less than its reciprocal, where \(M_i\)
+is that edge's dyadic base.
+Moreover
+\[
+ \frac{a_i b_{i+1}}{a_{i+1}b_i}
+       =1+O(1/m_i).                              \tag{6.4}\label{eq:ratios}
+\]
+Thus the first and second coordinates increase or decrease
+in the same direction on each step, with the same large
+ratio up to a factor tending to one.
+Put \(\epsilon_i=\det(v_i,v_{i+1})/2\in\{-1,1\}\).
+Every column is primitive, because its common divisor
+divides \(2\) and both entries are odd. For \(i=1,2\),
+the vector
+\[
+ \epsilon_i v_{i-1}+\epsilon_{i-1}v_{i+1}
+\]
+has zero determinant with \(v_i\), so it is an integer
+multiple \(c_i v_i\).
+Reducing modulo \(2\) shows that \(c_i\) is even.
+If \(c_i=0\), positivity forces \(v_{i-1}=v_{i+1}\);
+the two adjacent unordered physical pairs would repeat.
+Thus \(|c_i|\ge2\), and the first coordinates satisfy
+\[
+ 2a_i\le a_{i-1}+a_{i+1}\qquad(i=1,2).            \tag{6.5}\label{eq:nopeak}
+\]
+In particular a strict interior local maximum is impossible.
+Since adjacent coordinates are unequal and strongly separated,
+the three directions have no increasing-then-decreasing
+transition. There are two consecutive increases after possibly
+reversing the path.
+
+\subsection{Comparing the selected scales}
+Name the columns in those two increasing steps
+\[
+ (x,y),\quad(a,b),\quad(c,d).
+\]
+Let the last edge have dyadic base \(M\), so \(ad,bc\asymp M\).
+All four last-edge entries are nonunits. Its roughness gives
+\(a,b>M^\beta\), while \(c>a\) and \(d>b\) give
+\(ab<\min(ad,bc)\le2M+2\le3M\).
+The preceding edge has sites \(xb,ay\), both strictly smaller
+than the corresponding last-edge sites and both at least
+\(\min(a,b)>M^\beta\).
+Its dyadic base \(N\) therefore satisfies
+\[
+ \tfrac12 M^\beta<N\le 2M.
+\]
+For sufficiently large \(M\) this implies
+\(\log N\ge(\beta/2)\log M\).
+Exclusion of its balanced-divisor exception gives
+\[
+ x/a<(\log N)^{-10}\le(2/\beta)^{10}L^{-10}.
+\]
+Equation~\eqref{eq:ratios} on the preceding edge also gives
+\[
+ y/b\le 2(2/\beta)^{10}L^{-10}.
+\]
+Thus a fixed choice, for example
+\(C_\beta=4(2/\beta)^{10}\), works in
+\eqref{eq:shortpredecessor}. We also have
+\(|ay-bx|=2\) and \((a,b)=1\).
+The last physical row lies in the third exceptional set,
+again a contradiction. This proves Theorem~\ref{thm:path}.
+The comparison above is the reason the argument covers
+arbitrary relative edge scales.
+
+\section{Consequences and exact limits}
+The divisor measure theorem gives a reusable positive upper
+bound with the true units, prime powers and moving site
+logarithms retained. For instance, it permits the removal
+of a logarithmically thin balanced-divisor strip at a cost
+\(o_\beta(X/\log^2 X)\). It does not give a product law
+for the two divisor measures or a signed two-point estimate.
+The receiver theorem identifies the extra cost of requiring
+an entire site from another rough pair to divide a row
+product. The fourth local exclusion, including its behavior
+at \(p=3\), is necessary to obtain the spare logarithm
+after all factor dyads have been summed.
+For two distinct rows \(n,m\in\Rough_\beta\) with squarefree
+products \(D_n=n(n+2)\) and \(D_m=m(m+2)\), the identity
+\[
+ \lambda(D_n)\lambda(D_m)
+   =(-1)^{\#(\operatorname{supp}D_n\triangle
+                         \operatorname{supp}D_m)}
+\]
+uses the Liouville function \(\lambda(t)=(-1)^{\Omega(t)}\).
+If both rows lie outside the receiver set, every one of the four sites
+must contain an unshared prime. Opposite product signs
+therefore first become possible with five unshared labels,
+distributed \(2,1,1,1\). No population bound for that
+five-label case follows from the present argument.
+For the column path, exact multiplicativity gives
+\[
+ \prod_{i=0}^2
+   \lambda(a_i b_{i+1}a_{i+1}b_i)
+       =\lambda(a_0b_0a_3b_3).
+\]
+The two interior column products occur squared.
+Theorem~\ref{thm:path} says that such a cancellation path
+cannot have all three distinct physical edges outside
+one specified sparse set. It does not bound every family
+of paths with unrestricted multiplicities or arbitrary
+transport weights. Nor does it treat branched relations
+or exclude other approaches to parity.
+Any longer path with three consecutive distinct physical
+edges inherits the same conclusion on that subpath.
+These results give no positive lower bound for the number
+of twins. No prime-distribution conjecture, independence
+assumption, or transfer of a model measure onto actual
+prime rows occurs in their proofs. The fixed-\(\beta\)
+formulation is deliberate: a moving subpower roughness
+version would require additional uniformity work and is
+not asserted here.
+
+\appendix
+\section{Essential verification and reproducibility}
+The proofs use exact formulas rather than numerical sampling.
+The following local counts are the central finite algebra:
+\[
+ \begin{array}{c|rrrrrrr}
+ p&3&5&7&11&13&17&19\\ \hline
+ \#\{b,s\ne0,\ bs\ne h\}&2&12&30&90&132&240&306\\
+ \#\text{ after either fourth exclusion}&1&9&25&81&121&225&289
+ \end{array}
+\]
+They hold for every \(h,\Delta\in\{-2,2\}\) and every
+\(k\not\equiv0\bmod p\). The general proof is in
+Section~5. This short verification, using only built-in
+integer arithmetic, checks the small-prime cases and
+both orientations; it is not a substitute for that proof.
+\begin{verbatim}
+for p in (3, 5, 7, 11, 13, 17, 19):
+    for h in (-2, 2):
+        for delta in (-2, 2):
+            for k in range(1, p):
+                good = [(b, s) for b in range(p)
+                        for s in range(p)
+                        if b*s*(b*s-h) % p != 0]
+                assert len(good) == (p-1)*(p-2)
+                assert sum((k*b+delta) % p != 0
+                           for b, s in good) == (p-2)**2
+                assert sum((b*b*s-h*b+delta*k) % p != 0
+                           for b, s in good) == (p-2)**2
+\end{verbatim}
+The analytic error accounting is reproducible without a
+numerical certificate: the cutoffs are \eqref{eq:parameters},
+the Selberg support is \(H=z^{100}\), and all errors are
+summed in \eqref{eq:error}. The three powers in
+\eqref{eq:errorpowers} verify a fixed power saving for
+both \(\eta=\beta\) and \(\eta=\beta^2\). Finite arithmetic
+checks establish neither priority nor independent external
+validation.
+
+\section{Source and scope}\label{app:provenance}
+The original Twin Prime record, available in the project's
+\href{https://github.com/cosmosgeek0/Twin-Prime/tree/main/history}{public research archive},
+contains the divisor, receiver and path arguments in sections
+308EE, 308FE and 308FF. The theorems above concern fixed polynomial
+roughness in the range \(0<\beta<1/10\). Extending the signed
+estimates to unrestricted pairs of divisor weights is an open step.
+
+\section*{AI assistance}
+The underlying research used ChatGPT and Codex. OpenAI GPT-6 Astra Pro
+assisted with reconstruction of the proofs, literature comparison,
+writing and internal proof review. Specialist assessment of the
+results and their priority remains open.
+\clearpage
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{FordRough}
+K. Ford,
+\emph{Rough integers with a divisor in a given interval},
+arXiv:1901.02548, version 2, 2019.
+\url{https://arxiv.org/abs/1901.02548}.
+\bibitem{FordSieve}
+K. Ford,
+\emph{Sieve Methods Lecture Notes, Spring 2023},
+especially Theorems 2.4 and 3.6.
+\url{https://ford126.web.illinois.edu/sieve2023.pdf}.
+\bibitem{Henriot}
+K. Henriot,
+\emph{Nair--Tenenbaum bounds uniform with respect to the discriminant},
+arXiv:1102.1643, 2011.
+\url{https://arxiv.org/abs/1102.1643}.
+\bibitem{IK}
+H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, American Mathematical Society, 2004,
+Corollary 11.12, equation (11.16), p.~280.
+Author-hosted Chapter 11:
+\url{https://people.math.ethz.ch/~kowalski/ik-ant-exp-sums.pdf}.
+\bibitem{NS}
+A. Nevo and P. Sarnak,
+\emph{Prime and almost prime integral points on principal homogeneous spaces},
+arXiv:0902.0692, 2009.
+\url{https://arxiv.org/abs/0902.0692}.
+\bibitem{Shp}
+I. E. Shparlinski,
+\emph{Modular Hyperbolas},
+arXiv:1103.2879, version 4, especially the complete
+Kloosterman bound and Section 3.1, equation (10).
+\url{https://arxiv.org/html/1103.2879v4}.
+\bibitem{SW}
+I. Short and M. Walker,
+\emph{Even-integer continued fractions and the Farey tree},
+author-hosted manuscript, Section 1.
+\url{https://oro.open.ac.uk/44446/1/EICF11.pdf}.
+\bibitem{Repo}
+Twin Prime research project,
+\emph{Twin-Prime}, public repository, inspected 2 December 2026
+at commit \texttt{902c27c499172e1f9b4d902819eefb92a5a59bc4}.
+\url{https://github.com/cosmosgeek0/Twin-Prime}.
+\end{thebibliography}
+}
+\end{document}
