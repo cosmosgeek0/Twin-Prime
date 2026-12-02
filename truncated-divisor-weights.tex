@@ -2,41 +2,178 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,listings,microtype}
 \usepackage[margin=1.02in]{geometry}
 \usepackage[hidelinks]{hyperref}
-
-% Optional author details are separate from the project contact below.
-\newcommand*{\AuthorName}{}
-\newcommand*{\AuthorEmail}{}
+\hypersetup{pdftitle={Truncated Mobius divisor weights: signs, marked sums and cutoff costs},
+  pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
 \newcommand{\LiTwo}{\operatorname{Li}_2}
 \newcommand{\pos}[1]{(#1)_{+}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-
-\title{The signed contribution of two- and three-prime products\\
-to a truncated von Mangoldt convolution}
-\author{\small \href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
-\date{}
-
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand\l@section{\@dottedtocline{1}{0em}{2em}}
+\makeatother
+\title{Truncated M\"obius divisor weights:\\
+signs, marked shifted-prime sums and cutoff costs}
+\author{\small \href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}
+  \qquad \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\date{Revised 2 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Consider the part of the divisor sum
-\(\Lambda(n)=\sum_{d\mid n}\mu(d)\log(n/d)\) with \(d>X^t\), on
-\(X<n\le 2X\). For \(0<t\le 1/3\) it is negative on every squarefree
-product of two primes. On a product of three distinct primes \(r<s<q\)
-it is positive exactly when \(s\le X^t<rs\), in which case its value
-is \(\log q\). We evaluate the mass of this positive contribution,
-also with a lower cutoff \(r>X^\delta\). Without the lower cutoff the
-mass is \((\pi^2/12+o(1))X\), independently of \(t\). Even after
-discarding all the negative three-prime contributions, the two-prime
-terms outweigh the positive three-prime terms by an absolute multiple
-of \(X\) for every fixed \(0\le\delta\le t\). On shifted primes we also prove that inserting an auxiliary weight
-supported on prescribed subpower prime bands cancels the short-divisor
-main term. Under the finite-twin hypothesis its removal from the long
-tail incurs an absolute error of order at least $X$.
+We study explicit signed observables formed from truncated
+M\"obius divisor sums. First, a long von Mangoldt convolution
+has an exactly classified sign on products of two and three
+primes; its positive three-prime mass is evaluated and its
+negative two-prime contribution is compared on the same scale.
+For genuine shifted primes, a narrow divisor cutoff gives
+separately large positive and negative contributions even
+with a large prime divisor retained and every fixed small-prime
+rank removed. A second result evaluates the full signed
+rank-generating function at the moving cutoff
+$X^{1/(\log\log X)^2}$, with uniform error and exceptional
+integer cancellation. Finally, on a specified bounded
+prime-product source, we compute the first and second marked
+moments and the exact cost of flattening a cutoff near zero.
+The proofs retain all relevant ranks, shared factors, prime
+powers and moving endpoints. They use classical distribution
+below one-half and do not claim a new distribution exponent.
+An appendix supplies an exact rational check of the numerical
+margin. The unresolved two-site estimates from the source
+record are explicitly separated from the proved results.
 \end{abstract}
+\tableofcontents
+\newpage
+\section{Introduction}\label{sec:intro}
+
+Truncating a M\"obius divisor identity changes both its signs and
+the prime-factor populations that carry its mass. These changes
+matter when the identity is evaluated at a neighbor of a prime:
+a signed main term, a bound for its absolute value, and a
+restriction to a fixed number of prime factors are different
+statements. This paper gives explicit calculations that keep
+these distinctions visible.
+
+The first part treats the long portion of the von Mangoldt
+convolution on integers with two or three prime factors. It
+classifies its signs, evaluates the positive three-factor mass,
+and compares that mass with the negative two-factor contribution.
+It also retains an existing short-divisor test on shifted primes.
+The three further results concern the following observables.
+
+\begin{enumerate}
+\item For a divisor cutoff at $Y^a$, with $Y=X^{1/2000}$ and
+$1/2<a<1$, Theorem~\ref{fy:theorem} gives separate lower bounds
+for positive and negative contributions on genuine shifted
+primes $P+2$, while retaining a genuine prime factor
+$p>X^{.55}$. As the transition width tends to zero, both
+contributions diverge in the stated normalization. Every fixed
+small-prime rank can be removed. The numerical coefficient
+$0.075$ is deliberately conservative.
+\item At the moving cutoff
+$Y=X^{1/(\log\log X)^2}$, Theorem~\ref{fz:main} evaluates an
+all-rank signed generating function, with the genuine
+prime-factor mark retained. The error is uniform on each fixed
+complex disk, on a compact range of cutoff positions, and on
+each compact mark range inside $(0,1/2)$. At positive integers
+$z\ge2$ it has arbitrary logarithmic saving.
+\item For the explicitly defined bounded prime-product source
+in Section~\ref{lf:source}, the first and second marked moments
+in Theorem~\ref{lf:moments} give the exact cost of flattening a
+profile near zero. Corollary~\ref{lf:surcharge} proves that a
+nonzero signed cost survives after any fixed factor rank is
+removed, although the corresponding quadratic energy tends
+to zero with the flattening width. The order of limits is part
+of the assertion.
+\end{enumerate}
+
+These are statements about explicit weights and their
+contributions. None supplies an estimate for the remaining
+two-site prime correlation or a proof of the twin-prime
+conjecture. Section~\ref{sec:open} specifies the separate
+unverified estimates from the source record, so that an ordinary
+prime-factor integral is not mistaken for a bound on actual
+shifted primes.
+
+\subsection*{Relation to primary work}
+
+Goldston--Y{\i}ld{\i}r{\i}m \cite{GY} study correlations of
+truncated divisor sums used as approximations to primes.
+Granville--Koukoulopoulos--Maynard \cite{GKM2021} give a much
+broader account of smoothing and moment mass. In particular,
+their Theorem 1.3 gives the smoothing threshold for even moments
+of polynomial cutoff profiles; their Theorems 1.6--1.7 identify
+when the moment mass is carried by integers with few or many
+prime factors. Thus neither sharp-cutoff instability nor
+migration to many factors is claimed here as a new general
+phenomenon. The added assertions are the specific marked
+shifted-prime bounds, the uniform signed evaluation, and the
+marked functional and exact cost in Section~\ref{lf:section}.
+
+Ford \cite{Ford2025} proves a total-variation approximation for
+the small-prime valuations of shifted primes. Its distribution
+hypothesis $Z(1/2)$ is unconditional by Bombieri--Vinogradov;
+in this case any fixed $0<\alpha<1/2$ is permitted. At a fixed
+polynomial model cutoff $y=X^h$, his error contains a term
+$\exp(-\alpha u\log u)$ with fixed $u=1/h$. At a subpower
+cutoff this error tends to zero, but the theorem by itself
+does not evaluate the unbounded signed divisor observable
+together with the large-prime mark used here. Our proofs keep
+the exact local factors and the complete sums of arithmetic
+errors. The reciprocal-gamma expressions in
+Theorem~\ref{fz:main} are classical Selberg--Delange terms;
+\cite{GK2019} records the underlying expansion.
+
+The arithmetic distribution tools are also classical. They
+are Bombieri--Vinogradov below one-half, its prime-convolution
+version as stated in Liu--Park--Song \cite[Section 3]{LiuParkSong2017},
+and the dimension-one linear sieve in
+Friedlander--Iwaniec \cite[Theorem 12.20]{FI2010}; see also
+Lichtman \cite[Theorem 2.10]{Lichtman2025}. No improved exponent
+of distribution is claimed. The source-specific formulas are
+proved below rather than inferred from a general analogy with
+random integers. Priority for these exact formulations would
+require specialist assessment; the claims of the paper do not
+depend on a claim of priority.
+
+\subsection*{Quantitative ranges}
+
+The following restrictions are used throughout the new results.
+They cannot be removed by formal continuation of their main terms.
+
+\begin{center}
+\small
+\begin{tabular}{p{.18\textwidth}p{.72\textwidth}}
+\toprule
+Result & Fixed parameters and limiting regime \\
+\midrule
+Separate signs & $\kappa=1/2000$, mark $p>X^{.55}$;
+$1/2<a<1$; any fixed deleted rank. The transition width may
+tend to zero with $X$, with the explicit capped logarithm in
+Theorem~\ref{fy:theorem}. \\
+Signed formula & $Y=X^{1/(\log\log X)^2}$;
+$0<a_0\le a\le1$, $|z|\le R$;
+$0<h_0\le h\le h_1<1/2$. All bounding parameters are fixed. \\
+Linear moment & A fixed source floor $\eta>0$, a fixed finite
+number of source prime factors, and $0<B\le b$ with
+$B+b<1/2$. \\
+Quadratic moment & The same source and profiles, with the
+stronger condition $2B+b<1/2$. \\
+Flattening & Fixed $J\ge2$ and fixed deleted rank $R$;
+first $X\to\infty$, then the width $e\downarrow0$.
+No growing-rank uniformity is asserted. \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{The divisor weight and its signs}
 
@@ -430,7 +567,2075 @@ weight formula from \cite{LWW} and classical distribution of
 primes below the half-level. The absolute-error estimate leaves
 the signed unweighted tail open.
 
-\begin{thebibliography}{9}
+\section{Notation and quantitative sieve inputs}\label{sec:inputs}
+
+In the remaining sections write
+\[
+ L=\log X,\qquad J_X=\int_X^{2X}\frac{dt}{\log t},\qquad
+ K_0=\mathfrak S(2)=2\prod_{q>2}\left(1-\frac1{(q-1)^2}\right).
+\]
+The letter $q$ in a prime product denotes a prime, and $\gamma$ is
+Euler's constant. A constant in an error term may depend on every
+parameter declared fixed, but not on $X$ or on a bounded selector
+declared arbitrary. The notation $\omega_Y(n)$ counts the distinct
+prime divisors of $n$ at most $Y$. For odd $s$ put
+\[
+ w(s)=\prod_{q\mid s}\frac{q-1}{q-2},\qquad w(1)=1.
+\]
+All marked sums below count every qualifying distinct prime divisor.
+Repeated prime powers are not silently replaced by squarefree integers.
+
+\begin{lemma}[Divisor-weighted maximal distribution]\label{common:weighted-bv}
+Fix $\theta<1/2$ and $C,A>0$. Let
+\[
+ E_q(T)=\max_{(a,q)=1}\max_{0\le u\le 3T}
+ \left|\sum_{n\le u\atop n\equiv a\ (q)}\Lambda(n)
+                       -\frac{u}{\varphi(q)}\right|.
+\]
+Then
+\[
+ \sum_{q\le T^\theta}\tau(q)^C E_q(T)
+       \ll_{\theta,C,A}\frac{T}{(\log T)^A}.
+\]
+The conclusion remains valid after a fixed power of $\log T$ is
+lost to partial summation or to a bounded number of logarithmic
+partitions. The same weighted transfer holds for a nonnegative,
+uniformly bounded source for which the unweighted maximal
+Bombieri--Vinogradov estimate is available, with its exact coprime
+principal retained.
+\end{lemma}
+\begin{proof}
+The maximal form of Bombieri--Vinogradov gives
+$\sum_{q\le T^\theta}E_q(T)\ll_B T(\log T)^{-B}$ for every fixed
+$B$. The elementary progression-length bound gives
+$E_q(T)\ll T(\log T)^2/q$ in this range. Cauchy--Schwarz gives
+\[
+ \sum_q\tau(q)^C E_q
+ \le \left(\sum_qE_q\right)^{1/2}
+      \left(\sum_q\tau(q)^{2C}E_q\right)^{1/2}.
+\]
+For a fixed integer $k\ge 2C$, the Euler product or the usual divisor
+moment bound gives $\sum_{q\le T}\tau(q)^k/q\ll_k(\log T)^{c_k}$.
+Choosing $B$ after $A,C$ proves the assertion. Partial summation
+costs the supremum plus total variation of the weight; the specified
+logarithmic losses are absorbed by increasing $B$. For a bounded
+source use its own unweighted distribution theorem and the same
+trivial length bound. The principal is initially the mass coprime
+to $q$ divided by $\varphi(q)$, not the unrestricted source mass.
+\end{proof}
+
+\begin{lemma}[Classical linear sieve]\label{common:linear-sieve}
+We use the classical dimension-one linear sieve, not an improvement
+in the distribution level. Here is the precise form needed. If a
+nonnegative sequence has divisibility sums
+$\mathcal A_d=\mathcal A g(d)+r_d$ for squarefree $d$, with
+multiplicative densities satisfying the dimension-one product
+condition, then at level $D$ and cutoff $z=D^{1/s}$ its sifted sum
+is bounded above and below by
+\begin{equation}\label{common:linear-sieve-bounds}
+ \mathcal A\prod_{q<z}(1-g(q))\{F(s)+o(1)\},\qquad
+ \mathcal A\prod_{q<z}(1-g(q))\{f(s)+o(1)\},
+\end{equation}
+respectively, up to the sum of the absolute level-$D$ remainders
+with bounded or fixed divisor-power coefficients. The $o(1)$ may
+be implemented by first choosing an arbitrarily small sieve
+accuracy and then letting the size parameter tend to infinity.
+It is uniform for the local densities used below. The standard
+theorem is Friedlander--Iwaniec \cite[Theorem 12.20]{FI2010}, also
+stated as \cite[Theorem 2.10]{Lichtman2025}. Our estimates of its
+remainders use Lemma~\ref{common:weighted-bv}.
+When $s\to\infty$, we additionally use the quantitative
+fundamental lemma: for the dimension-one local densities here,
+upper and lower sieve weights of modulus at most one give
+relative principal error $O(e^{-cs})$, for an absolute $c>0$,
+plus the absolute level-$D$ remainders. This bound is uniform
+when any primes are omitted from the sieve. It is the
+fundamental-lemma input of \cite{FI2010}, not a consequence
+of a fixed-$s$ asymptotic with an unspecified $o(1)$.
+\end{lemma}
+
+The functions have $F(s)\downarrow1$, $f(s)\uparrow1$, and
+\[
+ sF(s)=2e^\gamma\quad(1\le s\le3),\qquad
+ sf(s)=0\quad(s\le2),
+\]
+followed by $(sF(s))'=f(s-1)$ and $(sf(s))'=F(s-1)$.
+We shall only need the deliberately coarse bounds
+\begin{equation}\label{common:sieve-numbers}
+ f(6)>.99,\qquad F(6)<1.01,\qquad F(2.5)<1.43.
+\end{equation}
+For completeness these inequalities have a short verification.
+Put $C=2e^\gamma$, so $3.562<C<3.563$. Since $F(u)\ge1$ and
+$uF(u)\ge C$, the formula $4f(4)=C\log3$ gives
+\[
+ 6f(6)\ge C\log3+\int_3^5\max(1,C/u)\,du
+          =C\log C+5-C>5.96.
+\]
+On $2\le v\le4$, $f(v)=C\log(v-1)/v$, while $f\le1$ afterwards.
+Thus
+\[
+ 6F(6)\le C+C\int_2^4\frac{\log(v-1)}v\,dv+1.
+\]
+The integrand is increasing on $[2,4]$. Its upper Riemann sum
+with mesh $1/50$, using $C<3.563$, is less than $1.457$;
+consequently $F(6)<1.004<1.01$. The exact rational verification
+of these elementary numerical bounds is given in
+Appendix~\ref{app:numbers}. Finally $F(2.5)=C/2.5<1.43$.
+
+\section{Large opposite-sign contributions from a narrow cutoff}
+\label{sec:variation}
+
+Fix throughout this section
+\[
+ \kappa=\frac1{2000},\qquad Y=X^\kappa,\qquad
+ h_0=.4975,\qquad h=.55,
+\]
+and define the nonnegative genuine-prime mark
+\[
+ H_h(N)=\sum_{p\mid N\atop p>X^h}\frac{\log p}{\log N}.
+\]
+For large $X$ there is at most one such $p$ on $X<N\le2X+2$;
+we nevertheless retain the sum notation. For $1/2<a<1$ and
+$0<\epsilon<1-a$, let $f_\epsilon$ be any smooth nonincreasing
+function with values in $[0,1]$, equal to $1$ on $[0,a]$ and to
+$0$ on $[a+\epsilon,\infty)$. At $\epsilon=0$ use the sharp
+step $\mathbf1_{[0,a]}$. Put
+\[
+ A_f(N)=\sum_{d\mid N}\mu(d)f_\epsilon(\log_Yd).
+\]
+For $z\in\{1,-1\}$ and a fixed integer $r\ge0$, define
+\[
+ V^{>r}_\pm(z)=
+ \sum_{X<P\le2X\atop P\ {\rm prime}}
+ (\log P)H_h(P+2)\,
+ \mathbf1_{\{\omega_Y(P+2)>r\}}
+ \bigl(\pm z^{\omega_Y(P+2)}A_f(P+2)\bigr)_+.
+\]
+An omitted superscript means no rank restriction.
+
+\begin{theorem}[Separate-sign variation]\label{fy:theorem}
+Suppose $\epsilon=\epsilon_X\to0$, allowing $\epsilon_X=0$, and set
+\[
+ D_X=\begin{cases}
+ \min\{\log(1/\epsilon_X),\log\log X\},&\epsilon_X>0,\\
+ \log\log X,&\epsilon_X=0.
+ \end{cases}
+\]
+Uniformly over the permitted transition functions, for every fixed
+$r\ge0$ the following lower bounds hold:
+\begin{align}
+ \liminf_{X\to\infty}
+ \frac{\kappa V^{>r}_-(-1)}{K_0e^{-2\gamma}J_XD_X}
+       &\ge .075,\label{fy:neg-twisted}\\
+ \liminf_{X\to\infty}
+ \frac{\kappa V^{>r}_+(-1)}{K_0e^{-2\gamma}J_XD_X}
+       &\ge .075(2\log2-1),\label{fy:pos-twisted}\\
+ \liminf_{X\to\infty}
+ \frac{\kappa V^{>r}_\pm(1)}{K_0e^{-2\gamma}J_XD_X}
+       &\ge .075\log2.\label{fy:untwisted}
+\end{align}
+The same bounds hold for the ordered limits $X\to\infty$ at fixed
+$\epsilon>0$, then $\epsilon\downarrow0$, with $D_X$ replaced by
+$\log(1/\epsilon)$. No uniformity in a growing rank bound $r$ is
+asserted. All lower bounds are already supplied by composite $P+2$.
+\end{theorem}
+
+The proof has an arithmetic and an ordinary-integer part. The
+arithmetic part is an aggregate bound for a selector of the complete
+small-prime part. It is not a separate asymptotic for each selected
+integer or an arbitrary selector of physical prime rows.
+
+\begin{lemma}[A uniform aggregate reservoir]\label{fy:reservoir}
+For any numbers $0\le W(S)\le1$ supported on odd squarefree
+$S<Y$, let $\mathcal N_S$ be the integers $N=Sv$ with
+$P^-(v)>Y$. Thus every prime dividing $S$ occurs in $N$ exactly
+once, and $S$ is the complete product of its small prime bases.
+Uniformly in $W$, for every fixed $A>0$,
+\begin{align}
+ &\sum_{S<Y}W(S)
+   \sum_{X<P\le2X\atop P\ {\rm prime},\ P+2\in\mathcal N_S}
+       (\log P)H_{.55}(P+2)\nonumber\\
+ &\hspace{9mm}\ge
+   (.075+o(1))\frac{K_0e^{-\gamma}J_X}{\kappa}
+                  \sum_{S<Y}\frac{W(S)w(S)}S
+       +O_A(XL^{-A}).\label{fy:reservoir-bound}
+\end{align}
+Here the $O_A$ term is a signed additive error bounded in absolute
+value by the indicated quantity. It does not give a relative bound
+on arbitrarily thin supports of $W$.
+\end{lemma}
+\begin{proof}
+For fixed $S$, the unsifted congruence is $P\equiv-2\pmod S$.
+To sift $v=(P+2)/S$ the exact modulus is $Sd$, not $[S,d]$.
+The conditional local density is
+\[
+ g_S(q)=\begin{cases}1/q,&q\mid S,\\1/(q-1),&q\nmid 2S.
+                  \end{cases}
+\]
+Indeed $\varphi(S)/\varphi(Sq)=1/q$ when $q\mid S$.
+There is no factor at $2$. With
+$\mathcal V_Y=\prod_{2<q\le Y}(1-1/(q-1))$, the density including
+the original congruence is exactly
+\[
+ \frac1{\varphi(S)}\prod_{2<q\le Y}(1-g_S(q))
+       =\mathcal V_Y\frac{w(S)}S,
+ \qquad
+ \mathcal V_Y=\frac{K_0e^{-\gamma}}{\kappa L}(1+o(1)).
+\]
+The last estimate follows by Mertens' theorem after multiplying
+the convergent twin-prime Euler product. The local corrections
+are exact, so their uniformity does not require a lower bound
+on the primes of $S$.
+
+First retain marks above $X^{h_0}$. The total logarithm of $v$
+has fraction at least $1-\kappa+o(1)$ of $\log N$. Apply the lower
+sieve to this full nonnegative mass at residual level $X^{.01}$.
+To subtract low true prime marks, use the upper sieve on
+$P\equiv-2\pmod{Spd}$. For $Y<p\le X^{.4875}$ retain level
+$X^{.01}$, and for $X^{.4875}<p\le X^{.4975}$ use level
+$X^{.00125}$. The sieve parameters are $20$ and $2.5$.
+The largest possible modulus is
+\[
+ Spd<X^{.0005+.4975+.00125}=X^{.49925},
+\]
+with fixed slack below $X^{1/2}$. For each modulus all decompositions
+into $S,p,d$ have multiplicity bounded by a fixed divisor power.
+Lemma~\ref{common:weighted-bv}, also with moving interval endpoints,
+makes their complete aggregate error $O_A(XL^{-A})$, independently
+of $W$. Source prime powers have a power-saving total by the
+elementary square-power count with the same divisor multiplicities.
+
+For $p>Y$, the extra local density is $1/(p-1)$, and its remaining
+sieve product is the same one as above. Moreover
+\[
+ \sum_{Y<p\le X^u}\frac{\log p}{p-1}=(u-\kappa)L+o(L)
+\]
+at each fixed endpoint $u$. The difference between full
+prime-power logarithms and distinct prime marks above $Y$ is
+negligible. For example, summing multiples of $q^j$, $q>Y$,
+$j\ge2$, costs $O(X/Y+\sqrt X\log X)$ before a fixed logarithmic
+or divisor-moment loss. The complete small part $S$ is unique for
+each retained $N$, so it adds no physical multiplicity here.
+All primes of $S$ have exponent one by the sift on $v$.
+
+It follows from \eqref{common:sieve-numbers} that the marked
+fraction above $X^{h_0}$ has, after aggregation in the scale
+$K_0e^{-\gamma}J_Xw(S)/(\kappa S)$, lower coefficient at least
+\begin{equation}\label{fy:lower-h0}
+ (1-.0005)(.99)-(.487)(1.01)-(.010)(1.43)
+       =.483335.
+\end{equation}
+The $o(1)$ losses in the sieve may be chosen smaller than any
+fixed portion of the numerical margin below.
+
+We next upper-bound the marks $X^{h_0}<p\le X^h$, where $h=.55$.
+Write $N=Scp$, and freeze the entire odd cofactor $B=Sc$. Its
+primes outside $S$ exceed $Y$. At fixed $B$, the prime variable
+$p$ has length $T\asymp X/B\ge X^{h_0}/2$. Upper-sieve
+$Bp-2$ on the true primes $p$ at level and cutoff $T^{.499}$.
+For a sieve prime not dividing $2B$ the density is $1/(q-1)$;
+a prime dividing $B$ has density zero. Since $F(1)=2e^\gamma$,
+the resulting weighted upper coefficient is
+\[
+ \frac{2K_0}{.499}\,w(B)
+\]
+times $\int dt/\log t$ over the actual prime-variable interval.
+Using the full $w(B)$ only enlarges the truncated local product.
+The factor $\log P/\log(P+2)=1+O(1/(XL))$ has been retained
+before this harmless replacement, so the physical numerator
+$\log p$ cancels exactly one prime logarithm.
+
+This upper sieve uses the maximum over reduced residue classes:
+the residue $2\overline B\pmod d$ varies with $B,d$. Its errors
+are summable without a new distribution theorem. On a dyad
+$B\asymp B_0$, each maximal BV remainder at length $O(X/B_0)$
+can be used for every $B$ in the dyad. There are $O(B_0)$ such
+$B$, giving $O_A(XL^{-A})$ in total. There are $O(L)$ dyads,
+absorbed by increasing $A$. Here $B=Sc$ determines its complete
+small part $S$ uniquely; allowing a fixed divisor-power
+multiplicity would also be harmless. Partial summation preserves
+the two clipped endpoints and the weight $\log p$.
+
+Uniformly on the resulting cofactor range
+$X^{.449}<c<X^{.503}$, the ordinary upper sieve on integers gives
+density at most
+\[
+ (1.01+o(1))\frac{e^{-\gamma}}{\kappa L}
+\]
+for $P^-(c)>Y$. To see uniformity also on intervals, first use
+intervals of length a fixed positive proportion of their left
+endpoint and level $c^{1/3}$. The sieve parameter exceeds $299$,
+and the sum of floor errors is $O(c^{1/3+o(1)})$.
+Use $F(s)\le F(6)<1.01$, then refine the fixed proportional mesh.
+Also $w(c)=1+O_\kappa(1/Y)$, because $c$ has at most $1/\kappa+O(1)$
+prime factors. Since $(S,c)=1$, $w(B)=w(S)w(c)$.
+
+One can keep both moving boundaries explicitly by writing
+$x=Scp=P+2$. For each fixed $S$ and $X+2<x\le2X+2$ the continuous
+cofactor integral is
+\[
+ \int_{x/(SX^h)}^{x/(SX^{h_0})}
+       \frac{dc}{c\log(x/(Sc))}=\log(h/h_0).
+\]
+The preceding interval upper bounds and positive partial
+summation justify this integration. The bounded shift of the
+outer endpoints has no effect on the main term or its stated
+errors. As $X/L=(1+o(1))J_X$ and
+$(2/.499)(1.01)<4.049$, the complete middle-mark cost is at most
+\[
+ (4.06+o(1))\log(.55/.4975)
+ \frac{K_0e^{-\gamma}J_X}{\kappa}
+       \sum_S\frac{W(S)w(S)}S+O_A(XL^{-A}).
+\]
+Subtract this from \eqref{fy:lower-h0}. The elementary bound
+\[
+ .483335-4.06\log(220/199)>.0760>.075
+\]
+leaves a fixed margin and proves the lemma. Cofactor $c=1$
+cannot occur in the subtracted range and remains in the positive
+reservoir at larger marks. No twin term has been deleted in
+obtaining the reservoir.
+\end{proof}
+
+\begin{lemma}[Ordinary rough remainders and both M\"obius signs]
+\label{fy:ordinary}
+Fix $a\in(1/2,1)$, an integer $k\ge0$, $0<\delta<1/4$ and an
+accuracy $\eta>0$. There is $c>0$, as small as desired and less
+than $1-a$, with the following property. Put $B=Y^a$. For a
+large dyadic $R\le Y^c$, choose $k$ distinct primes
+\[
+ R^{1/2+\delta}<\ell_i<R^{1-\delta},
+ \qquad T=BR/(\ell_1\cdots\ell_k).
+\]
+Then $T\ge B^{1/2}$, and on $T\le v<2T$ the squarefree integers
+with $P^-(v)>2R$ have reciprocal mass at least
+\[
+ (1-\eta)e^{-\gamma}\frac{\log2}{\log(2R)}.
+\]
+Each sign of $\mu(v)$ separately has reciprocal mass at least
+\[
+ (1/2-\eta)e^{-\gamma}\frac{\log2}{\log(2R)}.
+\]
+These lower bounds hold uniformly for sufficiently large $R$;
+errors tending to zero with the fixed lower bound on $R$ can be
+made smaller than any prescribed fraction of the displayed masses.
+\end{lemma}
+\begin{proof}
+Choose $c$ so that $kc<a/2$, say, and $c<1-a$ with slack.
+Then $\ell_1\cdots\ell_k\le Y^{ck}$ and $T\ge Y^{a/2}$.
+The ordinary integer sieve at level $T^{1/3}$ and cutoff $2R$
+has parameter at least $a/(7c)$ for large $X$. Choose $c$ smaller
+so that its upper and lower sieve functions differ from $1$ by
+less than any required accuracy. Its floor errors, including on
+prefix intervals, sum to $O(T^{1/3+o(1)})$.
+Mertens' product and partial summation therefore give
+$(1+O(\eta))e^{-\gamma}\log2/\log(2R)$ for the rough harmonic mass.
+Removing multiples of squares of primes above $2R$ costs
+$O(1/R+T^{-1/2})$ in reciprocal mass, which is harmless.
+
+Here is the ordinary parity estimate needed to divide this mass
+between the two signs. For squarefree $d\le T^{1/3}$,
+\[
+ \sum_{n\le t\atop d\mid n}\mu(n)
+ =\mu(d)\sum_{m\le t/d\atop(m,d)=1}\mu(m)
+ \ll_A \frac{T}{d(\log T)^A}\qquad(t\asymp T),
+\]
+uniformly in $d$. To verify the uniformity, put $U=t/d$ and
+convolve the Mertens sum with the indicator of integers supported
+on primes dividing $d$:
+\[
+ \sum_{m\le U\atop(m,d)=1}\mu(m)
+ =\sum_{h\le U\atop p\mid h\Rightarrow p\mid d} M(U/h),
+ \qquad M(v)=\sum_{n\le v}\mu(n).
+\]
+For $h\le\sqrt U$ use the classical zero-free-region Mertens
+bound and
+$\prod_{p\mid d}(1-1/p)^{-1}\ll\log\log(3d)$.
+For larger $h$, put $\xi=(\log U)^{-1/2}$ and use
+\[
+ U\sum_{h>\sqrt U\atop p\mid h\Rightarrow p\mid d}\frac1h
+ \le U^{1-\xi/2}\prod_{p\mid d}(1-p^{-1+\xi})^{-1}
+ \ll_A U(\log U)^{-A}.
+\]
+For the final product, split its primes at $(\log U)^2$.
+The small primes give a fixed logarithmic loss, and the large
+ones give a bounded factor because $d\le U^{O(1)}$.
+
+Let $\lambda^\pm$ be the ordinary upper and lower sieve weights.
+Their signed M\"obius sums have arbitrary logarithmic saving by
+the preceding estimate and $\sum_{d\le T^{1/3}}\tau(d)^C/d
+\ll(\log T)^{O_C(1)}$. The difference between the true rough
+indicator and either weight is bounded in absolute value, after
+multiplication by $\mu(n)$, by the unsigned sieve gap. This gap
+is at most the chosen accuracy times
+$Te^{-\gamma}/\log(2R)$. Apply the same argument to prefixes
+and partially sum $1/v$. Squarefreeness already holds whenever
+$\mu(v)\ne0$. Combining the signed bound with the squarefree
+unsigned mass proves both sign bounds. Only ordinary integers
+are used in this argument, not M\"obius cancellation on shifted
+primes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fy:theorem}]
+Fix $\delta\in(0,1/4)$ and a finite $K\ge2$. Choose $c$ small
+enough for Lemma~\ref{fy:ordinary} for every $k\le K$, with
+$c<1-a$ and fixed slack. Set $B=Y^a$ and use disjoint dyads
+\[
+ S\in[BR,2BR),\qquad R=2^j,\qquad R_0\le R\le Y^c,
+ \qquad \delta\log R\ge\epsilon\log Y.
+\]
+For $\epsilon=0$ the last restriction is void. By increasing
+$X$ we have $2BR<Y$. Choose precisely $k$ primes of $S$ in
+$(R^{1/2+\delta},R^{1-\delta})$, and require all its other primes
+to exceed $2R$. Write $S=\ell_1\cdots\ell_k v_0$ and require
+$v_0$ squarefree. It has no common factor with the selected primes.
+
+If $k=0$ or $k\ge2$, the full divisor $S$ and the $k$ divisors
+$S/\ell_i$ are above $BY^\epsilon$. Any other divisor is below
+$B$: its complementary divisor either contains a prime $>2R$
+or contains two selected primes whose product exceeds $2R$.
+The support conditions therefore give the exact identities
+\begin{equation}\label{fy:packet-sign}
+ A_f(Sv)=\mu(S)(k-1),\qquad
+ (-1)^{\omega(S)}A_f(Sv)=k-1
+ \quad\text{if }P^-(v)>Y.
+\end{equation}
+For the sharp step the inequalities can be taken strict by the
+same open prime windows. The formula does not depend on the
+values of $f$ in its transition interval, or on powers in $v$.
+
+Put $b_\delta=\log((1-\delta)/(1/2+\delta))$.
+The prime number theorem and partial summation give the reciprocal
+mass of unordered distinct selected $k$-tuples as
+\[
+ \frac{b_\delta^k}{k!}+o_R(1).
+\]
+For example the repeated-label error is bounded by a constant
+times $\sum_{q>R^{1/2+\delta}}q^{-2}$.
+Lemma~\ref{fy:ordinary}, applied at the actual
+$T=BR/(\ell_1\cdots\ell_k)$, shows that the reciprocal mass of
+the $S$ packet on this dyad is at least
+\[
+ (1-\eta)e^{-\gamma}\frac{\log2}{\log(2R)}
+       \left(\frac{b_\delta^k}{k!}+o_{R_0}(1)\right).
+\]
+For each sign of $\mu(S)$ the factor $1-\eta$ may be replaced
+by $1/2-\eta$. The implied accuracies can be chosen uniformly
+for the finite list $k\le K$ by increasing $R_0$ first.
+
+The sum over these dyads is
+\begin{equation}\label{fy:dyad-sum}
+ \sum_R\frac{\log2}{\log(2R)}=D_X+O_{a,c,\delta,R_0}(1).
+\end{equation}
+Indeed this is a harmonic sum over integers $j$ between a fixed
+multiple of $\max(1,\epsilon\log Y)$ and a fixed multiple of
+$\log Y$. The same observation gives $\log(1/\epsilon)+O(1)$
+in the ordered limits of the theorem. In those limits, after
+$c,\delta$ are fixed, the subsequent limit $\epsilon\downarrow0$
+ensures $\epsilon<c\delta$ and hence a nonempty packet range.
+
+Apply Lemma~\ref{fy:reservoir} to each packet and each chosen
+M\"obius sign; the selectors may depend on $X$. The factor
+$w(S)\ge1$ only improves the lower bound. There are finitely many
+applications for fixed $K$, and their additive errors are
+$o(J_XD_X)$. At $z=-1$, the $k=0$ packet contributes to the
+negative part with coefficient $1$, whereas the packets
+$2\le k\le K$ contribute to the positive part with coefficient
+$k-1$. At $z=1$, each sign receives at least half the same total
+absolute mass. Now let the sieve accuracies and $\delta$ tend
+to zero after the size limits, and finally let $K\to\infty$.
+Since $b_\delta\to\log2$,
+\[
+ \sum_{k\ge2}(k-1)\frac{(\log2)^k}{k!}=2\log2-1,
+ \qquad \frac{1+(2\log2-1)}2=\log2.
+\]
+This proves all three bounds without the rank deletion.
+
+We finish by checking that deleting every fixed rank leaves the
+divergent main terms intact. On the packets above, all prime
+factors of $S$ exceed $R^{1/2}$. If $\omega(S)=j\le r$, its
+largest prime is at least $(BR)^{1/j}\ge X^{\kappa a/j}$.
+Freeze the other primes. The reciprocal-prime upper bound on
+the remaining dyad is $O_{a,\kappa,r}(1/L)$. The other primes
+have total harmonic mass at most
+$O(1+\log(L/\log R))$ each. Consequently the reciprocal mass
+of all these rank-$\le r$ packets, summed over $R=2^j$, is
+\[
+ \ll_{a,\kappa,r}\frac1L
+   \sum_{1\le j\ll L}(1+|\log(j/L)|)^{r-1}=O_{a,\kappa,r}(1).
+\]
+The integral of $(1+|\log t|)^{r-1}$ at zero is finite.
+For $r=0$ the packets contain no such integer. The factor $w(S)$
+is bounded at fixed rank. Delete these packets \emph{before}
+applying the nonnegative reservoir lemma. Their loss is $O(1)$
+in the harmonic main term, compared with $D_X\to\infty$.
+This proves the rank-restricted assertions. Finally $S>B>1$ on
+every packet, so the contributing $N=Sv$ are composite.
+\end{proof}
+
+Theorem~\ref{fy:theorem} is a statement about narrowing cutoffs;
+it does not assert divergence for a preassigned fixed smooth
+profile. Nor does it address the additional three-prime left
+source or its full Vaughan coefficient in the original research
+reduction. The latter requires further distribution and coefficient
+checks and is not a theorem of this revision.
+\section{A sharp cutoff and all small-prime ranks on a prime base}
+\label{fz:section}
+
+The result of this section concerns genuine primes on one site and a
+genuine prime-divisor mark on the other.  The cutoff tends to infinity
+at a subpower rate.  In particular, the theorem below is not obtained
+by substituting a variable parameter into an asymptotic previously
+proved only at each fixed polynomial cutoff.
+
+Put
+\begin{equation}\label{fz:parameters}
+ L=\log X,\qquad \mathfrak d=(\log L)^2,\qquad
+ Y=X^{1/\mathfrak d},\qquad T=\log Y=L/\mathfrak d,
+ \qquad J_X=\int_X^{2X}\frac{dt}{\log t}.
+\end{equation}
+Throughout this section, \(V\) is a fixed, nonzero, nonnegative
+\(C^1\) function supported in \([1,2]\), and
+\(V_0=\int_1^2 V(t)\,dt\).  The use of a fixed smooth function is
+allowed, but \(C^1\) regularity suffices.  Write
+\[
+ K_0=2\prod_{q>2}\left(1-\frac1{(q-1)^2}\right),
+\]
+where letters \(p,q,P\) in prime sums denote primes.  If \(N\) is
+odd, define
+\begin{align}
+ S_Y(N)&=\prod_{\substack{q\mid N\\q\le Y}}q,
+ &j_Y(N)&=\omega(S_Y(N)),\label{fz:smallpart}\\
+ A_{a,Y}(N)&=\sum_{\substack{b\mid S_Y(N)\\b\le Y^a}}\mu(b),
+ &H_h(N)&=\sum_{\substack{p\mid N\\p>X^h}}
+                         \frac{\log p}{\log N}.\label{fz:observable}
+\end{align}
+The mark in \(H_h\) counts distinct prime divisors, not prime powers;
+every eligible mark is retained.  Repeated prime factors in \(N\)
+are permitted.  Set
+\begin{equation}\label{fz:normalized}
+ \mathcal H_X(h,z;a)=\frac1{K_0J_XV_0}
+ \sum_{P\ {\mathrm{prime}}}V(P/X)(\log P)
+ H_h(P+2)A_{a,Y}(P+2)z^{j_Y(P+2)}.
+\end{equation}
+At \(z=0\), the convention is \(0^0=1\).  Thus
+\(\mathcal H_X\) is a polynomial in \(z\).
+
+\begin{theorem}[Marked sharp-cutoff evaluation]\label{fz:main}
+Fix \(0<a_0\le1\), \(R>0\), and
+\(0<h_0\le h_1<1/2\).  Uniformly for
+\(a_0\le a\le1\), \(|z|\le R\), and \(h_0\le h\le h_1\),
+\begin{equation}\label{fz:mainformula}
+ \mathcal H_X(h,z;a)
+ =e^{-\gamma}\left(\big[(1-h)\mathfrak d+1\big]F(z,a)
+                         -B(z,a)\right)
+  +O_{R,a_0,h_0,h_1,V}\!\left(\frac{\mathfrak d^2}{L}\right),
+\end{equation}
+where the expressions below are entire in \(z\):
+\begin{equation}\label{fz:FB}
+ F(z,a)=\frac{e^{\gamma z}a^{-z}}{\Gamma(1-z)},
+ \qquad
+ B(z,a)=zF(z,a)-\frac{zae^{\gamma z}a^{-z}}{\Gamma(2-z)}.
+\end{equation}
+For each fixed integer \(m\ge2\) and every \(A>0\), the stronger
+bound
+\begin{equation}\label{fz:integer}
+ \mathcal H_X(h,m;a)=O_{A,m,a_0,h_0,h_1,V}(L^{-A})
+\end{equation}
+holds.  In particular,
+\begin{equation}\label{fz:minusone}
+ \mathcal H_X(h,-1;a)=e^{-2\gamma}
+ \left(a(1-h)\mathfrak d+2a-\frac{a^2}{2}\right)+o(1).
+\end{equation}
+All assertions remain valid after integration in \(a\) against any
+probability measure supported in \([a_0,1]\), even if the measure
+depends on \(X\).
+\end{theorem}
+
+The reciprocal-gamma factors arise from classical
+Selberg--Delange analysis, not from a new distribution theorem.
+The arithmetic content of \eqref{fz:mainformula} includes the
+large-prime mark, the passage to actual \(P+2\), and the uniform
+sum over all small-prime supports.  Ford's shifted-prime valuation
+model \cite[Theorem 1]{Ford2025} is a close comparison for the
+small primes.  Its stated total-variation error at a model cutoff
+\(X^h\) contains \(e^{-\alpha u\log u}\), where \(u=1/h\) is
+fixed, and it does not directly give this marked formula.
+
+\subsection{Absolute tails and weighted progression errors}
+
+For fixed \(C\ge1\),
+\begin{equation}\label{fz:divisormoment}
+ \sum_{n\le 3X} C^{\omega(n)}\ll_C X L^{C'},
+ \qquad
+ \sum_{n\le3X}\tau_k(n)^2\ll_k X L^{k^2-1},
+\end{equation}
+with a fixed exponent \(C'\) depending only on \(C\).
+Only logarithmic upper bounds are needed.  They follow by
+majorizing with a fixed generalized divisor function, and then
+using its Euler product or its convolution definition.
+
+Fix \(\eta>0\) so small that
+\begin{equation}\label{fz:slack}
+ h_1+4\eta<\frac12.
+\end{equation}
+The absolute contribution to \eqref{fz:normalized} of
+\(S_Y(P+2)>X^\eta\) is \(O_A(L^{-A})\), for every fixed \(A\),
+uniformly on the parameter sets in Theorem~\ref{fz:main}.
+Indeed, set \(C=2\max(1,R)\).  Then
+\[
+ |A_{a,Y}(N)z^{j_Y(N)}|\le C^{\omega(S_Y(N))}.
+\]
+On the discarded set insert the factor
+\(S_Y(N)^{1/T}e^{-\eta\mathfrak d}\), discard primality and
+use \(H_h\le1\).  A nonnegative divisor expansion gives
+\begin{align*}
+ \sum_{N\le3X}\prod_{\substack{q\mid N\\q\le Y}}
+                         Cq^{1/T}
+ &\le 3X\prod_{q\le Y}
+       \left(1+\frac{Cq^{1/T}-1}{q}\right)\\
+ &\ll_R X L^{C_R}.
+\end{align*}
+The prefactor \(e^{-\eta\mathfrak d}\) dominates every fixed
+power of \(L\).  The logarithmic source weight and the
+normalization cost at most another fixed power of \(L\).
+The identical argument applies to harmonic sums with local
+weights \((q-2)^{-1}\), treating the finitely many smallest
+primes separately.  It also permits the insertion
+\(\log S/T\), by reserving half the Rankin saving.
+
+We record explicitly the weighted version of the distribution
+estimate used below.  Define
+\[
+ E_X(q)=\max_{(c,q)=1}\max_{t\le3X}
+       \left|\sum_{\substack{n\le t\\n\equiv c\ (q)}}
+                 \Lambda(n)-\frac{t}{\varphi(q)}\right|.
+\]
+For every fixed \(\delta>0\), integer \(k\ge1\), and \(A>0\),
+Lemma~\ref{common:weighted-bv} implies
+\begin{equation}\label{fz:weightedBV}
+ \sum_{q\le X^{1/2-\delta}}\tau_k(q)E_X(q)
+       \ll_{A,k,\delta}X L^{-A}.
+\end{equation}
+Fixed additional powers of \(L\) are absorbed by enlarging
+the logarithmic saving.  Partial summation permits
+both weights \(V(t/X)\) and \(V(t/X)/\log(t+2)\).
+
+\subsection{The exact small-prime principal}
+
+Let \(\mathcal S_Y\) denote all odd squarefree integers whose
+prime factors are at most \(Y\), including \(1\), and put
+\begin{equation}\label{fz:eulerweights}
+ \mathcal V_Y=\prod_{2<q\le Y}\left(1-\frac1{q-1}\right),
+ \qquad \rho_Y(S)=\prod_{q\mid S}\frac1{q-2}.
+\end{equation}
+Define two finite, completely ordinary sums
+\begin{align}
+ I_Y(z,a)&=\sum_{S\in\mathcal S_Y}
+     \rho_Y(S)z^{\omega(S)}\sum_{\substack{b\mid S\\b\le Y^a}}\mu(b),
+                                                        \label{fz:IY}\\
+ B_Y(z,a)&=\sum_{S\in\mathcal S_Y}
+     \rho_Y(S)z^{\omega(S)}\sum_{\substack{b\mid S\\b\le Y^a}}\mu(b)
+        \sum_{q\mid S}\frac{\log q}{T}\frac q{q-1}.
+                                                        \label{fz:BY}
+\end{align}
+No condition on the size of \(S\) is imposed in these sums.
+
+For later use retain the exact smooth integrals
+\begin{equation}\label{fz:radial}
+ M_V=\int_X^{2X}V(t/X)\,dt=XV_0,
+ \quad L_V=\int_X^{2X}\frac{V(t/X)}{\log(t+2)}\,dt,
+ \quad K_X(h)=\sum_{Y<q\le X^h}\frac{\log q}{q-1}.
+\end{equation}
+The arithmetic transfer is
+\begin{equation}\label{fz:exactprincipal}
+ \begin{split}
+ K_0J_XV_0\,\mathcal H_X(h,z;a)
+  =\mathcal V_Y\left\{M_VI_Y
+         -L_V\big(TB_Y+K_X(h)I_Y\big)\right\}
+       +O_{A,R,a_0,h_0,h_1,V}(XL^{-A})
+ \end{split}
+\end{equation}
+for every fixed \(A>0\).  We now prove this formula, including
+the treatment of repeated factors.
+
+First restrict to \(S=S_Y(N)\le X^\eta\), which costs an
+arbitrary logarithmic saving by the preceding subsection.
+The condition of exact small-prime support is
+\[
+ S\mid N,\qquad
+ q\nmid N\quad(2<q\le Y,\ q\nmid S).
+\]
+Use upper and lower fundamental-lemma sieve weights supported
+on odd squarefree \(r\le D=X^\eta\), with \((r,S)=1\), to
+impose the latter exclusions.  The local density at such a
+prime is \(1/(q-1)\).  This is a dimension-one sieve, uniformly
+in the omitted primes dividing \(S\).  Since
+\(\log D/\log Y=\eta\mathfrak d\), its relative principal
+error is \(O(e^{-c_\eta\mathfrak d})\); see
+Lemma~\ref{common:linear-sieve} and \cite{FI2010}.
+The standard fundamental lemma gives weights of modulus at most one; an
+exponentially small relative error suffices here.
+
+For the unmarked row the progression modulus is \(Sr\),
+and its main density is
+\[
+ \frac1{\varphi(S)}
+ \prod_{\substack{2<q\le Y\\q\nmid S}}
+          \left(1-\frac1{q-1}\right)
+       =\mathcal V_Y \rho_Y(S).
+\]
+For an extra prime \(Y<q\le X^h\), the modulus is \(Sqr\)
+and the density is multiplied by \(1/(q-1)\).
+For \(q\mid S\) and the additional condition \(q^\nu\mid N\),
+the modulus is \([S,q^\nu]r\), and the density is multiplied
+by \(q^{1-\nu}\).
+All residues are \(-2\), hence reduced for the odd moduli in
+question.  The three modulus bounds are respectively
+\[
+ X^{2\eta},\qquad X^{h_1+2\eta},\qquad X^{3\eta},
+\]
+where the last bound is used for \(q^\nu\le X^\eta\).
+They have fixed slack below \(X^{1/2}\) by
+\eqref{fz:slack}.
+
+After summing over \(S,r\), and the optional mark, the
+multiplicity of any resulting modulus, including the factor
+\((2\max(1,R))^{\omega(S)}\), is bounded by a fixed divisor
+function times a fixed power of \(L\).  Indeed each factor
+appearing in the decomposition divides the resulting
+modulus; the choices of squarefree subproducts, the prime
+mark, and its exponent are bounded by fixed divisor powers.
+Thus \eqref{fz:weightedBV} controls the sum of absolute
+progression errors.  The sums of absolute principal
+coefficients are bounded by a fixed power of \(L\), since
+\[
+ \sum_{S\in\mathcal S_Y}\rho_Y(S)C^{\omega(S)}
+       =\prod_{2<q\le Y}\left(1+\frac C{q-2}\right)
+       \ll_C L^{C_C}.
+\]
+Consequently the fundamental-lemma errors are also
+\(O_A(XL^{-A})\).  Upper and lower bracketing is first
+applied to each positive counting problem.  Multiplication
+by the possibly complex cutoff coefficient is performed
+only after taking the absolute difference from its
+principal.  Positivity of that coefficient is not assumed.
+
+We next justify the prime-power accounting.  The source
+prime powers introduced by replacing the prime weight by
+\(\Lambda\) have total cost \(X^{1/2+o(1)}\), including
+all bounded divisor multiplicities and logarithmic weights.
+On the right, the number of integers at most \(3X\) divisible
+by \(q^2\) for some \(q>Y\) is
+\[
+ O(X/Y+\sqrt X).
+\]
+By Cauchy--Schwarz and \eqref{fz:divisormoment}, their total
+cost with a fixed divisor-function majorant is
+\[
+ O_R\bigl(X(Y^{-1/2}+X^{-1/4})L^{C_R}\bigr),
+\]
+which is smaller than \(XL^{-A}\) for every fixed \(A\).
+This use of a mean divisor bound is necessary: a bare
+pointwise \(X^\varepsilon\) loss would not be appropriate
+at the present subpower \(Y\).
+
+For \(q\le Y\) retain the full multiplicity.  Conditions
+\(q^\nu>X^\eta\), \(\nu\ge2\), occur on at most
+\[
+ O\bigl(X^{1-\eta}Y+\sqrt X\log X\bigr)
+\]
+integers: for each \(q\le Y\) the reciprocal tail is
+\(O(X^{-\eta})\), and there are at most
+\(O(\sqrt X\log X)\) prime powers up to \(3X\).
+Another divisor-moment Cauchy bound makes this power-small.
+The corresponding principal tails obey the same conclusion.
+For the retained terms, conditional on \(q\mid S\),
+\[
+ \sum_{\nu\ge1}q^{1-\nu}=\frac q{q-1}.
+\]
+This is exactly the factor in \eqref{fz:BY}; deleting the
+small repeated primes would give a different local sum.
+
+Outside the negligible set with a repeated prime above
+\(Y\), the elementary identity
+\[
+ H_h(N)=1-\frac1{\log N}
+ \left(\sum_{q\mid S_Y(N)}\nu_q(N)\log q
+                  +\sum_{\substack{q\mid N\\Y<q\le X^h}}
+                                  \log q\right)
+\]
+is exact.  Apply the three progression evaluations to this
+identity, retaining \(1/\log(P+2)\) in partial summation.
+Finally restore the discarded ordinary tails \(S>X^\eta\)
+using the Rankin estimate, including its size insertion.
+This proves \eqref{fz:exactprincipal}.
+
+\subsection{A uniform harmonic Selberg--Delange calculation}
+
+We give the ordinary analytic calculation in enough detail
+to specify the sharp endpoint and the exceptional local
+factors.  Its contour input is the classical
+Selberg--Delange expansion; see
+\cite[Section 1, equation (1.1)]{GK2019}.
+
+Choose a fixed integer \(Q>(8(R+2))^4\).  For primes \(q>Q\), put
+\[
+ g_z(q)=\frac z{q-2+z},\qquad
+ G_z(s)=\prod_{q>Q}(1-g_z(q)q^{-s}).
+\]
+Its coefficients \(c_z(v)\), defined by
+\(G_z(s)=\sum_v c_z(v)v^{-s}\) for \(\Re s>0\), are
+squarefree-supported, vanish when \((v,\prod_{q\le Q}q)>1\),
+and satisfy \(|c_z(v)|\le\tau_k(v)/v\) for some fixed
+integer \(k=k(R)\).  Factor
+\begin{equation}\label{fz:dirichlet}
+ G_z(s)=\zeta(1+s)^{-z}H_z(s).
+\end{equation}
+The Euler product for \(H_z\) is
+\[
+ \prod_{q\le Q}(1-q^{-1-s})^{-z}
+ \prod_{q>Q}(1-g_z(q)q^{-s})(1-q^{-1-s})^{-z}.
+\]
+It and every fixed number of its derivatives converge
+absolutely and uniformly for \(\Re s\ge-1/4\),
+\(|z|\le R\), since the large-prime correction is
+\(1+O_R(q^{-2-\Re s}+q^{-2-2\Re s})\).
+The choices of logarithms are those obtained from the
+convergent products and from positive real \(s\) near zero.
+
+\begin{lemma}[Sharp harmonic sums]\label{fz:harmonic}
+Uniformly for \(|z|\le R\), as \(x\to\infty\),
+\begin{align}
+ \sum_{v\le x}c_z(v)
+  &=\frac{H_z(0)(\log x)^{-z}}{\Gamma(1-z)}
+        +O_R((\log x)^{-\Re z-1}),\label{fz:harmonic0}\\
+ \sum_{v\le x}c_z(v)\log v
+  &=-\frac{zH_z(0)(\log x)^{1-z}}{\Gamma(2-z)}
+        +O_R((\log x)^{-\Re z}).\label{fz:harmonic1}
+\end{align}
+Each sum has an expansion to every fixed further inverse
+power of \(\log x\).  If \(m\ge2\) is a fixed integer,
+both sums are \(O_{A,m}((\log x)^{-A})\) for every \(A\).
+The same arbitrary-log conclusion holds when \(G_m(s)\)
+is multiplied by an absolutely convergent Dirichlet series
+whose derivatives are uniformly bounded in
+\(\Re s\ge-1/4\).
+\end{lemma}
+
+\begin{proof}
+The harmonic Perron integrals are
+\(G_z(s)x^s/s\) and \(-G_z'(s)x^s/s\).  The classical
+zero-free contour for \(\zeta(1+s)\), with a Hankel contour
+about zero, applies uniformly on the compact \(z\)-disk:
+the Euler correction just displayed is uniformly bounded
+in a fixed strip, and the coefficients satisfy the stated
+divisor majorant.  In the standard sharp form of the
+Selberg--Delange argument, truncation and the portions
+away from zero are smaller than every prescribed inverse
+power of \(\log x\).  The same holds for the derivative
+integral.  The bound is unchanged when \(x\) is an integer:
+the individual endpoint coefficient is
+\(O_R(x^{-1}\tau_k(x))\), hence smaller than every such
+logarithmic error.  These are precisely the classical
+contour hypotheses, rather than a smoothing assumption
+on the sharp indicator.
+
+Near zero write
+\[
+ G_z(s)=s^z K_z(s),\qquad
+ K_z(s)=(s\zeta(1+s))^{-z}H_z(s),\qquad
+ K_z(0)=H_z(0).
+\]
+The analytic functions \(K_z\) have uniform Taylor
+expansions on a fixed neighborhood.  Hankel's identity
+\[
+ \frac1{2\pi i}\int_{\mathcal H}e^{ws}s^{-\alpha}\,ds
+       =\frac{w^{\alpha-1}}{\Gamma(\alpha)}
+       \qquad(w>0)
+\]
+first for its convergence range and then by analytic
+continuation gives \eqref{fz:harmonic0} from
+\(H_z(0)s^{z-1}\), and \eqref{fz:harmonic1} from
+\(-zH_z(0)s^{z-2}\).  Further Taylor terms and a Taylor
+remainder give the asserted deeper expansions and their
+uniformity.  An additional bounded analytic factor is
+handled by the same Taylor expansion.
+
+At \(z=m\ge2\), both \(G_m(s)/s\) and
+\(-G_m'(s)/s\) are analytic at zero, so every local
+Hankel contribution vanishes.  Equivalently all the
+relevant reciprocal-gamma coefficients vanish.
+The remaining contour bounds give arbitrary logarithmic
+savings.  An analytic multiplier preserves this
+vanishing, since \(G_m\) still has a zero of order \(m\).
+One may also check the sharp conclusion for such a multiplier
+by convolution: split its index at \(\sqrt x\), use the
+arbitrary-log bound for the remaining cumulative sum in the
+first part, and absolute convergence at \(\Re s=-1/4\)
+in the second part.
+\end{proof}
+
+Set
+\[
+ \mathcal P_Y(z)=\prod_{Q<q\le Y}\left(1+\frac z{q-2}\right),
+ \qquad Q_o=\prod_{2<q\le Q}q.
+\]
+For each \(b_0\mid Q_o\), define the polynomial
+\begin{equation}\label{fz:smallpolynomial}
+ C_{b_0}(z)=
+ \prod_{q\mid b_0}\frac{-z}{q-2}
+ \prod_{\substack{2<q\le Q\\q\nmid b_0}}
+                 \left(1+\frac z{q-2}\right).
+\end{equation}
+Their sum is exactly one.  Interchanging the finite
+\(S\)-sum with the divisor in \eqref{fz:IY} gives
+\begin{equation}\label{fz:interchange}
+ I_Y(z,a)=\mathcal P_Y(z)
+       \sum_{b_0\mid Q_o} C_{b_0}(z)
+                   \sum_{v\le Y^a/b_0}c_z(v).
+\end{equation}
+No prime larger than \(Y\) can enter a divisor of size
+at most \(Y^a\).  This is why the infinite Dirichlet
+series can be used in this exact finite identity.
+There is no division by any small-prime factor
+\(1+z/(q-2)\), so the formula remains valid at all its
+zeros, in particular at \(q=3,z=-1\).
+
+The cancellation of local factors is exact:
+\[
+ \left(1+\frac z{q-2}\right)
+ \left(1-\frac z{q-2+z}\right)=1.
+\]
+It follows that
+\begin{equation}\label{fz:constant}
+ \mathcal P_Y(z)H_z(0)
+  =\prod_{q\le Y}(1-1/q)^{-z}
+                   \bigl(1+O_R(1/Y)\bigr)
+  =(e^\gamma T)^z\bigl(1+O_{A,R}(T^{-A})\bigr)
+\end{equation}
+for every fixed \(A\); the last equality is the classical
+Mertens product with the prime-number-theorem remainder.
+All powers use the real logarithm of \(T\).
+Since
+\(\log(Y^a/b_0)=aT+O_R(1)\) uniformly for \(a\ge a_0\),
+Lemma~\ref{fz:harmonic}, \eqref{fz:interchange}, and
+\(\sum C_{b_0}=1\) yield
+\begin{equation}\label{fz:Iestimate}
+ I_Y(z,a)=F(z,a)+O_{R,a_0}(T^{-1}).
+\end{equation}
+
+For completeness we give the size insertion needed for
+\(B_Y\).  Write
+\(t_q=(\log q/T)q/(q-1)\).  For a fixed divisor
+\(b=b_0v\), a prime \(q>Q\) occurs in \(S\) with
+coefficient one when \(q\mid v\), and with relative
+coefficient \(g_z(q)\) otherwise.  Thus the large-prime
+insertion is the sum of a universal term and a divisor
+term:
+\[
+ U_Y(z)=\sum_{Q<q\le Y}t_qg_z(q)=z+O_R(T^{-1}),
+ \qquad
+ \sum_{q\mid v}t_q(1-g_z(q)).
+\]
+The first estimate follows from
+\(qg_z(q)/(q-1)=z/q+O_R(q^{-2})\) and
+\(\sum_{q\le Y}(\log q)/q=\log Y+O(1)\).
+For the second term write
+\[
+ t_q(1-g_z(q))=\frac{\log q}{T}+\delta_z(q),
+ \qquad
+ \delta_z(q)=O_R\left(\frac{\log q}{qT}\right).
+\]
+The Dirichlet series of the correction is
+\[
+ G_z(s)\sum_{q>Q}
+ \frac{\delta_z(q)(-g_z(q))q^{-s}}
+      {1-g_z(q)q^{-s}}.
+\]
+The second factor is analytic, together with every
+fixed derivative, in \(\Re s\ge-1/4\), and is
+\(O_R(T^{-1})\) there.  Its extra factor
+\(g_z(q)=O_R(1/q)\) is essential for absolute
+convergence.  The logarithmic part is
+\(T^{-1}\sum_{v\le x}c_z(v)\log v\), evaluated by
+\eqref{fz:harmonic1}.
+
+The small-prime insertion is also polynomial.  In
+\(C_{b_0}\), if \(q\mid b_0\) multiply the full
+polynomial by \(t_q\); if \(q\nmid b_0\), replace
+its factor \(1+z/(q-2)\) by \(t_qz/(q-2)\).
+Sum these finitely many expressions over \(q\le Q\).
+Their coefficients are \(O_R(T^{-1})\); no possibly
+zero factor is divided out.  In particular, a zero
+unmarked local factor cannot be deleted before this
+size insertion is taken.
+
+Applying Lemma~\ref{fz:harmonic} to these three parts,
+and then \eqref{fz:constant}, proves
+\begin{equation}\label{fz:Bestimate}
+ B_Y(z,a)=zF(z,a)
+       -\frac{zae^{\gamma z}a^{-z}}{\Gamma(2-z)}
+       +O_{R,a_0}(T^{-1}).
+\end{equation}
+At each fixed integer \(m\ge2\), the local sums in
+\eqref{fz:interchange}, their logarithmic insertion,
+their analytic corrections, and their finite-polynomial
+small-prime insertions all have arbitrary logarithmic
+savings.  Although \(\mathcal P_Y(m)\ll_m T^m\), the
+depth of the expansion can be chosen arbitrarily.
+Consequently, for every fixed \(A>0\),
+\begin{equation}\label{fz:localinteger}
+ I_Y(m,a),\ B_Y(m,a)=O_{A,m,a_0}(T^{-A}).
+\end{equation}
+This verifies the stronger integer cancellation without
+inferring it from an error term of size \(T^{-1}\).
+
+\subsection{Completion of the proof and rank-tail interpretation}
+
+The elementary radial comparisons and prime sums are
+\begin{gather*}
+ \frac{M_V}{J_XV_0}=L+O_V(1),\qquad
+ \frac{L_V}{J_XV_0}=1+O_V(L^{-1}),\qquad
+ K_X(h)=hL-T+O(1),\\
+ \mathcal V_Y=\frac{K_0e^{-\gamma}}T
+                    \bigl(1+O_A(T^{-A})\bigr).
+\end{gather*}
+Insert these in \eqref{fz:exactprincipal}, using
+\eqref{fz:Iestimate} and \eqref{fz:Bestimate} to bound
+the signed local sums uniformly.  This gives
+\[
+ \mathcal H_X(h,z;a)
+ =e^{-\gamma}\left(\big[(1-h)\mathfrak d+1\big]I_Y
+                         -B_Y\right)
+        +O_{R,a_0,h_0,h_1,V}(\mathfrak d/L).
+\]
+Replacing \(I_Y,B_Y\) by their evaluated forms costs
+\(O(\mathfrak d/T)=O(\mathfrak d^2/L)\), which proves
+\eqref{fz:mainformula}.  At an integer \(m\ge2\),
+instead retain \eqref{fz:exactprincipal} until using
+\eqref{fz:localinteger}.  Its radial coefficients have
+only polynomial logarithmic size; the arithmetic
+remainder can have any prescribed logarithmic saving.
+This proves \eqref{fz:integer}.  Direct substitution
+of \(z=-1\) gives \eqref{fz:minusone}.  The uniformity
+in \(a\) proves the assertion about probability mixtures.
+
+Write \(c_{j,X}(h,a)=[z^j]\mathcal H_X(h,z;a)\).
+For every fixed \(R>0\), Theorem~\ref{fz:main} and
+Cauchy's estimate give
+\[
+ |c_{j,X}(h,a)|\ll_R\mathfrak d R^{-j}.
+\]
+Therefore, for every fixed \(r\ge0\) and
+\(\epsilon>0\),
+\begin{equation}\label{fz:signedtail}
+ \sum_{j>\epsilon\log\mathfrak d}
+                  |c_{j,X}(h,a)|r^j=o(1),
+\end{equation}
+uniformly in the other fixed parameter ranges.  To
+prove this choose a fixed \(R>r\) such that
+\(\epsilon\log(R/r)>2\) when \(r>0\), and sum the
+geometric bound.  The case \(r=0\) is immediate.
+
+The coefficients in \eqref{fz:signedtail} are already
+\emph{signed sums over physical rows at each rank}.
+The estimate does not bound the sum of absolute
+contributions of those rows.  Thus it is compatible
+with the large separate variations for other cutoff
+regimes proved earlier.
+
+Finally, when \(P+2\) is prime its contribution has
+\(j_Y=0\), \(A_{a,Y}=1\), and \(H_h=1\); these
+prime units have never been removed.  The same
+coefficient also contains rough composites in the
+allowed range \(h<1/2\).  To make the sharp cutoff
+annihilate every nonunit cofactor by the elementary
+identity \(\sum_{b\mid m}\mu(b)=\mathbf1_{m=1}\),
+one would need \(N/p\le Y^a\), which uniformly on
+this dyad requires a mark threshold approaching
+\(h=1-a/\mathfrak d\), rather than the range in
+Theorem~\ref{fz:main}.  No extension of the distribution
+argument to that threshold is asserted.
+\section{The exact cost of flattening a divisor cutoff}\label{lf:section}
+
+The results of this section concern a bounded convolution of genuine
+primes on the \emph{other} site.  The source is specified below; it is
+not an arbitrary bounded sequence.  All its parameters, including
+its polynomial prime-factor floor, are fixed before \(X\to\infty\).
+The distinction between fixed and growing factor counts is essential.
+
+\subsection{The source and its distribution}\label{lf:source}
+
+Fix \(\eta>0\) and an integer \(r_0\ge2\).  An admissible source is
+\begin{equation}
+ W_X(N)=
+ \sum_{r=2}^{r_0}
+ \ \sum_{\substack{N=p_1\cdots p_r\\
+        X^\eta<p_1<\cdots<p_r\\p_i\ {\rm prime}}}
+ \Psi_r\left(\frac{\log p_1}{L},\ldots,\frac{\log p_r}{L}\right),
+ \qquad X<N-2\le2X,\label{lf:W}
+\end{equation}
+where the nonnegative functions \(\Psi_r\) are fixed, bounded,
+and piecewise \(C^1\) on a finite partition by affine hyperplanes.
+We require the relevant first derivatives to be bounded on each
+piece, and put
+\[
+ A_W=\sum_{X<M\le2X}W_X(M+2).
+\]
+We assume \(A_W\asymp X/L\). A sufficient condition is that one
+of the functions be bounded below by a positive constant on a
+neighborhood, on the physical side \(\sum t_i\ge1\), of a compact
+relatively open patch of the admissible prime-factor simplex.
+All constants below may depend on this fixed source.
+In particular
+\begin{equation}
+ 0\le W_X(N)\ll1,\qquad P^-(N)>X^\eta
+ \quad\hbox{on its support}.\label{lf:W-bound}
+\end{equation}
+Finite sums, fixed bounded piecewise smooth radial factors of
+\(N/X\), and a change
+of the endpoints by \(O(1)\) are allowed. A bounded contribution
+supported on \(N\) having a repeated prime factor \(>X^\eta\)
+may also be included in the marked moment conclusions: remove
+it before applying the distribution lemma below. Its direct
+contribution to those moments and rank bounds is
+\(O(X^{1-\eta+o(1)}+X^{1/2+o(1)})\), including the divisor
+and logarithmic weights. No distribution estimate for an
+arbitrary added repeated-prime sequence is asserted.
+
+\begin{lemma}[Distribution of the source]\label{lf:BV}
+Let \(0<\theta<1/2\), and let \(C,A>0\) be fixed.  Uniformly over
+subintervals \(I\subset(X,2X]\),
+\begin{equation}
+ \sum_{\substack{q\le X^\theta\\q\ {\rm odd}}}\tau(q)^C
+ \max_{(a,q)=1}
+ \left|
+ \sum_{\substack{M\in I\\M+2\equiv a\ (q)}}W_X(M+2)
+ -\frac1{\varphi(q)}\sum_{\substack{M\in I\\(M+2,q)=1}}
+                       W_X(M+2)
+ \right|
+ \ll_A X L^{-A}.\label{lf:BVeq}
+\end{equation}
+In divisor expansions below the coprime principal may be replaced
+by \(\varphi(q)^{-1}\sum_{M\in I}W_X(M+2)\), at a total cost
+\(O(A_W X^{-\eta}L^{C'})\), for a fixed \(C'\) depending on the
+divisor multiplicities in that expansion.
+\end{lemma}
+
+\begin{proof}
+For products of a fixed number of distinct primes restricted to
+individual intervals, the convolution form of Bombieri--Vinogradov
+gives arbitrary logarithmic savings at every fixed level below
+half the product scale.  The version used here is
+Liu--Park--Song \cite[Section 3, Lemma 3.1 and Theorem 3.2]{LiuParkSong2017},
+whose convolution estimate is the Bombieri--Friedlander--Iwaniec
+form of the Motohashi principle.  Its principal is explicitly the
+coprime sum.  Its maximal version follows by the same
+dyadic decomposition and partial summation (or by partitioning a
+prefix into logarithmically many dyadic intervals).
+
+For completeness, the passage from this interval statement to
+\eqref{lf:W} costs only logarithmic factors.  Partition the compact
+angular region into boxes of side \(L^{-D}\).  On boxes contained
+in one smooth piece, replace the weight by a step value, with
+error \(O(L^{-D})\).  There are \(O(L^{Dr_0})\) boxes.  On boxes
+meeting a partition boundary use the bounded unweighted
+prime-product count.  Their total angular volume is
+\(O(L^{-D})\); the prime number theorem in the slots gives total
+mass \(O(XL^{-D})\). The extra factor \(L\), compared with a
+transverse angular boundary, permits a boundary tangent to
+\(\sum t_i=1\) and the physical shell of thickness \(O(1/L)\).
+Sum their progression counts using the
+same convolution theorem; the sum of the principal terms costs
+only \(\sum_{q\le X^\theta}1/\varphi(q)\ll L\).
+Choosing the logarithmic saving in the convolution theorem after
+\(D,r_0,A\) proves the unweighted version of \eqref{lf:BVeq}.
+The product bound and the moving dyadic endpoint are retained
+by maximal partial summation, rather than by enlarging the
+physical support.
+
+The discrepancy for one \(q\) is
+\(O(X/q+X/\varphi(q)+1)\), since \(W_X\) is bounded.
+Cauchy--Schwarz, this bound, and the fixed divisor moments give
+\[
+ \sum_{q\le X^\theta}\tau(q)^C |E_q|
+ \le
+ \left(\sum |E_q|\right)^{1/2}
+ \left(\sum\tau(q)^{2C}|E_q|\right)^{1/2},
+ \qquad
+ \sum\tau(q)^{2C}|E_q|\ll X L^{C''}.
+ \]
+This proves the weighted assertion by requesting a larger saving
+in the unweighted one.  It is the same transfer as in
+Lemma~\ref{common:weighted-bv}.
+
+Finally every prime factor \(p\) of a source integer exceeds
+\(X^\eta\), and there are at most \(r_0\) of them.  For any fixed
+divisor power,
+\[
+ \sum_{\substack{q\le X^\theta\\p\mid q}}
+       \frac{\tau(q)^C}{\varphi(q)}
+ \ll \frac{L^{C'''}}p.
+ \]
+Interchanging the \(N\)- and \(q\)-sums proves the last assertion.
+This is why the coprime restriction can be removed here, but
+not for an arbitrary source.
+\end{proof}
+
+\paragraph{The source in the original rank reduction.}
+The source \(W_\eta\) of Sections 308LA--LB is covered by
+\eqref{lf:W}, with \(r_0=4\).  It can be defined without the
+rest of that reduction as follows.  Put
+\[
+ h_0=\frac1{1000},\quad \kappa_0=\frac{249}{500},\quad
+ U_0=\frac{333}{166},\quad \delta_0=\frac1{10},
+ \quad a_0=\frac9{10},\quad b_0=U_0+\delta_0,
+\]
+and define, for real \(t\),
+\[
+ P(t)=(1-t/a_0)^2(1-t/b_0)^2\mathbf1_{t\le a_0},
+ \qquad
+ f(t)=\frac{\int_{-\delta_0}^{\delta_0}P(t+s)\,ds}
+             {\int_{-\delta_0}^{\delta_0}P(s)\,ds}.
+\]
+Thus \(f(0)=1\), \(f(t)=0\) for \(t\ge1\), and the first three
+signed derivatives \((-1)^j f^{(j)}\), \(1\le j\le3\), are
+nonnegative measures on \([0,\infty)\).  Indeed
+\(P'''(t)=12(2t-a_0-b_0)/(a_0^2b_0^2)<0\) for \(t<a_0\);
+the jump of \(P''\) at \(a_0\) has the same sign, and averaging
+preserves these inequalities.
+For \(0<\eta<h_0\), set
+\begin{equation}
+ W_\eta(N)=\mathbf1_{P^-(N)>X^\eta}
+ \sum_{\substack{p\mid N,\ p>X^{h_0}\\p\ {\rm prime}\\
+                 1\le\omega(N/p)\le3}}
+ \frac{\log p}{\log N}
+ \sum_{d\mid N/p}\mu(d)
+       f\left(\frac{\log d}{\kappa_0L}\right).\label{lf:original-W}
+\end{equation}
+Every eligible prime orientation is retained in this sum.
+On squarefree \(N\), its support consists of products of two,
+three or four primes, and the inner sum is a finite difference
+of order at most three, hence is nonnegative.
+The resulting angular weights are piecewise smooth and bounded.
+Repeated polynomial primes give the negligible contribution
+already allowed above.  Finally \(A_W\asymp_\eta X/L\):
+the upper bound follows from the prime-factor harmonic sums,
+and a compact semiprime region with both exponents near \(1/2\)
+gives a positive lower bound.  There the cofactor cutoff is zero
+on its nonunit divisor, and both marker orientations contribute.
+Thus the statements below apply to the original \(W_\eta\)
+without using any unproved estimate in the twin-prime reduction.
+
+\subsection{Two totient primitives}\label{lf:primitives}
+
+A profile in this section is real, continuous on \([0,\infty)\),
+supported in \([0,B]\), piecewise \(C^2\) with finitely many pieces
+and bounded one-sided derivatives.  It is \(C^2\) on a
+right neighborhood of zero.  In particular its derivative has
+bounded variation, and \(g(B)=0\).  Define
+\[
+ F_g(M)=\sum_{d\mid M}\mu(d)g(\log d/L),
+ \qquad
+ \mathcal D(k)=\prod_{\substack{p\mid k\\p>2}}\frac{p-1}{p-2}.
+\]
+
+\begin{lemma}[Uniform shared-factor moment]\label{lf:linear-moment}
+For every odd \(k\ge1\), uniformly in \(k\),
+\begin{align}
+ \sum_{d\ {\rm odd}}\frac{\mu(d)}{\varphi(kd)}
+              g(\log d/L)
+ &=-\frac{K_0\mathcal D(k)}{kL}g'(0+)
+       +O_g\!\left(\frac1{\varphi(k)L^2}\right), \label{lf:linear0}\\
+ \sum_{d\ {\rm odd}}\frac{\mu(d)\log d}{\varphi(kd)}
+              g(\log d/L)
+ &=-\frac{K_0\mathcal D(k)}k g(0)
+       +O_g\!\left(\frac1{\varphi(k)L}\right). \label{lf:linear1}
+\end{align}
+No coprimality of \(d\) and \(k\) is imposed.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ a_k(d)=\mu(d)\prod_{\substack{p\mid d\\p\nmid k}}\frac p{p-1}
+ \quad(d\ {\rm odd}).
+ \]
+Then \(\mu(d)/\varphi(kd)=a_k(d)/(d\varphi(k))\).
+The multiplicative function \(a_k\) is the convolution of the odd
+Möbius function and a function \(\epsilon_k\) with
+\[
+ \epsilon_k(p^j)=
+ \begin{cases}-1/(p-1),&p>2,\ p\nmid k,\ j\ge1,\\
+ 0,&p\mid k,
+ \end{cases}
+ \qquad
+ \sum_n\frac{|\epsilon_k(n)|(1+\log n)^j}{\sqrt n}\ll_j1.
+ \]
+The last bound is uniform in \(k\), by its convergent Euler
+product.  The classical prime-number-theorem remainder for
+Möbius sums, followed by partial summation and splitting this
+convolution at \(\sqrt U\), therefore gives, for every \(A\),
+\begin{equation}
+ \sum_{\substack{d\le U\\d\ {\rm odd}}}\frac{\mu(d)}{\varphi(kd)}
+ \ll_A\frac1{\varphi(k)(\log(2U))^A}.\label{lf:Mertens}
+ \end{equation}
+All logarithmic moments obtained by further partial summation
+converge, uniformly after multiplication by \(\varphi(k)\).
+
+The Dirichlet series is
+\[
+ \sum_{d\ {\rm odd}}\frac{\mu(d)d^{-s}}{\varphi(kd)}
+ =\frac1{\varphi(k)}
+ \prod_{\substack{p>2\\p\mid k}}(1-p^{-1-s})
+ \prod_{\substack{p>2\\p\nmid k}}
+                   \left(1-\frac{p^{-s}}{p-1}\right).
+ \]
+At \(s=0\) it has a simple zero, and its derivative is
+\[
+ \frac{K_0}{\varphi(k)}
+ \prod_{p\mid k}\frac{(p-1)^2}{p(p-2)}
+ =\frac{K_0\mathcal D(k)}k.
+ \]
+Consequently the zeroth moment is zero and the first logarithmic
+moment is \(-K_0\mathcal D(k)/k\).
+Integrate against the cumulative sum in \eqref{lf:Mertens}.
+Taylor expansion of \(g'(t/L)\) at \(t=0\), with the integrable
+logarithmic moments controlling the remainder, proves
+\eqref{lf:linear0}; the analogous calculation with \((\log d)g\)
+proves \eqref{lf:linear1}.  Beyond any fixed right neighborhood
+of zero, \eqref{lf:Mertens} gives an arbitrarily large inverse
+power of \(L\), so the finitely many profile kinks do not affect
+these endpoint expansions.
+\end{proof}
+
+\begin{lemma}[The odd Selberg quadratic form]\label{lf:quadratic-primitive}
+For two profiles \(f,g\) as above,
+\begin{equation}
+ Q_X(f,g):=
+ \sum_{d,e\ {\rm odd}}
+ \frac{\mu(d)\mu(e)}{\varphi([d,e])}
+ f(\log d/L)g(\log e/L)
+ =\frac{K_0}{L}\int_0^\infty f'(t)g'(t)\,dt+o(L^{-1}).\label{lf:Q}
+\end{equation}
+If a prime \(q>2\) is excluded from \(de\), the constant is
+\(K_0(q-1)/(q-2)\).  The assertion and the bound \(Q_X(f,f)\ll L^{-1}\)
+are uniform for the translated-difference family
+\(\Delta_v f(t)=f(t)-f(t+v)\), \(0\le v\le b\), used below.
+For the asymptotic with \(q\) varying, uniformly for \(q\ge Q\)
+the error after multiplication by \(L\) is \(o_X(1)+O_f(1/Q)\).
+\end{lemma}
+
+\begin{proof}
+Here are the analytic kernel and limiting calculation, including
+the regularity needed at a kink.  Extend \(e^tf(t)\) and \(e^tg(t)\)
+to continuous compactly supported functions on the real line
+whose first derivatives have bounded variation.  Fourier inversion
+gives
+\[
+ f(u)=\int_{\mathbb R}\widehat f(\xi)e^{-(1+i\xi)u}\,d\xi,
+ \qquad \widehat f(\xi)\ll_f(1+|\xi|)^{-2},
+ \quad u\ge0,
+ \]
+and similarly for \(g\).  Absolute convergence for
+\(\Re s,\Re t>0\) permits opening the Euler product
+\begin{align*}
+ \mathcal Q(s,t)
+ &=\prod_{p>2}
+ \left(1-\frac{p^{-s}+p^{-t}-p^{-s-t}}{p-1}\right)\\
+ &=\frac{\zeta(1+s+t)}
+          {\zeta(1+s)\zeta(1+t)}\,\mathcal C(s,t).
+\end{align*}
+The Euler product for \(\mathcal C\) converges absolutely in a
+fixed neighborhood of \(\Re s,\Re t\ge0\), is bounded on the
+nonnegative half-planes, and
+\[
+ \mathcal C(0,0)=
+ 2\prod_{p>2}\frac{p(p-2)}{(p-1)^2}=K_0.
+ \]
+For fixed \(\xi,\upsilon\),
+\begin{equation}
+ L\mathcal Q\left(\frac{1+i\xi}{L},
+                 \frac{1+i\upsilon}{L}\right)
+ \longrightarrow
+ K_0\frac{(1+i\xi)(1+i\upsilon)}{2+i(\xi+\upsilon)}.\label{lf:kernel}
+ \end{equation}
+
+We spell out a useful domination argument.  On
+\(|\xi|,|\upsilon|\le L\), the pole of \(\zeta\) at one and
+the absence of zeros on the line \(\Re s=1\) give the bound
+\[
+ |\mathcal Q|
+ \ll \frac{(1+|\xi|)(1+|\upsilon|)}{L^2}
+       \left(1+\frac{L}{1+|\xi+\upsilon|}\right).
+ \]
+After multiplication by
+\((1+|\xi|)^{-2}(1+|\upsilon|)^{-2}\), the second summand is
+integrable; its integral outside a fixed square tends to zero
+as that square expands.  The first summand has integral
+\(O(L^{-2}\log^2L)\).
+For the remaining frequencies first truncate at
+\(|\xi|,|\upsilon|\le L^6\). The absolute Euler product gives
+\(|\mathcal Q|\ll L^3\), so the discarded inverse-square
+Fourier tails cost \(O(L^{-3})\).
+In the mixed region \(|\xi|>L\), \(|\upsilon|\le L/2\), the
+large-frequency zeta factors have at most powers of \(\log L\),
+whereas
+\[
+ \left|\zeta(1+(1+i\upsilon)/L)^{-1}\right|
+       \ll (1+|\upsilon|)/L.
+\]
+Also \(|\xi+\upsilon|\ge|\xi|/2\), so the numerator has no pole
+there. The weighted double integral is
+\(O(L^{-2}(\log L)^{C+1})\); interchange the variables for the
+other mixed region. When both frequencies have magnitude at
+least \(L/2\), the bound is
+\[
+ |\mathcal Q|\ll(\log L)^C
+       \left(1+\frac L{1+|\xi+\upsilon|}\right).
+\]
+The constant term integrates to \(O(L^{-2}(\log L)^C)\).
+For the possible opposite-sign diagonal, split according as
+\(|\upsilon|\) lies between \(|\xi|/2\) and \(2|\xi|\).
+On that range integrate \(L/(1+|\xi+\upsilon|)\) first; outside
+it there is no small denominator. The result is again
+\(O(L^{-2}(\log L)^{C+1})=o(L^{-1})\).
+These estimates justify the limiting integral in \eqref{lf:kernel}.
+
+Use
+\[
+ \frac1{2+i(\xi+\upsilon)}
+ =\int_0^\infty e^{-(2+i(\xi+\upsilon))u}\,du
+ \]
+and first truncate both Fourier integrals to finite intervals.
+For these truncations the Laplace--Fourier interchange is
+absolute. The derivatives of the inverse transforms converge
+in \(L^2\) by Plancherel, since
+\(\xi\widehat f(\xi),\xi\widehat g(\xi)\in L^2\).
+Cauchy--Schwarz therefore passes their product integral to the
+limit. This avoids an unjustified absolute interchange of two
+untruncated differentiated Fourier integrals.
+The limiting integral is exactly
+\(K_0\int_0^\infty f'(u)g'(u)\,du\).
+This proves \eqref{lf:Q}, including continuous piecewise smooth
+profiles with finitely many derivative jumps.
+
+Omitting the \(q\)-factor changes \(\mathcal C(0,0)\) by
+\((q-1)/(q-2)\).  For \(q\ge Q>5\), this factor and its
+frequency-dependent correction differ from their values at
+zero by \(O(1/Q)\) on each fixed frequency square.  The same
+tail estimates are uniform in \(q\).  The finitely many smaller
+primes are handled by their individual Euler products.
+The translated differences have uniformly bounded support,
+supremum norm and derivative variation, so all the preceding
+bounds are uniform for \(0\le v\le b\).
+\end{proof}
+
+\subsection{The marked first and second moments}
+
+Let
+\[
+ Z_b(M)=\sum_{\substack{p\mid M,\ p>X^b\\p\ {\rm prime}}}\log p;
+\]
+this counts every qualifying \emph{distinct} prime once.
+Prime powers in \(M\) are permitted.
+
+\begin{theorem}[Marked cutoff moments]\label{lf:moments}
+For the source \eqref{lf:W}, let \(0<B\le b\).
+If \(B+b<1/2\), then
+\begin{equation}
+ \frac1{K_0A_W}\sum_{X<M\le2X}
+ W_X(M+2)F_g(M)Z_b(M)
+ \longrightarrow g(0)-(1-b)g'(0+).\label{lf:first}
+\end{equation}
+If \(2B+b<1/2\), then
+\begin{equation}
+ \frac1{K_0A_W}\sum_{X<M\le2X}
+ W_X(M+2)F_\phi(M)^2Z_b(M)
+ \longrightarrow
+ \phi(0)^2+\int_0^B(1-b-v)|\phi'(v)|^2\,dv.\label{lf:second}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the first moment use the exact convolution identity
+\begin{equation}
+ \sum_{k\mid M}\Lambda(k)F_g(M/k)
+ =
+ \sum_{d\mid M}\mu(d)g(\log d/L)\log(M/d).\label{lf:identity}
+\end{equation}
+For a prime \(k>X^b\), all supported divisors \(d\le X^B\)
+are smaller than \(k\); removing one factor \(k\) therefore
+leaves \(F_g\) unchanged.  This remains true if \(k^2\mid M\).
+Proper prime powers \(k>X^b\) contribute \(o(A_W)\):
+their ambient count, with divisor and logarithmic factors,
+is
+\[
+ O\left(X^{1-b/2+o(1)}+X^{1/2+o(1)}\right).
+ \]
+For example, sum \(X/k+1\) over dyadic prime-power ranges;
+the reciprocal tail is \(O(X^{-b/2+o(1)})\), and there
+are \(O(\sqrt X\log X)\) endpoint terms.  The bounded source
+and the elementary bound \(\tau(M)=X^{o(1)}\) suffice here.
+
+Apply Lemma~\ref{lf:BV} to \eqref{lf:identity} and to its
+terms \(k\le X^b\).  The moduli are \(d\le X^B\) and
+\(kd\le X^{B+b}\), including all common factors.  Their
+multiplicities and logarithmic weights cost fixed divisor
+and logarithmic powers, already covered by the lemma.
+Equations \eqref{lf:linear0}--\eqref{lf:linear1}, and
+\(\log M=L+O(1)\), show that the full logarithmic row has
+principal \(K_0A_W(g(0)-g'(0+))+o(A_W)\).
+The low row has principal
+\[
+ -\frac{K_0A_Wg'(0+)}L
+ \sum_{\substack{k\le X^b\\k\ {\rm odd}}}
+       \frac{\Lambda(k)\mathcal D(k)}k+o(A_W).
+ \]
+The prime number theorem and the convergent correction
+\(\mathcal D(p)-1=1/(p-2)\) give
+\[
+ \sum_{\substack{k\le X^b\\k\ {\rm odd}}}
+       \frac{\Lambda(k)\mathcal D(k)}k=bL+O(1).
+ \]
+Subtracting the low row proves \eqref{lf:first}.
+
+For the second moment begin instead with
+\[
+ Z_b(M)=\log M-\sum_{\substack{q^\nu\mid M\\q^\nu\le X^b}}
+             \log q+\mathcal E(M),
+ \]
+where the total contribution of \(\mathcal E\), after
+multiplication by \(W_XF_\phi^2\), is \(o(A_W)\) by the
+same proper-high-power bound.
+Opening the full-log term at modulus \([d,e]\le X^{2B}\)
+and using \eqref{lf:Q} gives
+\[
+ K_0A_W E(\phi)+o(A_W),\qquad
+ E(\phi)=\int_0^\infty|\phi'(t)|^2\,dt.
+ \]
+
+In the term with \(q^\nu\mid M\), separate the factors \(q\)
+from the squarefree divisors \(d,e\).  If
+\(v=\log q/L\), their four possibilities combine exactly to
+\[
+ \bigl(\phi(t)-\phi(t+v)\bigr)
+ \bigl(\phi(u)-\phi(u+v)\bigr).
+ \]
+The remaining divisors are coprime to \(q\), and
+\([q^\nu,d,e]=q^\nu[d_0,e_0]\).
+Thus Lemma~\ref{lf:quadratic-primitive} gives the conditional
+principal
+\[
+ \frac{K_0 A_W}{L\,q^{\nu-1}(q-2)}
+       E(\Delta_v\phi).
+ \]
+The source-distribution moduli are at most \(X^{2B+b}\).
+The sum with \(\nu\ge2\) is \(O(A_W/L)\), because
+\(\sum_q\sum_{\nu\ge2}\log q/[q^{\nu-1}(q-2)]<\infty\).
+For \(\nu=1\), first omit finitely many \(q<Q\), at cost
+\(O_Q(A_W/L)\), and use the uniform version of the lemma
+on the others.  Let \(X\to\infty\) and then \(Q\to\infty\).
+The prime number theorem, in its Stieltjes form, yields
+\[
+ \frac1L\sum_{q\le X^b}\frac{\log q}{q-2}
+          E(\Delta_{\log q/L}\phi)
+ \longrightarrow \int_0^b E(\Delta_v\phi)\,dv.
+ \]
+The function being integrated is continuous in \(v\), by
+translation continuity in \(L^2\), even at a profile kink.
+Consequently the answer is
+\[
+ E(\phi)-\int_0^b E(\Delta_v\phi)\,dv.
+ \]
+Since \(b\ge B\) and \(\phi\) vanishes past \(B\), Fubini gives
+\begin{align*}
+ \int_0^b E(\Delta_v\phi)\,dv
+ &=bE(\phi)+\int_0^B t|\phi'(t)|^2\,dt
+       -2\int_0^B\phi'(t)\int_t^B\phi'(u)\,du\,dt\\
+ &=bE(\phi)+\int_0^B t|\phi'(t)|^2\,dt-\phi(0)^2.
+ \end{align*}
+This proves \eqref{lf:second}, including its endpoint constant.
+\end{proof}
+
+\subsection{The surcharge survives beyond every fixed rank}
+
+Fix an integer \(J\ge2\) and \(0<e<B/2\), and put
+\[
+ g_0(t)=(1-t/B)_+^J,\qquad
+ g_e(t)=
+ \begin{cases}
+ 1,&0\le t\le e,\\
+ ((B-t)_+/(B-e))^J,&t>e,
+ \end{cases}
+ \qquad H_e=g_0-g_e .
+ \]
+
+\begin{corollary}[Exact flattening cost]\label{lf:surcharge}
+Assume \(B+b<1/2\).  For each fixed \(e>0\),
+\begin{equation}
+ \lim_{X\to\infty}
+ \frac{\sum W_X(M+2)Z_b(M)F_{H_e}(M)}{K_0A_W}
+ =\frac{(1-b)J}{B}.\label{lf:surchargeeq}
+\end{equation}
+For every fixed \(R\ge1\),
+\begin{equation}
+ \limsup_{X\to\infty}
+ \frac{\sum_{\omega(M)\le R}W_X(M+2)Z_b(M)|F_{H_e}(M)|}
+      {K_0A_W}
+ \ll_R e(1+\log(1/e))^{R-1}.\label{lf:rankdelete}
+\end{equation}
+Thus the signed surcharge survives on \(\omega(M)>R\), for
+every fixed \(R\), in the order \(X\to\infty\), then \(e\downarrow0\).
+If \(2B+b<1/2\), then also
+\begin{equation}
+ \lim_{X\to\infty}
+ \frac{\sum W_X(M+2)Z_b(M)F_{H_e}(M)^2}{K_0A_W}
+ =(1-b)(J/B)^2e+O_{B,b,J}(e^2).\label{lf:smallenergy}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We have \(H_e(0)=0\) and \(H_e'(0+)=-J/B\); hence
+\eqref{lf:surchargeeq} is \eqref{lf:first}.
+Both profiles have a uniform Lipschitz bound and
+\(\|H_e\|_\infty\ll e\).  If \(q=P^-(M)\), pairing terms
+in the divisor sum with and without \(q\) gives, for
+\(\omega(M)\le R\),
+\begin{equation}
+ |F_{H_e}(M)|\ll_{B,J,R}
+           \min\{e,\log q/L\}.\label{lf:pairing}
+\end{equation}
+This uses the distinct prime bases and is unchanged by their
+multiplicities.
+
+We give the count needed to sum \eqref{lf:pairing}.
+Write \(M=vdp\), where \(v\) is the maximal squarefull part,
+\(p\) is the largest prime appearing to exponent one, and
+\(d\) is the product of the other primes appearing once.
+The part with \(v>X^{1/2}\) has size \(O(X^{3/4+o(1)})\);
+indeed the reciprocal tail of squarefull integers beyond
+\(X^{1/2}\) is \(O(X^{-1/4})\).
+Its weighted contribution is negligible.
+Otherwise such a \(p\) exists and
+\(p\ge X^{1/(2R)+o(1)}\).
+
+For fixed \(v,d\), sieve the two forms \(p\) and \(vdp+2\)
+through \(X^\sigma\), where
+\(\sigma=\min(\eta,1/(20R))\).
+The variable interval has length comparable to \(X/(vd)\)
+and is at least a fixed power of \(X\).  The dimension-two
+upper sieve gives
+\begin{equation}
+ \#\{p:\ p\ {\rm prime},\ X<vd p\le2X,\
+                 P^-(vdp+2)>X^\eta\}
+ \ll_{\eta,R}
+ \frac{X\mathcal D(v)\mathcal D(d)}{vdL^2}.\label{lf:twosieve}
+\end{equation}
+At an odd prime not dividing \(vd\) there are two forbidden
+classes; at a prime dividing \(vd\) there is one.  This gives
+the displayed \(\mathcal D\)-factor.  The level may be chosen
+as a fixed power of the variable length, so the elementary
+progression errors are absorbed uniformly in \(v,d\).
+
+The squarefull series \(\sum_v\mathcal D(v)/v\) converges.
+For \(d\) with \(k\le R-1\) distinct prime factors, order them
+by size and sum their reciprocal weights.  The prime number
+theorem upper bound for harmonic prime sums gives
+\[
+ \sum_{\substack{d\le 3X\\\omega(d)=k,\ \mu^2(d)=1}}
+ \frac{\mathcal D(d)}d
+ \min\{e,\log P^-(d)/L\}
+ \ll_k e(1+\log(1/e))^k+o_X(1).
+ \]
+One may see the uniform bound by integrating the least
+exponent \(t\) first:
+\(\int_0^1\min(e,t)(1+\log(1/t))^{k-1}\,dt/t\).
+For \(d=1\) use the bound \(e\).
+Combining \eqref{lf:W-bound}, \eqref{lf:twosieve},
+\(Z_b(M)\le\log M\), and \(A_W\asymp X/L\) proves
+\eqref{lf:rankdelete}.
+
+Finally \eqref{lf:second}, with \(\phi=H_e\), gives
+the integral \(\int_0^B(1-b-v)|H_e'(v)|^2\,dv\).
+On \([0,e]\), \(H_e'=g_0'=-J/B+O(e)\).
+On \([e,B]\), \(H_e'=O_{B,J}(e)\).
+This proves \eqref{lf:smallenergy}.
+\end{proof}
+
+For large \(X\), \(F_{H_e}(M)=0\) whenever \(M\) is prime:
+\(H_e(0)=0\), and its other divisor has exponent
+\(\log M/L>B\).  Thus the nonzero surcharge is carried entirely
+by composite \(M\), without needing to subtract an unknown prime
+contribution.
+
+If \(J\ge R\), the finite-difference formula for \(g_0\) gives
+\(F_{g_0}(M)\ge0\) on \(\omega(M)\le R\): its signed derivatives
+through order \(R\) are nonnegative measures.  Therefore
+\eqref{lf:rankdelete} also controls the negative part of
+\(F_{g_e}\) on those ranks.  The condition \(J\ge R\) is needed
+for this nonnegativity statement, not for the difference
+estimate \eqref{lf:rankdelete}.
+
+For any events \(\mathcal A_{X,e}\) with
+\(\sum_{\mathcal A_{X,e}}W_XZ_b=O(A_W)\) uniformly in \(e\),
+Cauchy--Schwarz and \eqref{lf:smallenergy} imply
+\[
+ \limsup_{X\to\infty}
+ \frac{\left|\sum_{\mathcal A_{X,e}}W_XZ_bF_{H_e}\right|}
+      {A_W}\ll\sqrt e .
+ \]
+Each fixed polynomial roughness restriction on \(M\) has this
+mass bound: upper-sieve \(M\) and \(M+2\), use
+\eqref{lf:W-bound}, and then \(Z_b\le\log M\).
+Thus the surviving surcharge is not carried by a fixed
+polynomially rough part of \(M\).
+
+As another consequence, the smallest possible value of the
+right side of \eqref{lf:second} for \(\phi(0)=1,\phi(B)=0\) is
+\[
+ 1+\frac1{\log((1-b)/(1-b-B))}.
+ \]
+Indeed weighted Cauchy--Schwarz gives this lower bound, with
+equality when \(\phi'(v)\) is proportional to
+\(-(1-b-v)^{-1}\).  Under \(B\le b\) and \(2B+b<1/2\)
+the ratio \((1-b)/(1-b-B)\) is strictly less than \(5/4\).
+This gives a concrete limitation of this particular positive
+square without any assumption about prime pairs.
+
+\paragraph{Prior work and scope.}
+Smoothing of Möbius divisor weights and migration of moment mass
+to many factors are established subjects; see
+Granville--Koukoulopoulos--Maynard
+\cite[Theorems 1.3--1.4 and 1.6--1.7]{GKM2021}.
+The result here is the explicit marked shifted-source functional,
+its quadratic coefficient and the exact flattening surcharge.
+The distribution range and the Selberg quadratic mechanism are
+classical.  No uniformity in \(R\), in the source floor
+\(\eta\downarrow0\), or in an \(X\)-dependent flattening width
+is asserted.  The later exponential-comparison claim in the
+research source is not used in this section.
+\section{The separate unresolved two-site estimate}\label{sec:open}
+
+This section fixes the scope of the unfinished reduction in
+the research record, Sections 308LT--LU. It is not an additional
+unconditional theorem. The latest normalization, including
+the logarithmic prime weight, is as follows. Put $B_X=K_0J_X$ and
+\[
+ G_2(N)=\sum_{d\mid N}\mu(d)
+          \left(1-2\frac{\log d}{\log N}\right)_+^2,
+ \qquad
+ \mathcal A_X=\{N:\mu^2(N)=1,\ \omega(N)\in\{2,3\},\
+                         P^-(N)>X^{1/21}\}.
+\]
+Define
+\begin{align}
+ T_X&=\frac1{B_X}
+   \sum_{\substack{X<P\le2X\\P,\,P+2\ {\rm prime}}}\log P,
+                                                        \label{open:T}\\
+ Q_X&=\frac1{B_X}
+   \sum_{\substack{X<P\le2X\\P\ {\rm prime}\\P+2\in\mathcal A_X}}
+                    (\log P)G_2(P+2).                 \label{open:Q}
+\end{align}
+For $D=X^{.24995}$ the alternative signed quantity is
+\begin{equation}\label{open:R}
+ R_X=\frac1{B_X}
+ \sum_{\substack{X<M\le2X\\\mu^2(M)=1,\ 2\le\omega(M)\le7\\
+             P^-(M)>X^{1/20}\\M+2\in\mathcal A_X}}
+ G_2(M+2)
+ \sum_{\substack{k\mid M\\1<k<M/D}}\mu(M/k)\log k.
+\end{equation}
+Both sites in \eqref{open:R} are composite. The ranks refer to
+the complete integers; $k$ is any divisor in the strict
+window, all negative terms are retained, and there is no
+extra outer logarithmic weight.
+
+The source seeks either of the estimates
+\begin{equation}\label{open:targets}
+ \liminf Q_X\le3.04808,
+ \qquad\hbox{or}\qquad
+ \liminf R_X\le .21805.
+\end{equation}
+Neither estimate is proved in the source or in this paper.
+The source also records the arithmetic comparisons
+\begin{align}
+ 3.04808378&<\liminf(T_X+Q_X)
+       \le\limsup(T_X+Q_X)<4.495735,\label{open:recorded1}\\
+ \limsup(Q_X-R_X)&\le2.699339567+.130688530.
+                                                        \label{open:recorded2}
+\end{align}
+Equations \eqref{open:recorded1}--\eqref{open:recorded2}
+are recorded claims whose complete arithmetic transfer is
+\emph{not reestablished in this revision}; they are not used
+in any preceding proof. Conditional on these comparisons,
+the elementary implication from either estimate in
+\eqref{open:targets} to infinitely many twins is valid:
+\[
+ 3.04808378-2.699339567-.130688530
+       =.218055683>.21805.
+\]
+Along a sequence realizing the corresponding liminf, the
+strict difference would force $T_X>0$ on arbitrarily large
+dyads. Finitely many twins would instead give $T_X=0$ on
+every sufficiently large dyad.
+
+\paragraph{The exact unverified transfer.}
+The ordinary positive-part calculation in 308LT is an
+integral on a factorial harmonic prime-factor simplex. Its
+quadratic and cubic tail certificates have no primality
+condition on the neighboring integer. Turning that ordinary
+calculation into \eqref{open:recorded1} requires the inclusive
+physical rank comparison, its $10/3$ upper multiplier, the
+full scalar, all boundary exhaustion, and the separate
+tagged small-factor estimates. In 308LU the direct relative
+sieve level $.49995$ and the switched full-$X$ level $.5999$
+apply to different source sequences. The switched step
+requires a genuine independent prime of polynomial size;
+an unrestricted composite marker is insufficient.
+
+For \eqref{open:recorded2}, the short-part price
+$2.699339567$ requires the prime-product source, the
+presieve on $M$, and the signed direct sieve ranges to be
+checked together. The omitted-rank price $.130688530$
+requires an additional arithmetic domination for every
+complete $M$-rank at least eight; it is not just an ordinary
+angular tail constant. Those applications, and the
+decisive one-sided estimates \eqref{open:targets}, remain
+outside the proved theorem chain of this paper. The
+checked divisor signs at the beginning of this paper and
+the three new calculations do not supply those missing
+two-site estimates.
+
+\appendix
+\section{Verification of the numerical margin}\label{app:numbers}
+
+Only deliberately coarse linear-sieve numbers are used in
+Theorem~\ref{fy:theorem}. This appendix gives a finite
+rational certificate. No numerical integration or
+floating-point comparison is needed.
+
+For a rational $x\ge1$, let $t=(x-1)/(x+1)$ and define
+\[
+ \ell_n(x)=2\sum_{j=0}^{n-1}\frac{t^{2j+1}}{2j+1},
+ \qquad
+ u_n(x)=\ell_n(x)+\frac{2t^{2n+1}}{(2n+1)(1-t^2)}.
+\]
+The geometric-series bound gives
+$\ell_n(x)\le\log x\le u_n(x)$.
+For $0\le x<1$, define
+\[
+ E_n^-(x)=\sum_{j=0}^n\frac{x^j}{j!},\qquad
+ E_n^+(x)=E_n^-(x)+
+          \frac{x^{n+1}}{(n+1)!(1-x/(n+2))}.
+\]
+Then $E_n^-(x)\le e^x\le E_n^+(x)$.
+The elementary Euler--Maclaurin remainder gives
+\[
+ 0<\gamma-\left(H_{100}-\log100-\frac1{200}\right)
+       <\frac1{120000}.
+\]
+One can obtain this bound directly by the trapezoidal
+remainder for $1/t$ and its decreasing derivatives.
+Evaluate $\log100=2\log(5/4)+6\log2$ with the $n=80$
+bounds above, and then use $E_{60}^{\pm}$. This certifies
+\[
+             3.562<2e^\gamma<3.563.
+\]
+
+Set $C_-=3.562$, $C_+=3.563$ and
+\[
+ U=\frac1{50}\sum_{j=1}^{100}
+        \frac{C_+u_{80}(1+j/50)}{2+j/50}.
+\]
+Direct rational comparisons give
+\begin{align*}
+ \frac{C_-\ell_{80}(C_-)+5-C_-}{6}&>.9938>.99,\\
+ U&<1.457,\\
+ \frac{C_++U+1}{6}&<1.004<1.01,\qquad
+ \frac{C_+}{2.5}<1.43,\\
+ .483335-4.06u_{80}(220/199)&>.0760>.075.
+\end{align*}
+The increasing-integrand Riemann bound in
+Section~\ref{sec:inputs} and these inequalities prove all
+the numerical assertions used in the aggregate reservoir.
+The following complete standard-library checker reproduces
+the certificate. Its decimal output is for display only.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\scriptsize,
+  breaklines=true,columns=fullflexible,keepspaces=true,
+  showstringspaces=false]
+"""Exact rational checks for Appendix A of truncated-divisor-weights.tex.
+
+Standard-library Python only. No external programs, packages, or data.
+Every asserted inequality uses Fraction arithmetic; floats are display only.
+"""
+
+from fractions import Fraction as Q
+from math import factorial
+
+
+def log_bounds(x, n=80):
+    """Bounds for log(x), x >= 1, by the atanh series."""
+    x = Q(x)
+    assert x >= 1
+    t = (x - 1) / (x + 1)
+    lower = 2 * sum((t ** (2 * j + 1) / (2 * j + 1)
+                     for j in range(n)), Q(0))
+    tail = 2 * t ** (2 * n + 1) / ((2 * n + 1) * (1 - t * t))
+    return lower, lower + tail
+
+
+def exp_bounds(x, n=60):
+    """Bounds for exp(x), 0 <= x < 1, by its Taylor series."""
+    x = Q(x)
+    assert 0 <= x < 1
+    lower = sum((x ** j / factorial(j) for j in range(n + 1)), Q(0))
+    tail = x ** (n + 1) / factorial(n + 1) / (1 - x / (n + 2))
+    return lower, lower + tail
+
+
+def main():
+    l2, u2 = log_bounds(Q(2))
+    l54, u54 = log_bounds(Q(5, 4))
+    # 100 = (5/4)^2 * 2^6.
+    l100, u100 = 2 * l54 + 6 * l2, 2 * u54 + 6 * u2
+    h100 = sum((Q(1, j) for j in range(1, 101)), Q(0))
+    # 0 < gamma - (H_n - log(n) - 1/(2n)) < 1/(12n^2).
+    gamma_lower = h100 - u100 - Q(1, 200)
+    gamma_upper = h100 - l100 - Q(1, 200) + Q(1, 120000)
+    c_lower, c_upper = Q(1781, 500), Q(3563, 1000)
+    assert 2 * exp_bounds(gamma_lower)[0] > c_lower
+    assert 2 * exp_bounds(gamma_upper)[1] < c_upper
+
+    f6_lower = (c_lower * log_bounds(c_lower)[0] + 5 - c_lower) / 6
+    integral_upper = sum(
+        (Q(1, 50) * c_upper * log_bounds(1 + Q(j, 50))[1]
+         / (2 + Q(j, 50)) for j in range(1, 101)), Q(0))
+    f6_upper = (c_upper + integral_upper + 1) / 6
+    f25_upper = c_upper / Q(5, 2)
+    direct_lower = (1 - Q(1, 2000)) * Q(99, 100)
+    direct_lower -= Q(487, 1000) * Q(101, 100)
+    direct_lower -= Q(1, 100) * Q(143, 100)
+    reserve_lower = direct_lower - Q(406, 100) * log_bounds(Q(220, 199))[1]
+
+    assert f6_lower > Q(99, 100)
+    assert integral_upper < Q(1457, 1000)
+    assert f6_upper < Q(101, 100)
+    assert f25_upper < Q(143, 100)
+    assert direct_lower == Q(96667, 200000)
+    assert reserve_lower > Q(76, 1000) > Q(75, 1000)
+
+    print("All exact rational inequalities passed.")
+    for label, value in (
+        ("lower bound for f(6)", f6_lower),
+        ("upper bound for C times the integral", integral_upper),
+        ("upper bound for F(6)", f6_upper),
+        ("upper bound for F(2.5)", f25_upper),
+        ("lower bound for the aggregate reservoir coefficient", reserve_lower),
+    ):
+        print(f"{label}: {float(value):.12f}")
+    print("Displayed decimals are not used in the assertions.")
+
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\section{Source map and revision scope}\label{app:source}
+
+This document is a standalone revision of the public file
+\texttt{truncated-divisor-weights.tex} in
+\url{https://github.com/cosmosgeek0/Twin-Prime}.
+The public source read on 2 December 2026 had 18,907 bytes
+and SHA-256
+\begin{center}\footnotesize\ttfamily
+70005be321404e1d71c67da06c7447eeed72832a2de24a16a3b8225fb4aa4e55
+\end{center}
+Its existing five mathematical sections are retained.
+The additions use the original source as provenance, but
+all definitions, hypotheses and proofs needed for their
+statements are present in this document.
+
+The accessible combined project source contains 47,198
+lines: a 277-line handoff prefix collected on 20 November
+2026, followed by the complete 46,921-line consolidated
+record. The separate earlier \texttt{research-state.txt}
+(15,630 lines), \texttt{TWIN\_PRIME\_PRO\_HANDOFF.txt}
+and project instructions were also accessible. The later
+combined source was necessary for the sections below.
+Original sources were read without modification.
+
+\begin{center}
+\small
+\begin{tabular}{p{.15\textwidth}p{.24\textwidth}p{.48\textwidth}}
+\toprule
+Source section & Combined-source lines & Disposition here \\
+\midrule
+308FY & 28842--28860 &
+Theorem~\ref{fy:theorem}, with an explicit aggregate
+reservoir, conservative certified constants, and complete
+limit order. \\
+308FZ & 28861--28883 &
+Theorem~\ref{fz:main}, including the moving subpower cutoff,
+small repeated primes, exceptional local factors, and
+integer cancellation. \\
+308LA--LB & 706--774 &
+The explicit bounded source used to instantiate
+Section~\ref{lf:source}; no later rank reduction is assumed. \\
+308LF & 901--924 &
+The proved first and second moments, flattening cost,
+fixed-rank removal and positive-square restriction.
+The later exponential comparison is excluded. \\
+308LT--LU & 2665--2930 &
+The ordinary calculation is preserved in the archive;
+the unverified arithmetic steps and latest targets are
+specified in Section~\ref{sec:open}. \\
+20 November checkpoint & 1--277 &
+Latest normalization of $T_X,Q_X,R_X$ and the scope of
+the unresolved comparisons. \\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract 277 from combined-source line numbers for the
+46,921-line consolidated record. Section labels are the
+stable references if line wrapping changes. The present
+proofs do not extend FY's statement to an unrelated literal
+left-side remainder, do not claim growing-rank uniformity,
+and do not use LF's later exponential-comparison paragraph.
+
+The other substantial findings from the source audit have
+separate dispositions: the EE--FE--FF material was recovered
+in its existing manuscript; the DR polylogarithmic average
+and DS construction are assigned to the existing
+\texttt{class-number-criteria.tex}; the short-difference
+material is covered by \texttt{short-differences.tex};
+and the Fermat manuscript is already preserved. They are
+not duplicated in this revision. This closes the
+identified source-extraction findings without certifying
+every assertion in the research notebook.
+
+\section*{AI use and responsibility}
+
+The underlying project contains substantive AI-generated
+mathematical research. The reconstruction, proof checking,
+integration and writing of this revision were substantially
+performed using OpenAI GPT-6 Astra Pro, including separate
+AI proof and prior-work reviews. These reviews are internal
+checks, not independent human peer review or formal
+verification. The exact rational checker verifies only
+the finite inequalities stated in Appendix~\ref{app:numbers}.
+No AI system is listed as an author.
+
+The correspondence identifiers are
+\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org} and
+\href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}.
+They do not assert that either contact personally derived
+the mathematics. Human responsibility for authorship and
+any future submission remains to be determined. This
+revision has not been submitted or posted by the AI system.
+
+\begin{thebibliography}{99}
 \bibitem{GY} D.~A. Goldston and C.~Y. Y{\i}ld{\i}r{\i}m,
   \emph{Higher correlations of divisor sums related to primes I:
   triple correlations}, Integers \textbf{3} (2003), A05.
@@ -448,5 +2653,41 @@ Mathematika \textbf{12} (1965), 201--225.
 the Selberg sieve, with applications}, J. Th\'eor. Nombres Bordeaux
 \textbf{18} (2006), 147--182.
 \href{https://www.numdam.org/article/JTNB_2006__18_1_147_0.pdf}{Author's paper}.
+
+\bibitem{GKM2021} A. Granville, D. Koukoulopoulos and J. Maynard,
+\emph{Sieve weights and their smoothings},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{54} (2021), no.~5,
+1089--1177.
+\href{https://doi.org/10.24033/asens.2478}{doi:10.24033/asens.2478};
+\href{https://arxiv.org/html/1606.06781v4}{arXiv:1606.06781v4}.
+
+\bibitem{GK2019} A. Granville and D. Koukoulopoulos,
+\emph{Beyond the LSD method for the partial sums of multiplicative functions},
+Ramanujan J. \textbf{49} (2019), 287--319.
+\href{https://doi.org/10.1007/s11139-018-0119-3}{doi:10.1007/s11139-018-0119-3}.
+
+\bibitem{Ford2025} K. Ford,
+\emph{Poisson approximation of prime divisors of shifted primes},
+Int. Math. Res. Not. IMRN (2025), no.~7, rnaf079.
+\href{https://doi.org/10.1093/imrn/rnaf079}{doi:10.1093/imrn/rnaf079}.
+The corrected preprint version used here is
+\href{https://arxiv.org/html/2408.03803v4}{arXiv:2408.03803v4}
+(19 January 2026).
+
+\bibitem{LiuParkSong2017} Y. Liu, P.~S. Park and Z.~Q. Song,
+\emph{Bounded gaps between products of distinct primes},
+Res. Number Theory \textbf{3} (2017), article 26.
+\href{https://doi.org/10.1007/s40993-017-0089-3}{doi:10.1007/s40993-017-0089-3}.
+
+\bibitem{FI2010} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, American Mathematical Society
+Colloquium Publications, vol.~57, AMS, Providence, RI, 2010.
+\href{https://doi.org/10.1090/coll/057}{doi:10.1090/coll/057}.
+
+\bibitem{Lichtman2025} J.~D. Lichtman,
+\emph{A modification of the linear sieve, and the count of twin primes},
+Algebra Number Theory \textbf{19} (2025), no.~1, 1--38.
+\href{https://doi.org/10.2140/ant.2025.19.1}{doi:10.2140/ant.2025.19.1}.
+Theorem 2.10 is the classical linear-sieve input used here.
 \end{thebibliography}
 \end{document}
