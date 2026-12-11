@@ -46,3 +46,7 @@ The research and drafting involved ChatGPT and Codex. The coordinator is identif
 ## Fixed numbers of prime factors on shifted primes
 
 Assuming the uniform energy estimates in Propositions 4.2 and 5.3 of [Lü, Wang and Wu, v2](https://arxiv.org/abs/2610.20242v2), the paper gives a lower bound for primes whose shift by two is squarefree with a fixed number of prime factors. It separately proves an obstruction to the analogous estimate when no prime factor is marked. The finite checker covers the arithmetic examples and constants. [PDF](fixed-rank-shifted-primes.pdf) · [LaTeX](fixed-rank-shifted-primes.tex) · [Replay code and results](fixed-rank-replay.zip).
+
+## Growing-modulus tests and finite counterexamples
+
+[A sequence without pairs two apart](no-gap-two-progression-tests.md) meets the stated growing-modulus distribution tests while retaining the prescribed correlations at other gaps. A separate construction on dyadic intervals has different uniformity assumptions. These are model sequences that can contain composite numbers. [Five finite archive examples](verify_archive_examples.py) gives exact arithmetic checks for factor selection, divisor weights, cutoff corrections and a signed seven-tile model.
