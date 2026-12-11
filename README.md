@@ -50,3 +50,5 @@ Assuming the uniform energy estimates in Propositions 4.2 and 5.3 of [Lü, Wang 
 ## Growing-modulus tests and finite counterexamples
 
 [A sequence without pairs two apart](no-gap-two-progression-tests.md) meets the stated growing-modulus distribution tests while retaining the prescribed correlations at other gaps. A separate construction on dyadic intervals has different uniformity assumptions. These are model sequences that can contain composite numbers. [Five finite archive examples](verify_archive_examples.py) gives exact arithmetic checks for factor selection, divisor weights, cutoff corrections and a signed seven-tile model.
+
+[Fermat-divisor checker](fermat-divisor-checks.py). This program checks the prime-power decomposition of gcd(n, 2ⁿ⁻¹ − 1) for 3 ≤ n ≤ 1100 and compares the cross-term congruence conditions for the first 18 labels. It gives a finite regression test for the Fermat-divisor manuscript.
