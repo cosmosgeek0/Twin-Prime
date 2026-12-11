@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks,pdftitle={Exact degree thresholds for a cosine sieve},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Exact degree thresholds for a cosine sieve\\\large Full-period optimization and the short-interval obstruction}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate the unrestricted finite Rayleigh minimum in a multiaffine cosine sieve: it equals the minimum number of local sieve hits on the sampled integers, without an interpolation or full-rank assumption. For degree at most $\lfloor y^\delta\rfloor$, $0<\delta<1$, the full-period minimum is $2\log(1/\delta)+O_\delta((\log y)^{-1/2})$. The least degree allowing a quotient below one therefore has logarithmic exponent $e^{-1/2}$. The optimizing partial product has normalized square mean one, yet its mean square on polynomial-length translated intervals tends to zero in probability. We give deterministic completion bounds and explain why these facts do not imply the existence of twin primes. The results are recovered from Checkpoints 16--17 of the original Twin Prime research record.
+\end{abstract}
+
+\section{Finite optimization}
+Let $\mathcal P$ be any finite set of primes $p\ge5$. Write
+\begin{gather*}
+ t_p(x)=\cos(6\pi x/p),\quad c_p=\cos(\pi/p),\quad r_p=\lfloor(p+1)/6\rfloor,\\
+ g_p(x)=\mathbf 1_{x\equiv\pm r_p\ (p)},\qquad h(x)=\sum_{p\in\mathcal P}g_p(x).
+\end{gather*}
+Let $A$ be a nonempty finite set of integers. The real vector space $V$ consists of the linear combinations of the functions $\prod_{p\in S}t_p$, $S\subseteq\mathcal P$. For $P\in V$ with $\sum_A P^2>0$, put
+\[
+ R_A(P)=\frac{\sum_{x\in A}h(x)P(x)^2}{\sum_{x\in A}P(x)^2}.
+\]
+These are the weights in the archived inspection of Portela's cosine-sieve construction \cite{portela}; our finite theorem uses only the displayed definitions.
+
+\begin{theorem}\label{thm:finite}
+The infimum of $R_A$ is attained and equals $\min_{x\in A}h(x)$. In particular it is below one if and only if there is an integer in $A$ with no sieve hits.
+\end{theorem}
+\begin{proof}
+Every $p\ge5$ is $6j+1$ or $6j-1$, with $r_p=j$ in both cases. Thus $3r_p=(p-1)/2$ or $(p+1)/2$, respectively. Since $3$ is invertible modulo $p$, the minimum of $t_p$ on integers is $-c_p$, attained exactly at the two hit residues. In particular $t_p+c_p\ge0$ everywhere.
+
+Choose $x_0\in A$ attaining the minimum $k$ of $h$ and let $H=\{p:g_p(x_0)=1\}$. Then
+\[
+ P_H(x)=\prod_{p\in\mathcal P\setminus H}(t_p(x)+c_p)
+\]
+belongs to $V$, is nonzero at $x_0$, and vanishes at every integer having a hit outside $H$. On its nonzero support in $A$ we have $h(x)\le |H|=k$, hence $h(x)=k$. Its quotient is exactly $k$. Every admissible quotient is a weighted average of $h$ and is at least $k$.
+\end{proof}
+
+For $H=\varnothing$, the product over all primes vanishes exactly at sieved integers and is positive at survivors. Its squared norm is positive exactly when a survivor exists; the algebra cannot establish that positivity on a prescribed interval. Neither singleton interpolation nor full rank on the full CRT residue space is needed. Indeed, for $w=|\mathcal P|\ge1$, $2^w<\prod_{p\in\mathcal P}p$, so $V$ cannot surject onto all functions on the residue space. For the specific choice $\mathcal P=\{5,7\}$ and $A=[4,19]\cap\mathbb Z$, both $17$ and $18$ survive and all basis functions agree at them, since $18\equiv-17\pmod{35}$. Nor is $V$ closed under multiplication: $t_p^2=(1+\cos(12\pi x/p))/2$ has a local harmonic outside $\operatorname{span}(1,t_p)$ for $p\ge5$. Taking a square in the Rayleigh quotient is nevertheless allowed.
+
+\section{A sharp full-period degree exponent}
+For real $y\ge5$, put $\mathcal P_y=\{p:5\le p\le y,\ p\text{ prime}\}$, $Q_y=\prod_{p\in\mathcal P_y}p$, and $h_y=\sum_{p\in\mathcal P_y}g_p$. All expectations in this section are for uniform $x\bmod Q_y$. The degree-$d$ space is the span of products indexed by $|S|\le d$. Its minimum quotient on the full period is denoted by $\mu(y,d)$.
+\begin{theorem}\label{thm:degree}
+For every fixed $0<\delta<1$,
+\[
+ \mu(y,\lfloor y^\delta\rfloor)=2\log(1/\delta)+O_\delta((\log y)^{-1/2})\quad(y\to\infty).
+\]
+If $D_*(y)$ is the least degree allowing a full-period quotient strictly below one, then
+\[
+ \lim_{y\to\infty}\frac{\log D_*(y)}{\log y}=e^{-1/2}.
+\]
+The assertion about $D_*$ is for sufficiently large $y$. No eventual strict inequality is asserted at the critical exponent itself.
+\end{theorem}
+\begin{proof}
+The CRT and the local identities $\E t_p=0$, $\E t_p^2=1/2$ give the orthonormal basis
+\[
+ e_S=2^{|S|/2}\prod_{p\in S}t_p.
+\]
+Normalize $P=\sum_{|S|\le d}b_Se_S$ by $\sum_S b_S^2=1$. Split $P=U_p+\sqrt2t_p V_p$, where both $U_p,V_p$ are independent of the $p$ coordinate. Write $a_p=\|V_p\|_2^2$ in the other coordinates. Then $\|U_p\|_2^2=1-a_p$ and $\sum_p a_p=\sum_S |S|b_S^2\le d$. On a hit the local cosine is $-c_p$; consequently
+\begin{align*}
+ \E(g_pP^2)&=\frac2p\|U_p-\sqrt2c_p V_p\|_2^2\\
+ &=\frac2p\bigl(1+(2c_p^2-1)a_p-2\sqrt2c_p\langle U_p,V_p\rangle\bigr)\\
+ &\ge\frac2p(1-2\sqrt{2a_p}).
+\end{align*}
+Here $2c_p^2-1\ge0$ and Cauchy--Schwarz was used in the last line. Dropping the nonnegative energies of primes at most $z$ and applying Cauchy--Schwarz again yields
+\begin{equation}\label{eq:lower}
+ \E(h_yP^2)\ge2\sum_{z<p\le y}\frac1p-4\sqrt{2d\sum_{z<p\le y}\frac1{p^2}}\qquad(5\le z\le y).
+\end{equation}
+Chebyshev's estimate and partial summation give $\sum_{p>z}p^{-2}\ll (z\log z)^{-1}$. Mertens' prime harmonic sum \cite{tao} gives $\sum_{z<p\le y}p^{-1}=\log\log y-\log\log z+O(1/\log z)$. Taking $z=y^\delta$ and $d=\lfloor y^\delta\rfloor$ proves the lower estimate.
+
+For the upper estimate take the product
+\begin{equation}\label{eq:prod}
+ P_z(x)=\prod_{5\le p\le z}\frac{t_p(x)+c_p}{\sqrt{c_p^2+1/2}},
+\end{equation}
+where products and sums with index $p$ run over primes. Its degree is $\pi(z)-2\le \lfloor z\rfloor$, and its squared norm is one by the CRT. It kills hits for $p\le z$, while for $z<p\le y$ its square is independent of $g_p$. Its quotient is therefore precisely $2\sum_{z<p\le y}1/p$. At $z=y^\delta$ this matches the lower bound with the stated error. The minimum exists in a finite dimensional space and the full degree allows zero (a full-period survivor exists by the CRT). The degree spaces are nested. For fixed $\delta<e^{-1/2}$ the minimum eventually exceeds one; for fixed $\delta>e^{-1/2}$ it is eventually below one. Taking the two exponents arbitrarily close proves the limit for $D_*(y)$.
+\end{proof}
+
+The minimizing degree scale here is not an interval estimate: all expectations used in the proof are exact CRT averages, not averages of primes or of points in a prescribed short interval.
+
+\section{Concentration of the partial product}
+Let $k=|\mathcal P_z|$, $F_z=P_z^2$, and let $a$ be a uniform translation modulo $Q_z$. For a positive integer $H$ define $V_H(a)=H^{-1}\sum_{j=0}^{H-1}F_z(a+j)$; terms are interpreted periodically, also when $H>Q_z$.
+\begin{theorem}\label{thm:concentration}
+For every $\eta>0$,
+\[
+ \E_a V_H=1,\qquad \Prb_a(V_H\ge\eta)\le
+ \min\left(1,\sqrt{H/\eta}(2/3)^{k/2}\right).
+\]
+In particular, when $z\to\infty$ and $\log H=o(k)$, $V_H\to0$ in probability. For fixed $0<\gamma<\log(3/2)$ the exceptional probability at threshold $e^{-\gamma k}$ is at most $\exp(-\tfrac12(\log(3/2)-\gamma)k+o(k))$.
+\end{theorem}
+\begin{proof}
+The factors of $P_z$ are nonnegative, and the CRT gives $\E_a P_z^2=1$ and
+\[
+ \E_a P_z=\prod_{5\le p\le z}\frac{c_p}{\sqrt{c_p^2+1/2}}\le (2/3)^{k/2}.
+\]
+The first moment of $V_H$ follows by translation invariance. Since
+$\sqrt{V_H}\le H^{-1/2}\sum_{j=0}^{H-1}P_z(a+j)$, its mean is at most $\sqrt H(2/3)^{k/2}$. Markov's inequality proves all the assertions.
+\end{proof}
+For $z=y^\delta$ and $H=O(y^C)$ with fixed $\delta,C>0$, the prime number theorem implies $\log H=o(k)$. Thus uniformly approximating the norm of this product on \emph{all} such translates by its full-period norm is impossible. In fact $\E[V_H\mathbf 1_{V_H\ge\eta}]\ge1-\eta$. This says nothing by itself about a particular translation or the ratio of two small interval sums. It is not a lower bound for the quotient on the intervals relevant to twin primes.
+
+\section{Deterministic interval completion}
+Let $I$ be any interval of $H$ consecutive integers, and put
+\[
+ A_y(z)=2\sum_{z<p\le y}p^{-1},\qquad r=\#\{p:z<p\le y\}.
+\]
+\begin{proposition}\label{prop:completion}
+For $5\le z\le y$ and $H>Q_z$, the quotient with numerator $\sum_I h_y F_z$ and denominator $\sum_I F_z$ is defined and differs from $A_y(z)$ by at most
+\[
+ \frac{Q_z(2r+A_y(z))}{H-Q_z}.
+\]
+In particular $H(1-A_y(z))>Q_z(2r+1)$ suffices for an unsieved point in $I$.
+\end{proposition}
+\begin{proof}
+A nonnegative periodic function with period length $q$ and total period mass $M$ has error at most $M$ on an arbitrary incomplete period, relative to its period mean. Split into full periods and the remaining segment. For $F_z$, the mass is $Q_z$. For $p>z$, $F_zg_p$ has period $pQ_z$ and mass $2Q_z$, by CRT. For $p\le z$ it is identically zero. Thus
+\[
+ |\sum_I F_z-H|\le Q_z,\qquad |\sum_I h_yF_z-HA_y(z)|\le2Q_zr.
+\]
+The denominator is positive for $H>Q_z$. Subtract $A_y(z)$ from the quotient and use these bounds to prove the estimate. The sufficient strict inequality follows directly by comparing the upper numerator $HA_y(z)+2Q_zr$ with the lower denominator $H-Q_z$. Under it $A_y(z)<1$ and $H>Q_z$ automatically.
+\end{proof}
+
+\section{Application and limitations}
+In the archived cosine sieve, the actual windows and prime sets for $n\ge1$ were
+\[
+ A_n=[6n^2-2n,6n^2+10n+3]\cap\mathbb Z,
+ \qquad \mathcal P_n=\{p:5\le p<6n+2\}.
+\]
+The hits are precisely divisibility of one of $6x-1,6x+1$ by $p\in\mathcal P_n$: the residues $\pm r_p$ solve $6x\equiv\pm1\pmod p$. On these windows both integers exceed $1$, are coprime to $6$, and the larger is at most $36n^2+60n+19<(6n+5)^2$. Any possible prime divisor at most its square root has size at most $6n+4$, hence, being coprime to $6$, is at most $6n+1$. Consequently a survivor yields a twin pair. The archived formal theorem was conditional on infinitely many $n$ with minimum below one. Theorem~\ref{thm:finite} evaluates that minimum but does not prove the condition.
+
+For integers $N\le n<2N$ the windows abut and their total length is $18N^2-2N$. Freeze $z<6N+2$ and use the common ceiling $y=12N+2$ in Proposition~\ref{prop:completion}. The same $P_z$ is available on every constituent interval and $h_n\le h_y$. A strict quotient below one on the whole block would give a survivor of at least one constituent sieve. Success on unbounded blocks would suffice. For $z\le (1-\epsilon)\log N$, with a fixed $\epsilon>0$ and $z$ tending to infinity, the prime number theorem makes the explicit completion error small relative to the block length, but $A_y(z)$ diverges. For $z=y^\delta$, $\log Q_z=(1+o(1))z$, so the sufficient bound instead has an exponentially large right side. These two proved estimates do not overlap in a range establishing survival. Their failure to overlap is not a lower bound on actual completion error.
+
+There is also no uniformly positive lower comparison of the interval Gram matrix with the full-period Gram matrix on the whole degree-two coefficient space: writing $w=|\mathcal P_n|$, the coefficient dimension $1+w+\binom w2$ eventually exceeds $|A_n|=12n+4$, by the prime number theorem. The interval evaluation map then has a kernel, while the full-period norm is positive definite. This is a rank obstruction to a particular uniform comparison, not a bound for a selected polynomial.
+
+\section*{Provenance, comparison, and disclosure}
+This article reconstructs Checkpoints 16--17 (31 October 2026), combined-source lines 3757--3839 of the 47,198-line \texttt{Twin Primes.md} record (the standalone 46,921-line archive has line numbers smaller by 277). The archived source inspection of the Portela repository and Lean statements was not a new Lean build or a byte match to the Zenodo PDF. Theorems~\ref{thm:finite}--\ref{thm:concentration} and Proposition~\ref{prop:completion} are justified here by their displayed proofs. Historical comparisons are not claims of current formal verification.
+
+The supplied 18-manuscript collection and the two subsequent recovery papers were checked for overlap. The paired-sieve variance bounds in \emph{Near-square exclusion by admissible residue classes} and the stopped-tree analysis in \texttt{paired-jacobsthal.tex} do not evaluate this degree-constrained multiaffine Rayleigh quotient. The uniform negative two-form score in \texttt{two-form-semiprime-score.tex} concerns a different weight. The present contribution is the exact finite minimum, full-period degree exponent and scoped interval obstruction for the cosine family. No literature priority is claimed; the classical prime estimates are standard, and the source-dependent cosine definitions are credited to Portela.
+
+Original research involved ChatGPT and Codex. OpenAI ChatGPT (GPT-6.2) reconstructed the arguments and prepared this manuscript from the archived record. No independent human peer review is claimed. Correspondence: the two email addresses in the byline.
+\begin{thebibliography}{9}
+\bibitem{portela} F. Portela, \emph{KrafftSieve}, Zenodo record 20963745, v8 (27 June 2026), as inspected in the original archive. Repository manuscript and formal source locations recorded there: \url{https://github.com/ElNando888/KrafftSieve}, in particular \texttt{manuscripts/CPC/cpc-krafftsieve.tex} and \texttt{KrafftSieve/MainTheorem.lean}.
+\bibitem{tao} T. Tao, \emph{254A, Notes 1: Elementary multiplicative number theory}, 23 November 2014. \url{https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-multiplicative-number-theory/}. Standard Chebyshev and Mertens estimates.
+\bibitem{archive} Twin Prime project, original research record, Checkpoints 16--17. Supplied publication collection and source archive: \url{https://github.com/cosmosgeek0/Twin-Prime}.
+\end{thebibliography}
+\end{document}

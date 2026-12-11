@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,fancyhdr,xcolor}
+\ifdefined\XeTeXversion
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{%
+  \DeclareFontFamily{TU}{penroman}{}
+  \DeclareFontShape{TU}{penroman}{m}{n}{<-> "[/System/Library/Fonts/Supplemental/Georgia.ttf]:mapping=tex-text;"}{}
+  \DeclareFontShape{TU}{penroman}{m}{it}{<-> "[/System/Library/Fonts/Supplemental/Georgia Italic.ttf]:mapping=tex-text;"}{}
+  \DeclareFontShape{TU}{penroman}{bx}{n}{<-> "[/System/Library/Fonts/Supplemental/Georgia Bold.ttf]:mapping=tex-text;"}{}
+  \DeclareFontShape{TU}{penroman}{bx}{it}{<-> "[/System/Library/Fonts/Supplemental/Georgia Bold Italic.ttf]:mapping=tex-text;"}{}
+  \DeclareFontShape{TU}{penroman}{b}{n}{<->ssub*penroman/bx/n}{}
+  \DeclareFontShape{TU}{penroman}{b}{it}{<->ssub*penroman/bx/it}{}
+  \renewcommand{\rmdefault}{penroman}
+  }{}
+\fi
+\ifdefined\XeTeXversion
+\renewcommand{\ttdefault}{penroman}
+\fi
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{12635E}
+\definecolor{ink}{HTML}{162E46}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdfauthor={admin@cosmosgeek.org and b321014@iiit-bh.ac.in},pdftitle={Five tests for divisor and sieve weights}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}Twin prime problem}
+\fancyhead[R]{\small\color{teal}Divisor weights}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\large\color{teal}Technical supplement\par}
+{\LARGE\color{ink}\bfseries Five tests for divisor and sieve weights\par}
+{\small\texttt{admin@cosmosgeek.org}\quad\texttt{b321014@iiit-bh.ac.in}\par}
+\medskip
+A sieve weight may have the correct mean over a full period and still behave poorly on the integers that matter. This supplement calculates two reference averages and gives three tests for proposed divisor weights. The first two calculations keep track of the common slope or common factor. The last three identify which cancellations hold identically, before imposing any primality condition. Throughout, $\mu$ denotes the M\"obius function and logarithms are natural.
+
+\section{A common slope in the four-form singular series}
+Let $m\ge3$ be odd and $h$ a positive integer. For the forms $n,n+h,mn-2,m(n+h)-2$, write $S_4(m,h)$ for the product of $(1-\nu_p/p)(1-1/p)^{-4}$ over primes, where $\nu_p$ counts roots of the product modulo $p$. Write $\Sigma_4(k)$ for the corresponding series of the shifts $0,k,-2,k-2$. Set
+\[
+ W(m)=\prod_{p\mid m,\ p>2}\frac{p-1}{p-2},\quad
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\quad S_2(m)=2C_2W(m).
+\]
+Then $S_4(m,h)=\Sigma_4(mh)W(\gcd(m,h))$ and, uniformly for integral $H\ge1$,
+\[
+ \sum_{h\le H} S_4(m,h)=S_2(m)^2\left(H+O\big(\log^4(3mH)\big)\right).
+\]
+For $p\nmid m$ multiply the input by $m$ to identify the root sets. For $p\mid m$ the two output forms are nonzero constants. The other two forms have one root if $p\mid h$, two otherwise, whereas the shift model has two. This gives the correction, including when a different local factor vanishes. The product is positive precisely for $6\mid mh$.
+
+Normalize the local factors by the square of those for the pair $n,mn-2$. Write $[P]$ for the indicator of $P$. For $p\ge5$ the normalized factors are
+\[
+\begin{cases}
+\displaystyle\frac{p(p-4)}{(p-2)^2}
+\left(1+\frac{2[p\mid h]+[p\mid mh-2]+[p\mid mh+2]}{p-4}\right)&p\nmid m,\\[5pt]
+\displaystyle\frac{p(p-2)}{(p-1)^2}\left(1+\frac{[p\mid h]}{p-2}\right)&p\mid m .
+\end{cases}
+\]
+The factors at 2 and 3 are $2[2\mid h]$ and either $3[3\mid h]$ if $3\nmid m$ or $\frac34(1+[3\mid h])$ otherwise. Each has mean one locally. For $z=mH+3$ the tail is constant on the range and equals $1+O(1/z)$ by summing $O(p^{-2})$. Expanding the finite product gives nonnegative coefficients of residue classes by the Chinese remainder theorem. Replacing each count by $H$ divided by its modulus costs at most one per class. The main term is $H$ and the coefficient sum is at most $6\prod_{5\le p\le z}(1+4/(p-4))\ll\log^4 z$ by Mertens' theorem. The stated mean follows.
+
+For fixed $k$ the associated unrestricted sum over positive odd divisors has the exact value
+\[
+ \sum_{\substack{m\mid k\\m\ {\rm odd}}}\frac{W(\gcd(m,k/m))}{W(m)}
+ =\prod_{\substack{p^a\parallel k\\p>2}}\left(a+1-\frac1{p-1}\right).
+\]
+At $p^a$ every exponent below $a$ contributes one and the last contributes $(p-2)/(p-1)$. This factorization need not survive a restriction on the cofactors.
+
+\section{The second moment in an odd product rectangle}
+Take integers $W\ge A\ge2$, now using $W$ as a length, and put $M=AW$. On odd integers $M<m\le2M$ let $D(m)$ count representations $m=aw$ with $A<a\le2A$ and $W<w\le2W$. Then
+\begin{align*}
+ \sum_m D(m)&=\tfrac14(2\log2-1)M+O(A+W),\\
+ \sum_m D(m)^2&=\frac{(1-\log2)^2}{\pi^2}M\log A+O(M).
+\end{align*}
+For odd $a$ the number of odd $w$ is $M/a-W/2+O(1)$, proving the first formula by summing. Two odd choices $a_1,a_2$ require an odd multiple of their least common multiple between $W\max(a_1,a_2)$ and $2M$. The count is
+\[
+ \frac{W(2A-\max(a_1,a_2))\gcd(a_1,a_2)}{2a_1a_2}+O(1).
+\]
+Extracting the common divisor $g$ gives $(W/2)\sum_{g\le2A,\ g\ {\rm odd}}F(A/g)+O(A^2)$ for the second moment, where
+\[
+ F(H)=\sum_{\substack{H<r,s\le2H\\r,s\ {\rm odd}\\(r,s)=1}}\frac{2H-\max(r,s)}{rs}.
+\]
+Dropping coprimality yields $H I/4+O(1)$, uniformly for $H\ge1/2$, by the mesh $2/H$ Riemann sum of a bounded Lipschitz function. By symmetry,
+\[
+ I=\int_1^2\int_1^2\frac{2-\max(x,y)}{xy}\,dx\,dy
+ =2\int_1^2(2/x-1)\log x\,dx=2(1-\log2)^2 .
+\]
+An odd common factor $d$ rescales the summand by $1/d$ at scale $H/d$. M\"obius inversion and $\sum_{d\ {\rm odd}}\mu(d)/d^2=8/\pi^2$ thus give $F(H)=2IH/\pi^2+O(1+\log(2H))$. Summing the errors costs $O(WA)$ since $\sum_{g\le2A}\log(2A/g)=O(A)$. The odd harmonic sum contributes $\frac12\log A+O(1)$, and $A^2\le M$. This proves the formula. Subtracting any uniformly bounded profile from $D$ changes the second moment by $O(M)$ by positivity and the first moment. In particular a bounded profile cannot remove the leading term in squared error.
+
+\section{A filtration for hard divisor cutoffs}
+Let $x_1=a$ be the least of $k$ positive vertex weights. Write $w(S)=\sum_{i\in S}x_i$. Give the augmented simplex the filtration with faces $w(S)\le h$, counting the empty face in degree $-1$. The following is a filtered form of the quota-complex description in \href{https://arxiv.org/abs/1104.4324}{Pakianathan and Winfree, Theorem 2.3}.
+
+Order vertex 1 first. For $1\notin S$ take $c_S=[1]*S$ and $z_S=\partial c_S=S-[1]*\partial S$. This gives a unimodular basis because each $S$ avoiding 1 is recovered by adding the cone on its boundary to $z_S$. All faces in $z_S$ have weight at most $w(S)$ by minimality of $a$. Both changes of basis respect the filtration. Since $\partial z_S=0$, each pair contributes a reduced persistence interval $[w(S),w(S)+a)$ in degree $|S|-1$ over the integers.
+
+Toggling vertex 1 gives the exact alternating sum
+\[
+ M(h)=\sum_{w(S)\le h}(-1)^{|S|}
+ =\sum_{S\subseteq\{2,\ldots,k\}}(-1)^{|S|}[h-a<w(S)\le h].
+\]
+The active shell is an antichain. Define $E_k,O_k$ to be the largest binomial coefficients of even and odd index in row $k-1$, with an empty maximum zero. A random maximal chain meets at most one active set, and a set of size $j$ occurs with probability $1/\binom{k-1}j$. Applying this to either parity gives $-O_k\le M(h)\le E_k$. Equal weights isolate one whole level and attain the extremes. Averaging in $h$ against a probability density $\psi$ preserves the bounds. For $k\ge2$ each parity count after averaging is also bounded by $2^{k-2}\sup_u\int_u^{u+a}\psi(h)\,dh$, since each set is active over one interval of length $a$. For a M\"obius divisor sum take one vertex per distinct prime, even in the presence of prime powers.
+
+\section{Signed Laplace mixtures and the endpoint atom}
+For a finite signed real measure $\nu$ on $[0,\infty)$ let $K(t)=\int e^{-\alpha t}\,d\nu(\alpha)$. For every nonempty list of positive increments define
+\[
+ L_K(x)=\sum_S(-1)^{|S|}K(w(S))
+ =\int J(\alpha)\,d\nu(\alpha),\qquad
+ J(\alpha)=\prod_i(1-e^{-\alpha x_i}).
+\]
+Then $L_K(x)\ge0$ for every such list if and only if $\nu([a,\infty))\ge0$ for all $a>0$. Indeed $J(0)=0$, $J'\ge0$, and integration of $J'$ followed by Fubini proves sufficiency. For necessity take $k\ge2$ equal increments $(\log k)/a$. The kernel converges to zero below $a$, one above $a$, and $e^{-1}$ at $a$. Bounded convergence first gives the assertion at every non-atom of $|\nu|$. Approach any other $a>0$ from below through non-atoms and use continuity of a finite signed measure on decreasing sets. An atom at zero is invisible. This argument uses unbounded total increment.
+
+For example $K(t)=e^{-t}-e^{-2t}+e^{-3t}$ passes the tail test, although $(-1)^5 K^{(5)}(\log16)=-13/4096$. Complete monotonicity is stronger than this test.
+
+There is also an obstruction with bounded total increment. Suppose $K(t)=e^{-\alpha t}\chi(t)$ with fixed $\alpha\ge0$ and smooth $\chi$ equal to one near zero and vanishing from $b<T$ onward, $b>0$. If all lists of total at most $T$ passed, take $n$ equal increments tending to zero, with and without an extra increment $t\in(0,b]$. Dividing by the $n$th power of the common increment gives $f_n(0)\ge0$ and $f_n(t)\le f_n(0)$ for $f_n=(-1)^n K^{(n)}$. Taylor expansion from $b$ gives
+\[
+ 1=\int_0^b\frac{t^{n-1}}{(n-1)!}f_n(t)\,dt
+ \le \frac{b^n}{n!}\alpha^n,
+\]
+impossible for large $n$. This test needs arbitrarily long lists.
+
+The same obstruction holds for a smooth compact profile normalized by $K(0)=1$ that is analytic near zero. Under the positivity assumption we still have $0\le f_n(0)$ and $f_n(t)\le f_n(0)$ for every $n\ge1$. Since $f_n'=-f_{n+1}$,
+\[
+ f_n(0)-t f_{n+1}(0)\le f_n(t)\le f_n(0)\qquad(0\le t\le b).
+\]
+Analyticity gives $f_n(0)\le C n! R^{-n}$ for some $R>0$. Consequently, for a suitable constant we have $|K^{(n)}(t)|\le C' n!(R/2)^{-n}$ uniformly on the interval, by absorbing the factor $n+1$ in $2^n$. Taylor's remainder now tends to zero on any subinterval of length less than $R/2$. All derivatives vanish at $b$, so successive overlapping subintervals force $K(0)=0$, a contradiction. This argument does not treat smooth profiles with a nonanalytic germ.
+
+There is a two-increment test in a concrete normalization. If $K(0)=K(.02)=1$ and $K(.08)=0$, put $u=K(.04)$. The lists $(.02,.02)$ and $(.04,.04)$ give $u-1$ and $1-2u$. Their minimum is at most $-1/3$, attained at $u=2/3$. By continuity a strictly negative value persists for nearby distinct increments. This gives a failure on the space of factor shapes without counting any prime neighbors.
+
+\section{The literal transport operator}
+For a positive integer $m$ take states $(r,s)$ of positive integers with $rs\mid m$ and define
+\[
+ (T_m f)(r,s)=\sum_{abc=m/(rs)}\mu(c)f(ra,sb).
+\]
+Then $T_m^3=T_m$, and $T_m^2=I$ for squarefree $m$. By multiplicativity the matrix is the tensor product of the local matrices. At $p^e$ label each state by its exponents $(i,j)$ and level $e-i-j$. Every row sees only levels zero and one because higher powers in $c$ have zero weight. On level zero the action is identity. On level one it sums the two adjacent level-zero values and subtracts the old level-one value. Applying twice therefore fixes these boundary values. Since they determine every output, $T_m^3=T_m$. In the squarefree case every local state lies on the boundary.
+
+Over the reals the projectors are $P_0=I-T_m^2$ and $P_\pm=(T_m^2\pm T_m)/2$. Thus $(I-T_m)^j=P_0+2^j P_-$ for $j\ge1$. The eigenvalue $-1$ occurs when $m>1$ by the local triangular form. Iteration cannot give a general contraction. Inserting masks changes the operator and requires a fresh argument.
+
+For example take $m=p^2$. Denote the inputs on the outer layer by $A=f(p^2,1)$, $B=f(p,p)$, $C=f(1,p^2)$, and those on the next layer by $D=f(p,1)$ and $E=f(1,p)$. The only deep state is $(1,1)$. Directly,
+\begin{align*}
+ (T_m f)(1,1)&=A+B+C-D-E,\\
+ (T_m^2 f)(1,1)&=A+B+C-(A+B-D)-(B+C-E)\\
+ &=D+E-B .
+\end{align*}
+In particular an input supported just at $(1,1)$ dies in one application. This example distinguishes tripotence from an involution and shows why the squarefree hypothesis cannot simply be dropped. At $m=p$ the state $(1,1)$ is on level one and an input supported there changes sign. On that input the difference operator doubles its magnitude.
+
+\paragraph{Scope and preparation.} These tests concern local densities, unrestricted integers and finite operators. They imply no shifted-prime lower bound. The arguments were recovered and edited with ChatGPT and Codex assistance. No priority or independent peer review is claimed.
+\end{document}

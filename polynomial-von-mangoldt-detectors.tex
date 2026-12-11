@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks,pdftitle={Polynomial von Mangoldt detectors at changing degree},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ctwo}{C_2}
+\title{Polynomial von Mangoldt detectors at changing degree\\\large A composite cone, an explicit minorant, and shifted moments}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For polynomials defining global prime minorants through generalized von Mangoldt functions, we prove that every fixed degree cap forces a nonpositive formal moment coefficient, even when coefficients depend arbitrarily on the scale. An explicit growing-degree minorant has positive formal coefficient but its actual shifted-prime average is $-2X+O(X/\log X)$. We evaluate the normalized shifted moments uniformly for orders proportional to $\log X$, with an explicit Euler product and error through smaller growing orders. Finally we show exactly what a coefficient-free short-divisor estimate and locally uniform analytic continuation in the degree leave undetermined. All results are recovered from Checkpoints 81--84 and 87 of the Twin Prime research record. They do not resolve the twin-prime conjecture.
+\end{abstract}
+
+\section{Definitions and fixed-degree obstruction}
+Write $\Lambda_k=\mu*\log^k$ for integer $k\ge1$, where $*$ denotes Dirichlet convolution and $\Lambda_1=\Lambda$ is the ordinary von Mangoldt function. For $n>1$ put
+\[
+ Q_k(n)=\frac{\Lambda_k(n)}{(\log n)^k}=
+ \sum_{d\mid n}\mu(d)\left(1-\frac{\log d}{\log n}\right)^k.
+\]
+These normalized moments have an elementary occupancy interpretation. Assign probability $\log p/\log n$ to each distinct prime divisor $p$ of $n$ and put the remaining probability in a dummy category. Inclusion--exclusion identifies $Q_k(n)$ with the probability that every prime category occurs in $k$ independent draws. This includes repeated prime powers correctly through the dummy probability. In particular $0\le Q_k(n)\le Q_{k+1}(n)\le1$.
+
+For a real polynomial $P(t)=\sum_{k=2}^K c_k t^k$, with $P(1)=1$, define
+\[
+ H_P(n)=\sum_{d\mid n}\mu(d)P\left(\frac{\log(n/d)}{\log n}\right)=\sum_{k=2}^K c_k Q_k(n).
+\]
+A \emph{global minorant on the dyad} means $H_P(n)\le0$ for every composite integer $X<n\le2X$; its value is automatically one at primes. It is a stronger requirement than nonpositivity on composites whose neighbor $n+2$ is prime. Every obstruction below for this class retains the global hypothesis.
+
+The endpoint bound already imposes a restriction at changing degree. For a prime $q\in(X/3,2X/3]$, eventually distinct from three, put $t=\log3/\log(3q)$. The global inequality on $3q$ requires $P(t)+P(1-t)\ge1$. If $A_P=\sum k(k-1)|c_k|$, then Taylor's formula and $P(0)=P'(0)=0$ give $P(t)+P(1-t)\le1-tP'(1)+A_Pt^2$. Hence
+\begin{equation}\label{eq:endpoint}
+ P'(1)\le A_P\log3/\log X.
+\end{equation}
+This does not exclude shrinking positive margins when $K$ varies.
+
+\begin{theorem}\label{thm:cone}
+For every fixed integer $K\ge2$ there exists $X_0(K)$ such that if $X\ge X_0(K)$, $P(1)=1$ and $H_P$ is a global minorant on $(X,2X]$, with $P\in\operatorname{span}(t^2,\ldots,t^K)$, then $P'(1)\le0$. There is no bound or regularity assumption on the real coefficients as functions of $X$.
+\end{theorem}
+\begin{proof}
+For an even integer $2\le r\le K$, and $t_i>0$, $\sum_{i=1}^rt_i=1$, consider the vector $v(t)$ of coordinates
+\[
+ v_k(t)=\sum_{S\subseteq[r]}(-1)^{|S|}\left(1-\sum_{i\in S}t_i\right)^k,
+ \qquad k=2,\ldots,K.
+\]
+Inclusion--exclusion gives $v_k(t)=\sum_{j_i\ge1,\,\sum j_i=k} k!\prod_i t_i^{j_i}/j_i!$, zero for $r>k$. Integrating on the simplex with ordinary coordinate measure $dt_1\cdots dt_{r-1}$ yields, by the beta integral,
+\[
+ \int_{\Delta_r}\frac{v_k(t)}{\prod_i t_i}\,dt
+   = k[z^k](-\log(1-z))^r.
+\]
+Indeed the monomial integral is $\prod_i(j_i-1)!/(k-1)!$. All integrands extend polynomially to the faces. Since $2(\cosh(-\log(1-z))-1)=z^2/(1-z)$, we obtain the exact vector identity
+\begin{equation}\label{eq:vector}
+ (2,3,\ldots,K)=\sum_{\substack{2\le r\le K\\r\,\mathrm{even}}}\frac2{r!}\int_{\Delta_r}\frac{v(t)}{\prod_i t_i}\,dt.
+\end{equation}
+
+Let $C$ be the convex cone of finite nonnegative combinations of these vectors, and $S_0=\operatorname{span} C$. The right side of \eqref{eq:vector} places the left side $\ell$ in $\overline C$. A nonzero linear functional on $S_0$ nonnegative on $C$ must be positive at some generator, hence on an open part of its simplex. Its integral in \eqref{eq:vector} is strictly positive. Separation in $S_0$ shows $\ell\in\operatorname{ri}\overline C=\operatorname{ri} C$. For completeness, this relative-interior fact follows by approximating a simplex surrounding an interior point by points of the dense convex subset $C$. Choose finitely many generators spanning $S_0$ and subtract a sufficiently small positive multiple of their sum from $\ell$. The residual still belongs to $C$. Adding the generators back gives an exactly positive finite representation of $\ell$ whose vectors span $S_0$.
+
+For each node $t$ of this representation, choose distinct primes $p_i\in((1.1X)^{t_i},(1.2X)^{t_i})$. The prime number theorem supplies these for every sufficiently large $X$, even when fractions coincide. Their product $n$ lies in $(1.1X,1.2X)$, and its logarithmic fractions converge to $t$. The corresponding $Q_k(n)$ vector is exactly a generator in $S_0$. The perturbed vectors retain a basis of $S_0$; use its bounded inverse to correct the small residual in the positive representation. The corrections tend to zero and all coefficients remain positive. Thus for every sufficiently large $X$, $\ell$ is a positive combination of actual dyadic squarefree composite vectors. Pairing this equality with $(c_2,\ldots,c_K)$ proves $P'(1)\le0$.
+\end{proof}
+The threshold is not quantitative in $K$. It gives some slowly increasing degree cap by diagonalization but cannot be used for an arbitrarily prescribed growing cap. The formal leading coefficient in a sum of the familiar fixed-order moment main terms $2C_2 kX/\log X$ is $P'(1)$, where $C_2=\prod_{p>2}(1-(p-1)^{-2})$. That fixed-order main term is conjectural in general; the cited asymptotic-sieve result of Ford \cite{ford} obtains fixed-$k$ asymptotics under a stronger distribution hypothesis, and fixed-$k$ unconditional brackets. Neither those bounds nor Theorem~\ref{thm:cone} supply a signed average of the actual detector.
+
+\section{An explicit changing-degree minorant and its average}
+For this section set $L_2=\log(2X)$, $M=\lceil8L_2^2\rceil$ and $a=\log2/L_2$. For $A\ge0$ put
+\[
+ P_{A,M}(t)=(1+A)t-(1+A)t(1-t)^M-AMt^M+A(M-1)t^{M+1}.
+\]
+Here $P(0)=P'(0)=0$, $P(1)=P'(1)=1$. It is therefore a normalized polynomial detector with positive formal coefficient.
+\begin{theorem}\label{thm:penalty}
+Uniformly for $X<n\le2X$,
+\begin{equation}\label{eq:approx}
+ H_{P_{A,M}}(n)=(1+A)\frac{\Lambda(n)}{\log n}-A+R_A(n),\qquad
+ |R_A(n)|\le\Delta_A=2X(1+2AM)e^{-aM}.
+\end{equation}
+For sufficiently large $X$, this family is a global minorant exactly when
+\[
+ A\ge A_*(M)=\frac{2^M+1}{2^M-M-2}.
+\]
+In particular $A=2$ gives a global minorant. Write
+\[
+ W_X=\sum_{X<n\le2X}\Lambda(n+2),\qquad
+ T_X=\sum_{\substack{X<p\le2X\\p,p+2\ \mathrm{prime}}}\log(p+2).
+\]
+Then the actual shifted average is
+\begin{equation}\label{eq:avg}
+ \sum_{X<n\le2X}H_{P_{A,M}}(n)\Lambda(n+2)
+ =(1+A)T_X-AW_X+O\big((1+A)\sqrt X\log^2X+\Delta_AW_X\big).
+\end{equation}
+At $A=2$ this is $-2X+O(X/\log X)$.
+\end{theorem}
+\begin{proof}
+For $a\le t\le1-a$, $|P_{A,M}(t)-(1+A)t|\le(1+2AM)e^{-aM}$ by the three displayed terms beyond the linear term. Every proper, nonunit divisor of $n$ gives such a $t$. At the unit divisor the error from the linear term is $-A$ and at $d=n$ it is zero. Summing the linear term uses $\mu*\log=\Lambda$ and bounding the remaining number of divisors by $2X$ proves \eqref{eq:approx}.
+
+There are prime squares in the dyad for sufficiently large $X$, by the prime number theorem. Direct evaluation, without the remainder bound, gives
+\[
+ H_{P_{A,M}}(p^2)=1-P_{A,M}(1/2)
+ =\frac{1-A}{2}+\frac{1+A(M+2)}{2^{M+1}}.
+\]
+It is nonpositive precisely at the claimed threshold. For $A\ge A_*(M)>1$, all other composites have baseline at most $-A/3$ in \eqref{eq:approx}: on a higher prime power $p^j$, $j\ge3$, it is $(1+A)/j-A\le(1-2A)/3$, and otherwise it is $-A$. Uniformly for these $A$, $\Delta_A/A\le2X(1+2M)e^{-aM}=o(1)$. Hence these other composites are nonpositive. Primes have value one exactly.
+
+Summing \eqref{eq:approx} with the nonnegative $\Lambda(n+2)$ weight gives \eqref{eq:avg}, since proper prime powers at either site contribute at most $O(\sqrt X\log^2X)$ to $\sum\Lambda(n)\Lambda(n+2)/\log n$. The classical prime number theorem gives $W_X=X+O(Xe^{-c\sqrt{\log X}})$; the standard upper-bound sieve gives $T_X\ll X/\log X$ \cite{wu}. At $A=2$ we have $\Delta_A=O(L_2^2/X^3)$ (use $\log2>1/2$), proving the last assertion.
+\end{proof}
+Every globally valid member of this family has average $-AX(1+o(1))$, uniformly for $A\ge A_*(M)$, by the same estimates. At $A=1$ the square value is positive, and making $A$ smaller is not an escape from this global condition. If proper powers are charged separately, small $A$ may approximate the original prime indicator; \eqref{eq:avg} shows that then the needed positive arithmetic term is still $T_X$. For example let $b_X=2Xe^{-aM}$ and $A=2b_X$; then $\Delta_A=b_X(1+4b_XM)\le A$ eventually, so every non-prime-power composite is nonpositive, but the average is merely $T_X+O(\sqrt X\log^2X)+o(1)$.
+
+The occupancy interpretation gives a separate exact restriction on the order. Put $M_k(X)=\sum_{X<n\le2X}Q_k(n)\Lambda(n+2)$. Then $0\le M_k(X)\le W_X$ for every integer $k\ge1$. At the above $M$,
+\[
+ 1-Q_M(n)\le\omega(n)e^{-aM}\le (L_2/\log2)e^{-aM},
+\]
+by the union bound for missing a prime category. Thus $M_M(X)\sim X$. A purported uniform fixed-order main term $2C_2 kX/\log X$ at $k/\log X\to\infty$ would exceed all available mass. This is a provable nonuniformity, not simply the absence of an available theorem.
+
+\section{Shifted moments at intermediate orders}
+From here on write $L=\log X$, $s=k/L$, and for $\Re z>0$ set
+\[
+ F(z)=\prod_{p>2}\left(1-\frac{p^{-z}}{p-1}\right).
+\]
+\begin{theorem}\label{thm:moment}
+For fixed $b,N>0$, uniformly for integers $1\le k\le bL$,
+\begin{equation}\label{eq:moment}
+ M_k(X)=X F(s)+O_{b,N}\left(\frac{X}{s^2L}+\frac{X}{L^N}+XL(1+1/s)e^{-k/3}+1\right).
+\end{equation}
+In particular if $0<\epsilon<1/3$ is fixed, $L^{2/3+\epsilon}\le k\le bL$ gives the uniform relative asymptotic $M_k(X)\sim XF(k/L)$. For $k=o(L)$ in this range it is $M_k(X)\sim2C_2kX/L$. If $k/L$ stays in a compact subinterval of $(0,\infty)$ the additive error is $O(X/L)$.
+\end{theorem}
+\begin{proof}
+The even-$n$ part costs $O(1)$ by the occupancy bound: an even $n+2$ with nonzero $\Lambda$ is a power of two, of which at most one is in the shifted dyad. For odd $d$, define
+\[
+ \Psi_d=\sum_{\substack{X<n\le2X\\ n\ \mathrm{odd},\ d\mid n}}\Lambda(n+2)=\frac{X}{\varphi(d)}+E_d.
+\]
+The residue of $n+2$ is $d+2\bmod 2d$, which is primitive, with $\varphi(2d)=\varphi(d)$. The ordinary maximal Bombieri--Vinogradov theorem \cite{taobv}, used at both endpoints and level $2Q$ with $Q=\sqrt X/L^B$, gives $\sum_{d\le Q,\,d\,\mathrm{odd}}|E_d|\ll_N X/L^N$ after taking $B$ sufficiently large depending on $N$. If the theorem is expressed using the coprime total, the omitted prime powers dividing the modulus and the prime number theorem replace it by the endpoint with the same arbitrary logarithmic precision. No restriction on residue dependence on $d$ is needed beyond primitivity.
+
+For $d\le Q$, $X<n\le2X$, put $u=\log d/\log n\le1/2$ and $s'=sL/(L+\log2)$. The inequalities $0\le-\log(1-u)-u\le u^2/[2(1-u)]$ and $1-e^{-v}\le v$ give
+\begin{align*}
+ |(1-u)^k-e^{-ku}|&\le ku^2e^{-ku},\\
+ |e^{-ku}-d^{-s}|&\ll (s/L)d^{-s'}\log d.
+\end{align*}
+Consequently the total absolute difference is bounded by $w_d=C(s/L)d^{-s'}((\log d)^2+\log d)$. Its supremum is $O_b(1/k+1/L)=O_b(1)$, since $s'$ and $s$ are comparable. Thus $\sum_{d\le Q} w_d\Psi_d\le X\sum_d w_d/\varphi(d)+O_{b,N}(X/L^N)$, where in this bound all sums with $\Psi_d$ use odd $d$.
+
+The identity $1/\varphi(n)=n^{-1}\sum_{d\mid n}\mu(d)^2/\varphi(d)$ and absolute convergence of $\sum\mu(d)^2/(d\varphi(d))$ show that $\sum_{d\le x}1/\varphi(d)\ll\log(2x)$. Partial summation implies, for $j=0,1,2$ and $0<t\le b$,
+\[
+ \sum_{d\ge1}\frac{d^{-t}(\log d)^j}{\varphi(d)}\ll_{b,j}t^{-j-1},
+\]
+with the $j=0$ summand at one interpreted as one. The summed Taylor error is $O_b(X/(s^2L))+O_{b,N}(X/L^N)$.
+
+For $d>Q$ in the divisor expansion, $(1-u)^k\le d^{-s'}$ (including the zero endpoint). The trivial count of multiples and $\Lambda(n+2)\ll L$ bound the absolute tail by
+\[
+ \ll XL\sum_{d>Q}d^{-1-s'}+L\sum_{Q<d\le2X}d^{-s'}\ll_b XL(1+1/s)Q^{-s'}.
+\]
+For large $X$ this is $O_b(XL(1+1/s)e^{-k/3})$ since $\log Q/(L+\log2)\ge1/3$. The Euler main tail is bounded by $\sum_{d>Q}d^{-s}/\varphi(d)\ll_b Q^{-s}(\log(2Q)+1/s)$, by partial summation, and also fits the error. On the short range apply the same BV bound to the coefficients $\mu(d)d^{-s}$ of modulus at most one. The absolutely convergent sum $\sum_{d\,\mathrm{odd}}\mu(d)d^{-s}/\varphi(d)$ is $F(s)$. This proves \eqref{eq:moment}.
+
+The product $G(s)=\zeta(1+s)F(s)$ converges absolutely in a neighborhood of zero after local cancellation. Its local factors at zero are $2$ at two and $1-(p-1)^{-2}$ at odd primes. Therefore $F(s)=2C_2s+O(s^2)$ and $F(s)\asymp_b s$ on $0<s\le b$. Relative to $XF(s)$ the Taylor error is $O_b(L^2/k^3)$; in the stated growing range it tends to zero, and the other errors do so after choosing fixed $N$ sufficiently large. This proves the consequences.
+\end{proof}
+For a polynomial supported in orders $k_0\le k\le bL$ and globally nonpositive on composites, its coefficient norm must satisfy $\sum_k|c_k|\gg_b2^{k_0}$. Indeed choose distinct primes in $(\sqrt{1.1X},\sqrt{1.2X})$ and use the semiprime condition $P(t)+P(1-t)\ge1$, where $t=1/2+O(1/L)$. Each $t^k+(1-t)^k\ll_b2^{-k_0}$, proving the bound. It applies only when every nonzero order is at least $k_0$. In the range of the theorem this norm exceeds any fixed logarithmic power, so the termwise absolute-error budget is not sufficient in general. This is not a lower bound on the actual signed errors.
+
+\section{Combining the polynomial before estimation}
+The previous argument leaves a potentially large coefficient cost. Let $P=P_X$ be a real polynomial with $P(0)=P'(0)=0$, $P(1)=1$, and $N_i=\|P^{(i)}\|_{\infty,[0,1]}$ for $i=0,1$. No degree bound is imposed in the following identity. For $Q=\sqrt X/L^B$, define
+\[
+ A_P=\sum_{\substack{d\le Q\\d\,\mathrm{odd}}}\frac{\mu(d)}{\varphi(d)}\int_X^{2X} P\left(1-\frac{\log d}{\log t}\right)dt.
+\]
+For each fixed $N>0$, with $B$ chosen as above, the full odd-$n$ average equals
+\begin{align}\label{eq:combined}
+ &A_P+\sum_{\substack{3\le m\le 2X/Q,\ m\,\mathrm{odd}}}
+ \sum_{\substack{d>Q,\ d\,\mathrm{odd}\\ X<md\le2X}}
+ \mu(d)\Lambda(md+2)P\left(\frac{\log m}{\log(md)}\right)\nonumber\\
+ &\hspace{35mm}+O_N\left((N_0+N_1/L)X/L^N\right).
+\end{align}
+To prove this use the preceding residue class for $d\le Q$ with the cumulative error $E_d(t)$ up to $t\in[X,2X]$, subtracting the main $(t-X)/\varphi(d)$. BV gives $\sum_{d\le Q}|E_d(t)|\ll_N X/L^N$ uniformly for each $t$. Partial summation uses $|P(1-\log d/\log t)|\le N_0$ and derivative at most $N_1\log Q/(t(\log t)^2)$. Summing the common endpoint bounds before integration gives the displayed error; the integrated derivative bound is $O(N_1/L)$. The remaining divisor sum is exactly the second term of \eqref{eq:combined}, with $m=n/d$; the $m=1$ term is zero. There are no new gcd restrictions, and $\Lambda(md+2)$ retains prime powers. The possible even-$n$ term is $O_\epsilon(N_0X^\epsilon)$, using the divisor bound. Thus fixed polylogarithmic norms suffice for negligible short-range error, independent of coefficient norm. The long signed sum is unestimated by this argument. Nor may its balanced kernel simply be deleted: for $N_1=O(L^C)$ choose distinct primes in a common interval of relative width $L^{-D}$ around $\sqrt{1.5X}$ with fixed $D>C$. The classical quantitative prime number theorem supplies them. Then the composite condition implies $P(1/2)\ge1/2-o(1)$ by the derivative bound. This proves nonvanishing near the balanced point, not an arithmetic lower bound for the remainder.
+
+\section{Analytic continuation does not determine the first sample}
+Define the entire finite exponential sum
+\[
+ G_X(z)=X^{-1}\sum_{X<n\le2X}\Lambda(n+2)
+ \sum_{\substack{d\mid n\\d<n}}\mu(d)
+ \left(\frac{\log(n/d)}{\log n}\right)^{zL}.
+\]
+All bases here are positive. It satisfies $G_X(k/L)=M_k(X)/X$ for positive integer $k$. In particular $G_X(1/L)=T_X/X+O(X^{-1/2}L^2)$, but
+\begin{equation}\label{eq:zero}
+ G_X(0)=-X^{-1}\sum_{X<n\le2X}\mu(n)\Lambda(n+2)
+\end{equation}
+is not automatically zero. The generic bounds are $O(XL)$ terms, nonnegative rates at most $L\log(\log(2X)/\log2)=O(L\log L)$, and coefficient absolute sum $O(L^2)$ by the divisor sum bound. The occupancy argument gives nonnegative, nondecreasing integer samples tending to $W_X/X$ as the sample index increases.
+
+\begin{proposition}\label{prop:analytic}
+For every fixed $a,b>0$,
+\[
+ G_X(z)=F(z)+O_{a,b}(L^{-1})\qquad(\Re z\ge a,\ |z|\le b).
+\]
+\end{proposition}
+\begin{proof}
+Use the same proof as Theorem~\ref{thm:moment}. For $r=-\log(1-u)-u\ge0$ and $\Re z\ge0$, $|e^{-zLr}-1|\le |z|Lr$ by integrating the exponential. The short-range Taylor majorant is $O_b(L^{-1}d^{-aL/(L+\log2)}((\log d)^2+\log d))$, and the same reciprocal-totient estimate makes its total $O_{a,b}(X/L)$. The tail uses the absolute value, with $s'$ replaced by $aL/(L+\log2)$. At the possible even input use $\tau(n)$ instead of occupancy, costing $O_\epsilon(X^{-1+\epsilon})$ after normalization. This gives the assertion. Equation~\eqref{eq:zero} follows from the omitted $d=n$ term and $\sum_{d\mid n}\mu(d)=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:model}
+The preceding generic exponential-sum envelopes, integer-sample positivity and monotonicity, and convergence to $F$ on right-half-plane compact subsets do not imply a positive first sample. There exist explicit entire finite exponential sums with those envelopes, sample limit one, and first sample at $1/L$ exactly zero. They approximate $F$ to better than every fixed logarithmic precision throughout $L^{2/3+\epsilon}\le k\le bL$, $z=k/L$. This is a statement about comparison functions, not arithmetic divisor-frequency data.
+\end{theorem}
+\begin{proof}
+Set $a_d=\one_{d\,\mathrm{odd}}\mu(d)/\varphi(d)$, $D=\lfloor X\rfloor$, $F_D(z)=\sum_{d\le D}a_dd^{-z}$ and $A_D=F_D(0)$. The local factors of $\zeta(1+z)F(z)$ have coefficients $g(2^j)=2^{-j}$, $g(p^j)=-1/(p^j(p-1))$ at odd $p$, $j\ge1$, and $g(1)=1$. Hence $\sum_r|g(r)|r^\delta<\infty$ for every fixed $0<\delta<1$ and $a=(\mu(n)/n)*g$. The classical harmonic M\"obius bound $\sum_{n\le y}\mu(n)/n\ll e^{-c\sqrt{\log y}}$ follows from the classical quantitative prime number theorem for $\mu$ by partial summation. Splitting the convolution at $r=\sqrt y$ and using its weighted absolute convergence proves the same type of bound for $A_y=\sum_{d\le y}a_d$. Partial summation then gives, for any fixed derivative order $j$ and bound $b$, on $\Re z\ge0$, $|z|\le b$,
+\begin{equation}\label{eq:boundary}
+ F_D^{(j)}(z)-F^{(j)}(z)=O_{b,j}((\log D)^{C_j}e^{-c'\sqrt{\log D}}).
+\end{equation}
+Here the boundary values are the convergent differentiated Dirichlet series. In particular $A_D=o(1)$ and $F(0)=0$.
+
+Define $f_D=(F_D-A_D)/(1-A_D)$. It is entire and tends to one as the real argument tends to infinity. It is increasing on the entire nonnegative real axis for sufficiently large $D$: on $[0,1]$ use uniform derivative convergence, $F'(s)>0$ for $s>0$ from the product, and $F'(0)=2C_2>0$. On $s\ge1$ the $p=3$ local derivative and the positive product give $F'(s)\gg3^{-s}$. The truncation derivative error is at most $D^{-s+1/2}\sum_d(\log d)/(\sqrt d\varphi(d))$, whose ratio to $3^{-s}$ is $O(D^{-1/2})$ uniformly in $s\ge1$. Thus $0\le f_D(s)<1$ for finite $s\ge0$.
+
+Now take
+\[
+ B_L(z)=\frac{e^{-Lz}-e^{-2Lz}}{e^{-1}-e^{-2}},\qquad
+ h_L(z)=f_D(z)-f_D(1/L)B_L(z).
+\]
+We have $h_L(0)=h_L(1/L)=0$. For integer $k\ge1$, $B_L(k/L)$ is positive, at most one and decreasing. The monotonicity of $f_D$ therefore gives $0\le h_L(k/L)\le1$ and nondecreasing samples tending to one. Equation~\eqref{eq:boundary} gives $f_D(1/L)=O(1/L)$ and on the stated compact sets
+\[
+ h_L(z)-F(z)=O_b(L^{C}e^{-c'\sqrt L}+L^{-1}e^{-L\Re z}).
+\]
+In the growing-order window the two terms save every fixed power of $L$. There are at most $D+3$ terms, their nonnegative rates are at most $2L$, and the coefficient absolute sum is $O(L)$ by the reciprocal-totient bound. These are within the stated generic envelopes. Multiplication by $W_X/X$ matches the actual sample limit, if desired. It preserves the accuracy to $F$ by the quantitative prime number theorem. This construction need not match the actual arithmetic frequency indexing or its errors, and asserts neither that its first sample is attained by a shifted-prime sequence nor that the higher-order arithmetic errors are smaller than every power of $L$.
+\end{proof}
+A sufficient additional input would be $G_X(0)=o(1/L)$ and $\sup_{0\le t\le1/L}|G_X'(t)-2C_2|=o(1)$. Integration would give a positive first sample of size $(2C_2+o(1))/L$, implying infinitely many twins after the proper-power errors. Neither assertion is established here. The first already asks for a signed prime-supported M\"obius estimate. The second is moving-boundary control; Proposition~\ref{prop:analytic} has a fixed positive distance from that boundary.
+
+\section*{Provenance, related papers, and disclosure}
+The arguments are recovered from Checkpoints 81--84 and 87 (1 November 2026), combined-source lines 8005--8310 of the original 47,198-line record \texttt{Twin Primes.md}; subtract 277 for the 46,921-line standalone archive. All estimates are for the specified dyadic sums. The fixed-order asymptotic-sieve distinction and the standard PNT, sieve, BV and harmonic M\"obius inputs are retained from the archived references. No new priority or external theorem search is claimed.
+
+The supplied 18 papers and the two later recovery papers were checked by distinctive statement and body-text comparison. In particular \texttt{last-prime-factor.tex} already treats occupancy and sublinear growing orders $j=(\log X)^v$, $v<1$, with a small-parameter expansion. Those common interpretations are not presented as new. Theorem~\ref{thm:moment} explicitly reaches $k\asymp\log X$ with the full Euler product, and Theorems~\ref{thm:cone}, \ref{thm:penalty} and \ref{thm:model} give distinct changing-coefficient, pointwise-minorant and analytic-boundary conclusions. The fractional and two-site moment papers treat different fractional or two-site estimates; the negative two-form semiprime score is not the polynomial cone here. The existing divisor-filter obstruction paper concerns another truncation functional. These are project-overlap distinctions, not a claim of literature priority.
+
+Original research involved ChatGPT and Codex. OpenAI ChatGPT (GPT-6.2) reconstructed the proofs and prepared this manuscript from the archived record. No independent human peer review is claimed. Correspondence: the two email addresses in the byline.
+\begin{thebibliography}{9}
+\bibitem{ford} K. Ford, \emph{On Bombieri's asymptotic sieve}, \url{https://arxiv.org/abs/math/0401215}, especially the introduction around (1.3) and Lemma 2.1. The archived check distinguishes fixed-order conditional asymptotics from unconditional fixed-order brackets.
+\bibitem{taobv} T. Tao, \emph{254A, Notes 3: The large sieve and the Bombieri--Vinogradov theorem}, 10 January 2015, Theorem 17. \url{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}.
+\bibitem{wu} J. Wu, upper-bound sieve for twin primes, Theorem 3, p.~218 (the archived source is \url{https://www.impan.pl/shop/publication/transaction/download/product/82961}). Only the classical consequence $\pi_2(x)\ll x/(\log x)^2$ is used here.
+\bibitem{archive} Twin Prime project, original research record and supplied paper collection, \url{https://github.com/cosmosgeek0/Twin-Prime}.
+\end{thebibliography}
+\end{document}

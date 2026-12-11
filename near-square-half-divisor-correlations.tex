@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=1in,vmargin=.92in]{geometry}
+\usepackage[hidelinks,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdftitle={Joint near-square divisor bounds at shift two}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\DeclareMathOperator{\RePart}{Re}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\title{Joint near-square divisor bounds and singular\ half-divisor correlations at shift two}
+\author{\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad\href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd neighboring integers $n,n+2$, we bound simultaneous numerical divisor pairs close to the square roots of their respective integers. The bound is uniform down to the discrete empty region and uses the exact difference two. A tapered version gives a log-free estimate when both apertures have the same size, including localized intervals. We apply the joint bound to a squarefree signed half-divisor correlation with two independently variable complex orders. Using the Bettin--Chandee estimate for Kloosterman fractions, we obtain a locally uniform limit on the product of the half planes $\RePart w,\RePart z>-1$. Explicit squarefree families show sharpness of the individual boundaries for the raw absolute divisor-tuple estimates. The result evaluates a signed divisor correlation, not the prime--prime correlation; it gives no positive lower bound for twin primes.
+\end{abstract}
+
+\section{Statements}
+Let $X\to\infty$, $L=\log X$, and
+\[
+ K=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+Throughout, dyadic sums in $n$ are over odd $X<n\le 2X$. For $n>1$ and $d\mid n$, $d<\sqrt n$, set
+\[
+ t_n(d)=\frac12-\frac{\log d}{\log n},\qquad
+ B_w(n)=\mu^2(n)\sum_{\substack{d\mid n\\d<\sqrt n}}\mu(d)(2t_n(d))^w.
+\]
+The power uses the real logarithm of a positive number, so $B_w(n)$ is entire in $w$ for each fixed $n$. In particular $B_w(p)=1$ for primes $p$. The strict inequality is important: no convention for a complex power of zero is needed.
+
+\begin{theorem}\label{thm:main}
+Locally uniformly for $\RePart w>-1$ and $\RePart z>-1$,
+\begin{equation}\label{eq:main}
+ \frac{L^2}{KX}\sum_{\substack{X<n\le2X\\n\ {\rm odd}}} B_w(n)B_z(n+2)
+ =4wz+o(1).
+\end{equation}
+Every fixed mixed holomorphic derivative has the corresponding differentiated limit on compact subsets of the same domain.
+\end{theorem}
+
+\begin{corollary}\label{cor:centered}
+For $w,v,z,r$ in their respective half planes $\RePart(\cdot)>-1$,
+\[
+ \frac{L^2}{KX}\sum_{\substack{X<n\le2X\\n\ {\rm odd}}}
+ (B_w-B_v)(n)(B_z-B_r)(n+2)
+ \longrightarrow 4(w-v)(z-r).
+\]
+Only pairs of squarefree composites contribute.
+\end{corollary}
+
+The case $w=z=1$ is the normalized linear-ramp correlation:
+\[
+ \log n\,B_1(n)=2\mu^2(n)\sum_{d\mid n}\mu(d)\log_+(\sqrt n/d),
+\]
+where $\log_+t=\max(0,\log t)$. Truncated von Mangoldt correlations have been studied in, for example, Goldston and Y\i ld\i r\i m \cite{GY}. Our purpose is the joint near-square geometry and the extension to singular, independently variable orders, not a new evaluation of the ordinary linear-ramp case. We include the integer correlation argument so the extension does not rely on a separate manuscript. No prime-axis mean is needed for Corollary~\ref{cor:centered}.
+
+\section{The physical divisor geometry}
+Write $n=dj$, $n+2=ek$ with $d<j$, $e<k$. All factors are odd. Set
+\[
+ a=(j-d)/2,\quad b=(k-e)/2,\quad u=(j+d)/2,\quad v=(k+e)/2.
+\]
+The variables are positive integers, with $u>a$, $v>b$, and
+\begin{equation}\label{eq:det}
+ n=u^2-a^2,\qquad n+2=v^2-b^2,\qquad (v-u)(v+u)=b^2-a^2+2.
+\end{equation}
+
+\begin{theorem}[Joint aperture bound]\label{thm:geometry}
+Let $A,B\ge1$. The number of tuples $(n,d,e)$ as above with $a\le A,b\le B$ is
+\begin{equation}\label{eq:rect}
+ \ll AB\log^2(2+A+B).
+\end{equation}
+There are no tuples when either aperture is less than one, or when both are at most $X^{1/4}$ and $X$ is sufficiently large. No squarefree or prime-factor condition is required.
+\end{theorem}
+\begin{proof}
+The right side of \eqref{eq:det} is nonzero: two squares cannot differ by two modulo four. Hence $|b^2-a^2+2|\ge v+u>2\sqrt X$. This excludes the stated first box. For fixed $a,b$, factoring the absolute right side determines at most $O(\tau(|b^2-a^2+2|))$ possible $(u,v)$, including the sign of $v-u$.
+
+Assume $B\ge A$. Fix $a$ and put $c=a^2-2\ne0$. Pairing complementary divisors of $|b^2-c|\le B^2+2$ bounds the sum over $1\le b\le B$ by
+\[
+ \ll B\sum_{m\le2B}\frac{\rho_c(m)}m,
+ \qquad \rho_c(m)=\#\{r\bmod m:r^2\equiv c\pmod m\}.
+\]
+Here the count in each residue class is at most $B/m+1\ll B/m$ for $m\le2B$. The root function is multiplicative. At odd primes not dividing $c$, there are at most two roots at every positive exponent. At odd primes dividing $c$, there is one root at exponent one, at most $p$ at exponent two, and at most $2p^{\lfloor h/2\rfloor}$ at exponent $h\ge3$. These bounds follow by separating the zero-residue case and reducing the exact even valuation of a nonzero square to a unit square; a unit root lifts uniquely. Thus the local reciprocal sum is at most $1+2/p+O(p^{-2})$, uniformly in $c$. At two, the analogous root bound $4\cdot 2^{\lfloor h/2\rfloor}$ gives a bounded factor. Mertens' prime harmonic estimate gives $\sum_{m\le2B}\rho_c(m)/m\ll\log^2(2B)$. Sum over $a$. If $A>B$, fix $b$ instead, using $a^2-(b^2+2)$, with the identical root estimate. This proves \eqref{eq:rect}.
+\end{proof}
+
+The next result refines \eqref{eq:rect} for equal apertures.
+\begin{theorem}[Tapered aperture bound]\label{thm:taper}
+Fix $C>0$, put $T=\sqrt X$, and let $0<\eta\le\eta_0(C)$ for a sufficiently small fixed $\eta_0(C)$. Impose $a,b\le C\eta T$. On the full dyad the number of tuples is $O_C(\eta^2X)$; on any subinterval of the dyad of length at most $\eta X$ it is $O_C(\eta^3 X)$. There are no tuples if $\eta<c_C X^{-1/4}$ for a sufficiently small positive $c_C$.
+\end{theorem}
+\begin{proof}
+Put $j_0=v-u$. By \eqref{eq:det}, $j_0\ne0$ and $|j_0|\le C_1\eta^2T$, with a suitable fixed $C_1$ (if the right side is less than one the set is empty; the additive two in \eqref{eq:det} is absorbed using $a,b\ge1$). Also $u,v\asymp T$. Set $h=|b-a|$. Since
+\[
+ (b-a)(b+a)=2j_0 u+j_0^2-2,
+\]
+its absolute value is $\asymp |j_0|T$, for large $X$. In particular $h\ge1$ and $c|j_0|/\eta\le h\le C_2\eta T$. For given $j_0,h$, admissible $u$ satisfy $2j_0u\equiv2-j_0^2\pmod h$. Solvability implies $(2j_0,h)\mid(2j_0,2-j_0^2)$, and the latter gcd is one for odd $j_0$ and two for even $j_0$. Thus there are $O(T/h+1)$ choices of $u$. On a subinterval of length $\eta X$, the relation $u^2=n+a^2$ puts $u$ in an interval of length $O_C(\eta T)$, so the count becomes $O_C(\eta T/h+1)$. For fixed $u,j_0,h$ the equation determines $b-a$ and $b+a$ up to at most two choices, hence bounds the multiplicity absolutely.
+
+Let $J=C_1\eta^2 T$. If $J<1$ there are no solutions. Otherwise, summing the reciprocal-$h$ bound from $c|j_0|/\eta$ to $C_2\eta T$ costs $O(1+\log(C_3 J/|j_0|))$. Its sum over $1\le |j_0|\le J$ is $O(J)$, by the elementary integral bound for $\log(J/t)$. The constant term in the $u$-count costs $O(\eta TJ)$. The two desired estimates follow by multiplication by $T$ and $\eta T$, respectively. The empty regime follows from $J<1$.
+\end{proof}
+
+\section{Integer distribution with two divisor cutoffs}
+We need an estimate for a moving two-dimensional divisor cumulative distribution, not just for smooth weights bounded away from the square-root wall. The following lemma records the arithmetic input in a form that treats the squarefree conditions explicitly.
+
+For positive odd squarefree coprime $d,e$ let $\rho(d,e)$ be the density among all integers of odd $n$ with $d\mid n$, $e\mid n+2$ and $n,n+2$ squarefree. For other $d,e$ set $\rho(d,e)=0$. The CRT product is
+\begin{equation}\label{eq:density}
+ \rho(d,e)=\frac12\prod_{p>2,\ p\nmid de}(1-2/p^2)
+                  \prod_{p\mid de}\frac{p-1}{p^2}
+ \le\frac1{2de}.
+\end{equation}
+Indeed, a selected prime must occur to exponent exactly one; a prime cannot divide both odd shifted sites. Formula \eqref{eq:density} follows by finite CRT and the convergent local square-divisor tail. The factor $1/2$ is the odd-site density.
+
+\begin{lemma}[Rectangular discrepancy]\label{lem:crt}
+Let $I\subset(X,2X]$ be any interval. Uniformly for $0\le U,V\le\sqrt{2X+2}$ and bounded coefficients $c_d,c'_e$ supported on odd squarefree divisors (with moduli at most $U,V$),
+\begin{multline*}
+ \sum_{\substack{n\in I\\n\ {\rm odd}}}\mu^2(n)\mu^2(n+2)
+ \sum_{d\mid n,\ d\le U}c_d\sum_{e\mid n+2,\ e\le V}c'_e\\
+ =|I|\sum_{d\le U,e\le V} c_dc'_e\rho(d,e)+O(X^{1-\eta_1})
+\end{multline*}
+for some absolute $\eta_1>0$. The coefficient bounds are taken to be one. Fixed subinterval restrictions on either divisor are permitted.
+\end{lemma}
+\begin{proof}
+Expand $\mu^2(n)=\sum_{h^2\mid n}\mu(h)$ at each site and truncate both square-divisor indices at $X^{.001}$. The total error from integers divisible by a larger square is $O(X^{.999+o(1)})$: the number of such integers is $O(X^{.999}+\sqrt X)$ at either site, and the divisor multiplicities are $X^{o(1)}$. This bound includes the difference between exact and truncated expansions. Restoring the density tail costs a power saving as well. For example,
+\[
+ \sum_{d\le\sqrt{2X+2}}\frac1{[h^2,d]}
+ \le\frac1{h^2}\sum_{g\mid h^2}\varphi(g)
+                  \sum_{d\le\sqrt{2X+2},\ g\mid d}\frac1d
+ \ll \frac{\tau(h^2)(1+L)}{h^2},
+\]
+where $[h^2,d]$ denotes the least common multiple. The two tails are summable with a power saving. The congruence density after expansion is zero if the two resulting odd moduli are not coprime. Its absolute convergence justifies restoring the Euler product \eqref{eq:density}.
+
+Fix the two retained square indices $h,l$. Group the selected divisors by $D=[h^2,d]$, $E=[l^2,e]$. The grouped coefficients are bounded by $X^{o(1)}$, since the preimages are divisors of the grouped modulus. Both moduli are at most $O(X^{.502})$. For coprime $D,E$, the count of odd $n$ satisfying $D\mid n$, $E\mid n+2$ has main term $|I|/(2DE)$. Writing $n=D(2r+1)$ gives $r\equiv-\bar D-\overline{2}\pmod E$; the endpoint floor discrepancy is a difference of sawtooth values with phase
+\[
+ \frac{y}{2DE}+\frac{\bar D}{E}+\frac12,
+\]
+where $y$ is an interval endpoint. We may take half-integer endpoints and adjust the continuous main by $O(1)$ in length; the resulting total main discrepancy is polylogarithmic, by the reciprocal sum above. This avoids ambiguity at the sawtooth jumps. Modulus $E=1$ can be counted directly.
+
+Split $D,E$ into dyads of upper sizes $M,N$. If $MN\le X^{.99}$, bound the total floor discrepancy trivially by $X^{.99+o(1)}$. Otherwise use the degree-$H$ Vaaler approximation to the sawtooth \cite{Vaaler}, with $H=\lfloor X^{.01}\rfloor$. Its nonzero coefficients are $O(1/|j|)$ and the absolute error is bounded by a nonnegative trigonometric polynomial with coefficients $O(1/H)$, including its constant coefficient. For the error polynomial use absolute grouped coefficients, which still factor. The zero frequency costs $O(MN X^{o(1)}/H)\ll X^{.994+o(1)}$.
+
+For $1\le|j|\le H$ apply Bettin--Chandee \cite[Theorem 1 and Remark 1]{BC} with the numerator variable supported at one. Their bilinear consequence bounds each sum, including the perturbation $jy/(2DE)$, by
+\begin{multline*}
+ X^{o(1)}(MN)^{1/2}\left(1+\frac{|j|X}{MN}\right)^{1/2}\
+ \times\left((MN)^{7/20}(M+N)^{1/4}
+              +(MN)^{3/8}(M+N)^{1/8}\right).
+\end{multline*}
+The $\ell^2$ coefficient norms give the $(MN)^{1/2}X^{o(1)}$ factor; the first derivatives of the smooth phase satisfy the bounds of their Remark~1 with parameter $O(|j|X)$. Since $MN>X^{.99}$, the perturbation factor is $O(X^{.01})$. With $M,N\ll X^{.502}$ the two exponents before $X^{o(1)}$ are at most $.9889$ and $.95125$, respectively. Summing the Fourier coefficients costs only logarithms. After summing over the dyads and at most $X^{.002}$ pairs $h,l$, the discrepancy is power-small relative to $X$. Combining with the square-divisor tails proves the lemma (for example, any sufficiently small $\eta_1<.001$ works).
+\end{proof}
+
+\begin{lemma}[Moving cutoffs]\label{lem:moving}
+For any fixed $A_0>0$, the actual signed divisor-tuple measure in the two coordinates
+\[
+ x_d=\frac{\log d}{\log n},\qquad y_e=\frac{\log e}{\log(n+2)},\qquad 0\le x_d,y_e<1/2,
+\]
+with weight $\mu^2(n)\mu^2(n+2)\mu(d)\mu(e)$, differs on every anchored rectangle from its continuous CRT principal by $O_{A_0}(XL^{-A_0})$. The principal is obtained by integrating over real $X<r\le2X$, replacing the coordinates by $\log d/\log r$ and $\log e/\log(r+2)$ and the congruence weight by $\mu(d)\mu(e)\rho(d,e)$. The same assertion holds with absolute divisor coefficients.
+\end{lemma}
+\begin{proof}
+Divide the radial interval into cells of length at most $XL^{-M_0}$, where $M_0$ is a fixed large number. On each cell bracket $d\le r^u$, $e\le(r+2)^v$ by their values at the endpoints for any fixed $u,v\in[0,1/2]$. The errors of all the resulting fixed-cutoff counts are $O(X^{1-\eta_1}L^{M_0})$ by Lemma~\ref{lem:crt}. For the difference between the two brackets take absolute coefficients. For a given pair $d,e$, each of the two moving thresholds can cross its divisor only once. Thus the total continuous discrepancy of the brackets is at most a constant times the mesh length times $\sum_{d,e\le\sqrt{2X+2}}1/(de)\ll L^2$. This also bounds the errors in the signed counts. A constant threshold (including $d=1$ at $u=0$) needs no bracketing. At the strict midpoint squarefree integers $>1$ cannot equal a square, and the continuous boundary is a set of measure zero. Taking $M_0$ sufficiently large proves the claim. The same proof allows any physical subinterval of the dyad.
+\end{proof}
+
+\section{Independent singular orders}
+\subsection{Absolute tails at the two walls}
+In this section all upper bounds for actual tuples may drop the signs and the squarefree restriction. Write $t=t_n(d)$ and $s=t_{n+2}(e)$. The exact relation
+\[
+ a=\sqrt n\sinh(t\log n)
+\]
+shows that $t\le h\le1/L$ implies $a\ll\sqrt X Lh$. The corresponding statement holds for $b$ and $s$. Theorem~\ref{thm:geometry} therefore implies
+\begin{equation}\label{eq:jointtail}
+ \#\{(n,d,e):0<t\le h,\ 0<s\le k\}\ll XL^4hk,
+ \qquad h,k\le1/L.
+\end{equation}
+This includes arbitrarily small $h,k$; if an aperture is below one the count is zero. In one coordinate the number of pairs $(n,d)$ with $0<t\le h$ is $O(XLh)$: enumerate $a\le C\sqrt X Lh$ and $u\ll\sqrt X$. If the count is nonzero the aperture is at least one. Including all divisors at the opposite site, for each fixed $0<\delta<1$ H\"older's inequality and fixed divisor moments give
+\begin{equation}\label{eq:onetail}
+ \#\{(n,d,e):0<t\le h\}\ll_\delta X L^{C_\delta}h^{1-\delta}.
+\end{equation}
+For clarity, put $c(n)=\#\{d\mid n:0<t_n(d)\le h\}$. Then $c(n)\le\tau(n)$ and $\sum c(n)\ll XLh$. Apply H\"older to $\sum c(n)\tau(n+2)=\sum c(n)^{1-\delta}c(n)^\delta\tau(n+2)$. The second factor is bounded by a fixed moment of $\tau(n)\tau(n+2)$. These moments are $O(X L^{C})$, by Cauchy--Schwarz and $\tau(n)^j\le\tau_{2^j}(n)$ for integer $j\ge1$, with $\tau_r$ the $r$-fold divisor function. This proves \eqref{eq:onetail}. The bound for the other coordinate follows by interchanging the sites.
+
+The continuous principal in Lemma~\ref{lem:moving} obeys even simpler joint bounds. In a small rectangle $t\le h,s\le k$, $h,k\le1/L$, both divisors are $\asymp\sqrt X$. They are distinct because $\rho(d,e)$ is zero unless $(d,e)=1$. Any pair whose radial intervals intersect satisfies
+\[
+ 1\le |d-e|\ll\sqrt X L\max(h,k)+X^{-1/2}.
+\]
+If the upper bound is less than one there are no pairs. Otherwise there are $O(XL\max(h,k))$ possible pairs: for each $d$ the number of $e$ is bounded by the width of this range, including its floor. Their radial overlap has length $O(XL\min(h,k))$, and $\rho(d,e)\ll1/X$. Thus the absolute principal mass is $O(XL^2hk)$. For the one-axis estimate, integrate the radial interval for each $d\asymp\sqrt X$ first; its length is $O(XLh)$. The total reciprocal mass of such $d$ is bounded, and summation over all $e$ costs $O(L)$, giving $O(XL^2h)$.
+
+Let a compact set of orders be given, and put
+\[
+ \alpha=\max(0,-\inf\RePart w)<1,\qquad
+ \beta=\max(0,-\inf\RePart z)<1.
+\]
+For any desired $A_0>0$, choose a sufficiently large fixed $D_0$ and clip both powers at $t,s\ge L^{-D_0}$ (that is, put them equal to zero below that cutoff). The discarded absolute contribution, before normalization by $L^2/(KX)$, is $O(XL^{-A_0})$, for both the actual and continuous measures, uniformly on the compact set. Indeed in the joint small rectangle dyadic subdivision and \eqref{eq:jointtail} give two independent geometric series, of exponents $1-\alpha$ and $1-\beta$. For example the part $t\le L^{-D_0},s\le1/L$ is bounded by a constant times
+\[
+ XL^4 (L^{-D_0})^{1-\alpha}(L^{-1})^{1-\beta}.
+\]
+When the opposite coordinate exceeds $1/L$, its power is bounded by a fixed power of $L$; use \eqref{eq:onetail} with $\delta<1-\alpha$ for the first coordinate, and the analogous choice for the second. The reference measure has the same or better bounds. This proves the clipping assertion without requiring $\alpha+\beta<1$.
+
+\subsection{Transfer of the clipped principal}
+The clipped functions and their one-dimensional total variations in $x_d,y_e$ are bounded by fixed powers of $L$, uniformly on the chosen compact set. Integration by parts in the two variables, or the bounded-variation rectangle discrepancy inequality, applies Lemma~\ref{lem:moving} to these functions. To see the latter directly, represent each function by its boundary constant and an integral of anchored-interval indicators against its signed Stieltjes measure. The product gives a sum of rectangle integrals with total coefficient norm bounded by the product of the two one-dimensional variation norms (including the endpoint values). The lemma holds at open as well as closed endpoints by one-sided limits. Choose its logarithmic precision larger than the variation cost. Together with the absolute tail estimate this reduces \eqref{eq:main} to the continuous CRT principal with clipped powers, with error $o(X/L^2)$.
+
+\subsection{Evaluation of the signed Euler principal}
+We give the calculation with the exact radial normalizers, as the squarefree and parity factors affect its coefficient. The signed generating series of the density \eqref{eq:density} is
+\begin{align}
+ \mathcal F(s,t)&=\sum_{d,e\ge1}\frac{\mu(d)\mu(e)\rho(d,e)}{d^s e^t} \notag\\
+ &=\frac12\prod_{p>2}\left(1-\frac2{p^2}
+        -\frac{p-1}{p^2}(p^{-s}+p^{-t})\right)
+ =\frac{G(s,t)}{\zeta(1+s)\zeta(1+t)}.\label{eq:Euler}
+\end{align}
+After multiplication by the local zeta factors the first-order $p^{-1-s},p^{-1-t}$ terms cancel. More explicitly, $G$ is the product of $1/[2(1-2^{-1-s})(1-2^{-1-t})]$ and the odd local ratios in \eqref{eq:Euler} divided by $(1-p^{-1-s})(1-p^{-1-t})$. Thus it has a double Dirichlet expansion $G(s,t)=\sum_{a,b}g(a,b)a^{-s}b^{-t}$ with
+\begin{equation}\label{eq:g}
+ \sum_{a,b}|g(a,b)|(ab)^{\xi}<\infty\quad\text{for some fixed }\xi>0,
+ \qquad G(0,0)=K.
+\end{equation}
+For example any sufficiently small $\xi<1/4$ works by absolute expansion of the local geometric denominators; the remaining numerator terms are $O(p^{-2+2\xi})$ in the weighted coefficient norm. At zero the odd factors are $(1-2/p)/(1-1/p)^2$, and the factor at two equals two. This gives the stated constant.
+
+We use the classical zero-free-region estimate for the harmonic M\"obius sum
+\[
+ M_1(Y)=\sum_{m\le Y}\frac{\mu(m)}m
+   =O_A((\log(2Y))^{-A})\qquad(Y\ge2),
+\]
+for each fixed $A>0$ (see \cite[Chapters 3 and 14]{Titchmarsh}). The Mellin identity
+\[
+ \frac1{\zeta(1+s)}=s\int_0^\infty M_1(e^t)e^{-st}\,dt
+ \qquad(s>0)
+\]
+shows that $\int_0^\infty M_1(e^t)\,dt=1$. This follows by dividing by $s$ and using the simple pole of $\zeta$ at one and the integrable bound for $M_1$.
+
+Choose a fixed smooth cutoff $\chi_0$ equal to one near zero and vanishing in a neighborhood of $[1/2,\infty)$, and set $f_w(x)=(1-2x)^w\chi_0(x)$ on $0\le x<1/2$, extended by zero thereafter. In the principal, we may replace each clipped power by $f_w$ at an arbitrarily small inverse-logarithmic cost, as follows. The difference is supported on $x\ge c$ for some fixed $c>0$ and has polynomial-logarithmic size and variation. By \eqref{eq:Euler}, its convolution sum in the first coordinate at radius $r$ is
+\[
+ \sum_{m\ge1}\frac{\mu(m)}m\,h\left(\frac{\log a+\log m}{\log r}\right),
+\]
+where $h$ is that difference. If $a\le X^{c/2}$ then the support requires $m\ge X^{c/2}$, and summation by parts with $M_1$ bounds it by every inverse power of $L$, after the fixed variation cost. If $a>X^{c/2}$ use the absolutely summable power moment in \eqref{eq:g}. The other coordinate costs at most a fixed power of $L$ by absolute harmonic summation. The same argument applies to replacement in the second coordinate and also when both are differences. This justifies the replacement uniformly in $r\in(X,2X]$, without an estimate for untruncated singular Euler integrals.
+
+For the smooth function, summation by parts gives exactly
+\begin{equation}\label{eq:muconv}
+ \sum_{m\ge1}\frac{\mu(m)}m f_w\left(\frac{\log a+\log m}{\log r}\right)
+ =-\frac1{\log r}\int_0^\infty M_1(e^t)
+ f'_w\left(\frac{\log a+t}{\log r}\right)\,dt.
+\end{equation}
+The bound is $O(1/L)$ uniformly in $a$, and for fixed $a$ the expression times $\log r$ tends to $-f'_w(0)=2w$. These statements are uniform on the compact set of orders, by dominated convergence and uniform continuity of the smooth family. The second-coordinate expression is identical with radius $r+2$ and order $z$. Summing their products against $g(a,b)$ is justified by \eqref{eq:g}. It follows that the radial density of the signed principal is
+\[
+ \frac{4K wz+o(1)}{\log r\log(r+2)}
+\]
+uniformly on the dyad and on compact sets. Integration over $r\in(X,2X]$ proves Theorem~\ref{thm:main}. Cauchy's integral formula gives the derivative statement, since the approximating finite sums are entire in both orders. Corollary~\ref{cor:centered} follows by subtraction, and its support assertion follows from the exact prime and nonsquarefree values of the weights.
+
+\section{Sharpness for raw absolute divisor-tuple bounds}
+Define the nonnegative raw mass
+\begin{equation}\label{eq:raw}
+ \mathcal A_{\alpha,\beta}(X)=\frac{L^2}{KX}
+ \sum_{\substack{X<n\le2X\\n\ {\rm odd}}}
+ \mu^2(n)\mu^2(n+2)
+ \sum_{d\mid n,\ d<\sqrt n}\sum_{e\mid n+2,\ e<\sqrt{n+2}}
+ |\mu(d)\mu(e)|(2t_n(d))^{-\alpha}(2t_{n+2}(e))^{-\beta}.
+\end{equation}
+This mass is deliberately defined \emph{before} summing the signs within either endpoint weight. Bounds on it do not automatically give lower bounds for the absolute value of the signed sum. We show that the boundaries $\alpha=1$ and $\beta=1$ cannot be included by an argument that requires arbitrary-logarithmic smallness of the raw tails.
+
+\begin{theorem}[Individual boundary families]\label{thm:sharp}
+For fixed real $\alpha\ge1$ and arbitrary fixed real $\beta$, there are $\gg\sqrt X$ squarefree neighboring pairs with selected divisors contributing in total at least
+\[
+ \gg_{\alpha,\beta}L^{2+\alpha} X^{(\alpha-1)/2}
+\]
+to \eqref{eq:raw}. The symmetric assertion holds for $\beta\ge1$. In particular the lower bound diverges at either independent boundary.
+\end{theorem}
+\begin{proof}
+Choose even $j$ with $n=j^2-1\in(X,2X]$, $n+2=j^2+1$, and take $d=j-1,e=1$. The three factors $j-1,j+1,j^2+1$ have no common odd prime in any two of them, since any common divisor divides two. They are odd. For each odd prime $p$, at most four classes of $j$ modulo $p^2$ are excluded by square divisibility of these factors. The local density is positive (one permissible class is $j=0$); the infinite product is positive since the local losses are $O(p^{-2})$. Finite CRT gives its truncated density. Large prime-square divisors occur only for $p\ll\sqrt X$; the number excluded by $p>Z$ is
+\[
+ O\left(\sqrt X\sum_{p>Z}p^{-2}+\pi(C\sqrt X)\right)
+ =O(\sqrt X/Z)+o(\sqrt X).
+\]
+Here the root bounds hold also at the finitely many small primes, and the prime number theorem suffices for the final term. Let $X\to\infty$ and then $Z\to\infty$ to obtain $\gg\sqrt X$ such pairs. Since $a=1$, $t_n(j-1)\asymp X^{-1/2}/L$, whereas $2t_{n+2}(1)=1$. The claimed lower bound follows directly.
+
+For the reverse assertion use $n+2=j^2-1,n=j^2-3$, with $d=1,e=j-1$. The same coprimality argument holds at odd primes. At $p=3$ the quadratic $j^2-3$ has no zero modulo nine; the finitely many local conditions are compatible (take $j=0$ locally at each odd prime). The square-tail argument is unchanged. This proves both assertions.
+\end{proof}
+
+The joint critical scale from Theorem~\ref{thm:geometry} is also attained on genuine squarefree pairs, not just on formal real divisor configurations.
+\begin{theorem}[A joint boundary family]\label{thm:jointsharp}
+For fixed positive real $\alpha,\beta$ there are $\gg X^{1/2}$ squarefree divisor tuples with $t_n(d),t_{n+2}(e)\asymp X^{-1/4}/L$. Their contribution to \eqref{eq:raw} is
+\[
+ \gg_{\alpha,\beta} L^{2+\alpha+\beta}X^{-1/2+(\alpha+\beta)/4}.
+\]
+It diverges if $\alpha+\beta\ge2$.
+\end{theorem}
+\begin{proof}
+Put $V=X^{1/4}$ and choose integers $x\in[1.9V,2V]$, $y\in[1.15V,1.2V]$, with $x\equiv1,y\equiv3\pmod4$. Set
+\[
+ a=(x-y)/2,\quad b=(x+y)/2,\quad u=(xy+1)/2,\quad v=u+1.
+\]
+Then $n=u^2-a^2\in(X,2X]$ for large $X$, and $n+2=v^2-b^2$. The four numerical factors $u\pm a,v\pm b$ are the four values
+\[
+ \frac{(x\pm1)(y\pm1)+2}{2},
+\]
+with the opposite sign choices belonging to $n$, and equal sign choices to $n+2$. They are odd, positive, and $\asymp V^2$. Both $a,b\asymp V$ and the indicated smaller divisors are strictly below the square roots.
+
+We verify that a positive proportion are squarefree at both sites. For an odd prime $p$, divisibility of any one factor by $p^2$ requires $(x\pm1)(y\pm1)\equiv-2\pmod{p^2}$. The first factor must be invertible, so for each $x$ there is at most one class of $y$ modulo $p^2$. This excludes $O(p^2)$ pairs of classes modulo $p^2$ in the two coordinates. If $p$ divides both factors at the first site, then $x-y\equiv xy+1\equiv0\pmod p$; at the second site the corresponding conditions are $x+y\equiv xy+3\equiv0\pmod p$. Each excludes at most two pairs of classes modulo $p$, or $O(p^2)$ pairs modulo $p^2$. These conditions also hold at three with the same upper bound. No odd prime can be shared across the two sites. For each odd $p$ the local density is positive, as the test $x=y=1$ produces factors $1,1,1,3$ and both site products are squarefree. This test is local to the odd prime modulus; the imposed classes modulo four are combined separately by CRT.
+
+The local losses are $O(p^{-2})$. For $p>Z$ dividing one of the four factors to exponent at least two, we have $p\ll V$. For each $x$ the $y$ interval contributes $O(V/p^2+1)$ possibilities. Their total is $O(V^2/Z+V\pi(CV))$. A shared prime within one site divides the nonzero $x-y$ or $x+y$, hence $p\ll V$. Summing its at most two pairs of classes modulo $p$ costs
+\[
+ O\left(\sum_{Z<p\le CV}(V/p+1)^2\right)
+ =O(V^2/Z+V\log\log(3V)+\pi(CV)).
+\]
+All the tails are $O(V^2/Z)+o(V^2)$. Finite CRT followed by $Z\to\infty$ proves the asserted positive density. The map from $(x,y)$ to $(n,d,e)$ is injective, because the latter determine $a,b$, and $x=a+b,y=b-a$. Finally $t_n(d)\asymp a/(\sqrt X L)$ and $t_{n+2}(e)\asymp b/(\sqrt X L)$, by the exact hyperbolic-sine relations. Substitution in \eqref{eq:raw} proves the estimate.
+\end{proof}
+
+These are lower bounds for the raw absolute tuple mass only. In particular they are not assertions of divergence of the signed correlations on or beyond their proved boundary. For a different even shift the determinant identity can have zero right side; the joint aperture argument is genuinely using the shift two. Extending a signed limit beyond the domain of Theorem~\ref{thm:main} would require additional cancellation at the near-square wall.
+
+\section{Scope and relation to prime detection}
+The theorem evaluates a signed correlation on the entire odd squarefree source and on the centered composite-only source in Corollary~\ref{cor:centered}. A function $B_w$ equals one on primes, but need not be nonnegative or bounded by the prime indicator on squarefree composites. Thus the uncentered correlation cannot be converted to a twin-prime count by positivity. In particular, the centered identity does not evaluate the two missing mixed correlations with a genuine prime indicator. The new near-square estimates control numerical divisors, not the primality of both factors of a divisor complement. No infinitude theorem for prime pairs is claimed.
+
+\paragraph{AI assistance.} The mathematical extraction, proof reconstruction and checking, and manuscript preparation were assisted by OpenAI ChatGPT (GPT-6.2). This manuscript does not claim independent human peer review, formal verification, or priority over other work.
+
+\begin{thebibliography}{9}
+\bibitem{BC} S. Bettin and V. Chandee, \emph{Trilinear forms with Kloosterman fractions}, Advances in Mathematics \textbf{328} (2018), 1234--1262. Theorem 1 and Remark 1; \href{https://arxiv.org/abs/1502.00769}{arXiv:1502.00769}.
+\bibitem{GY} D. A. Goldston and C. Y. Y\i ld\i r\i m, \emph{Higher correlations of divisor sums related to primes, I: triple correlations}, Integers \textbf{3} (2003), A5. \href{https://arxiv.org/abs/math/0111212}{arXiv:math/0111212}.
+\bibitem{Vaaler} J. D. Vaaler, \emph{Some extremal functions in Fourier analysis}, Bulletin of the American Mathematical Society (N.S.) \textbf{12} (1985), 183--216. \href{https://doi.org/10.1090/S0273-0979-1985-15349-2}{DOI}.
+\bibitem{Titchmarsh} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second edition, revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\end{thebibliography}
+\end{document}

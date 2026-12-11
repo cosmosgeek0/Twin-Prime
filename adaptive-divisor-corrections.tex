@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\title{Uniform positive composite mass in adaptive truncated divisor corrections}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a smooth nonincreasing truncated M\"obius profile, we study a signed combination of two divisor weights that agree on large primes. A correction proportional to their difference preserves the prime value. We prove that no choice of the correction coefficient depending only on the complete small-prime part of the argument can make the combination nonpositive on composites. Uniformly over all such coefficients, its ordinary positive composite mass is $\gg X/\log X$. Even allowing dependence on the number of divisors of the remaining core leaves positive mass $\gg X/(\log X)^2$. The second obstruction uses prime cores on opposite sides of a size threshold; its proof does not assume a regular level set of the profile. A bound on the correction coefficient improves the latter mass estimate. These statements concern all ordinary integers in a dyadic interval, not a shifted-prime population, and do not decide any signed average over primes.
+\end{abstract}
+
+\section{Definitions and statements}
+Let $f:[0,\infty)\to[0,1]$ be a fixed smooth nonincreasing function with $f=1$ on $[0,1/2]$ and $f=0$ on $[1,\infty)$. Extra flat intervals are permitted. Fix $\kappa=1/250$, let $X\to\infty$, put $L=\log X$, and set $Y=X^\kappa$. We write $*$ for Dirichlet convolution, $\one(n)=1$, $\log(n)=\log n$, and $\tau=\one*\one$. Define
+\begin{align*}
+ a(d)&=\mu(d)f(\log d/\log Y),& A&=a*\one,& B&=a*\log,\\
+ C&=A*A,& D&=A*B.&&
+\end{align*}
+For $n>1$ set
+\begin{equation}\label{eq:weights}
+ U(n)=\frac{(A*\Lambda)(n)}{\log n},\quad
+ I(n)=\frac{(C*\Lambda)(n)}{\log n},\quad
+ S=2U-I,\quad V=U-I.
+\end{equation}
+Here $\mu$ and $\Lambda$ denote the M\"obius and von Mangoldt functions. Each prime $n>Y$ satisfies $U(n)=I(n)=S(n)=1$ and $V(n)=0$. For every integer $n$ write uniquely
+\[
+ n=wM,\qquad w=\prod_{p\le Y}p^{v_p(n)},\qquad P^-(M)>Y,
+\]
+with the convention $P^-(1)=\infty$. Thus $w$ is the complete small-prime part; it need not be at most $Y$. A coefficient of $V$ chosen as a function of $w$ preserves the prime value. It is natural to ask whether one can use such a coefficient to enforce a nonpositive composite value. We prove two limitations.
+
+\begin{theorem}[Small-part dependence]\label{thm:first}
+There are constants $c_f>0$ and $X_f$ such that for every $X\ge X_f$ and every real-valued function $\vartheta_X$ of $w$,
+\[
+ \sum_{\substack{X<n\le2X\\ n\ \mathrm{composite}}}
+ \pos{S(n)+\vartheta_X(w)V(n)}\ge c_f\frac{X}{L}.
+\]
+No bound, measurability condition, or continuity assumption on the coefficient function is required.
+\end{theorem}
+
+\begin{theorem}[Small-part and divisor-count dependence]\label{thm:second}
+There are constants $c_f'>0$ and $X_f'$ such that for every $X\ge X_f'$ and every real-valued function $\vartheta_X(w,t)$,
+\begin{equation}\label{eq:second}
+ \sum_{\substack{X<n\le2X\\ n\ \mathrm{composite}}}
+ \pos{S(n)+\vartheta_X(w,\tau(M))V(n)}\ge c_f'\frac{X}{L^2}.
+\end{equation}
+The lower bound is obtained using only composite integers with squarefree $w$ of three prime factors and a single prime core $M$. If $|\vartheta_X(w,t)|\le L^b$ for a fixed $0\le b<1$, the right-hand side can be replaced by $c_{f,b}X/L^{1+b}$. For $b\ge1$, \eqref{eq:second} remains available.
+\end{theorem}
+The two theorems have different scales. The first uses a fixed positive-volume set of factor shapes, while the second confines the small part to a layer of thickness comparable to $1/L$. In particular, the latter rules out ordinary positive composite mass $o(X/L^2)$, not every error allowance larger than that scale.
+
+\section{Exact convolution on a complete small-prime part}
+\begin{lemma}\label{lem:algebra}
+For every $n=wM>1$ as above (including prime powers),
+\begin{align}
+ U(wM)&=\frac{A(w)\log M+B(w)}{\log(wM)},\label{eq:U}\\
+ I(wM)&=\frac{\tau(M)(C(w)\log M/2+D(w))}{\log(wM)}.\label{eq:I}
+\end{align}
+\end{lemma}
+\begin{proof}
+The identity $\one*\Lambda=\log$ gives $U=(a*\log)/\log n$. Every divisor with nonzero $a$ divides $w$. Splitting $\log(wM/d)=\log(w/d)+\log M$ proves \eqref{eq:U}. Also $C*\Lambda=a*a*\one*\log$. Both copies of $a$ are supported on factors of $w$, with their product dividing $w$. Since $(\one*\log)(k)=\tau(k)\log k/2$ and $(w,M)=1$, expanding the logarithm on the remaining quotient gives \eqref{eq:I}. The coefficient of $\log M/2$ is $C(w)=(a*a*\tau)(w)$; the remaining coefficient is $D(w)=(a*a*\one*\log)(w)$. Complementary-divisor pairing proves the identity for $\one*\log$ also when $k$ is a square. Nothing has been discarded on repeated prime factors.
+\end{proof}
+
+We now specialize to $w=q_1q_2q_3$ with distinct primes, all individually in the plateau of $f$. Abbreviate $f_d=f(\log d/\log Y)$ and put
+\[
+ A_0=-2+\sum_{i<j}f_{q_iq_j}-f_w,
+ \qquad b_0=\sum_{\{i,j,k\}=\{1,2,3\},\ i<j}
+       (1-f_{q_iq_j})\log q_k.
+\]
+For single prime factors $A(q_i)=0$; on pairs $A(q_iq_j)=f_{q_iq_j}-1$. Direct subset expansion gives
+\begin{equation}\label{eq:small}
+ A(w)=A_0,\quad B(w)=-b_0,\quad C(w)=2A_0,\quad D(w)=-2b_0.
+\end{equation}
+Indeed $C(w)$ has only its two unit allocations contributing, as every other split has a singleton factor. Similarly $B=A*\Lambda$, $D=C*\Lambda$ and $C(q_iq_j)=2A(q_iq_j)$ give the two logarithmic identities. These formulas do not presume equal prime logarithms.
+
+In the regions used below $A_0,b_0>0$. Set $R=A_0\log M/b_0$ and $t=\tau(M)$. Substituting in \eqref{eq:U}--\eqref{eq:I} yields
+\begin{equation}\label{eq:SV}
+ S(wM)=\frac{b_0}{\log(wM)}\bigl((2-t)R+2t-2\bigr),\qquad
+ V(wM)=\frac{b_0}{\log(wM)}\bigl((1-t)R+2t-1\bigr).
+\end{equation}
+For a prime core $t=2$, these are $2b_0/\log(wM)$ and $(3-R)b_0/\log(wM)$. For a product of two distinct primes $t=4$, they are $(6-2R)b_0/\log(wM)$ and $(7-3R)b_0/\log(wM)$. For $7/3<R<3$, the two $S$ values are positive and the two $V$ values have opposite signs.
+
+\section{A configuration for every allowed profile}
+Let $\alpha=\sup\{u:f(u)=1\}$. Continuity and the assumed flat zones give $1/2\le\alpha<1$. On the equal-logarithm line $\log_Y q_i=x$ define
+\[
+ A_*(x)=-2+3f(2x)-f(3x),\qquad
+ b_*(x)=3\kappa x(1-f(2x)),\qquad
+ R_*(x)=\frac{A_*(x)(1-3\kappa x)}{b_*(x)}.
+\]
+For $x$ just above $\alpha/2$, $b_*(x)>0$ tends to zero and $A_*(x)\to 1-f(3\alpha/2)>0$. On the other hand $A_*(1/2)=-2$. Until the first zero of $A_*$ after $\alpha/2$, the continuous ratio $R_*$ tends from $+\infty$ to $0$. In particular it takes the value $8/3$, and there is also a compact subinterval $[u,v]\subset(\alpha/2,1/2)$ where $A_*,b_*$ are positive, with $R_*(u)>4$ and $R_*(v)<2$. To obtain the subinterval, choose $u$ sufficiently close to $\alpha/2$ and $v$ sufficiently close to the first zero from below. All choices depend only on $f$. We need neither monotonicity of $R_*$ nor a nonvanishing derivative at any crossing.
+
+For unequal coordinates $x_i=\log_Y q_i$ put
+\begin{align*}
+ A(x)&=-2+\sum_{i<j}f(x_i+x_j)-f(x_1+x_2+x_3),\\
+ b(x)&=\kappa\sum_{i<j}(1-f(x_i+x_j))x_k,
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\end{align*}
+Then $A_0=A(x)$ and $b_0=Lb(x)$. For $wM\in(X,2X]$, one has
+\begin{equation}\label{eq:Rlimit}
+ R=\frac{A(x)(1-\kappa\sum_i x_i)}{b(x)}+O_f(L^{-1})
+\end{equation}
+on each compact set where $b$ is bounded away from zero. All coordinates used below are positive, distinct, and less than $1/2$, so the exact formula \eqref{eq:small} applies.
+
+\section{Proof of Theorem \ref{thm:first}}
+At a crossing $R_*=8/3$, choose three fixed, disjoint logarithmic bands, near the crossing, with strict margins so that $b(x)\ge b_*>0$ and the main ratio in \eqref{eq:Rlimit} lies strictly between $31/12$ and $11/4$. This is possible by continuity and a sufficiently small perturbation to distinct coordinates. For large $X$ all $R$ in \eqref{eq:Rlimit} remain in a fixed compact subinterval of $(7/3,3)$. By \eqref{eq:SV}, each such $w$ admits both a prime-core family with $S\gg_f1$, $V>0$, and a two-distinct-prime-core family with $S\gg_f1$, $V<0$.
+
+Put $T=X/w$. Since $w\le X^{3\kappa/2}$, both cores can be realized at polynomial size, with all core factors greater than $Y$. For the prime family use $1.1T<M<1.2T$. For the two-prime family use $M=rs$ with $T^{.40}<r<T^{.45}$ prime and $1.1T/r<s<1.2T/r$ prime. Here $r<s$, and all intervals have uniform fixed power margins relative to $X$. The prime number theorem and partial summation give $\gg T/\log T$ distinct cores in either family, since $\sum_{T^{.40}<r<T^{.45}}1/r\to\log(9/8)>0$. If $\vartheta_X(w)\ge0$ use the prime family; otherwise use the two-prime family. In the selected family $\vartheta_X(w)V\ge0$.
+
+For a fixed logarithmic band $(l,h)$ with $0<l<h$, the prime number theorem gives $\sum_{Y^l<q<Y^h}1/q\to\log(h/l)$. Hence the three disjoint bands have $\sum_w1/w\gg_f1$. Every integer counted has unique complete small part $w$, and each core is counted once. The total positive mass is at least a constant times $\sum_w X/(wL)\gg_f X/L$. This proves the first theorem.
+
+\section{Proof of Theorem \ref{thm:second}}
+For a prime core, \eqref{eq:SV} gives
+\[
+ S(wM)=2b_0/\log(wM),\qquad
+ V(wM)=(3b_0-A_0\log M)/\log(wM).
+\]
+Thus with $A_0>0$ the zero of the second expression is at $M_*=\exp(3b_0/A_0)$. Define
+\begin{equation}\label{eq:G}
+ G(x)=\kappa\sum_i x_i+3b(x)/A(x)-1.
+\end{equation}
+Exactly $\log(wM_*/X)=LG(x)$. On the compact equal-logarithm interval constructed above, $G$ has a strictly negative value at the first end ($R_*>4$) and a strictly positive value at the other ($R_*<2$). Fix a small closed rectangle of positive offsets $\delta_1>\delta_2>0$ and use
+\[
+ x=(t+\delta_1,t+\delta_2,t),\qquad u\le t\le v.
+\]
+Choose the rectangle sufficiently small, and away from its equality boundaries, so that the endpoint signs persist with fixed margins, $A,b$ are bounded below by positive constants, and all coordinates stay strictly in $(0,1/2)$. The map from $(t,\delta_1,\delta_2)$ to $x$ has Jacobian of absolute value one. On this compact domain $G$ is Lipschitz with constant depending only on $f$.
+
+For each offset pair, the set of $t$ satisfying
+\[
+ \frac{\log 1.45}{L}\le G(x)\le\frac{\log 1.55}{L}
+\]
+has length $\gg_f L^{-1}$. Indeed, take a first crossing of the upper level and the last crossing of the lower level before it. Between these points the values remain in the interval, and the distance between the two points is at least the difference of the levels divided by an upper Lipschitz bound. By Fubini the resulting set has volume $\gg_f L^{-1}$. We may use a smaller offset rectangle and slightly interior $t$ endpoints, preserving the sign margins, to keep this set away from the domain's outer boundary.
+
+Cover this set by disjoint half-open coordinate cubes of side $L^{-2}$ meeting it. By the Lipschitz bound every such cube lies within the enlarged band $\log(1.4)/L\le G\le\log(1.6)/L$ for large $X$, and in a compact domain on which $A,b$ are positive and the coordinates are ordered and separated. The total volume is $\gg_f L^{-1}$. The classical quantitative prime number theorem \cite{pnt} gives, uniformly in each coordinate interval of length $L^{-2}$ in this compact domain,
+\[
+ \sum_{Y^a<q\le Y^{a+L^{-2}}}\frac1q\asymp_f L^{-2}.
+\]
+Indeed the integral of $dt/(t\log t)$ over this interval is $\log((a+L^{-2})/a)\asymp_f L^{-2}$, and partial summation with the classical exponential error gives an error smaller than any power of $L^{-1}$. The disjoint cubes therefore supply distinct ordered triples with
+\begin{equation}\label{eq:harm}
+ \sum_w\frac1w\gg_f L^{-1}.
+\end{equation}
+The separation $x_1>x_2>x_3$ ensures uniqueness even across cubes. This argument requires only an upper Lipschitz bound, not a transversality hypothesis on a level set of $G$.
+
+For each such $w$ we have $1.4X<wM_*<1.6X$. The prime cores in $1.1X<wM<1.2X$ have $V>0$, and those in $1.8X<wM<1.9X$ have $V<0$. Both families have $t=2$, $S\gg_f1$, and $\gg X/(wL)$ primes by the prime number theorem. They are genuine composites $wM$, with $w$ the same complete small-prime part. Choose the first or second interval according as $\vartheta_X(w,2)$ is nonnegative or negative. Summing the resulting nonnegative corrections and the positive $S$ values, and using \eqref{eq:harm}, proves \eqref{eq:second}.
+
+If $|\vartheta_X(w,t)|\le L^b$, $0\le b<1$, instead use the thicker band $|G|\le \epsilon L^{-b}$, where $\epsilon>0$ is sufficiently small in terms of $f$. The same crossing and grid argument (using a smaller inner band before the cover) gives harmonic mass $\gg_{f,b} L^{-b}$. For every prime core with $wM\in(1.1X,1.2X)$,
+\[
+ V(wM)=\frac{A(x)(LG(x)-\log(wM/X))}{\log(wM)},\qquad S(wM)\gg_f1.
+\]
+Thus $|V|\ll_f \epsilon L^{-b}+L^{-1}$ and the correction changes $S$ by at most $O_f(\epsilon+L^{b-1})$. Choose $\epsilon$ small and then $X$ large so that the corrected value stays bounded below by a positive constant. Summing $X/(wL)$ over the thicker band proves the strengthened assertion. This completes the proof.
+
+\section{Scope and relation to other divisor tests}
+The obstruction is uniform over coefficients within the stated information class; it is not uniform over all functions of $n$. Knowing the core divisor count defeats the particular two-core sign conflict in the first proof, but does not evade the second obstruction. Coefficients depending on the core size itself, or different families of weights, fall outside the hypotheses of the second theorem. Neither theorem asserts that such additional dependence has a computable favorable signed mean.
+
+A related specific-profile construction in \cite{cell} gives a positive open composite cell with $U=I$, hence $V=0$ identically. It applies to a profile with enlarged constant zones. In contrast, Theorems \ref{thm:first} and \ref{thm:second} work for every allowed nonincreasing smooth profile, including those strictly decreasing in the transition, and their proof uses opposite signs of $V$ across different cores rather than requiring an open zero cell. The two constructions have different hypotheses and conclusions. We do not repeat the zero-cell certificates or the separate two-scale regularizer.
+
+The analytic input here is only the ordinary quantitative prime number theorem. There is no asserted occurrence of the constructed integers with $n+2$ prime, nor any claimed signed lower bound for their shifted-prime mean. These are ordinary positive-part lower bounds, not lower bounds for the total signed weight. No conclusion on the infinitude of twin primes, or claim of priority, follows.
+
+\paragraph{AI assistance.} OpenAI ChatGPT (GPT-6.2) assisted in reconstructing and checking the arguments from the supplied mathematical research notes and in preparing this manuscript. No independent human peer review or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{pnt} C.-J. de la Vall\'ee Poussin, \emph{Sur la fonction $\zeta(s)$ de Riemann et le nombre des nombres premiers inf\'erieurs \`a une limite donn\'ee}, M\'emoires couronn\'es et autres m\'emoires publi\'es par l'Acad\'emie royale des sciences, des lettres et des beaux-arts de Belgique, 59 (1899). See also T. Tao, \emph{254A, Notes 2: Complex-analytic multiplicative number theory}, Corollary 39, 2014, \url{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}.
+\bibitem{cell} \emph{Positive composite cells and sign obstructions for truncated divisor filters}, companion manuscript, \url{https://github.com/cosmosgeek0/Twin-Prime}.
+\end{thebibliography}
+\end{document}

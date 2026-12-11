@@ -1,0 +1,639 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\as}{\asymp}
+\newcommand{\om}{\omega}
+\newcommand{\pp}{P^+}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\J}{\mathcal J}
+\title{Close largest prime factors of odd integers two apart}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P^+(n)$ denote the largest prime factor of $n$. We count odd
+integers $n\in(X,2X]$ for which the largest prime factors $P,Q$ of
+$n,n+2$ both exceed $X^\alpha$, where $1/2<\alpha<17/33$, and
+$|\log(P/Q)|\le X^{-\theta}$. For a sufficiently small fixed
+$\theta>0$, the contribution excluding twin primes, weighted by
+$z^{\omega(n/P)+\omega((n+2)/Q)}$, has order
+$X^{1-\theta}(\log X)^{2z-3}$, uniformly on compact subintervals of
+$0<z\le1$. The lower bound comes from two genuine prime divisors
+strictly above the square-root threshold, with polynomially large
+cofactors. It follows from the Bettin--Chandee trilinear estimate and
+an averaged dimension-two sieve. The upper bound uses a uniform
+fixed-cofactor sieve, Shiu's estimate and Tenenbaum's joint local law.
+We also give a spacing bound, small-weight bounds for comparable
+cofactors, and a bounded-time moment estimate for the ratio transform.
+All assertions are unconditional; none establishes a lower bound for
+the number of twin primes.
+\end{abstract}
+
+\section{Statements and scope}
+All logarithms are natural. We use $\omega(n)$ for the number of
+\emph{distinct} prime divisors, with $\omega(1)=0$. Let $L=\log X$,
+$\J=X/L^2$ and
+\[
+ T(X)=\#\{X<n\le2X:n,n+2\text{ are prime}\}.
+\]
+Fix $1/2<\alpha<1$ and restrict attention to odd $n\in(X,2X]$ with
+\[
+ P=\pp(n)>X^\alpha,\qquad Q=\pp(n+2)>X^\alpha,
+ \qquad n=aP,\quad n+2=bQ.
+\]
+For sufficiently large $X$, both primes are unique above the cutoff,
+are distinct, and occur to the first power. The odd cofactors $a,b$
+are coprime. Denote this set of integers by $\mathcal G_\alpha(X)$.
+For $\eta>0$ and $z\ge0$ put
+\[
+ W_\alpha(X,\eta;z)=
+ \sum_{\substack{n\in\mathcal G_\alpha(X)\\|\log(P/Q)|\le\eta}}
+ z^{\omega(a)+\omega(b)},
+\]
+with $0^0=1$.
+
+\begin{theorem}\label{thm:main}
+Fix $1/2<\alpha<c_0<c_1<17/33$ and $0<z_-<1$. There exists
+$\theta_0>0$, depending on the exponent margins, such that for every
+fixed $0<\theta<\theta_0$, with $\eta=X^{-\theta}$,
+\begin{equation}\label{eq:main}
+ W_\alpha(X,\eta;z)-T(X)
+ \as_{\alpha,c_0,c_1,\theta,z_-}
+ \eta\J L^{2z-1}\qquad(z_-\le z\le1).
+\end{equation}
+The lower bound holds using only pairs with both largest primes in
+$[X^{c_0},X^{c_1}]$. In particular both integers in those pairs are
+composite, and both cofactors tend to infinity at a polynomial rate.
+\end{theorem}
+
+The upper estimate of \eqref{eq:main} applies for any fixed
+$1/2<\alpha<1$, $0<\theta<1$ and $z_-\le z\le1$. The upper endpoint
+$17/33$ arises only in the analytic lower-bound argument. In the
+unweighted case $z=1$ the non-twin contribution in Theorem~\ref{thm:main}
+has order $X^{1-\theta}/L$; at $z=1/2$ it has order $X^{1-\theta}/L^2$.
+The theorem is an order-of-magnitude estimate, not an asymptotic formula
+with a specified leading constant.
+
+\begin{proposition}[Spacing]\label{prop:spacing}
+If $P,Q>Y>\sqrt{2X+2}$ and $n,n+2$ are not both prime, then
+\begin{equation}\label{eq:spacing}
+ |P-Q|\ge \frac{(2Y-2)Y}{2X+2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The identity $bQ-aP=2$ implies $a=b$ precisely when $a=b=1$:
+a common cofactor divides $2$ and is odd. Otherwise $|a-b|\ge2$,
+and $a\le 2X/Y$. Now use
+$|P-Q|=|(b-a)Q-2|/a\ge(2Y-2)/a$.
+\end{proof}
+
+For comparison with the small values of $z$ in \eqref{eq:main}, the
+following bounds describe the comparable-cofactor region without
+requiring the trilinear estimate.
+\begin{theorem}\label{thm:small}
+Fix $1/2<\alpha<1$ and $0<z_0<z_1<1/2$. For
+$0\le z\le z_0$, the total non-twin weighted mass in
+$|\log(P/Q)|<\log(3/2)$ is $O( z^2\J)$. The part with
+$\min(a,b)>R$, $R\ge1$, is
+\begin{equation}\label{eq:tight}
+ O\bigl(z^2\J(\log(2R))^{2z_1-1}\bigr).
+\end{equation}
+There is a fixed $\eta_0>0$ such that, for
+$X^{-1}\le\eta\le\eta_0$, the non-twin weighted mass in
+$|\log(P/Q)|\le\eta$ is
+\begin{equation}\label{eq:small}
+ O\bigl(z^2\J\eta(\log(2/\eta))^{2z_1-1}\bigr).
+\end{equation}
+All constants may depend on $\alpha,z_0,z_1$.
+\end{theorem}
+
+The largest-prime-factor comparison problem for consecutive integers
+has an extensive literature; see, for instance, Kim~\cite{Kim},
+Tao--Ter\"av\"ainen~\cite{TT}, and Yang~\cite{Yang}. Kim's Theorem~2
+and Yang's Theorem~1.7 concern ratios for consecutive integers with a
+fixed ratio tolerance. Yang's Section~5 uses prime factors below the
+square-root threshold. The present problem imposes the different shift
+$2$, two primes strictly above that threshold, a polynomially shrinking
+ratio tolerance, and cofactor-rank weights. We do not claim a priority
+result for this combination of conditions or for the analytic tools.
+
+\section{A uniform fixed-cofactor majorant}
+For odd coprime $a,b\ge1$, let $C_X(a,b)$ count the integers in
+$\mathcal G_\alpha(X)$ with these cofactors. Set
+\[
+ c(d)=\prod_{\substack{p\mid d\\p>2}}(1-2/p)^{-1}.
+\]
+\begin{lemma}\label{lem:cofactor}
+Uniformly over the possible cofactors,
+\begin{equation}\label{eq:cofactor}
+ C_X(a,b)\ll_\alpha \frac{\J}{ab}c(ab).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The congruences $a\mid n$, $b\mid n+2$ and oddness select a single
+class modulo $2ab$. The residual affine forms $n/a$ and $(n+2)/b$
+in the progression parameter are integral. At an odd prime not
+dividing $ab$ they have two distinct zeros in total: if they both
+vanished, the prime would divide $2$. The length $H=X/(2ab)$ of the
+parameter interval satisfies $H\gg X^{2\alpha-1}$, since each
+cofactor is at most $(2X+2)/X^\alpha$.
+
+Use a dimension-two upper sieve, omitting primes dividing $2ab$,
+at level $D=X^\epsilon$ and cutoff $y=X^\xi$, where
+$0<\xi\ll\epsilon<2\alpha-1$ are fixed and $\xi<\alpha$.
+The fundamental lemma (for example \cite[Lemma~5]{FI}) gives a
+constant multiple of the product of the local densities, with remainder
+$O(\sum_{d\le D}\mu^2(d)2^{\omega(d)})=O(D\log(2D))$ from counting
+progression classes. Here and below, the sieve dimension condition is
+uniform when a subset of the primes is omitted: the product of the
+inverse densities on an interval of primes is at most the product for
+all odd primes, which is bounded by a constant times the square of
+the corresponding ratio of logarithms. Both primes being counted
+exceed $y$. By Mertens' theorem the product is $O(L^{-2}c(ab))$.
+The remainder is absorbed by $H L^{-2}$. This also treats $a=1$ or
+$b=1$, and nowhere requires squarefree cofactors.
+\end{proof}
+
+Two estimates for the majorant will be useful. For $0<w\le1$ put
+$f_w(v)=w^{\omega(v)}c(v)$ on positive integers. Shiu's theorem
+\cite{Shiu} (see also \cite[Theorem A]{Pollack}) implies that on an
+interval $I\subset[A/C,CA]$ of length $H\ge A^{\beta}$, for fixed
+$C>1$ and $0<\beta<1/2$,
+\begin{equation}\label{eq:shiu}
+ \sum_{v\in I} f_w(v)\ll_{C,\beta}H(\log A)^{w-1}.
+\end{equation}
+For this application $f_w$ is nonnegative and multiplicative,
+$f_w(p^k)=wc(p)$ for every $k\ge1$, and it satisfies uniformly the
+prime-power exponential bound and the $O_\epsilon(v^\epsilon)$
+bound required by Shiu. Its prime reciprocal sum is
+$w\log\log A+O(1)$ by Mertens' theorem, uniformly for $0<w\le1$.
+Intervals longer than a fixed fraction of $A$ may be subdivided or
+bounded by whole dyads. We use the same conclusion for $w^{\omega(v)}$.
+
+For $0\le z\le z_0<z_1<1/2$ and $v>1$ we also have
+\begin{equation}\label{eq:absorb}
+ z^{\omega(v)}c(v)\ll_{z_0,z_1} z\,z_1^{\omega(v)}.
+\end{equation}
+For $z>0$ this follows from
+$z^{\omega(v)}\le z z_0^{\omega(v)-1}$ and from
+$z_0c(p)\le z_1$ outside a fixed finite set of primes. Each exceptional
+factor is incurred at most once; the assertion at $z=0$ is immediate.
+
+\section{Upper bounds for the ratio window}
+The exact identity
+\begin{equation}\label{eq:ratio}
+ \log(P/Q)=\log(b/a)+\log\bigl(n/(n+2)\bigr)
+             =\log(b/a)+O(X^{-1})
+\end{equation}
+holds throughout $\mathcal G_\alpha(X)$. In a shrinking window of width
+$\eta=X^{-\theta}$, $0<\theta<1$, every non-twin has $a,b>1$ and,
+if $a\as A$, satisfies $b=a+h$ with $h$ a nonzero even integer and
+$|h|\ll\eta A$. In particular $A\gg1/\eta$. The same facts hold for
+$X^{-1}\le\eta\le\eta_0$ if $\eta_0$ is sufficiently small. By symmetry
+of the cofactor majorant we can take $h>0$ at the cost of a factor two.
+The equation \eqref{eq:ratio}, rather than an identification of the
+prime ratio with the cofactor ratio, is used in these inclusions.
+
+\subsection{Full range of positive weights}
+On a dyad $a\as A$ the contribution allowed by \eqref{eq:cofactor} is
+bounded by
+\begin{equation}\label{eq:sumdyad}
+ \frac{C\J}{A^2}
+ \sum_{\substack{a\as A,\,0<h\ll\eta A\\2\mid h,\,(a,h)=1}}
+ z^{\omega(a)+\omega(a+h)}c(a(a+h)),
+\end{equation}
+where the original oddness restriction can be kept or relaxed in a
+positive upper bound.
+
+If $A\ge\eta^{-2}$, the interval for $a+h$ has length $\gg\sqrt A$
+after a harmless enlargement. Apply \eqref{eq:shiu} first to that
+interval and then to the $a$-dyad. Because $c(ab)\le c(a)c(b)$,
+\eqref{eq:sumdyad} is
+\begin{equation}\label{eq:dyadbound}
+ O\bigl(\eta\J(\log A)^{2z-2}\bigr).
+\end{equation}
+
+For $1/\eta\ll A\le\eta^{-2}$, the displacement is $O(\sqrt A)$.
+We provide the uniform joint upper bound needed in this range.
+Expand
+\[
+ c(a(a+h))=\sum_{d\mid a(a+h)}g(d),\qquad
+ g(d)=\mu^2(d)\mathbf1_{2\nmid d}\prod_{p\mid d}\frac2{p-2}.
+\]
+The part with $d>A^{1/20}$ is $O(A^{-1/20+o(1)})$ pointwise: use
+$g(d)\ll_\epsilon d^{-1+\epsilon}$ and the usual divisor bound.
+There are $O(\eta A^2)$ pairs in the dyad, so this tail is smaller
+than \eqref{eq:dyadbound}.
+
+For a retained $d$, coprimality of $a,a+h$ implies $(d,h)=1$. Each
+row has a unique allocation $d=d_1d_2$, $(d_1,d_2)=1$, with $d_1\mid a$
+and $d_2\mid a+h$. For an upper bound sum over all allocations. Choose
+the representative $0\le a_0<d$ of the resulting CRT class, and put
+$a=a_0+dv$. The residual forms are
+\begin{equation}\label{eq:forms}
+ Q_1(v)=d_2v+a_0/d_1,\qquad
+ Q_2(v)=d_1v+(a_0+h)/d_2.
+\end{equation}
+They are primitive: for example a prime dividing $d_2$ cannot divide
+$a_0/d_1$, because $(d,h)=1$. Their determinant is $h$. The product
+has leading coefficient $d$ and discriminant $h^2$. It has no fixed
+prime divisor. At odd primes not dividing $dh$ there are two distinct
+roots, and at primes dividing $dh$ there is just one. At two the
+roots coincide because $h$ is even and $d$ is odd. The coefficient
+norm of the product is $O(d^2+d h)=O(A^{0.56})$ for large $A$.
+The variable interval is of length $\as A/d$, at a location
+$\as A/d\ge A^{0.95}$. Divide into a bounded number of pieces if
+necessary to have length at most the left endpoint. This checks the
+uniform coefficient-size and short-interval hypotheses of
+Tenenbaum's Theorem~1 \cite{Tenenbaum}, in the corrected author's
+version, with a fixed short-interval exponent, say $1/2$.
+
+For each linear form the number of roots at a prime is one, except
+at primes dividing its leading coefficient where it is zero. The
+root-sum constants in that theorem may consequently be taken to be
+$O(1)+\sum_{p\mid d}1/p$. The factor involving the leading coefficient
+and discriminant is bounded by $(dh/\varphi(dh))^K$ for a fixed $K$,
+using Remark (i) of the theorem. Here $K$ may be increased by any fixed
+amount without altering the argument. Summing its joint rank bounds,
+with weights $z^{k_1+k_2}$, yields
+\begin{equation}\label{eq:tenen}
+ \sum_{v}z^{\omega(Q_1(v))+\omega(Q_2(v))}
+ \ll \frac A d(\log A)^{2z-2}
+          \left(\frac{dh}{\varphi(dh)}\right)^K.
+\end{equation}
+For details, for $1\le k_i\le R_0\log\log(A/d)$ the bound is a constant
+multiple of $(A/d)/(\log(A/d))^2$ times the two factorial expressions
+$(\log\log(A/d)+M_i)^{k_i-1}/(k_i-1)!$, and the stated coefficient
+factor times $e^{M_1+M_2}$. The two exponential series cost
+$(\log A)^{2z}$ times $\exp(O(1+\sum_{p\mid d}1/p))$, absorbed in
+the same coefficient factor. Values of either rank exceeding this
+range contribute at most $O((A/d)(\log A)^{-R_0(1-z)})$ by the trivial
+interval count, since $\log z\le -(1-z)$. Taking fixed $R_0\ge2$
+proves the claimed bound uniformly through $z=1$. Both forms exceed
+one on these intervals, so the rank-zero case does not arise.
+
+Dropping the $z$-weights of the allocated prime divisors can only
+increase the sum: $\omega(a)\ge\omega(Q_1(v))$ and similarly at the
+other site. The absolute $d$-series is bounded because
+\[
+ \sum_{d\ge1}\frac{g(d)2^{\omega(d)}}d
+       \left(\frac d{\varphi(d)}\right)^K<\infty.
+\]
+Indeed its Euler factors are $1+O_K(p^{-2})$. Also
+$\sum_{h\le H}(h/\varphi(h))^K\ll_K H$ for $H\ge1$, by expanding the
+product over primes dividing $h$ (the resulting coefficients have
+reciprocal sum bounded by an Euler product with factors
+$1+O_K(p^{-2})$). Thus \eqref{eq:tenen}, summed over $h,d$ and
+allocations, proves \eqref{eq:dyadbound} in the remaining range.
+
+All possible dyads satisfy $A\gg X^\theta$ and
+$A\ll X^{1-\alpha}$. Hence $\log A\as_\theta L$, and there are at most
+$O(L)$ dyads. Summing \eqref{eq:dyadbound} proves the upper bound of
+Theorem~\ref{thm:main}. Every twin has weight one and lies in the
+window for large $X$, since $|\log(n/(n+2))|\le 2/X=o(\eta)$.
+
+\subsection{Small weights}
+In the fixed window of Theorem~\ref{thm:small} both cofactors exceed
+one on non-twin rows and are comparable, by \eqref{eq:ratio}. By
+\eqref{eq:absorb} and \eqref{eq:shiu}, their harmonic mass on dyads
+$[2^i,2^{i+1})$ is bounded by $O(z(1+i)^{z_1-1})$. These dyadic
+masses are square summable, as $z_1<1/2$. The number of neighboring
+dyads meeting any given comparability window is bounded. Apply
+\eqref{eq:cofactor} and sum this square-summable majorant. Starting
+the sum at $i\ge\log_2 R-O(1)$ proves \eqref{eq:tight}, including
+the total bound with $R=1$.
+
+For \eqref{eq:small}, again use \eqref{eq:absorb} and the dyadic
+inclusions above. Apply Tenenbaum directly to the two forms $a,a+h$,
+with coefficient norm $O(1+h)$; the coefficient-size hypothesis holds
+by choosing the fixed $\eta_0$ sufficiently small. They have no fixed
+prime divisor in their product since $h$ is even. Their individual
+root-sum constants are absolute, and the product discriminant is
+$h^2$. The same factorial summation as in \eqref{eq:tenen} gives
+\[
+ \sum_{a\as A} z_1^{\omega(a)+\omega(a+h)}
+ \ll \left(\frac h{\varphi(h)}\right)^K
+               A(\log(2A))^{2z_1-2}.
+\]
+After summing $0<h\ll\eta A$ and using \eqref{eq:cofactor} the dyadic
+contribution is $O(z^2\eta\J(\log(2A))^{2z_1-2})$. Its sum over
+$A\gg1/\eta$ is bounded by the convergent power tail
+$O(z^2\eta\J(\log(2/\eta))^{2z_1-1})$. This proves
+Theorem~\ref{thm:small}.
+
+\section{A lower bound with both prime factors above \texorpdfstring{$\sqrt X$}{the square root of X}}
+We now prove the lower bound in Theorem~\ref{thm:main}. Use fixed
+smooth functions $0\le\phi,F\le1$, with $\phi$ compactly supported
+in $(1,2)$ and $\int\phi>0$, and $F$ supported in $[-1,1]$, equal
+ to one on a neighborhood of zero. On each prime dyad
+$[R,2R)$ with $X^{c_0}\le R$ and $2R\le X^{c_1}$, weight the
+pairs of distinct primes $P,Q$ by
+\[
+ F_\eta(P,Q)=F\bigl(\log(P/Q)/\eta\bigr).
+\]
+These are genuine prime divisors, and since $c_0>1/2$ the two markers
+are automatically the unique largest primes of their respective
+integers whenever $P\mid n$, $Q\mid n+2$, $\phi(n/X)>0$.
+
+\subsection{A distribution estimate for the congruences}
+Let $d\le X^\epsilon$ be odd and squarefree. Count the weighted
+rows with $d\mid n(n+2)$ and $n$ odd. For small fixed $\epsilon>0$,
+all primes in $d$ are smaller than $P,Q$. Each divisibility event has
+exactly one allocation $d=d_1d_2$ to the two sites, because
+$\gcd(n,n+2)=1$ for odd $n$. Put $m=d_1P$, $k=d_2Q$. For distinct
+$P,Q$ we have $(m,k)=1$. In the form $n=m(2v+1)$ the second congruence
+is
+\[
+ v\equiv-\overline 2-\overline m\pmod k,
+\]
+where inverses are taken modulo $k$. Poisson summation, with
+$e(t)=\exp(2\pi i t)$ and $\widehat\phi(t)=\int\phi(x)e(-tx)\,dx$,
+gives exactly
+\begin{equation}\label{eq:poisson}
+ \frac{X}{2mk}\sum_{h\in\mathbb Z}(-1)^h
+  e(-h\overline m/k)\widehat\phi\bigl(hX/(2mk)\bigr).
+\end{equation}
+For the phase, $\overline2=(k+1)/2$, and the translation $2v+1$
+therefore supplies the factor $(-1)^h$. This verifies the oddness
+normalization independently of the other congruences.
+
+The zero frequency for this allocation, after summing the primes, is
+\begin{equation}\label{eq:zero}
+ \frac{X\int\phi}{2d}\,\mathcal P_R,
+ \qquad
+ \mathcal P_R=\sum_{\substack{R\le P,Q<2R\\P,Q\text{ prime},\ P\ne Q}}
+                  \frac{F_\eta(P,Q)}{PQ}.
+\end{equation}
+We check the total error from the nonzero modes, including its
+uniformity in the shrinking weight. The trilinear theorem of
+Bettin--Chandee \cite[Theorem~1]{BC} bounds sums of
+$\gamma_h\lambda_m\nu_k e(\vartheta h\overline m/k)$ over coprime
+$m,k$, on dyads of lengths $H,M,K$, by
+\begin{multline}\label{eq:bc}
+ \ll_\sigma \|\gamma\|_2\|\lambda\|_2\|\nu\|_2
+ \left(1+\frac{|\vartheta|H}{MK}\right)^{1/2}\\
+ \cdot\left((HMK)^{7/20+\sigma}(M+K)^{1/4}
+       +(HMK)^{3/8+\sigma}(HM+HK)^{1/8}\right),
+\end{multline}
+for fixed $\sigma>0$ and nonzero integer $\vartheta$.
+The coefficients may be arbitrary complex numbers on these intervals.
+Here $\vartheta=\pm1$, $M\as d_1R$, $K\as d_2R$. The supported
+$ m,k$ sequences have at most $O(R)$ nonzero entries each,
+so their norm product is $O(R)$ for bounded coefficients, not
+$O((MK)^{1/2})$. The coprimality condition in \eqref{eq:bc} removes
+the equal-prime case automatically. It retains all admissible prime
+pairs.
+
+On a block $|h|\as H$, separate the smooth weight in
+\eqref{eq:poisson} using Fourier inversion in the logarithms of
+$|h|/H,m/(d_1R),k/(d_2R)$. After inserting fixed smooth cutoffs equal
+to one on the normalized dyads, the $L^1$ norm of the separating
+Fourier transform is $O_\phi(X/R^2)$ if the factor $X/(2mk)$ is
+included. To see the uniformity, the normalized log variables lie
+in a fixed compact box; derivatives of fixed order of
+$\widehat\phi(hX/(2mk))$ there are bounded uniformly in $H$, by
+Schwartz decay even when $H/(dR^2/X)$ is large. Finitely many
+integrations by parts in the three Fourier variables give the
+claimed $L^1$ estimate. The factor $F_\eta$ can be separated
+independently by the exact Fourier inversion
+\[
+ F\bigl(\log(P/Q)/\eta\bigr)
+   =\int_{\mathbb R}\widehat F(t)(P/Q)^{2\pi i t/\eta}\,dt.
+\]
+Its $L^1$ cost is $\|\widehat F\|_1$, independent of $\eta$.
+The phases multiply the two prime sequences separately and do not
+change their norms. Thus no inverse power of the window width enters
+the trilinear estimate.
+
+Write $H_0=dR^2/X$. Since $c_0>1/2$, $H_0$ is polynomially large.
+For any fixed $\nu>0$, the tail $|h|>H_0X^\nu$ of
+\eqref{eq:poisson}, even summed trivially over primes, is smaller
+than any fixed inverse power of $X$ by taking sufficiently many
+Schwartz derivatives. For instance on each pair its absolute tail
+is $O((X/(mk))H_0 X^{-\nu B})$ for every fixed $B$, uniformly on
+the dyads. The retained $O(\log X)$ blocks have coefficient norm
+product $O(RH^{1/2})$ before the factor $X/R^2$. Ignoring temporarily
+losses $X^{O(\epsilon+\nu+\sigma)}$ from the auxiliary factors and
+truncation, the two terms of \eqref{eq:bc}, evaluated at $H=R^2/X$,
+are respectively
+\begin{align*}
+ \frac{X}{R^2}R H^{1/2}(HR^2)^{7/20}R^{1/4}
+       &=X^{3/20}R^{33/20},\\
+ \frac{X}{R^2}R H^{1/2}(HR^2)^{3/8}(HR)^{1/8}
+       &=R^{15/8}.
+\end{align*}
+Both expressions grow with the frequency block length before that
+substitution. Replacing $H$ by $dR^2 X^\nu/X$, and $M,K$ by their
+actual values, costs at most $X^{O(\epsilon+\nu+\sigma)}$ by the
+explicit powers in \eqref{eq:bc}. Its auxiliary square-root factor
+is bounded, because $H/(MK)\ll X^{-1+\nu}$. The margins
+\[
+ \Delta=\min\left(1-\frac3{20}-\frac{33c_1}{20},
+                   1-\frac{15c_1}{8}\right)>0
+\]
+are fixed. Choose $\epsilon,\nu,\sigma$ sufficiently small that even
+after the $\sum_{d\le X^\epsilon}2^{\omega(d)}\ll X^\epsilon L$
+possible labels and allocations, the total error is $O(X^{1-\delta_*})$
+for some fixed $\delta_*>0$ (for example a sufficiently small fixed
+fraction of $\Delta$). This includes the logarithmic subdivision
+cost and the Fourier tails. In particular, writing $A_d$ for the
+weighted divisibility count on the prime dyad, we have proved
+\begin{equation}\label{eq:level}
+ \sum_{\substack{d\le X^\epsilon\\d\text{ odd, squarefree}}}
+ \left|A_d-\frac{2^{\omega(d)}}d
+                  \frac{X\int\phi}{2}\mathcal P_R\right|
+ \ll X^{1-\delta_*}.
+\end{equation}
+This is a distribution estimate for the stated prime-divisor sequence,
+not a distribution theorem for primes in arbitrary moduli. Its
+error is uniform in the window width. All smoothing functions are
+fixed; the only shrinking factor was separated exactly.
+
+\subsection{The zero-mode mass and a weighted sieve}
+For fixed $0<\theta<c_0$, the prime number theorem and a short-interval
+upper sieve give
+\begin{equation}\label{eq:reciprocal}
+ \mathcal P_R\as \eta/L^2.
+\end{equation}
+For the lower bound divide $[R,2R)$ into $O(1/\eta)$ intervals of
+length at most a sufficiently small multiple of $\eta R$. The weight
+is one for prime pairs in the same interval. If the numbers of
+primes are $n_i$, Cauchy--Schwarz and the ordinary prime number theorem
+give $\sum_i n_i^2\gg\eta(R/L)^2$. Subtracting the $O(R/L)$ diagonal
+is negligible, since $\eta R/L$ is polynomially large up to a
+logarithmic factor. Divide by $O(R^2)$. For the upper bound, for each
+prime $P$ the admissible $Q$ lie in an interval of length $O(\eta R)$.
+The dimension-one upper sieve gives $O(\eta R/L)$ primes there,
+uniformly: use a small fixed polynomial sieve cutoff and a level
+with floor errors $o(\eta R/L)$, possible since $\eta R\ge X^{c_0-\theta}$.
+Multiplying by $O(R/L)$ choices of $P$ and dividing by $R^2$ proves
+\eqref{eq:reciprocal}. No short-interval prime number asymptotic is
+used.
+
+Use the level $X^\epsilon$ in \eqref{eq:level}. Choose a small fixed
+$\xi>0$ with $\xi\ll\epsilon,c_0$ and set $y=X^\xi$. For each subset
+$\mathcal S$ of the odd primes $p\le y$, sieve out the divisibility
+of $n(n+2)$ by any member of $\mathcal S$. The local density is $2/p$,
+and the product hypothesis of the fundamental lemma is uniform over
+all these subsets, as in Lemma~\ref{lem:cofactor}. Taking
+$\epsilon/\xi$ sufficiently large, the lower and upper sieve weights
+of \cite[Lemma~5]{FI} have absolute coefficients at most one and
+bound the sifted mass between fixed positive multiples of
+\[
+ \frac{X\int\phi}{2}\mathcal P_R
+                \prod_{p\in\mathcal S}(1-2/p),
+\]
+up to the additive $O(X^{1-\delta_*})$ error. The latter is uniform
+in $\mathcal S$ because of the complete absolute error sum in
+\eqref{eq:level}. The empty subset is permitted.
+
+Select each odd prime $p\le y$ independently with probability $1-z$.
+Taking expectations of the two sieve inequalities evaluates the
+actual weight
+$z^{\omega_{\le y}(a)+\omega_{\le y}(b)}$ exactly, since $a,b$ are
+odd and coprime, and the marked primes exceed $y$. Here
+$\omega_{\le y}$ counts distinct prime divisors at most $y$.
+The expected density product is
+\[
+ \prod_{3\le p\le y}(1-2(1-z)/p)
+ \as_{\xi,z_-} L^{-2(1-z)}
+\]
+uniformly for $z_-\le z\le1$, by Mertens' theorem and the uniform
+summability of the quadratic errors. The complete cofactor weight
+is between this truncated weight times $z_-^{3/\xi}$ and the
+truncated weight itself: $ab\le (2X+2)^2$ implies at most $3/\xi$
+distinct prime divisors above $y$ for large $X$. Repeated factors do
+not cause any extra weight or require squarefree removal.
+
+Combining with \eqref{eq:reciprocal}, each dyad supplies weighted
+mass $\gg X\eta L^{2z-4}$, provided
+$\theta<\delta_*/2$ and $\theta<c_0/2$, so the additive power-saving
+error is negligible, uniformly on $z_-\le z\le1$. The $\as L$
+possible disjoint prime dyads in $[X^{c_0},X^{c_1}]$ give disjoint
+integer populations because $P$ is unique. Their total is
+$\gg\eta\J L^{2z-1}$. All have $a,b\gg X^{1-c_1}$, and therefore
+neither site is prime. Together with the upper bound this proves
+Theorem~\ref{thm:main}.
+
+\section{A bounded-time moment of the prime-ratio transform}
+The fixed-cofactor majorant also gives a control on the true complex
+ratio transform. Define for real $t$ and complex $z$
+\[
+ D_X(t,z)=\sum_{n\in\mathcal G_\alpha(X)}
+       z^{\omega(a)+\omega(b)}(P/Q)^{it}.
+\]
+\begin{theorem}\label{thm:moment}
+Fix $1/2<\alpha<1$, a bounded real interval $I$, an integer $j\ge1$
+and $0<r<1/(4j)$. Uniformly for $|z|\le r$,
+\begin{equation}\label{eq:moment}
+ \int_I|D_X(t,z)-T(X)|^{2j}\,dt
+ \ll_{I,j,r,\alpha}\J^{2j}(|z|^{2j}+X^{-1}).
+\end{equation}
+The same estimate holds if the sum is further restricted by
+$\omega(a)+\omega(b)\equiv0\pmod m$, $m\ge1$, replacing $|z|^{2j}$
+by $(|z|/r)^{2jm}$ with constant independent of $m$.
+\end{theorem}
+\begin{proof}
+Replace the phase $P/Q$ by $b/a$. By \eqref{eq:ratio} its pointwise
+error on a bounded $t$-interval is $O_I(X^{-1})$ times the total
+absolute mass. By \eqref{eq:cofactor} and the Euler product bound
+$\sum_{a\le 3X}f_r(a)/a\ll L^r$, this total is $O(\J L^{2r})$.
+Apply the triangle inequality in $L^{2j}$ to the replacement error.
+Its own $2j$th moment is $O(\J^{2j}X^{-1})$. For the congruence-restricted sum the same absolute
+bound suffices. The twin contribution of the replaced phase is
+exactly $T(X)$, including under the congruence restriction.
+
+Majorize $1_I$ by a fixed nonnegative smooth function of compact
+support. Expand the $2j$th absolute power of the remaining sum, and
+integrate. Each edge has a nonunit cofactor, so each coefficient
+contributes a factor at most $|z|/r$ after replacing its remaining
+weight by the fixed tilt $r$. In the congruence case the exponent
+is at least $m$, giving $(|z|/r)^m$ instead. Apply
+\eqref{eq:cofactor} to each of the $2j$ copies. Group the resulting
+frequency ratios (including those from conjugate copies) into $B/A$,
+with $A,B$ products of $2j$ cofactors each. Dropping size, coprimality
+and nonunit restrictions in this positive majorant, the integrated
+sum is bounded by a constant times
+\[
+ \J^{2j}\left(\frac{|z|}{r}\right)^{2j}
+ \sum_{A,B\ge1}\frac{f_r^{*(2j)}(A)f_r^{*(2j)}(B)}{AB}
+                (1+|\log(B/A)|)^{-3},
+\]
+with the modified exponent for the congruence case; $*$ denotes
+Dirichlet convolution. The last factor comes from the rapid Fourier
+decay of the smooth majorant. This grouping counts all cofactor
+multiplicities, and discarding the original parity restriction can
+only increase the bound.
+
+The convolution is nonnegative multiplicative, with prime value
+$2jr c(p)$ and prime-power values bounded by a constant times the
+corresponding fixed-order divisor function. It satisfies the same
+growth hypotheses as in \eqref{eq:shiu}. Its harmonic mass on dyads
+$[2^i,2^{i+1})$ is $O((1+i)^{2jr-1})$ by Shiu's bound and the prime
+reciprocal sum. Since $2jr<1/2$, these masses are square summable.
+On dyads indexed by $i,k$, the Fourier decay is at most a constant
+times $(1+|i-k|)^{-3}$. The double sum is finite by the convolution
+inequality on square-summable sequences with an absolutely summable
+kernel. This proves \eqref{eq:moment}; all constants involving $r$
+are fixed. In the congruence case the factor $(|z|/r)^{2jm}$ was
+extracted before discarding restrictions, so no constant depends on
+$m$.
+\end{proof}
+
+\section{Limitations}
+The large contribution in Theorem~\ref{thm:main} is entirely
+consistent with zero twin primes in the dyad. Proposition~\ref{prop:spacing}
+identifies a much smaller absolute spacing region that excludes all
+non-twins, but the lower bound in Theorem~\ref{thm:main} does not
+reach it. The small-weight and moment estimates control contamination
+in positive comparable windows and in integrated complex transforms;
+they supply no positive lower bound for the unit-cofactor mass.
+In particular, they cannot be used to assume uniform pointwise control
+of the transform in a growing time interval. The two-sided order of
+magnitude in the polynomially shrinking window is the positive
+arithmetic conclusion here.
+
+\paragraph{AI assistance.} This article was prepared from the authors'
+original mathematical research records, with substantive assistance
+from OpenAI's ChatGPT in the research, proof reconstruction, checking
+and manuscript drafting. The arguments have not undergone independent
+peer review. No claim of priority or resolution of the twin-prime
+conjecture is made.
+
+\begin{thebibliography}{9}
+\bibitem{BC} S. Bettin and V. Chandee, \emph{Trilinear forms with
+Kloosterman fractions}, Adv. Math. \textbf{328} (2018), 1234--1262.
+\href{https://arxiv.org/abs/1502.00769}{arXiv:1502.00769}.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{On Bombieri's asymptotic
+sieve}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{5} (1978),
+719--756. \href{https://www.numdam.org/item/ASNSP_1978_4_5_4_719_0/}{Numdam}.
+\bibitem{Kim} S. Kim, \emph{Two remarks on the largest prime factors of
+$n$ and $n+1$}, J. Integer Seq. \textbf{23} (2020), Article 20.10.1.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL23/Kim/kim22.pdf}{Article}.
+\bibitem{Pollack} P. Pollack, \emph{Nonnegative multiplicative functions
+on sifted sets, and the square roots of $-1$ modulo shifted primes},
+\href{https://www.pollack-math.net/brunmultiplicative4.pdf}{author's paper},
+Theorem A.
+\bibitem{Shiu} P. Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative
+functions}, J. Reine Angew. Math. \textbf{313} (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{DOI}.
+\bibitem{TT} T. Tao and J. Ter\"av\"ainen, \emph{Value patterns of
+multiplicative functions and related sequences}, Forum Math. Sigma
+\textbf{7} (2019), e33. \href{https://doi.org/10.1017/fms.2019.28}{DOI}.
+\bibitem{Tenenbaum} G. Tenenbaum, \emph{Note sur les lois locales conjointes
+de la fonction nombre de facteurs premiers}, J. Number Theory
+\textbf{182} (2018), 88--95. \href{https://tenenb.perso.math.cnrs.fr/PPP/omegas-conjoints.pdf}{Corrected author's version}.
+\bibitem{Yang} Z. Yang, \emph{Note on the largest prime factors of
+consecutive integers}, preprint (2026).
+\href{https://arxiv.org/abs/2610.23280}{arXiv:2610.23280}.
+\end{thebibliography}
+\end{document}

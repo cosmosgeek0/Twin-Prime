@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sg}{\mathfrak S}
+\title{Quadratic splitting restrictions and character averages on rough shifted primes}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give fixed-power roughness bounds for integers $n$ for which $n+2$ is prime and the prime factors of $n$ satisfy quadratic splitting conditions. For sufficiently small fixed $\delta>0$, there are $\gg \delta^{-1/2}X/(\log X)^2$ squarefree $n\in(X,2X]$ with $P^-(n)>X^\delta$ and every prime factor congruent to $1$ modulo $4$. The proof combines a short ordinary sieve and a half-dimensional sieve, then removes the two remaining nonsplit primes using a uniform upper sieve. A related bound gives a unique large prime congruent to $3$ modulo $4$. Independently, we prove first- and second-moment comparisons between finite families of quadratic splitting tests and fractional factor-count weights on the same actual shifted-prime population. Random thinning of the ordinary sieve gives positive lower bounds for these fractional moments. The resulting estimates concern genuine shifted primes but do not isolate the prime-factor count one.
+\end{abstract}
+
+\section{Statements and conventions}
+Put $L=\log X$, $J_X=\int_X^{2X}dt/\log t$, and
+\[
+ K_0=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+Write $P^-(n)$ for the least prime factor ($P^-(1)=\infty$), $\omega(n)$ for the number of distinct prime factors, and $\Omega(n)$ for their number with multiplicity. The basic set in this paper is
+\[
+ \mathcal R_\delta(X)=\{X<n\le2X:\ n+2\in\Pp,\ \mu^2(n)=1,\ P^-(n)>X^\delta\}.
+\]
+In all asymptotic assertions $\delta$ and any character conductors are fixed before $X\to\infty$. Dependence on these quantities is indicated where important. We use $\chi_4$ for the nonprincipal character modulo $4$, and call odd primes with $\chi_4=1$ split and those with $\chi_4=-1$ inert. These terms refer only to this elementary quadratic classification unless another character is specified.
+
+\begin{theorem}[A prescribed quadratic splitting condition]\label{thm:split}
+There exist absolute $c>0$ and $\delta_0>0$ such that for every fixed $0<\delta<\delta_0$, for all sufficiently large $X$ depending on $\delta$,
+\[
+ \#\{n\in\mathcal R_\delta(X):\ q\equiv1\pmod4\ \text{for every }q\mid n\}
+ \ge c\delta^{-1/2}\frac{X}{L^2}.
+\]
+The same assertion holds with either additional requirement $n\equiv1$ or $5\pmod8$, with a possibly smaller absolute constant. For each fixed integer $k$ one may also require $\omega(n)>k$, by decreasing $\delta_0$ in terms of $k$.
+\end{theorem}
+
+\begin{theorem}[One inert factor]\label{thm:inert}
+There are fixed positive $h,\epsilon,c,\delta_0$ such that, for every fixed $0<\delta<\delta_0$ and all sufficiently large $X$, at least $c\delta^{-1/2}X/L^2$ integers in $\mathcal R_\delta(X)$ have exactly one inert prime divisor $b$, and
+\[
+ X^{1/2+h}<b<X^{1-\epsilon}.
+\]
+All other prime factors are split. For each fixed $k$ the assertion can again be restricted to $\omega(n)>k$ by reducing $\delta_0$.
+\end{theorem}
+
+The first theorem is a fixed-power rough version of a shifted quadratic norm restriction. Iwaniec's half-dimensional sieve \cite{iwaniec} is the relevant sieve input. For related prime values of shifted binary quadratic forms, see Iwaniec's work and the treatment of primitive quadratic forms by Fuchs, Hsu, Rickards, Schindler and Stange \cite{fuchs}. The unrough primitive shifted-form estimates and logarithmic-size restrictions on auxiliary arithmetic data in that work are not used as fixed-power roughness results here. Our proof of Theorem \ref{thm:split} uses the half-dimensional lower sieve directly on the prime sequence, with a separate bound for large inert factors. We make no assertion of priority for the resulting theorems.
+
+\section{Sieve inputs and a uniform two-form estimate}
+We use the Bombieri--Vinogradov theorem \cite{bombieri} in its usual maximal form: for every $A>0$, at any fixed exponent $\theta<1/2$,
+\begin{equation}\label{eq:BV}
+ \sum_{d\le X^\theta}\max_{(a,d)=1}\max_{y\le 3X}
+ \left|\pi(y;d,a)-\frac{\operatorname{li}(y)}{\varphi(d)}\right|
+ \ll_{A,\theta} X L^{-A}.
+\end{equation}
+The prime number theorem in fixed reduced residue classes gives the corresponding Mertens estimates. In particular
+\begin{equation}\label{eq:V}
+ \prod_{2<p\le X^\delta}\left(1-\frac1{p-1}\right)
+ \sim \frac{K_0 e^{-\gamma}}{\delta L},
+\end{equation}
+where $\gamma$ is Euler's constant. Products over a fixed prime color between two fixed positive powers $X^a,X^b$ have logarithmic ratios of exponent equal to the density of that color.
+
+For clarity, the beta-sieve inputs used below are the standard one-sided inequalities of dimension $\nu$, with multiplicative density $g(p)\in[0,1)$ and
+\begin{equation}\label{eq:dimension}
+ \prod_{w\le p<z}(1-g(p))^{-1}
+ \le \left(\frac{\log z}{\log w}\right)^\nu
+       \left(1+\frac{C}{\log w}\right)\quad (2\le w<z).
+\end{equation}
+A sifting set of primes may be specified by setting $g(p)=0$ at the excluded places. For level $D$, $s=\log D/\log z$, the lower and upper approximants $L_s(n),U_s(n)$ are divisor sums with coefficients of absolute value at most one, supported on squarefree moduli at most $D$. They obey $L_s\le I_z\le U_s$, where $I_z$ is the sifted indicator and $U_s\ge0$. Their principal means, divided by $V(z)=\prod_{p<z}(1-g(p))$, are bounded below by $f_\nu(s)+o(1)$ and above by $F_\nu(s)+o(1)$ respectively. The errors are uniform for fixed $s$ and fixed dimension constant in \eqref{eq:dimension}. For $s$ sufficiently large, the fundamental lemma yields upper and lower means between $1-E(s)+o(1)$ and $1+E(s)+o(1)$, with $E(s)\to0$ as $s\to\infty$. See \cite[Theorems 2.1--2.2]{klr}. We only use positivity of $f_1(s)$ for $s>2$, and the explicit half-dimensional behavior
+\begin{equation}\label{eq:half}
+ f_{1/2}(1+t)\asymp\sqrt t\quad(t\downarrow0),\qquad
+ F_{1/2}(1+t)\ll1,
+\end{equation}
+from \cite[formulae (2.21)--(2.23) and the subsequent discussion]{klr}. No prime distribution beyond \eqref{eq:BV} is needed. The products in \eqref{eq:dimension} for the inert primes alone have dimension $1/2$, by Mertens' theorem in the two odd residue classes. Cutting this set off below $X^\delta$ only decreases the products, so the dimension constant stays uniform in $\delta$.
+
+\begin{lemma}[Two affine prime forms]\label{lem:upper}
+Fix $\delta,\eta>0$ and an integer $Q\ge1$. Suppose $A\ge1$ is odd, $P^-(A)>X^\delta$, and $(A,Q)=1$. For a residue $b\pmod Q$ with $(b(Ab+2),Q)=1$, the number of primes $q\ge X^\eta$ satisfying
+\[
+ X<Aq\le2X,\quad q\equiv b\pmod Q,\quad Aq+2\in\Pp
+\]
+is at most
+\begin{equation}\label{eq:upper}
+ C_\eta\frac{X}{A Q L^2}\left(\frac{Q}{\varphi(Q)}\right)^2(1+o_{\delta,\eta,Q}(1)).
+\end{equation}
+The constant $C_\eta$ is independent of $Q,A,\delta$; the limit is uniform in the allowed $A,b$, with $Q$ fixed. For $Q=1$ the congruence is absent.
+\end{lemma}
+\begin{proof}
+If the interval is nonempty then $X/A\ge X^\eta/2$. Write $q=b+Qv$ and enlarge the range to the full product interval, of $v$-length $H=X/(AQ)$. At odd primes not dividing $AQ$ the two affine forms have two distinct roots; at odd primes dividing $A$ but not $Q$ only one root occurs. At primes dividing $Q$ neither form has a root, and at $2$ the single possible root is treated separately. Apply the ordinary dimension-two upper sieve at a sufficiently small fixed power of $H$, with level $H^{1/4}$ and fixed large sieve ratio. The dimension hypothesis is uniform, because root counts never exceed those of the unrestricted two-root sieve (with the prime $2$ treated as stated). The CRT remainder at a squarefree $d$ is $O(2^{\omega(d)})$. Its sum through the level is $O(H^{1/4}\log H)$, negligible compared with $H/(\log H)^2$. The sifted primes are below the sizes of both genuine primes under consideration. The product is bounded by a constant times
+\[
+ (\log H)^{-2}\left(\frac{Q}{\varphi(Q)}\right)^2
+ \prod_{p\mid A,\ p>2}\frac{p-1}{p-2}.
+\]
+The factors at $Q$ obey this bound up to an absolute constant, since the unrestricted two-root singular product converges. The product at $A$ is $1+o_\delta(1)$ uniformly, as $A\le2X$ has at most $O(1/\delta)$ prime factors counted with multiplicity, each greater than $X^\delta$. Finally $\log H\ge(\eta/2)L$ for fixed $Q$ and large $X$. This gives \eqref{eq:upper}. The cases with a nonprimitive class contain no such prime pair for sufficiently large $X$ and can be omitted.
+\end{proof}
+
+Two further elementary estimates will be used. First,
+\begin{equation}\label{eq:rough}
+ \#\mathcal R_\delta(X)\ll_\delta X/L^2.
+\end{equation}
+Indeed one may upper-sieve the ordinary integers $n$ for the two forms $n,n+2$ through a fixed sufficiently small power of $X$ below $X^\delta$, using the same dimension-two bound. Second, the number of nonsquarefree integers in the interval all of whose prime factors exceed $X^\delta$ is
+\begin{equation}\label{eq:squares}
+ \ll X^{1-\delta}+\sqrt X.
+\end{equation}
+This follows from summing $O(X/p^2+1)$ over $X^\delta<p\le\sqrt{2X}$. In particular a factor $\log(n+2)$ does not affect the negligibility of this error on the $J_X$ scale.
+
+\section{Proof of the splitting theorems}
+Fix a small positive $h<1/12$, put $u=1/2-h$, and consider $P=n+2$ prime in the reduced progression $P\equiv3\pmod4$. We may instead fix $P\equiv3$ or $7\pmod8$. This specifies $n\equiv1\pmod4$ and, in the latter case, its residue modulo $8$. Let $M_0$ be the ordinary prime progression main term in this interval; thus $M_0\sim X/(\varphi(q_0)L)$ with $q_0=4$ or $8$.
+
+Apply two sieves to this \emph{actual prime} sequence. The first removes every odd prime through $X^\delta$, at level $D_1=X^{h/4}$, and the second removes the inert primes in $(X^\delta,X^u]$, at level $D_2=X^{1/2-h/2}$. The sets are disjoint. The CRT moduli $q_0de$, $d\le D_1,e\le D_2$, have primitive residue for $P$, since the imposed odd-prime class is $P\equiv2\pmod{de}$. For squarefree labels in these two disjoint sets, the product label $de$ determines $d,e$ uniquely. Equation \eqref{eq:BV} therefore pays the sum of all remainder terms with an arbitrary log saving. The exact local density at each odd sift prime is $g(p)=1/(p-1)$.
+
+Let $I_i$ be the two sift indicators, $L_i,U_i$ their lower and upper approximants. The vector inequality is
+\begin{equation}\label{eq:vector}
+ I_1I_2\ge U_1 L_2-(U_1-L_1)U_2.
+\end{equation}
+To verify it, use $U_1\ge I_1\ge L_1$, $I_2\ge L_2$, and $U_2\ge I_2\ge0$. Then the right side is at most $U_1 I_2-(U_1-L_1)I_2=L_1 I_2\le I_1I_2$. All its opened terms have the modulus bounds above. Its principal term factorizes by the disjointness of the two prime sets. Put
+\[
+ s_1=\frac{h}{4\delta},\qquad s_2=\frac{1/2-h/2}{1/2-h}.
+\]
+Write $V_1,V_2$ for the two density products. The first sieve has principal upper and lower means, divided by $V_1$, within $1\pm E(s_1)+o(1)$. For the second, use the half-dimensional lower factor $f_{1/2}(s_2)$ and upper factor $F_{1/2}(s_2)$. Thus a conservative lower principal term for \eqref{eq:vector}, divided by $M_0V_1V_2$, is
+\begin{equation}\label{eq:conservative}
+ (1-E(s_1)) f_{1/2}(s_2)-2E(s_1)F_{1/2}(s_2)+o(1).
+\end{equation}
+Here the second lower mean is positive once $X$ is large. We have not assumed that the one-sided sieve bounds are exact asymptotic equalities. By \eqref{eq:half}, $f_{1/2}(s_2)\gg\sqrt h$ and $F_{1/2}(s_2)\ll1$ with absolute constants. Choose $\delta$ sufficiently small at fixed $h$ to make the error involving $E(s_1)$ less than half the positive term. Equation \eqref{eq:V} and the prime-color Mertens ratio give
+\[
+ V_1\sim \frac{K_0e^{-\gamma}}{\delta L},\qquad
+ V_2\sim\sqrt{\delta/u}.
+\]
+For sufficiently small $\delta$ (depending on $h$), the sifted count is therefore at least
+\begin{equation}\label{eq:initial}
+ c_0\sqrt{h/\delta}\,X/L^2
+\end{equation}
+for an absolute $c_0>0$ and all sufficiently large $X$ depending on $h,\delta$.
+
+\subsection{Remove the two-inert-prime population}
+Discard \eqref{eq:squares}. Because $n\equiv1\pmod4$, the number of inert primes in $n$ is even. All surviving inert primes exceed $X^u$ and $u>1/3$. For large $X$, either none occur or exactly two occur. In the latter case write $n=rbq$, where $b\le q$ are the inert primes. Then
+\[
+ X^u<b\le\sqrt{2X},\quad r\le2X^{2h},
+\]
+and $r$ is composed of split primes exceeding $X^\delta$, including the possibility $r=1$. Fix $r,b$ and apply Lemma \ref{lem:upper} to $q,rbq+2$, discarding its inertness for an upper bound. The $q$-scale has a fixed positive exponent independently of $h<1/12$. The total upper bound is at most
+\[
+ C\frac{X}{L^2}
+ \sum_{X^u<b\le\sqrt{2X},\ b\in\Pp}\frac1b
+ \sum_{\substack{r\le2X^{2h},\ r\text{ split},\ P^-(r)>X^\delta}}\frac1r.
+\]
+By Mertens' theorem the first sum is $O(h)+o_h(1)$, and the second is bounded by
+\[
+ \prod_{\substack{X^\delta<p\le2X^{2h}\\p\equiv1\ (4)}}(1-1/p)^{-1}
+ \ll\sqrt{h/\delta}
+\]
+for fixed $0<\delta<h$ and sufficiently large $X$. The implicit constants here and in the affine-form upper estimate are independent of the sufficiently small fixed parameters, after $X$ is taken large in terms of them. The unwanted count is $O(h\sqrt{h/\delta}X/L^2)$. Fix $h$ small enough that this coefficient is less than half of \eqref{eq:initial}, and then choose $\delta$ as above. This proves the claimed lower bound, with a fixed constant including $\sqrt h$. Restricting the starting progression modulo $8$ has only changed $M_0$ by an absolute factor, and the same choice can be made for both progressions.
+
+\subsection{A unique inert factor away from the ends}
+For Theorem \ref{thm:inert}, use $P\equiv1\pmod4$, hence $n\equiv3\pmod4$. The preceding two sieves give \eqref{eq:initial} unchanged up to an absolute constant. Now the surviving number of inert primes is odd and at most two, hence exactly one, say $b$. Write $n=br$ with all prime factors of $r$ split and greater than $X^\delta$.
+
+First remove $X^{1/2-h}<b\le X^{1/2+h}$. Fix $b$ and sieve the ordinary integers $r$ in $(X/b,2X/b]$. For a small absolute $c_1>0$ (for example $1/100$), sieve $br+2$ through $X^{c_1}$, sieve $r$ through $X^\delta$, and forbid inert divisors of $r$ through $X^{c_1}$. At odd primes the root counts are two below $X^\delta$, and $1+\one_{p\equiv3\ (4)}$ between $X^\delta$ and $X^{c_1}$. The two roots are distinct since $b$ exceeds the sift primes and the shift is $2$. At $2$ there is only one root. The dimension-two upper sieve, with level $(X/b)^{1/2}$, has fixed positive margin for $h<1/12$ and this choice of $c_1$. Its CRT errors are $O((X/b)^{1/2}\log X)$. The Euler product is
+\[
+ \ll (\delta L)^{-2}(\delta/c_1)^{3/2}\ll \delta^{-1/2}L^{-2},
+\]
+using the two odd prime colors and $\delta<c_1$. The contribution per $b$ is $O(X/(b\sqrt\delta L^2))$. Its sum is $O(h\delta^{-1/2}X/L^2)$.
+
+Next remove $b\ge X^{1-\epsilon}$ with $\epsilon>0$ fixed and small. Fix $r\le2X^\epsilon$ and count the two affine primes $b,rb+2$ by Lemma \ref{lem:upper}. The reciprocal sum over the split rough $r$ is $O(\sqrt{\epsilon/\delta})$ by the same Euler product as before. The upper cost is $O(\sqrt{\epsilon/\delta}X/L^2)$. Choose $h$ sufficiently small first, then $\epsilon$ sufficiently small relative to $h$, and finally $\delta$ sufficiently small relative to these fixed constants. The difference is a positive constant times $\delta^{-1/2}X/L^2$. This proves Theorem \ref{thm:inert}.
+
+For either theorem the count with $\omega(n)=j$ fixed is
+\begin{equation}\label{eq:rankbound}
+ O_j\left((1+\log(1/\delta))^{j-1}X/L^2\right).
+\end{equation}
+Fix all but the largest prime factor, which is at least $X^{1/j}$, and use Lemma \ref{lem:upper} with $\eta=1/j$. Sum the reciprocal products of the other $j-1$ factors by Mertens' theorem. The unit product for $j=1$ is included. The bound for finitely many $j\le k$ is $o(\delta^{-1/2}X/L^2)$ in the order $X\to\infty$, then $\delta\downarrow0$. This proves the last assertions of both theorems. In particular the lower bounds are not lower bounds for one-prime or two-prime products alone.
+
+\section{Finite quadratic tests on the actual shifted-prime row}
+Independently of Theorems \ref{thm:split}--\ref{thm:inert}, we now compare a finite family of splitting conditions to the factor-count weights of the same rough sequence. Fix $0<\delta<1/2$ and let $m$ distinct odd primes $\ell_j>2^m$ be fixed before $X$. Put $Q=\prod_{j=1}^m\ell_j$ and assign to every unramified prime $q$ the vector $v(q)\in\F_2^m$ whose $j$-th entry is $0$ or $1$ according as $q$ is a quadratic residue or nonresidue modulo $\ell_j$. All factors of $n\in\mathcal R_\delta(X)$ are unramified for large $X$. We have $Q/\varphi(Q)\ll1$ with an absolute constant, by the choice of $\ell_j$.
+
+For an ordered tuple $\mathbf t=(t_1,\ldots,t_r)$ of independent uniform random \emph{draws} from $\F_2^m$ (the drawn vectors need not be linearly independent), set
+\begin{align*}
+ H_{\mathbf t}(X)&=\sum_{n\in\mathcal R_\delta(X)}\log(n+2)
+ \one_{t_i\cdot v(q)=0\ \forall i,\ q\mid n},\\
+ A_{m,r}(X)&=\E_{\mathbf t}H_{\mathbf t}(X),\\
+ M_a(X)&=\sum_{n\in\mathcal R_\delta(X)}\log(n+2)a^{\omega(n)}\quad(0<a\le1).
+\end{align*}
+The empty tuple is permitted and $A_{m,0}=M_1$. Write $T_X$ for the sum of $\log(n+2)$ over $X<n\le2X$ with $n,n+2$ both prime. For large $X$ all these twins are in $\mathcal R_\delta(X)$.
+
+\begin{lemma}[Rank deficiency]\label{lem:rank}
+The number of $n\in\mathcal R_\delta(X)$ for which the list of vectors $v(q)$, indexed by distinct prime factors $q$ of $n$, is linearly dependent is at most
+\begin{equation}\label{eq:rank}
+ (C_\delta 2^{-m}+o_{\delta,Q}(1))X/L^2,
+\end{equation}
+with $C_\delta$ independent of $m,Q$.
+\end{lemma}
+\begin{proof}
+A nonempty dependent subset of the distinct factors has product $D$ with vector zero. Choose one factor $q$ in the subset, write $n=Aq$, and $D=dq$ for some $d\mid A$. Thus $v(q)=v(d)$, with the vector of a product interpreted additively (and $v(1)=0$). By the Chinese remainder theorem exactly $\varphi(Q)/2^m$ unit classes for $q$ meet this condition. Omit nonprimitive classes for $Aq+2$. Apply Lemma \ref{lem:upper} with $\eta=\delta$ and sum over these classes. Its aggregate per fixed $A,d$ is
+\[
+ \ll_\delta 2^{-m}\frac{Q}{\varphi(Q)}\frac{X}{A L^2},
+\]
+with a uniform $o(1)$ correction for fixed $Q$. Sum over $d\mid A$ and over all squarefree rough $A\le2X$. The Euler bound
+\[
+ \sum_A\frac{\tau(A)}{A}
+ \le\prod_{X^\delta<p\le2X}(1+2/p)\ll_\delta1
+\]
+includes $A=1$. Overcounting dependent subsets is harmless for an upper bound. This proves \eqref{eq:rank}.
+\end{proof}
+
+\begin{theorem}[First and second moment comparison]\label{thm:moment}
+For all fixed $m,r$ as above, with $a=2^{-r}$,
+\begin{align}
+ \limsup_{X\to\infty}\frac{|A_{m,r}-M_a|}{J_X}&\ll_\delta 2^{-m},\label{eq:firstmom}\\
+ \limsup_{X\to\infty}\frac{\E_{\mathbf t}|H_{\mathbf t}-M_a|^2}{J_X^2}&\ll_\delta 2^{-m},\label{eq:var}\\
+ 0\le\limsup_{X\to\infty}\frac{2^r A_{m,r}-T_X}{J_X}
+ &\ll_\delta 2^{-r}+2^{r-m}.\label{eq:twincomp}
+\end{align}
+All constants on the right depend only on $\delta$. In \eqref{eq:twincomp} the numerator is nonnegative for every sufficiently large $X$.
+\end{theorem}
+\begin{proof}
+For each $n$ the exact probability of the splitting event is $2^{-r d(n)}$ where $d(n)=\dim\operatorname{span}\{v(q):q\mid n\}$. When $d(n)=\omega(n)$ this is $a^{\omega(n)}$. The discrepancy is at most one otherwise. Multiplying \eqref{eq:rank} by $O(L)$ proves \eqref{eq:firstmom}. On the full-rank population the scaled factor $2^r 2^{-rd(n)}$ equals one for primes and is at most $2^{-r}$ for composites. On the remaining population it is at most $2^r$, and on primes it is always at least one. Use \eqref{eq:rough} and \eqref{eq:rank} to obtain \eqref{eq:twincomp}.
+
+For the second moment, expand the square over ordered pairs $n,n'$. If their distinct prime factor sets are disjoint and all their vectors together are linearly independent, the images under each uniform word are independent fair bits, so the product of the centered indicators has expectation zero. This uses only finite vector-space orthogonality. Pairs sharing a prime are at most
+\[
+ \sum_{X^\delta<p\le2X}\lfloor 2X/p\rfloor^2\ll X^{2-\delta};
+\]
+after two logarithmic weights their normalized contribution is $o(1)$. For a disjoint pair with a dependent combined list, choose a factor $q$ in a nonempty dependent subset, interchanging the rows if needed. Fix $n'$, $A=n/q$ and divisor labels $d\mid A$, $e\mid n'$. The condition is $v(q)=v(de)$, hence the same number of residue classes as in Lemma \ref{lem:rank}. The upper count for $q$ is $O_\delta(2^{-m}X/(A L^2))$ uniformly at fixed $Q$ and sufficiently large $X$. Summing $\tau(A)/A$ gives $O_\delta(1)$, and summing $\tau(n')$ over the second row gives $O_\delta(X/L^2)$ by \eqref{eq:rough} and $\omega(n')\le\lceil2/\delta\rceil$ for large $X$. The number of these bad pairs is $O_\delta(2^{-m}X^2/L^4)$ in the limiting upper bound. Each expected centered product has absolute value at most one. Two log weights prove \eqref{eq:var}.
+\end{proof}
+
+\subsection{Signed interpolation and its limitations}
+Let $K=\lceil2/\delta\rceil$ and define the polynomial
+\[
+ Q_K(w)=\prod_{j=2}^{K}\frac{w-2^{-j}}{1/2-2^{-j}}
+       =\sum_{r=0}^{K-1}c_r w^r.
+\]
+On full-rank $n\in\mathcal R_\delta(X)$, the corresponding linear combination of splitting probabilities is $Q_K(2^{-\omega(n)})$, which is exactly the indicator of primality. The sum of the absolute coefficients is at most
+\[
+ 2^{K-1}\prod_{j=2}^K\frac{1+2^{-j}}{1-2^{1-j}}\ll2^K,
+\]
+with an absolute implied constant. Lemma \ref{lem:rank} therefore yields the signed comparison
+\begin{equation}\label{eq:interp}
+ \limsup_{X\to\infty}\frac{|\sum_r c_r A_{m,r}-T_X|}{J_X}
+ \ll_\delta 2^{K-m}.
+\end{equation}
+A shorter filter takes $B_r=2^r A_{m,r}$. On full-rank primes, $2B_r-B_{r-1}$ has multiplier one; on full-rank semiprimes it has multiplier zero. On higher ranks it has multiplier $t^{r-1}(2t-1)$, $t=2^{1-\omega(n)}\le1/4$. Hence for $r\ge1$ the limiting upper error of this signed filter is $O_\delta(2^{r-m}J_X)$ and its limiting lower error is $-O_\delta((4^{-(r-1)}+2^{r-m})J_X)$. If $\delta>1/3$, eventually only ranks one and two occur, so the exact full-rank filter is simply $4A_{m,1}-A_{m,0}$, with error $O_\delta(2^{-m}J_X)$ in limsup. These are comparisons with actual positive or signed arithmetic sums; none evaluates the required signed combination.
+
+\section{An unconditional lower for fractional moments}
+\begin{theorem}[Random thinning]\label{thm:thin}
+Fix $0<\delta<\alpha$, $\theta<1/2$ with $\theta/\alpha>2$, and $1/\alpha\notin\mathbb N$. For every fixed $0<a\le1$,
+\begin{equation}\label{eq:thinning}
+ \liminf_{X\to\infty}\frac{M_a(X)}{K_0J_X}
+ \ge a^{\lfloor1/\alpha\rfloor} e^{-\gamma} f_1(\theta/\alpha)
+       \alpha^{a-1}\delta^{-a}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the actual prime sequence $P=n+2$, always sieve out odd primes through $X^\delta$, and independently include each prime between $X^\delta$ and $X^\alpha$ in the forbidden set with probability $1-a$. Each realized set satisfies the same dimension-one product bound, since it is a subset of all odd primes. Its density is $1/(p-1)$ at the forbidden primes. The ordinary lower sieve at level $X^\theta$ and ratio $\theta/\alpha$ applies uniformly over all realizations: the remainder sum is bounded by the single full sum \eqref{eq:BV}, and the dimension constant is unchanged. Thus each realization gives the lower bound $(f_1(\theta/\alpha)+o(1))$ times its exact density product times $X/L$, up to arbitrary-log BV error. The density products are all bounded below by a fixed multiple of $L^{-1}$; the sieve errors are therefore harmless uniformly on averaging.
+
+For a fixed integer $n$, the expected surviving weight is exactly $\one_{P^-(n)>X^\delta}a^{\omega_{(X^\delta,X^\alpha]}(n)}$, where the subscript counts distinct prime factors in the indicated band. The average density product is exactly
+\[
+ \prod_{2<p\le X^\delta}\left(1-\frac1{p-1}\right)
+ \prod_{X^\delta<p\le X^\alpha}\left(1-\frac{1-a}{p-1}\right)
+ \sim \frac{K_0e^{-\gamma}}{L}\delta^{-a}\alpha^{a-1}.
+\]
+The Mertens ratio and \eqref{eq:V} give the asymptotic. Because $1/\alpha$ is not an integer, the number of factors above $X^\alpha$ is at most $\lfloor1/\alpha\rfloor$ for sufficiently large $X$; their inclusion in the fractional weight costs at most the factor shown in \eqref{eq:thinning}. Remove the nonsquarefree integers using \eqref{eq:squares}. Multiplying by $\log(n+2)=L+O(1)$ completes the proof, as $X/L\sim J_X$.
+\end{proof}
+
+\begin{corollary}[A finite family of independent character conditions]\label{cor:ind}
+Fix a positive integer $r$ and admissible $\alpha,\theta$ in Theorem \ref{thm:thin}. For every sufficiently small fixed $\delta>0$ one can choose a finite family of base quadratic characters and an ordered linearly independent $r$-tuple in their span such that, along an unbounded sequence of $X$, its fully split population in $\mathcal R_\delta(X)$ has cardinality $\gg_{r,\alpha,\theta}\delta^{-2^{-r}}X/L^2$. The tuple may depend on $\delta$. No lower bound for a prescribed tuple is asserted.
+\end{corollary}
+\begin{proof}
+Theorem \ref{thm:thin} gives $M_a/J_X$ a positive lower bound of the indicated order for $a=2^{-r}$. With $\delta,r$ fixed, choose $m$ large enough that the variance bound \eqref{eq:var} and Chebyshev's inequality make the fraction of tuples differing by more than half this lower bound less than $1/4$ on every sufficiently large dyad. The probability that the drawn words are linearly dependent is at most $(2^r-1)2^{-m}$ by a union bound over nonempty binary combinations. Increase $m$ to make it less than $1/4$. Thus a positive fraction of the finite family of independent tuples satisfies the count on each sufficiently large dyad. By finite pigeonhole some fixed tuple works on an unbounded sequence of dyads. Divide the log-weighted bound by $L+O(1)$ to obtain the assertion. The order of choices is essential; no growing-conductor distribution theorem is used.
+\end{proof}
+
+\section{What the estimates do and do not imply}
+The fixed-character splitting bounds use a genuine two-form upper sieve only on the unwanted large inert primes or on the ordinary factorization tail. In particular, $n\equiv1\pmod4$ forces an even number of inert factors, not an even number of \emph{all} factors. A fully split semiprime is allowed. Likewise the unique inert factor in Theorem \ref{thm:inert} leaves the parity of the split cofactor unrestricted.
+
+The independent-character conclusions are finite averages (or selected tuples in a finite family). The proof of Corollary \ref{cor:ind} for $r\ge2$ does not apply the half-dimensional sieve to a fixed higher-rank common kernel: the excluded prime density there is $1-2^{-r}$, not $1/2$. The rank comparisons and fractional lower bounds are unconditional but have not supplied the strict signed inequality in \eqref{eq:interp}. The right side of \eqref{eq:thinning} contains a power of $a$ corresponding to a bounded number of surviving large factors, rather than the isolated coefficient of $a$. A positive fractional moment is compatible with composite support. In particular no estimate here settles the ordinary twin-prime conjecture. All constants and limits have been stated for fixed exponents and fixed conductor families; no simultaneous growing-rank claim is made.
+
+\paragraph{AI assistance.} OpenAI ChatGPT (GPT-6.2) assisted in reconstructing the proofs from the supplied mathematical research notes, checking the stated hypotheses, and preparing this manuscript. No independent human peer review or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{bombieri} E. Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225.
+\bibitem{iwaniec} H. Iwaniec, \emph{The half dimensional sieve}, Acta Arith. \textbf{29} (1976), 69--95. \url{https://doi.org/10.4064/aa-29-1-69-95}.
+\bibitem{klr} P. Kurlberg, S. Lester and L. Rosenzweig, \emph{Superscars for arithmetic point scatterers II}, Forum of Mathematics, Sigma; arXiv:1910.04262. \url{https://arxiv.org/abs/1910.04262}. See Section 2 for the beta-sieve and half-dimensional functions.
+\bibitem{fuchs} E. Fuchs, C. Hsu, J. Rickards, D. Schindler and K. E. Stange, \emph{Primes represented by shifted quadratic forms: on primitivity and congruence classes}, arXiv:2504.20289 (2025), especially Theorem 1.1 and Propositions 3.7--3.8. \url{https://arxiv.org/abs/2504.20289}.
+\end{thebibliography}
+\end{document}

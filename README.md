@@ -1,5 +1,19 @@
 # Twin Prime
 
+**Exact degree thresholds for a cosine sieve.** The full-period minimization has an explicit threshold. The same optimizer loses its mean square on typical short translates. [Read the PDF](cosine-sieve-degree.pdf) · [LaTeX](cosine-sieve-degree.tex).
+
+**Polynomial von Mangoldt detectors at changing degree.** A fixed degree limits the formal moment coefficient. A growing-degree construction illustrates the gap between that coefficient and the actual shifted average. [Read the PDF](polynomial-von-mangoldt-detectors.pdf) · [LaTeX](polynomial-von-mangoldt-detectors.tex).
+
+**Five tests for divisor and sieve weights.** This supplement includes a common-slope local density calculation, the second moment of odd factor counts, a quota filtration, a signed Laplace criterion and an exact transport identity. [Read the PDF](divisor-weight-tests.pdf) · [LaTeX](divisor-weight-tests.tex).
+
+**Uniform positive composite mass in adaptive truncated divisor corrections.** The obstruction persists for every allowed profile when the correction uses the small-prime part, even with an additional divisor-count statistic. [Read the PDF](adaptive-divisor-corrections.pdf) · [LaTeX](adaptive-divisor-corrections.tex).
+
+**Quadratic splitting restrictions and character averages on rough shifted primes.** Sieve bounds constrain the prime factors of a squarefree neighbor of a prime. They allow composite neighbors. [Read the PDF](quadratic-splitting-on-shifted-primes.pdf) · [LaTeX](quadratic-splitting-on-shifted-primes.tex).
+
+**Close largest prime factors of odd integers two apart.** Composite pairs contribute throughout a shrinking window for the ratio of their largest prime factors, in the stated range above the square-root threshold. [Read the PDF](close-largest-prime-factors.pdf) · [LaTeX](close-largest-prime-factors.tex).
+
+**Joint near-square divisor bounds and singular half-divisor correlations at shift two.** The paper gives bounds for two simultaneous near-square divisors and studies the range of complex orders for which absolute estimates apply. [Read the PDF](near-square-half-divisor-correlations.pdf) · [LaTeX](near-square-half-divisor-correlations.tex).
+
 **Near-square exclusion by admissible residue classes and variance bounds for paired-sieve windows.** A simultaneous congruence test rules out short factor gaps. The paper bounds fluctuations over a full period and under conditional lifting. [Read the PDF](near-square-residue-gates.pdf) · [LaTeX](near-square-residue-gates.tex).
 
 **Positive composite cells and sign obstructions for truncated divisor filters.** An explicit family of composites survives a single filter, and two finite certificates rule out a class of sign arguments through degree four. [Read the PDF](divisor-filter-obstruction-certificates.pdf) · [LaTeX](divisor-filter-obstruction-certificates.tex).
