@@ -42,3 +42,7 @@ For every fixed pattern without a pair two apart, one set can reproduce the pred
 [admin@cosmosgeek.org](mailto:admin@cosmosgeek.org) · [b321014@iiit-bh.ac.in](mailto:b321014@iiit-bh.ac.in)
 
 The research and drafting involved ChatGPT and Codex. The coordinator is identified for correspondence. These manuscripts are public research drafts.
+
+## Fixed numbers of prime factors on shifted primes
+
+Assuming the uniform energy estimates in Propositions 4.2 and 5.3 of [Lü, Wang and Wu, v2](https://arxiv.org/abs/2610.20242v2), the paper gives a lower bound for primes whose shift by two is squarefree with a fixed number of prime factors. It separately proves an obstruction to the analogous estimate when no prime factor is marked. The finite checker covers the arithmetic examples and constants. [PDF](fixed-rank-shifted-primes.pdf) · [LaTeX](fixed-rank-shifted-primes.tex) · [Replay code and results](fixed-rank-replay.zip).

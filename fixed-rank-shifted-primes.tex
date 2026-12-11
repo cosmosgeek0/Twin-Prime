@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\RZ}{R_Z}
+\newcommand{\VZ}{V(Z)}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\lcm}{lcm}
+\title{A conditional fixed-rank lower bound for shifted primes\\and unconditional obstructions to empty-tag transfer}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026 --- research recovery note}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate a consequence of the unrestricted switched energy in L\"u, Wang and Wu, arXiv:2610.20242v2, equation (4.7) and Propositions 4.2 and 5.3. Assuming their stated uniform energy bound, a prime-minus-rough cofactor replacement yields an asymptotic for primes $p$ for which $p+2$ has one prime factor in each of $K$ prescribed subpower banks and a single large prime cofactor. Here $K$ is fixed independently of the ordered bank exponents. An integration over those exponents gives, for at least one fixed $j=K+1\ge2$, a lower bound of the conjectured order $X(\log\log X)^{j-1}/\log^2X$ for squarefree shifted primes of exactly $j$ prime factors, with explicit lower coefficient $2C_2(1/10)^K/K!$. The analytic energy input is not proved or certified here. Independently of it, we evaluate two opposite-sign contributions of order $x$ on the recombined, unmarked Vaughan coefficient, restricted to composite non-prime-power rough cofactors. We also give an unconditional lower bound contradicting the analogous empty-tag energy saving. These results concern a specific transfer mechanism, not the twin-prime conjecture or a general parity barrier.
+\end{abstract}
+
+\section{Statements and precise external dependency}
+Let $x\to\infty$, $L=\log x$, $Z=\exp(L^{6/25})$, and $U=V_0=x^{1/5}$. Write $R_Z(h)=\one_{P^-(h)>Z}$, with $R_Z(1)=1$, and $V(Z)=\prod_{\ell\le Z}(1-1/\ell)$, where prime products and sums are over primes. Let $\mu,\Lambda,\omega,\Omega$ be the M\"obius function, von Mangoldt function, number of distinct prime factors, and number with multiplicity, respectively. Write
+\[
+ C_2=\prod_{\ell>2}\left(1-\frac{1}{(\ell-1)^2}\right),\qquad \SSS=2C_2,
+ \qquad c_{V_0}(n)=\sum_{d\mid n,\ d>V_0}\Lambda(d).
+\]
+In particular $0\le c_{V_0}(n)\le\log n$, and it vanishes for $n\le V_0$.
+
+For a fixed $K\ge1$ and fixed tuple $\boldsymbol u$ in
+\[
+ \Delta_K=\{1/10<u_1<\cdots<u_K<1/5\},
+\]
+set
+\begin{gather*}
+ \PP_i=\{r\text{ prime}:\exp(L^{u_i})<r\le\exp(2L^{u_i})\},\qquad V_i=\sum_{r\in\PP_i}r^{-1},\\
+ \VV=\prod_i V_i,\qquad \mathcal{A}=\{r_1\cdots r_K:r_i\in\PP_i\}.
+\end{gather*}
+For each fixed tuple the banks are eventually disjoint, all their primes lie below $Z$, and all tags $a\in\mathcal{A}$ are odd and squarefree. Mertens' theorem gives $V_i\to\log2$. The bounds
+\begin{equation}\label{eq:tags}
+ \log a\le2K L^{1/5},\qquad |\mathcal{A}|=x^{o(1)},\qquad
+ \frac1\VV\sum_{a\in\mathcal{A}}\frac1a=1
+\end{equation}
+follow immediately. All limits below involving a tuple are pointwise in that fixed tuple; constants may depend on it and on $K$.
+
+\begin{hypothesis}[Switched energy, denoted E]\label{hyp:E}
+Use an admissible fixed smooth dyadic partition $\eta$ supported on $[1,4]$ with $\sum_{k\in\mathbb Z}\eta(t/2^k)=1$ for $t>0$. There exists a fixed $K\ge1$, the same for all fixed tuples in $\Delta_K$, with the following property. For $M,N\ge x^{1/10}$ and $MN\asymp x$ (with fixed comparison constants), define on their full dyads
+\[
+ \alpha_m=\mu(m)R_Z(m)m^{iv},\qquad
+ \beta_n=c_{V_0}(n)R_Z(n)n^{iv}
+\]
+and zero elsewhere. For each $Y=2^k$ meeting the tag range, let
+\begin{equation}\label{eq:energy}
+ \mathcal F_Y(h)=\frac1\VV\sum_{a\in\mathcal{A}}\eta(a/Y)
+             \sum_{mn+2=ah}\alpha_m\beta_n,\qquad
+ Q_Y=\sum_{h\ge1}|\mathcal F_Y(h)|^2.
+\end{equation}
+Uniformly over these dyads, $Y$ and $|v|\le L^{15}$, the bound $Q_Y\ll xY L^{-4}$ holds for all sufficiently large $x$ (the threshold may depend on the tuple).
+\end{hypothesis}
+
+This is a restricted consequence of the \emph{statements} of Propositions 4.2 and 5.3 in \cite{LWWv2}. In that version the bank exponents are called $a_i$, $V_0$ is called $V$, and the ambient scale in the propositions is $MN$. Their equation (4.7) is exactly \eqref{eq:energy}; importantly its squared norm sums over all positive $h$, without $\mu(h)$ or a roughness condition on $h$. Proposition 4.2 states that the difference from its major-arc approximation is $O(MNY L^{-A})$ for arbitrary fixed $A>0$, with the major-arc parameter $A_0$ and $K$ selectable independently of the fixed bank exponents. Proposition 5.3 bounds that approximation by the same scale with the indicated M\"obius row and an arbitrary bounded rough second row, allowing common Mellin phases uniformly in a fixed polynomial range. Use $\delta=1/10$, coefficient exponent $C=2$, $A=4$ in both, the compatible $A_0$ and $K$ of those statements (as in their section 5.3), and any fixed phase exponent $C_0>0$; eventually $L^{15}<x^{C_0}$. No extension to truncated M\"obius rows is required. Only E, not their unweighted M\"obius cancellation theorem, is assumed in the following transfer. The operator and high-moment proofs in \cite{LWWv2} are not independently verified in this note.
+
+\begin{theorem}[Marked prime-cofactor transfer]\label{thm:marked}
+Assume E. For its $K$ and every fixed $\boldsymbol u\in\Delta_K$,
+\begin{equation}\label{eq:marked}
+ B_x(\boldsymbol u):=\#\{x<p\le2x:p\text{ prime},\ p+2=r_1\cdots r_K q,
+ \ r_i\in\PP_i,\ q\text{ prime}\}
+ \sim\SSS(\log2)^K\frac{x}{L^2}.
+\end{equation}
+Every shifted integer $p+2$ counted on the left is eventually squarefree of rank $K+1$, and $q=x^{1-o(1)}>Z$.
+\end{theorem}
+
+\begin{theorem}[Individual fixed rank]\label{thm:rank}
+Let $A_j^{\rm sf}(X)=\#\{p\le X:p\text{ prime},\ \mu^2(p+2)=1,\ \omega(p+2)=j\}$. Assuming E, for its $K$ and $j=K+1$,
+\begin{align}
+ \liminf_{x\to\infty}\frac{L^2\left(A_j^{\rm sf}(2x)-A_j^{\rm sf}(x)\right)}{x(\log L)^K}
+ &\ge\SSS\frac{(1/10)^K}{K!},\label{eq:dyad}\\
+ \liminf_{X\to\infty}\frac{(\log X)^2 A_j^{\rm sf}(X)}{X(\log\log X)^K}
+ &\ge\SSS\frac{(1/10)^K}{K!}.\label{eq:cumulative}
+\end{align}
+Consequently $A_j^{\rm sf}(X)\asymp_j X(\log\log X)^{j-1}/\log^2X$ by Ford's upper bound \cite[Corollary 1]{Ford}. The same lower bounds hold without the squarefree restriction for either $\omega$ or $\Omega$. There is no specified numerical $K$ and no rank-one consequence.
+\end{theorem}
+
+We state the independent obstruction in terms of the actual recombined Vaughan coefficient
+\begin{equation}\label{eq:C}
+ C_x(t)=\sum_{mn=t,\ m>U}\mu(m)R_Z(m)c_{V_0}(n)R_Z(n),\qquad
+ f(h)=\Lambda(h)-R_Z(h)/V(Z).
+\end{equation}
+The two families, with every displayed factor prime, are
+\begin{align*}
+ \mathcal T_A&=\{t=rs:x^{1/4}<r\le x^{1/3},\ x<t\le2x\},\\
+ \mathcal T_B&=\{t=rsq:x^{11/100}<r\le x^{12/100},\
+                      x^{13/100}<s\le x^{14/100},\ x<t\le2x\}.
+\end{align*}
+For $J=A,B$ put $\mathcal T_J^*=\{t\in\mathcal T_J:R_Z(t+2)=1,\ \Lambda(t+2)=0\}$.
+
+\begin{theorem}[Unconditional signed and energy obstructions]\label{thm:empty}
+Without E,
+\begin{align}
+ \sum_{t\in\mathcal T_A^*}C_x(t)f(t+2)&\sim+\SSS x\log(3/2),\label{eq:pos}\\
+ \sum_{t\in\mathcal T_B^*}C_x(t)f(t+2)&\sim-\SSS x\log(12/11)\log(14/13).\label{eq:neg}
+\end{align}
+Every cofactor on these families avoids all the selected banks. Moreover
+\begin{equation}\label{eq:energyfull}
+ \sum_{x<t\le2x,\ R_Z(t+2)=1}|C_x(t)|^2\gg xL V(Z).
+\end{equation}
+Even on the single full rectangle $M=x^{1/3},N=x^{2/3}$ with the above genuine coefficients at $v=0$, the empty-tag switched energy restricted to rough $h$ (that is, $\sum_{R_Z(h)=1}|\sum_{mn+2=h}\alpha_m\beta_n|^2$) is $\gg xV(Z)$. In particular the analogue of E for the full empty tag $a=1$ cannot hold (equivalently, use the nonzero dyadic partition piece at $Y=1/2$).
+\end{theorem}
+
+\section{Elementary estimates and Type I transfer}\label{sec:I}
+Define the marked function on the original variable
+\begin{equation}\label{eq:F}
+ F(t)=\frac1\VV\sum_{a\in\mathcal{A},\ a\mid t+2}f((t+2)/a).
+\end{equation}
+For the empty-tag case used later take $\mathcal{A}=\{1\}$, $\VV=1$. We use Mertens' prime product $V(Z)\asymp1/\log Z$ and the ordinary maximal Bombieri--Vinogradov theorem (BV), in the form
+\begin{align}\label{eq:BV}
+ E_d(T)&=\max_{(b,d)=1}\max_{0\le y\le 3T}
+ \left|\sum_{\substack{n\le y\\ n\equiv b\ (d)}}\Lambda(n)-\frac{y}{\varphi(d)}\right|,\notag\\
+ \sum_{d\le T^\theta}E_d(T)&\ll_{A,\theta} T(\log T)^{-A}
+\end{align}
+for each fixed $\theta<1/2$ and $A>0$; see e.g. \cite{IK}. Differences of prefix sums and partial summation are allowed. Restricting the source to genuine primes costs a negligible error in the applications below: globally their discarded weighted proper powers are $O(T^{1/2}(\log T)^2)$, and each subpower modulus collection has $T^{o(1)}$ members. For a weighted BV sum with polynomial logarithmic loss, increase $A$ first. We use also the elementary estimate $\sum_{d\le T}1/\varphi(d)\ll\log(2T)$, from $d/\varphi(d)=\sum_{e\mid d}\mu^2(e)/\varphi(e)$ and convergence of $\sum_e\mu^2(e)/(e\varphi(e))$.
+
+\begin{lemma}[Two norms with fixed logarithmic powers]\label{lem:norms}
+Uniformly for $t\asymp x$, $|F(t)|\ll_K L$ (with tuple-dependent threshold). For $H\asymp x/Y$, where $Y$ meets the tag range,
+\begin{equation}\label{eq:norm}
+ \sum_{h\le H}|f(h)|^2\ll HL.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A tag with rough quotient must equal the full part of $t+2$ supported on primes at most $Z$, hence is unique if it exists. If two tags have prime-power quotients with different bases, those quotients are coprime, each of size $x^{1-o(1)}$, so their product cannot divide $t+2$. For equal bases and different exponents the two squarefree tags have different numbers of distinct prime factors (one contains the base and the other does not); both cannot have rank $K$. Thus there is at most one contributing tag per component of $f$. Since $1/\VV\ll_K1$ and $1/V(Z)\ll L^{6/25}$, the pointwise bound follows. Finally Chebyshev's estimate gives $\sum_{h\le H}\Lambda(h)^2\le(\log H)\sum_{h\le H}\Lambda(h)\ll HL$, while $\sum_{h\le H}(R_Z(h)/V(Z))^2\le H/V(Z)^2\ll HL^{12/25}$. This proves \eqref{eq:norm}. The empty-tag case is immediate as well.
+\end{proof}
+
+For clarity the elementary sifting used several times below is as follows. For any selected set of primes at most $Z$, truncate inclusion--exclusion at order $R=\lceil B\log L\rceil$. Its pointwise error is bounded by the sum of divisibility indicators for squarefree products of $R+1$ distinct selected primes (Bonferroni). All moduli are at most $Z^{R+1}=x^{o(1)}$. If $S$ is the sum of nonnegative local divisor densities, the sum of products of $R+1$ distinct densities is at most $S^{R+1}/(R+1)!$. In the uses below $S\ll\log L$ (also for densities $1/(\ell-1)$). For each fixed desired logarithmic saving this factorial bound is $O(L^{-A})$ by taking $B$ large enough, since $n!\ge(n/e)^n$. On a progression of modulus $d$ in a reduced residue, additional coprime divisors $b$ give progression counts of length divided by $db$ plus $O(1)$; primes already forced absent are simply omitted. The corresponding principal products have the same truncation bound. For prime sources use \eqref{eq:BV} in place of the floor errors, keeping any repeated modulus multiplicity explicit.
+
+\begin{proposition}[Unconditional Type I]\label{prop:I}
+For the function \eqref{eq:F}, both short-divisor sums of Vaughan's identity satisfy $T_1(F),T_2(F)\ll_{A,K,\boldsymbol u} xL^{-A}$ for every fixed $A>0$, with no energy assumption. The same holds for the empty tag.
+\end{proposition}
+\begin{proof}
+Use the exact convolution identity
+\begin{align*}
+ \Lambda={}&\mu_{\le U}*\log-\mu_{\le U}*1*\Lambda_{\le V_0}
+             +\Lambda_{\le V_0}+\mu_{>U}*1*\Lambda_{>V_0}.
+\end{align*}
+It follows from $\log=1*\Lambda$ and $\mu*1=\one_{n=1}$. Multiply by $R_Z(t)F(t)$ and sum on the dyad. The $\Lambda_{\le V_0}$ term is zero. Roughness splits across all factors. The two Type I sums have short variable $d\le x^{2/5}$, $R_Z(d)=1$, coefficient $\gamma_d$ of absolute value at most $L$ (the grouped coefficient of the second term is at most $\sum_{e\mid d}\Lambda(e)=\log d$); the remaining variable $k$ has weight either 1 or $\log k$, with $x<dk\le2x$. We retain the sign of the two sums separately.
+
+Since $d$ is odd, keep $k$ odd and open its remaining roughness by the preceding truncation over odd primes. The total error, by Lemma \ref{lem:norms}, is at most a constant times
+\[
+ L^3\left(xL\frac{(\sum_{3\le\ell\le Z}1/\ell)^{R+1}}{(R+1)!}
+       +x^{2/5}Z^{R+1}\right).
+\]
+Here we counted $k$ multiples for each $d$ and opened divisor, using $\sum_{d\le x^{2/5}}1/d\ll L$; the extra $L$ factor compared with a sharper separate treatment is harmless. This is $O_{A,K}(xL^{-A})$ after selecting $B$.
+
+Fix a tag $a$ and a retained odd squarefree $b$ of small primes, with $b\mid k$. The equation $ah-2=dk$ and oddness of $k$ imply
+\[
+ ah\equiv 2+db\pmod{2db}.
+\]
+If $(a,db)>1$ there is no solution: a common prime is odd and would divide 2. Otherwise $a$ is invertible modulo $D=2db$, and $2+db$ is coprime to $D$ (it is odd and coprime to the odd $db$). Thus there is exactly one reduced progression for $h$. The interval is $( (x+2)/a,(2x+2)/a]$ of length $H_a=x/a$, and $D\le x^{2/5+o(1)}$. For example $D\le H_a^{9/20}$ eventually, uniformly over the tags. The von Mangoldt principal is length divided by $\varphi(D)$. The possible weight $\log((ah-2)/d)$ has supremum $O(L)$ and bounded variation on this interval. It can be retained in all principals and estimated by maximal BV and partial summation in all errors.
+
+For fixed $a$, the moduli $D$ have unique decomposition $2db$: every prime of $d$ exceeds $Z$, whereas $b$ contains only primes at most $Z$ and is odd. Hence summed progression errors after the coefficient and logarithmic weights are $O_A(H_aL^{-A})$, by \eqref{eq:BV} with larger precision. Here and below the same estimates apply to prefix intervals in the cofactor variable, which justifies the partial summation.
+
+For the rough-reference part open $R_Z(h)$ on the same progression, omitting primes dividing $D$ because $h$ is coprime to $D$. Its principal after division by $V(Z)$ is the density
+\begin{align}
+ \frac{1}{D}\prod_{\ell\mid D,\ \ell\le Z}(1-1/\ell)^{-1}
+ =\frac{1}{\varphi(D)}\prod_{\ell\mid d}(1-1/\ell).\label{eq:local}
+\end{align}
+For explicit error control, choose a second truncation order $R'=\lceil B'\log L\rceil$. The truncation and tail of the principal product together contribute, for fixed $a$, at most a constant times
+\[
+ \frac{L^2}{V(Z)}\left(H_a\sum_{d,b}\frac1{2db}
+ \frac{(\sum_{\ell\le Z}1/\ell)^{R'+1}}{(R'+1)!}
+       +x^{2/5}Z^{R+R'+2}\right).
+\]
+The floor term here also covers all retained moduli; the count of possible opened divisors at each stage is bounded by their maximum. The first sum is $O(L\log Z)$ because $\sum_b1/b\le\prod_{\ell\le Z}(1+1/\ell)\ll\log Z$. Thus the error is $O_A(H_a L^{-A})+x^{2/5+o(1)}$. Summing the floor term over $|\mathcal{A}|=x^{o(1)}$ tags remains power-small. Finally
+\[
+ \left|1-\prod_{\ell\mid d}(1-1/\ell)\right|
+ \le\sum_{\ell\mid d}\ell^{-1}\ll L/Z.
+\]
+The sum of $1/\varphi(D)$ over $d,b$ is $O(L\log Z)$, by coprimality and the Euler product for the squarefree $b$ sum. Hence the discrepancy of the two principals, even with both logarithmic weights, is $O_A(H_a L^{-A})$. The estimates for fixed tags sum to $O_A(xL^{-A})$ after normalizing, by \eqref{eq:tags}. This proves the proposition. Notice that neither small-prime independence nor a level of distribution beyond $1/2$ was invoked.
+\end{proof}
+
+\section{Type II localization and the prime-cofactor asymptotic}\label{sec:II}
+Under E the Type II term for \eqref{eq:F} is $o(x)$. We give the cutoff details to preserve the exact coefficient hypotheses.
+
+Choose $\eps=L^{-6}$, and a smooth compactly supported function $W_\eps(w)$ equal to the indicator of $0<w\le\log 2$ away from its two $\eps$-neighborhoods, with $0\le W_\eps\le1$, total variation $O(1)$, and $\int |W_\eps''|=O(\eps^{-1})$ (convolution with a fixed rescaled nonnegative smooth bump suffices). Replacing the hyperbolic dyad by $W_\eps(\log(mn/x))$ in
+\[
+ T_3(F)=\sum_{m>U,\ n>V_0,\ x<mn\le2x}\mu(m)R_Z(m)c_{V_0}(n)R_Z(n)F(mn)
+\]
+costs $O_K(L^2)$ per factorization in boundary intervals of length $O(x\eps)$, by Lemma \ref{lem:norms}. The elementary interval estimate $\sum_{z<t\le z+H}\tau(t)\ll H\log x+\sqrt{x}$ for $t\asymp x$ follows by counting divisors at most $\sqrt{3x}$ and doubling. The total boundary cost is therefore $O_K(xL^{-3}+\sqrt{x}L^2)=o(x)$.
+
+Partition $m>U$ and $n>V_0$ into full dyads starting at the real cutoffs, for example $(2^j U,2^{j+1}U]$. Only $O(L)$ pairs have products meeting the smoothed interval: for each first dyad at most a fixed number of second dyads qualify. Each such pair has $MN\asymp x$, both lower endpoints exceed $x^{1/10}$, and every product on its rectangle is $\asymp x$. All boundary rectangles are taken in full, with the smoothing carrying the constraint. Fourier inversion in $w$ (equivalently Mellin inversion in $mn/x$) inserts the phases $m^{iv},n^{iv}$ and the unit scalar $x^{-iv}$. With $\widehat W(v)=(2\pi)^{-1}\int W(w)e^{-ivw}\,dw$, two integrations by parts give
+\[
+ |\widehat W(v)|\ll\min(1,|v|^{-1},\eps^{-1}|v|^{-2}),\quad
+ \int_{\mathbb R}|\widehat W(v)|\,dv\ll\log L,
+ \quad\int_{|v|>L^{15}}|\widehat W(v)|\,dv\ll L^{-9}.
+\]
+A crude sum of absolute coefficients times $|F|$ over the rectangles is $O_K(xL^3)$, using $\sum_{t\ll x}\tau(t)\ll xL$ and the fact that the dyads partition the factor variables. Hence the discarded phase tail costs $O_K(xL^{-6})$.
+
+For each retained phase and rectangle, insert the dyadic partition in $a$. There are $O_K(L^{1/5})$ nonempty $Y$ by \eqref{eq:tags}. The resulting pairing is exactly $\sum_h f(h)\mathcal F_Y(h)$, with $h\ll x/Y$. This algebraic switching is finite, does not use the original bounded weight $\mathcal W$, and makes no assumptions about $h$ beyond the displayed equation. From Lemma \ref{lem:norms}, E and Cauchy--Schwarz,
+\begin{equation}\label{eq:cs}
+ \left|\sum_h f(h)\mathcal F_Y(h)\right|
+ \ll (xL/Y)^{1/2}(xY L^{-4})^{1/2}=xL^{-3/2}.
+\end{equation}
+With a general saving $L^{-D}$ in the energy, the combined bound would be
+\[
+ |T_3(F)|\ll_K xL^{17/10-D/2}\log L+o(x).
+\]
+In particular $D=4$ suffices, and all loss exponents were fixed independently of $K$. Type I precision may subsequently be increased with $K$ fixed. The order of choices is the cutoffs, $\delta=1/10,C=2$, smoothing and phase powers, energy saving $D=4$, compatible major-arc parameter and bank number, then the fixed exponent tuple, and finally $x\to\infty$. No uniform convergence over tuples is used in this step.
+
+Combining the Vaughan identity, Proposition \ref{prop:I} and this estimate yields
+\begin{equation}\label{eq:replace}
+ \frac1\VV\sum_{a\in\mathcal{A}}\sum_{x<p\le2x,\ a\mid p+2}\log p\,
+ \left(\Lambda((p+2)/a)-\frac{R_Z((p+2)/a)}{V(Z)}\right)=o(x).
+\end{equation}
+Indeed in the original source $R_Z(t)$ only removes proper prime powers in this range, and all proper powers of size $O(x)$ number $O(\sqrt{x}\log x)$. Their weighted contribution against $F$ is $O_K(\sqrt{x}L^3)=o(x)$, whether or not they survive $R_Z$.
+
+\subsection{The reference main term and modulus multiplicities}
+We calculate the nonnegative rough-reference sum in \eqref{eq:replace}. Fix $a$. For $p\equiv-2\pmod a$, the local density of $\ell\mid(p+2)/a$ is
+\[
+ g_a(\ell)=\frac{\varphi(a)}{\varphi(a\ell)}=
+ \begin{cases}1/\ell,&\ell\mid a,\\1/(\ell-1),&\ell\nmid a,\end{cases}\qquad (3\le\ell\le Z).
+\]
+Parity is automatic: $p$ and $a$ are odd, so $h=(p+2)/a$ is odd. For squarefree odd $b$ supported on primes at most $Z$, $b\mid h$ is equivalent to $ab\mid p+2$, not $[a,b]\mid p+2$. Its reduced progression is modulo $ab$, and $\varphi(a)/\varphi(ab)=\prod_{\ell\mid b}g_a(\ell)$, including the squared prime divisors when $\ell\mid a$.
+
+Open the roughness condition at order $R=\lceil B\log L\rceil$ as in Section \ref{sec:I}. The tails in the principal products are at most $(\sum_{\ell}g_a(\ell))^{R+1}/(R+1)!$, uniformly in $a$. We must sum actual progression errors over pairs $(a,b)$, including those at order $R+1$ in the Bonferroni error. Every modulus $q=ab$ is $x^{o(1)}$. Its number of different such pairs is bounded by
+\begin{equation}\label{eq:multiplicity}
+ \binom{\omega(q)}{K}\le(K+R+1)^K,
+\end{equation}
+because $a$ is squarefree of rank $K$, divides $q$, and once chosen determines $b=q/a$. The disjoint banks ensure no extra ordering multiplicity. This bound includes the noncoprime pairs. It is at most a fixed power of $L$ for fixed $K$, and $\VV^{-1}$ is bounded; the further factor $V(Z)^{-1}\ll L^{6/25}$ is absorbed by choosing the precision in \eqref{eq:BV}. Passing from $\Lambda$ to genuine prime weights also costs $x^{1/2+o(1)}$. For the principal tail sum we use $\sum_a1/\varphi(a)\ll\VV$ since all tag primes tend to infinity and $K$ is fixed. Thus the complete normalized reference equals, up to $o(x)$,
+\begin{equation}\label{eq:ref}
+ \frac{x}{\VV}\sum_{a\in\mathcal{A}}\frac1{\varphi(a)}\frac1{V(Z)}
+                  \prod_{3\le\ell\le Z}(1-g_a(\ell)).
+\end{equation}
+This explicitly supplies the modulus-multiplicity step needed for the opened prime sums; subpower size alone would not suffice.
+
+The local product is
+\begin{align*}
+ \frac1{V(Z)}\prod_{3\le\ell\le Z}(1-g_a(\ell))
+ &=\SSS_Z\prod_{\ell\mid a}\frac{(\ell-1)^2}{\ell(\ell-2)},\\
+ \SSS_Z&=2\prod_{3\le\ell\le Z}\left(1-\frac{1}{(\ell-1)^2}\right)\longrightarrow\SSS.
+\end{align*}
+The factor 2 is exactly the parity factor. For fixed $K$, uniformly over tags the finite correcting product tends to one and $a/\varphi(a)=1+o(1)$. Using \eqref{eq:tags}, \eqref{eq:ref} becomes $\SSS x+o(x)$. This reference evaluation is unconditional, including when $a=1$.
+
+\subsection{Removing prime powers and marking multiplicity}
+Substituting the reference result into \eqref{eq:replace} and multiplying by $\VV$ gives
+\[
+ \sum_{a\in\mathcal{A}}\sum_{x<p\le2x,\ a\mid p+2}\log p\,\Lambda((p+2)/a)
+   = (\SSS+o(1))x\VV.
+\]
+The contribution of proper cofactor powers is $x^{1/2+o(1)}$: there are at most $x^{o(1)}$ tags, and at most $O(\sqrt{x}\log x)$ possible proper powers $h$ for each; the two log weights cost $O(L^2)$. On all remaining terms $h=q$ is prime of size $x^{1-o(1)}$, so $q>Z$ eventually and is distinct from every tag prime. The product is squarefree of rank $K+1$, and there is exactly one valid tag for that numerical $p$ (its entire small-prime part). Both log factors are $(1+o(1))L$ uniformly over these terms. With $\VV\to(\log2)^K$, this proves Theorem \ref{thm:marked}.
+
+\section{From marks to a single rank: the limit argument}\label{sec:fatou}
+For a fixed finite $x$ define $B_x(\boldsymbol u)=0$ on tuples with intersecting banks, and also if not all bank primes are less than $Z$ or the putative prime cofactor is not greater than $Z$ (the latter restriction can equivalently be built into the count). For each fixed tuple these extra restrictions are vacuous for sufficiently large $x$; the function is nonnegative and measurable, since it is a finite sum of indicators of inequalities in the exponents. By Theorem \ref{thm:marked}, for every fixed tuple in $\Delta_K$,
+\[
+ \frac{L^2}{x}B_x(\boldsymbol u)\longrightarrow\SSS(\log2)^K.
+\]
+Apply Fatou's lemma on $\Delta_K$ to any sequence of $x$ tending to infinity (equivalently, to a sequence realizing the liminf of the integrals):
+\begin{equation}\label{eq:fatou}
+ \liminf_{x\to\infty}\frac{L^2}{x}\int_{\Delta_K}B_x(\boldsymbol u)\,d\boldsymbol u
+ \ge\SSS(\log2)^K\frac{(1/10)^K}{K!}.
+\end{equation}
+The simplex volume follows by ordering the coordinates of the cube of side $1/10$, whose coincident-coordinate sets have measure zero.
+
+For an individual prime $r$, the inequalities $L^u<\log r\le2L^u$ specify an interval of exponent values of length exactly $w_x=\log2/\log L$ before clipping to $(1/10,1/5)$: explicitly, $\log(\log r/2)/\log L\le u<\log(\log r)/\log L$. At endpoints the open/closed choices do not affect its length. For any counted $p$ there are exactly $K$ small factors and one prime above $Z$. The small factors have just one increasing order. The lower and upper endpoints of the bank intervals are both increasing in $u$, so the disjoint banks put those factors in that increasing order. Hence the set of exponent tuples counting a fixed $p$ has volume at most $w_x^K$. There is no factor of $K!$ for assigning the factors: it is already fixed by order. All clipping, overlap removal, and boundary conditions only decrease that volume. In particular
+\[
+ \int_{\Delta_K}B_x(\boldsymbol u)\,d\boldsymbol u
+ \le w_x^K\big(A_{K+1}^{\rm sf}(2x)-A_{K+1}^{\rm sf}(x)\big).
+\]
+Combining with \eqref{eq:fatou} proves \eqref{eq:dyad}. No uniform convergence near coincident exponents or signed interchange of limits is needed.
+
+For the cumulative assertion, fix $J\ge1$ and sum the disjoint dyads with lower endpoints $X/2^i$ for $1\le i\le J$. For each fixed $i$ the two logarithmic ratios to those at $X$ tend to one, and $(X/2^i)/X=2^{-i}$. Taking the lower limit of this finite sum gives
+\[
+ \liminf_{X\to\infty}\frac{(\log X)^2 A_{K+1}^{\rm sf}(X)}{X(\log\log X)^K}
+ \ge\SSS\frac{(1/10)^K}{K!}\sum_{i=1}^J2^{-i}.
+\]
+Let $J\to\infty$ only after the lower limit. This gives \eqref{eq:cumulative}, twice the coefficient $C_2(1/10)^K/K!$ obtained from only the top dyad in the original record. It is a finite-summation improvement, not a sharper energy theorem. Ford's Corollary 1 for shift 2 bounds all shifted primes with $\omega=j$ by a constant times $X(\log\log X)^{j-1}/\log^2X$ for fixed $j$, hence bounds the squarefree subcount. This completes Theorem \ref{thm:rank}.
+
+\section{The unmarked coefficient: two signed populations}\label{sec:empty}
+This section uses only classical prime distribution and elementary or upper-bound sieving. It does not assume E. We retain the exact Vaughan coefficient \eqref{eq:C}, not a replacement divisor weight.
+
+\begin{lemma}[Roughness on a frozen prime-product row]\label{lem:frozen}
+Let $B$ be an odd integer all of whose prime factors exceed $x^\xi$, for a fixed $\xi>0$. Suppose $H\ge x^\xi$, $B\le x$, and $x/2\le BH\le 2x$. Uniformly for such $B$,
+\begin{equation}\label{eq:frozen}
+ \frac1{V(Z)}\sum_{H<s\le2H,\ s\text{ prime}}\log s\,R_Z(Bs+2)
+  =(\SSS+o(1))H.
+\end{equation}
+Also
+\begin{equation}\label{eq:upper}
+ \#\{H<s\le2H:s\text{ and }Bs+2\text{ prime}\}\ll_\xi H/L^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an odd sieving prime $\ell\le Z$ we have $\ell\nmid B$. Divisibility of $Bs+2$ excludes exactly one reduced residue for the prime variable $s$, namely $-2\overline B$. The prime 2 is already absent. Opening the sieve at order $R$ as in Section \ref{sec:I}, the moduli are subpower, and the principal densities of their reduced classes are $1/\varphi(b)$. The maximal error sum is $O_A(HL^{-A})$ uniformly in $B$ by \eqref{eq:BV} with $T=H$, since $\log H\asymp L$, $b=x^{o(1)}$, and each $b$ occurs once. The Bonferroni remainder principal is bounded by the factorial tail with $\sum_{3\le\ell\le Z}1/(\ell-1)\ll\log L$. Removing proper powers in the prime variable costs $H^{1/2}x^{o(1)}$. After division by $V(Z)$ the principal density is exactly $\SSS_Z$, giving \eqref{eq:frozen}.
+
+For \eqref{eq:upper}, choose a fixed $0<\kappa<\xi/10$ and use the classical dimension-one upper-bound linear sieve on the true prime variable $s$, sifting $Bs+2$ through $z=x^\kappa$. The excluded classes remain reduced and have densities $g(\ell)=1/(\ell-1)$ for odd $\ell\le z$, and $g(2)=0$. Take level $D=H^{1/3}$. The sieve parameter $\log D/\log z\ge\xi/(3\kappa)>3$ is bounded away from zero, so the upper sieve function is bounded, and the dimension-one product is $\ll1/\log z$ by Mertens' theorem. The usual upper sieve weights are bounded in absolute value by one, with summed remainders bounded via BV at level $H^{1/3}$. One may work with the nonnegative $\Lambda$ source and bound its genuine-prime subpopulation, so there is no additional prime-power removal at this polynomial level. The classical upper sieve (e.g. \cite[Theorem 12.20]{FI}) thus bounds the log-weighted sifted primes by $O_\xi(H/\log z)+O_A(HL^{-A})$. If $Bs+2$ is prime then it exceeds $x^\kappa$, so is in this sifted set. Dividing by $\log H\gg_\xi L$ proves \eqref{eq:upper}. This argument is uniform in the moving residue $-2\overline B$ by the maximal residue norm. No prime-pair asymptotic is used.
+\end{proof}
+
+\subsection{The positive contribution}
+On $\mathcal T_A$, both prime factors exceed $U=V_0$ and $Z$, and $r<s$ for all large $x$. The only nonzero summands of $C_x(rs)$ correspond to $(m,n)=(r,s),(s,r)$; the term $n=1$ is zero. Consequently
+\begin{equation}\label{eq:CA}
+ C_x(rs)=-\log s-\log r=-\log(rs).
+\end{equation}
+Freeze $r$ and use \eqref{eq:frozen} with $B=r$, $H=x/r$. With $u=\log r/L$ and $s\in(H,2H]$,
+\[
+ \frac{\log(rs)}{\log s}=\frac1{1-u}+O(1/L)
+\]
+uniformly in the specified interval. Thus the reference-weight sum, with no primality condition yet on $rs+2$, is
+\begin{align*}
+ \frac1{V(Z)}\sum_{t\in\mathcal T_A}\log t\,R_Z(t+2)
+ &=(\SSS+o(1))x\sum_{x^{1/4}<r\le x^{1/3}}\frac1{r(1-\log r/L)}\\
+ &\sim\SSS x\int_{1/4}^{1/3}\frac{du}{u(1-u)}=\SSS x\log(3/2).
+\end{align*}
+The reciprocal-prime integral follows from the prime number theorem by partial summation (or Mertens' theorem on every fixed exponent subinterval and uniform approximation by step functions).
+
+We must remove genuine primes and proper prime powers among $t+2$, not treat all rough numbers as composite. Equation \eqref{eq:upper} bounds the number of prime cofactors by $O(x L^{-2}\sum_r1/r)=O(x/L^2)$. Their contribution to the \emph{reference} sum is $O(x/(L V(Z)))=o(x)$. The proper prime powers cost $O(\sqrt{x}L^2/V(Z))=o(x)$: each $t$ has a unique representation in this family, and $t+2$ ranges over $O(x)$. On the remaining rough composites that are not prime powers, $f(t+2)=-1/V(Z)$. Combining with \eqref{eq:CA} proves \eqref{eq:pos}.
+
+\subsection{The negative contribution}
+For $t=rsq$ in $\mathcal T_B$ we have $r,s<U$, $rs>U$, and $q>V_0$ for all sufficiently large $x$. In fact $q\gg x^{.74}$, and $rs\le x^{.26}$. All three factors exceed $Z$. Squarefreeness and the distinct ordered intervals ensure unique representation. The only nonzero factorization in $C_x(t)$ has $m=rs$, $n=q$: if $n$ does not contain $q$, then every prime divisor of $n$ is below $V_0$, and, since $n$ is squarefree, $c_{V_0}(n)=0$ even if $n>V_0$; if $n$ contains $q$ and at least one other prime, then $m\le U$. Hence
+\begin{equation}\label{eq:CB}
+ C_x(rsq)=+\log q.
+\end{equation}
+Freezing $r,s$ and applying \eqref{eq:frozen} with $B=rs$ gives
+\begin{align*}
+ \frac1{V(Z)}\sum_{t\in\mathcal T_B}\log q\,R_Z(t+2)
+ &=(\SSS+o(1))x\sum_{x^{.11}<r\le x^{.12}}\frac1r
+                         \sum_{x^{.13}<s\le x^{.14}}\frac1s\\
+ &\sim\SSS x\log(12/11)\log(14/13).
+\end{align*}
+Again the errors are uniform in the frozen variables and their reciprocal sums are bounded. The number with $t+2$ prime is $O(x/L^2)$ by \eqref{eq:upper}, after summing $x/(rsL^2)$; proper prime powers cost $O(\sqrt{x}L^2/V(Z))$ in the reference sum by uniqueness. Therefore removing both classes costs $o(x)$ in this sum. Equation \eqref{eq:CB} and $f(t+2)=-1/V(Z)$ prove \eqref{eq:neg}.
+
+These subpopulations are disjoint, and every cofactor on them is $Z$-rough, hence avoids \emph{every} bank in the exponent range, not just a fixed collection. The signed variations on the omitted population are each at least a positive constant times $x$ (asymptotically with the constants in \eqref{eq:pos}--\eqref{eq:neg}). We do not infer the sign or size of their sum over the entire omitted population. In particular prime cofactors were discarded here only from the reference weight in computing the witnesses; they are not discarded from the actual signed pairing.
+
+\subsection{Energy lower bounds on actual coefficients}
+On $\mathcal T_A^*$, $|C_x(t)|\asymp L$. Equation \eqref{eq:pos}, which there is $\sum |C_x(t)|/V(Z)$, implies
+\[
+ \sum_{x<t\le2x,\ R_Z(t+2)=1}|C_x(t)|^2
+ \ \ge\sum_{t\in\mathcal T_A^*}|C_x(t)|^2\gg xL V(Z).
+\]
+This is after recombination of all Vaughan factorizations, not just a bound for a selected summand. To see the separate full-rectangle obstruction, choose $M=x^{1/3}$ and $N=x^{2/3}$, and take prime $m\in(M,2M]$, prime $n\in(N,2N]$. For every corresponding numerical $h=mn+2$, the factorization in this rectangle is unique: the other orientation lies outside it, and the divisors $1,mn$ cannot appear in the first dyad. The coefficient is $-\log n$. The same frozen-row calculation \eqref{eq:frozen}, now with $H=N$ and $B=m$, gives uniformly $\sum_{N<n\le2N,\ n\text{ prime}}\log n\,R_Z(mn+2)\sim\SSS N V(Z)$. Since $\log n\asymp L$ and there are $\asymp M/L$ prime $m$, the contribution to the rough-restricted squared norm is $\gg MN V(Z)=xV(Z)$. This is for the full admissible dyad, for which $h$ may range up to $4x+2$, as in the energy definition. As $V(Z)\asymp L^{-6/25}$, it contradicts a putative $O(xL^{-4})$ empty-tag energy bound on this rectangle. This completes Theorem \ref{thm:empty}.
+
+For the recombined empty-tag pairing, $\sum_{x<t\le2x}|f(t+2)|^2\gg xL$ already from prime arguments $t+2$, by the prime number theorem and $1/V(Z)=o(L)$. Thus a Cauchy--Schwarz estimate using the two full norms (even taking the coefficient norm on just rough arguments) has a norm product at least of order $xL\sqrt{V(Z)}\asymp xL^{22/25}$, greater than the desired scale $x$. This is an obstruction to that bound, not a lower bound on the absolute value of the actual pairing.
+
+\section{Exact support obstruction and the remaining rank-one issue}
+For a split of the $K$ banks into retained and omitted banks let $\mathcal{A}_k$ and $\mathcal B$ denote their products, with reciprocal normalizations $\VV_k$ and $\VV_{\mathcal B}$ (the empty product is 1). For any cofactor function $g$ define
+\[
+ (\mathcal D_{\mathcal B}g)(h)=\frac1{\VV_{\mathcal B}}
+                    \sum_{b\in\mathcal B,\ b\mid h}g(h/b).
+\]
+Since the original banks are disjoint, writing the full tag uniquely as $a b$ gives the exact identity
+\begin{align*}
+ \frac1{\VV_k\VV_{\mathcal B}}\sum_{a\in\mathcal{A}_k,\ b\in\mathcal B,\ ab\mid t+2}
+         g((t+2)/(ab))
+ &=\frac1{\VV_k}\sum_{a\in\mathcal{A}_k,\ a\mid t+2}
+         (\mathcal D_{\mathcal B}g)((t+2)/a).
+\end{align*}
+If at least one bank is omitted, every $b$ contains a prime below $Z$, so $\mathcal D_{\mathcal B}g$ is identically zero on rough $h$, for any $g$. A linear combination of such outputs, or an average over banks in the permitted range, retains this support restriction. The desired $f$ does not vanish on that support's complement. The two signed witnesses in Section \ref{sec:empty} show, in the empty-tag pairing, that an absolute-error deletion of the complement cannot give an $o(x)$ error. They do not preclude net signed cancellation or a different method.
+
+For $a=1$ the Type I proposition and reference main term are still unconditional. They yield the identity on actual twin primes
+\begin{equation}\label{eq:twins}
+ \sum_{x<p\le2x,\ p+2\text{ prime}}\log p\log(p+2)
+   =\SSS x+\sum_{x<t\le2x}C_x(t)f(t+2)+o(x).
+\end{equation}
+Here the prime-power error at each endpoint is negligible as above. In particular a sufficient remaining condition for infinitely many twins is, for some fixed $\eta_0>0$ along an unbounded sequence,
+\[
+ \sum_{x<t\le2x}C_x(t)f(t+2)\ge-(\SSS-\eta_0)x.
+\]
+Neither the conditional positive-rank theorem nor the unconditional obstruction proves this inequality. It is not asserted that this quantitative condition is necessary for infinitude. The bank-count quantifier is existential with $K\ge1$, not universal over all $K$, and the energy estimate actually fails when transferred unchanged to $K=0$.
+
+\section{Relation to the public project and primary literature}\label{sec:scope}
+\paragraph{Version boundary.} The full HTML of \cite{LWWv2} was reopened during this recovery. The arXiv submission history at \url{https://arxiv.org/abs/2610.20242} on 11 December 2026 lists v1 (14 October 2026) and v2 (19 November 2026) only. No subsequent numbered revision or author-issued corrigendum was located in the targeted public search. This is a bounded search, not assurance that no unpublished correction exists. Earlier reviews of v1 do not certify v2. The operative inputs are the explicit v2 equation (4.7), its bank-independent quantifier in Proposition 4.2, and the common-phase uniformity in Proposition 5.3. If either energy proposition is withdrawn or weakened so that E is not supplied, Theorems \ref{thm:marked} and \ref{thm:rank} remain implications with an unmet premise. The unconditional results in Theorem \ref{thm:empty}, the Type I proposition, the reference evaluation and the identity \eqref{eq:twins} do not rely on those propositions.
+
+\paragraph{Public companion papers.} The live project repository \cite{Repo} and its relevant editable sources were compared on the same date. The closest overlap is \cite{Trunc}, section ``A short-divisor test on genuine shifted primes,'' theorem with source label \texttt{thm:band-cancel}. It uses precisely the same prime banks and the bounded weight
+\[
+ W(m)=\prod_i\omega_i(m)\rho^{\omega_i(m)-1}/V_i,\quad0<\rho<1,
+\]
+with zero when a bank is missed, but different observables:
+\[
+ A_D(m)=\sum_{\substack{d\mid m\\d\le D}}\mu(d)\log(m/d),\quad R_D(m)=\Lambda(m)-A_D(m),
+\]
+where $D=X^\alpha$, $0<\alpha<1/2$. That theorem evaluates the two marked sums on $m=p+2$ as $o(X)$ and the unmarked $A_D$ sum as $(\SSS+o(1))X$. Its absolute mark-removal obstruction for $R_D$ assumes finitely many twins and uses Chen-type semiprimes. This is not the switched cofactor estimate \eqref{eq:replace}: on a marked product $m$, $\Lambda(m)$ is not the primality weight of its quotient by a tag. In contrast, the present conditional result explicitly keeps a genuine prime cofactor. Nor is the two-sided unconditional signed obstruction here an absolute-error bound for $R_D(p+2)$: it concerns the different, recombined Type II row on $t$, with rough composite $t+2$, and gives its exact two witness constants and its energy cost. We reuse the classical BV and elementary divisor bookkeeping, not the conclusions of the companion's distinct convolution. The latter's other narrow-cutoff signed results and all-rank generating functions concern the observables specified there and do not identify an individual fixed rank of actual shifted primes with a matching lower bound.
+
+The source \cite{Shift} (theorem labelled \texttt{th:rough}) gives lower and upper bounds for a three-prime source with a polynomial roughness cutoff on the neighbor; its stronger neighbor factor gate is bounded only from above. It shares the idea of freezing two prime factors and sieving the third. Our family B uses a subpower sieve cutoff, the complete Vaughan coefficient, an exact asymptotic, and removal of prime and proper prime-power neighbors from the reference mass. This is an adaptation of standard sieve calculations to a different signed functional, not a claim of a new general sieve theorem. The companion \cite{Folded} evaluates correlations of a folded squarefree divisor weight and a marked Titchmarsh sum; \cite{Fractional} gives moving-order absolute-error limits and excludes a low-rank part from that error; \cite{Last} gives weighted laws of the last marked prime in a sampling process. These do not give the single-rank prime-cofactor transfer above. The comparison is targeted to the relevant public statements and not a new line-by-line audit of the whole repository or its history. We preserve this as a standalone companion to avoid mixing conditional energy input into the earlier unconditional truncated-weight paper.
+
+\paragraph{Adjacent ranks versus one rank.} Timofeev \cite[Theorem 3, Russian p.~749]{Timofeev} writes $\mathcal P(m,X,g)$ for the count of primes $p\le X$ with $g(p+2)=m$, where $g=\omega$ or $\Omega$. His theorem states, for shift $2$,
+\[
+ \mathcal P(m,X,g)+\mathcal P(m+1,X,g)
+ \ge c_6\frac{X(\log\log X)^{m-1}}{(m-1)!\log^2 X}.
+\]
+The ranges are $1\le m\le(2-\delta)\log\log X$ for $\Omega$, and $1\le m\le b\log\log X$ for $\omega$ with fixed positive range parameters. The theorem also has a separate large-$\Omega$ estimate and a three-adjacent-count estimate for restricted prime sets. The first inequality does not specify a single rank, and its lower order for $m+1$ lacks a factor of $\log\log X$. Ford \cite[Corollary 1 and the following discussion]{Ford} proves the individual-rank upper bound uniformly, and in his 19 March 2025 author version explicitly distinguishes the unknown corresponding lower bound from Timofeev's adjacent-rank result. Our conditional result gives the right order for one existential fixed rank and even for the squarefree subcount. It does not prove the lower bound for each rank.
+
+A primary example of a different conditional single-rank lower bound is Ng \cite[Theorem, p.~330]{Ng}, who assumes a level $1-\eps$ of prime distribution and an additional strengthened upper estimate (his (2)) for three large prime factors of $p+2$. He obtains infinitely many shifted primes with exactly two prime factors, with a positive $X/\log^2X$ lower bound under those hypotheses. This is a restricted-factor-range bound rather than the full-order $X\log\log X/\log^2X$ lower bound at rank two. Here the rank is unspecified and the external input is a particular switched energy rather than those two assumptions. The source comparison does not establish global priority. Classical distribution tools used here are not claimed as new results. In particular the numerical value of $K$ is not recovered from the proof of the external propositions.
+
+\section*{Provenance, corrections and verification status}
+This is a source-recovery manuscript, based on the supplied 658-line derivation (logical lines as surfaced in the original conversation), especially its equations (1)--(9) and (10)--(17), and the subsequent mathematical audit of 25 November 2026. The earlier derivation initially relied on a transcription of L\"u--Wang--Wu v2; the prior review and this recovery checked the actual published preprint statements. The normalization, prime-power removal, separate Type I and II estimates, and signed witnesses were in the earlier derivation. The prior audit supplied the repeated-modulus multiplicity repair, reconstructed the ordered-exponent Fatou argument, and doubled the cumulative constant by summing finitely many dyads before taking their number to infinity. The present edition spells out both Bonferroni remainder estimates, the exact residue modulo $2db$, the power margin for BV, the full-rectangle cutoff convention, and the uniform upper sieve for removing prime neighbors. The optional arithmetic checker accompanying this source verifies finite local-density identities, representative multiplicities and the exact Vaughan coefficient signs; it is not a numerical proof of any asymptotic or of E. No experimental estimate is required for the theorems.
+
+Substantive research, mathematical derivation, internal checking, literature comparison and preparation of this note involved OpenAI ChatGPT under human direction. The two addresses on the first page identify contacts for correspondence; they are not a statement of separately verified human authorship contributions. AI assistance is not listed as an author. There has been no external peer review or formal proof verification of this manuscript; the cited preprint energy propositions in particular remain outside the scope of the audit. No new twin-prime proof search, external submission, or alteration to the public repository was undertaken.
+
+\begin{thebibliography}{99}\small
+\bibitem{LWWv2} G. L\"u, Z. Wang and J. Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, arXiv:2610.20242v2, 19 Nov. 2026, equations (2.1), (2.12), (4.7), Propositions 4.2 and 5.3. \url{https://arxiv.org/html/2610.20242v2}.
+\bibitem{Timofeev} N. M. Timofeev, \emph{The Hardy--Ramanujan and Halasz inequalities for shifted primes}, Mat. Zametki \textbf{57} (1995), 747--764; Math. Notes \textbf{57} (1995), 522--535. Theorem 3, Russian p. 749. \url{https://www.mathnet.ru/eng/mzm1996}. DOI: 10.1007/BF02304422.
+\bibitem{Ford} K. Ford, \emph{A Hardy--Ramanujan type inequality for shifted primes and sifted sets}, Lithuanian Math. J. \textbf{61} (2021), 323--329; author version 19 Mar. 2025, Corollary 1. \url{https://www.ford126.web.illinois.edu/wwwpapers/HR_shift.pdf}. DOI: 10.1007/s10986-021-09523-y.
+\bibitem{Ng} E. K.-S. Ng, \emph{A conditional resolution of the parity problem in sieve theory}, J. Number Theory \textbf{40} (1992), 329--335, equations (1)--(2) and theorem on p. 330. DOI: 10.1016/0022-314X(92)90005-A.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications \textbf{53}, 2004, Chapter 17 (Bombieri--Vinogradov).
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications \textbf{57}, 2010, Theorem 12.20 (linear sieve).
+\bibitem{Repo} Twin-Prime research project, public repository, branch \texttt{main}, accessed 11 Dec. 2026. \url{https://github.com/cosmosgeek0/Twin-Prime}.
+\bibitem{Trunc} Same project, \emph{Truncated M\"obius divisor weights: signs, marked shifted-prime sums and cutoff costs}, source \texttt{truncated-divisor-weights.tex}, especially theorem \texttt{thm:band-cancel} and section ``Notation and quantitative sieve inputs.'' \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/truncated-divisor-weights.tex}.
+\bibitem{Shift} Same project, \texttt{shift-two-sieve.tex}, theorem \texttt{th:rough} and section ``Normalization, comparison, and outstanding problem.'' \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/shift-two-sieve.tex}.
+\bibitem{Folded} Same project, \texttt{folded-divisor-correlation.tex}. \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/folded-divisor-correlation.tex}.
+\bibitem{Fractional} Same project, \texttt{fractional-moments.tex}, section ``Signed limits and the role of the number of prime factors.'' \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/fractional-moments.tex}.
+\bibitem{Last} Same project, \texttt{last-prime-factor.tex}. \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/last-prime-factor.tex}.
+\end{thebibliography}
+\end{document}
