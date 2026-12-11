@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\title{Positive composite cells and sign obstructions\\for truncated divisor filters}
+\author{\href{mailto:admin@cosmosgeek.org}{\texttt{admin@cosmosgeek.org}}\quad\href{mailto:b321014@iiit-bh.ac.in}{\texttt{b321014@iiit-bh.ac.in}}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish two related limitations of divisor filters from the Twin-Prime research archive. First, a composite with eight small prime bases, one neutral prime and a large prime core gives positive ordinary mass on an open region where the denominator correction in the nonlinear single-profile filter vanishes identically. A second profile detects this particular obstruction; a separate auxiliary cutoff separates every rough composite pointwise. Second, positive null vectors of two explicit matrices prove that no nontrivial reflected polynomial profile of degree at most four has a sign-definite surviving high-rank tail of both parities. We distinguish the ordinary positive mass and uniform sign-separation statements from previously published finite regression certificates. Ordinary prime-factor shapes are not arithmetic distributions of actual adjacent prime or composite pairs. No signed prime-supported mean or proof of twin-prime infinitude is asserted.
+\end{abstract}
+
+\section{Definitions and scope}
+Write $L=\log X$, $J_X=\int_X^{2X}dt/\log t$. The M\"obius function is $\mu$, the von Mangoldt function is $\Lambda$, and $*$ denotes Dirichlet convolution; $1(n)=1$ and $\log(n)=\log n$. A standard profile in this paper is a smooth, nonincreasing $f:[0,\infty)\to[0,1]$ equal to one through $1/2$ and zero from $1$ onwards. It may have larger constant zones. Put $Y=X^\kappa$ and
+\begin{align*}
+ a(d)&=\mu(d)f(\log d/\log Y),& A&=a*1,& C&=A*A,\\
+ U(n)&=\frac{(A*\Lambda)(n)}{\log n},&
+ I(n)&=\frac{(C*\Lambda)(n)}{\log n},\\
+ S(n)&=2U(n)-I(n),&V(n)&=U(n)-I(n),&
+ F_\epsilon(n)&=\frac{S(n)\epsilon^2}{\epsilon^2+V(n)^2}\qquad(\epsilon>0).
+\end{align*}
+These expressions are for $n>1$. From $1*\Lambda=\log$ we have $A*\Lambda=a*\log$, $C*\Lambda=a*a*1*\log$. On primes $n>Y$, $U=I=S=1$ and $V=0$. The question motivating the archived tests is whether a regularization of this kind kills all relevant composite contributions without changing a favorable signed mean. These are two different requirements; the following constructions address the first or exact reference-law implications, not the missing signed arithmetic estimate.
+
+\section{An open positive composite cell invisible to one profile}
+\begin{theorem}[Checkpoint 268]\label{thm:cell}
+Choose a standard profile $f_H$ equal to one on $[0,.77]$ and zero on $[.80,\infty)$. There is a fixed open squarefree factor-shape box with eight small prime bases, a further prime $q_0$, and a prime core $P>Y$, on which
+\[
+ U(n)=I(n)=S(n)=\frac{8\log q_0}{\log n}>0,\qquad V(n)=0.
+\]
+For fixed $\kappa=.004$, the sum over all composite $X<n\le2X$ of $(F_\epsilon(n))_+$ is $\gg_f J_X$, uniformly for every positive $\epsilon=\epsilon(X)$. The same construction with $\kappa=c/\log L$, $c>0$ fixed, gives $\gg_{f,c}\kappa J_X$. Every finite correction of the form $S+\vartheta(n)V$ also leaves these pointwise values unchanged.
+\end{theorem}
+\begin{proof}
+Choose distinct old prime bases $p_i$, $i=1,\ldots,8$, with logarithms to base $Y$ in narrow fixed disjoint bands about
+\[
+ \frac1{16}(1,1,1,1,4,6,6,9).
+\]
+Split equal centers into disjoint subbands. Choose each within $10^{-4}$ of its displayed value. A divisor of $w_0=\prod_i p_i$ has integer weight $w_J=\sum_{i\in J}w_i$ for the selected positions $J$; its $Y$-logarithm differs from $w_J/16$ by at most $8\cdot10^{-4}$. The profile equals one precisely on $w_J\le12$, zero otherwise. In particular no value in the transition is used. The following two polynomial identities encode the entire divisor and convolution calculation, including all labelled repeated numerical weights:
+\[
+ P(z)=\prod_i(1-z^{w_i}),\qquad Q(x,y)=\prod_i(2-x^{w_i}-y^{w_i}).
+\]
+Then $A(w_0)=\sum_{j\le12}[z^j]P(z)=8$, and $C(w_0)=\sum_{i,j\le12}[x^iy^j]Q(x,y)=4$. The first follows directly by summing over all divisors. For the second use $C=a*a*1*1$ and allocate every squarefree base either to the first $a$, the second $a$, or to one of the two unit-function slots. The two latter allocations give coefficient $2$, proving the formula. Explicitly the first coefficients through degree 12 are
+\[
+ (1,-4,6,-4,0,4,-8,12,-13,7,4,-14,17).
+\]
+In $C=A*A$, sorting the assigned subset in the first factor by its size gives the nine partial contributions $(8,0,-7,1,0,1,-7,0,8)$, with sum 4. These exact computations can be checked using the appendix.
+
+Choose another prime $q_0$ with $\log_Yq_0$ near $.01$, say in $(.009,.011)$. The maximum included sum after adding this prime is less than $.77$ and the minimum excluded sum is greater than $.80$. Hence $a(q_0d)=-a(d)$ for each old divisor. This implies $A(dq_0)=0$ for every $d\mid w_0$, and $C(dq_0)=0$ as well: in the convolution at a squarefree product each factorization puts $q_0$ in one of its two factors. For any prime $P>Y$, $A(dP)=A(d)$ and $C(dP)=2C(d)$ on these small divisors. In the convolution with $\Lambda$ at $n=w_0q_0P$, every term apart from the one removing $q_0$ is consequently zero. Thus $(A*\Lambda)(n)=8\log q_0$, $(C*\Lambda)(n)=8\log q_0$, giving the asserted pointwise identities.
+
+For the ordinary counting claim, choose the bands once and for all. The entire small part $w=w_0q_0$ has $w\le Y^2$; all its factors are at most $Y$. For either specified $\kappa$, the interval $X/w<P\le2X/w$ consists of numbers greater than $Y$ eventually, and its prime count is $\gg X/(wL)$ by the prime number theorem, uniformly in $w$ in this range. The reciprocal mass of the band of primes with $\log_Yp\in(\alpha,\beta)$ tends to $\log(\beta/\alpha)>0$ by partial summation of the prime number theorem, since $Y\to\infty$. Disjoint bands make $\sum_w 1/w$ a product of positive limiting reciprocal masses. The factor $w$ is uniquely the entire $Y$-smooth part of the product, so no integer is counted twice. On every counted integer, $S\ge 4(.009)\kappa$ eventually, and the regularizer leaves $F_\epsilon=S$ for every $\epsilon>0$. Summing gives $\gg\kappa X/L$; for fixed $\kappa=.004$ this is $\gg_f J_X$. All inequalities are strict on the chosen bands, hence describe an open cell, not a single point.
+\end{proof}
+This falsifies a universal claim that all allowed profiles have negligible ordinary positive composite contribution under this regularizer. It is profile-specific. The proof does not supply prime neighbors of those products, nor a nonzero mean on any genuine shifted-prime source. The construction uses the stated plateaus; it does not cover profiles required to be strictly decreasing throughout $(1/2,1)$.
+
+\begin{proposition}[Checkpoint 269]\label{thm:two}
+Retune the neutral prime to $|\log_Yq_0-.005|<10^{-4}$ and choose a second standard profile $f_L$ flat through $.51$ and zero from $.55$. On the same eight old prime bands the two profiles give
+\[
+ (A_H(w_0),C_H(w_0))=(8,4),\qquad (A_L(w_0),C_L(w_0))=(-6,0).
+\]
+On the full product above, $V_H=0$ but $V_L=-6\log q_0/\log n$.
+\end{proposition}
+\begin{proof}
+The high cutoff still has exactly the selected weights through 12, and now the low cutoff selects precisely the weights through 8. Indeed $8/16=.5$ and $9/16=.5625$, with total band perturbation at most $.0009$ and the additional $.0051$ still leaving the selected sums below $.51$. The coefficient sums at threshold 8 in $P,Q$ are $-6,0$; the appendix verifies them. The cancellation of the neutral prime and the doubling of $C$ on inserting the large prime hold for both profiles, giving the result.
+\end{proof}
+In particular, the second direction detects the specific counterexample. This does not establish a universal two-profile theorem. The historical finite searches over restricted multisets found no common zero in their particular ranges; no such negative search is needed or extrapolated here.
+
+The accompanying exact geometry also limits an independence heuristic. At fixed complete small part and core count, the archived two-direction reduction has the form $V_j(n)=(a_j\log M+b_j)/\log n$, $j=1,2$, where the coefficients are fixed over the core variable $M$. With $a=(a_1,a_2)$, $b=(b_1,b_2)$, orthogonal projection gives, if $a\ne0$,
+\[
+ V_1(n)^2+V_2(n)^2\ge\frac{(a_1b_2-a_2b_1)^2}{|a|^2\log^2n};
+\]
+if $a=0$ the left side is $|b|^2/\log^2n$. This is a single affine real variable, not two independent random variables. Near a zero determinant it does not give a product of two smallness probabilities. No determinant distribution estimate is inferred.
+
+\begin{proposition}[Checkpoint 270: a separate auxiliary scale]\label{thm:aux}
+Keep a fixed baseline $S_*,V_*$ as in Section 1. For an auxiliary $1<y<X$ form $V_y$ from any standard profile at scale $y$. On $n>y$ with $P^-(n)>y$,
+\[
+ U_y(n)=1,\qquad I_y(n)=\tau(n)/2,\qquad V_y(n)=1-\tau(n)/2,
+\]
+where $\tau(n)$ counts divisors. For $\epsilon>0$, the two-scale filter
+\[
+ \mathcal F(n)=\frac{S_*(n)\epsilon^2}{\epsilon^2+V_*(n)^2+V_y(n)^2}
+\]
+is one on primes above both cutoffs, satisfies $|\mathcal F(n)|\le4\epsilon^2|S_*(n)|$ on composites with $P^-(n)>y$, and $|\mathcal F(n)|\le|S_*(n)|$ elsewhere.
+\end{proposition}
+\begin{proof}
+On divisors of the specified rough integer, the auxiliary $a_y$ is supported only at the unit. The identities following Section 1 then give $U_y=1$ and $I_y=(1*\log)(n)/\log n$. Pairing complementary divisors, $\sum_{d\mid n}\log d=\tau(n)\log n/2$, including perfect squares and arbitrary prime powers. On a composite $\tau(n)\ge3$, so $|V_y|\ge1/2$ there. The pointwise bounds follow. No estimate of the nonlinear filter's signed average is used.
+\end{proof}
+The remaining small-factor rows require an arithmetic payment on the actual source. The later assertions in 270A and subsequent checkpoints about this payment and signed means are not revalidated here; the exact filter alone does not establish those estimates.
+
+\section{Reflected polynomials: an interior obstruction across ranks}
+A squarefree factor shape is a tuple $x=(x_1,\ldots,x_k)$ of positive real numbers with sum one. For any continuous profile $h$ on $[0,1]$ put
+\[
+ \mathcal D_h(x)=\sum_{J\subseteq\{1,\ldots,k\}}(-1)^{|J|}h\Big(\sum_{j\in J}x_j\Big).
+\]
+All subsets, including the empty and full subsets, occur. This is the actual M\"obius divisor weight if $x_i=\log p_i/\log n$ for distinct primes $p_i$ with product $n$. Fix $0<\nu<1/210$ and a continuous centered step $g$ equal to one through $1/2-\nu$, zero from $1/2+\nu$, with $g(t)+g(1-t)=1$. Let $h(t)=2g(t)P(1-2t)$, where $P$ is a real polynomial of degree at most four. Split $P=P_e+P_o$ into even and odd parts.
+
+\begin{theorem}[Section 308IN]\label{thm:fold}
+If $P_e\ne0$, the readings of $\mathcal D_h$ on the equal-share shapes of ranks $5,7,9,11$ have both strict signs. If $P_o\ne0$, the readings on ranks $6,8,10$ have both strict signs. Each strict sign holds on an open neighborhood of its own factor shape, containing actual squarefree prime-product shapes. Thus if $P\ne0$, at least one of these high-rank parity tails is not sign-definite; if both parts are nonzero, neither is sign-definite.
+\end{theorem}
+\begin{proof}
+Complement a subset $J$ in the entire set of $k$ labels. Its argument $t$ is replaced by $1-t$, and its sign changes by $(-1)^k$. For odd $k$ the contributions of $2gP_o$ pair to the full polynomial $P_o(1-2t)$; for even $k$ the same is true of $2gP_e$. A full polynomial of degree less than $k$ has zero $k$-fold finite difference, by iterating the elementary degree-lowering difference operator. Consequently only $P_e$ contributes in the indicated odd ranks, and only $P_o$ in the indicated even ranks.
+
+At the equal-share shape $x_i=1/k$, every noncentral subset sum lies outside the transition strip, since its distance from $1/2$ is at least $1/(2k)>\nu$. In the even ranks the central argument has $1-2t=0$, and the relevant polynomial is odd, so the central term vanishes. For odd ranks $5,7,9,11$, write $P_e=a+bz^2+cz^4$. The half-readings of $\mathcal D_h$ are $(a,b,c)M$ with
+\[
+ M=\begin{pmatrix}
+ 6&-20&70&-252\\
+ -2/5&4/7&-10/9&28/11\\
+ 46/125&-44/343&86/729&-212/1331
+ \end{pmatrix}.
+\]
+The entries are exactly $\sum_{j=0}^{\lfloor k/2\rfloor}(-1)^j\binom kj(1-2j/k)^d$ for $d=0,2,4$. The first three columns have determinant $-27160576/6251175$, and $M$ annihilates the positive column vector
+\[
+ (49878500,312594765,243902988,44129305)^T.
+\]
+A nonzero coefficient row therefore gives a nonzero reading vector having zero positive weighted sum. It must take both signs. For the even ranks $6,8,10$, the full readings for $P_o=az+bz^3$ are $(a,b)N$, where
+\[
+ N=\begin{pmatrix}4&-10&28\\-4/9&1/2&-4/5\end{pmatrix},\qquad N(135,208,55)^T=0.
+\]
+Here the first two columns have determinant $-22/9$, and the same argument applies. Each exact entry follows from the same finite binomial sum with factor 2, and can be verified by rational arithmetic (appendix).
+
+Continuity of the original profile gives an open neighborhood at each strict sign. To realize a squarefree prime-product shape in an arbitrarily small such neighborhood, perturb to distinct positive shares and choose primes in disjoint logarithmic bands about the shares using the prime number theorem. The normalized logarithms of their product approach the prescribed shares as the bands narrow. This proves the claimed existence, not a count of pairs at shift two.
+\end{proof}
+There is a quantitative finite-dimensional version. Normalize the surviving coefficient vector $u$ by $\|u\|_\infty=1$. For either matrix, denote its leading invertible square submatrix by $B$ and its positive right null vector by $c$. The corresponding reading vector $r$ satisfies $\|r\|_\infty\ge1/\|B^{-T}\|_\infty$, since $u^T=B^{-T}(r_{\rm lead})^T$. Also both $\max r_+$ and $\max(-r)_+$ are at least $(\min c_i/\sum c_i)\|r\|_\infty$, by the vanishing weighted sum. For the odd ranks multiply by 2 to obtain the full readings. This prevents the two signs from being confined to vanishing coefficient magnitudes under normalization. For a fixed continuous $g$, compactness of the coefficient sphere and continuity give neighborhoods of positive width. No uniform width in all possible $g$ is required. In the even ranks some equal-share subsets hit the center exactly; their odd polynomial term is zero there, so the smooth centered transition has not been replaced by a sharp discontinuity.
+
+For clarity, the unit-free cubic surviving the odd high-rank cancellation is $P_o=B(z^3-z)$. Its prime unit is $2P_o(1)=0$. Its rank-three weight is $48B x_1x_2x_3$ by the full-polynomial complement identity, while its even readings at ranks 6 and 8 are $-40B/9$ and $21B/2$. This is an exact signed obstruction even if a low-rank term has a useful sign. These results concern signs across specified ranks, not a change of sign within every fixed rank, and not the physical mass of either sign at adjacent integers.
+
+\section{Relation to the companion papers and source corrections}
+The source of the positive composite cell, the retuned second profile and the auxiliary scale is Checkpoints 268--270 (combined lines 13700--13764). The reflected polynomial argument is in \S308IN (37046--37065 and 37111--37114). These refer to the original 47,198-line combined file; subtract 277 for the standalone 46,921-line archive. The proofs use explicit divisor identities, elementary finite differences and the ordinary prime number theorem. The finite arithmetic checks in the appendix are supporting certificates, not substitutes for the open-cell counting proof or uniform coefficient argument.
+
+The public exact-check supplement \cite{checks} already records the pointwise $(8,4)$ and $(-6,0)$ examples, the reflected matrices and null vectors, and the seven-tile reference law. The present paper credits those data and gives the distinct proof-level conclusions: positive ordinary mass uniformly in the regularization parameter, the general auxiliary-scale bound (including powers), and the quantitative coefficient-norm obstruction and cubic specialization. The 12 December 2026 supplied snapshot of eighteen TeX manuscripts and the README was used to check overlap. In \cite{trunc}, Sections 8--10, the varying cutoff, marked all-rank formula and flattening-cost results use different observables; they do not supply the nonlinear filter's positive composite cell. The folded correlation paper \cite{fold} pairs complementary divisors for a linear logarithmic fold. The two-site moment paper \cite{moments}, Section 7, uses full polynomial finite differences that vanish beyond their degree, rather than the surviving opposite-parity part of a folded polynomial. Its overlap-cell section evaluates reference kernels, not the sign-separation bound in Theorem~\ref{thm:fold}.
+
+For completeness, the separate seven-tile example (CG, combined 24492--24508) is not republished here. Its published checker gives the reference mean $-11/64$ and the restricted cancellation class. The additional three-tile signed-total difference (denoted $V(x)-V(y)$ in that example, not the $V$ of Section 1) contributes $+11/64$, so the enlarged class has zero mean on that reference law. It does not give a zero-cost arithmetic correction. Likewise the growing-modulus paper already includes the local-bit and 18-row factor-selection examples; we do not repeat them. No priority claim is made relative to the wider literature. The later analytic payments in 270A and the genuine-prime arithmetic means surrounding \S308IN are outside the proved statements of this paper.
+
+\textbf{AI disclosure.} The original research record was developed with ChatGPT and Codex. OpenAI ChatGPT (GPT-6.2) reconstructed the displayed archival arguments, checked the exact certificates, and prepared this manuscript. No independent human review or formal verification is claimed. No new conjecture-solving or numerical search was performed.
+
+\appendix
+\section{Exact replay of the archived certificates}
+The following standard-library Python code verifies the coefficient sums, leading minors and positive null vectors. It is a direct finite replay, not an empirical test of the asymptotics.
+\small
+\begin{verbatim}
+from fractions import Fraction as F
+from itertools import combinations, permutations, product
+from math import comb, prod
+from collections import Counter
+w = [1,1,1,1,4,6,6,9]
+for d, target in [(12,(8,4)),(8,(-6,0))]:
+    p = Counter({0:1}); q = Counter({(0,0):1})
+    for a in w:
+        pp = Counter(); qq = Counter()
+        for i,b in p.items():
+            pp[i] += b; pp[i+a] -= b
+        for (i,j),b in q.items():
+            qq[i,j] += 2*b
+            qq[i+a,j] -= b; qq[i,j+a] -= b
+        p,q = pp,qq
+    assert (sum(v for i,v in p.items() if i<=d),
+            sum(v for (i,j),v in q.items() if max(i,j)<=d))==target
+
+def matmul(A,B):
+    return [[sum(x*y for x,y in zip(a,b)) for b in zip(*B)]
+            for a in A]
+def det(A):
+    n=len(A)
+    return sum((-1)**sum(p[i]>p[j] for i in range(n)
+                       for j in range(i+1,n))*
+               prod(A[i][p[i]] for i in range(n))
+               for p in permutations(range(n)))
+for ranks,degrees,scale,c,m in [
+    ([5,7,9,11],[0,2,4],1,[49878500,312594765,243902988,44129305],
+     F(-27160576,6251175)),
+    ([6,8,10],[1,3],2,[135,208,55],F(-22,9))]:
+    A=[[scale*sum((-1)**j*comb(k,j)*F(k-2*j,k)**d
+                  for j in range(k//2+1)) for k in ranks]
+       for d in degrees]
+    assert det([r[:len(A)] for r in A])==m
+    assert all(x>0 for x in c)
+    assert matmul(A,[[x] for x in c])==[[0] for _ in A]
+print('Exact archived certificates verified')
+\end{verbatim}
+\normalsize
+\begin{thebibliography}{9}
+\bibitem{archive} Twin-Prime project, original research archive, Checkpoints 268--270, (CG), and \S308IN, member \path{research/Saved ChatGPT Research/2026-11-19/Twin-prime-full-record.txt}, \url{https://github.com/cosmosgeek0/Twin-Prime}.
+\bibitem{trunc} Twin-Prime project, \emph{Truncated M\"obius divisor weights}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/truncated-divisor-weights.tex}.
+\bibitem{fold} Twin-Prime project, \emph{A squarefree folded divisor correlation at shift two}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/folded-divisor-correlation.tex}.
+\bibitem{moments} Twin-Prime project, \emph{Joint fractional divisor moments at shifts zero and two}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/two-site-fractional-moments.tex}.
+\bibitem{checks} Twin-Prime project, \emph{Exact checks for selected archive examples}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/verify_archive_examples.py}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004 (classical prime number theorem and divisor identities).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ordp}{P^-}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\title{Near-square exclusion by admissible residue classes\\and variance bounds for paired-sieve windows}
+\author{\href{mailto:admin@cosmosgeek.org}{\texttt{admin@cosmosgeek.org}}\quad\href{mailto:b321014@iiit-bh.ac.in}{\texttt{b321014@iiit-bh.ac.in}}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a prescribed additive factor-gap bound $H$, we construct odd squarefree moduli and admissible residue classes in which no odd integer has a factorization $u(u+d)$ with $0\le d\le H$. A growing family of such moduli has logarithm $(1/\log 2+o(1))\log H\log\log H$, and almost all admissible classes can be made to have the property. On these classes a least-prime-factor test at an exact near-square threshold is identical to primality. A separate construction permits only the gap $d=2$; its genuine shifted-prime composite exceptions are described exactly by three polynomials and have a uniform sieve upper bound. We also prove the archived full-period and conditional-translation variance bounds for paired sieving, including an explicit empty prescribed lift. These exact gates and average bounds do not yield a lower bound on the required shifted-prime survivors. No twin-prime infinitude is claimed.
+\end{abstract}
+
+\section{Setup and scope}
+All logarithms are natural. For an integer $n>1$ let $P^-(n)$ be its least prime factor, and for real $H\ge2$ put
+\[
+ b_H(n)=\frac{\sqrt{4n+H^2}-H}{2},\qquad B_H(n)=\one_{P^-(n)\ge b_H(n)}.
+\]
+The exact inclusive endpoint is important: $b_H(n)(b_H(n)+H)=n$. In a dyad $X<n\le2X$, we allow $H=H(X)=o(\sqrt X)$. A residue class $a\pmod M$ is called admissible here if $M$ is odd and $\gcd(a(a+2),M)=1$. This is only a condition on these two residues, not a claim about primality in the class. Sections 2--4 develop the near-square part of \S308HR of the source record \cite{archive}. They concern factorizations of actual integers, in contrast to the growing-modulus prime-like models in \cite{growing}. Section 5 establishes the earlier Checkpoint 60 average calculation as an explicit limitation of residue-sieve information.
+
+\begin{lemma}[Exact gate]\label{gate}
+For all sufficiently large $X$ and all odd $X<n\le2X$, with $H=o(\sqrt X)$, $B_H(n)=1$ if and only if either $n$ is prime or $n=pq$ with primes $p\le q$, $q-p\le H$. Repeated factors are allowed.
+\end{lemma}
+\begin{proof}
+Uniformly on this dyad $b_H(n)=(1+o(1))\sqrt n$, so $b_H(n)^3>n$ eventually. If $B_H(n)=1$ and $n$ is composite, it has exactly two prime factors counting multiplicity. For $n=pq$, $p\le q$, the condition $p\ge b_H(n)$ is equivalent, by monotonicity of $x(x+H)$ for $x>0$, to $p(p+H)\ge n$, hence to $q-p\le H$. Primes themselves pass the test. All factors of an odd integer are odd, so $q-p$ is even.
+\end{proof}
+
+\section{Admissible classes excluding all near-square products}
+\begin{theorem}[Simultaneous CRT gate]\label{crt}
+Let $H\ge2$ and let $\ell_1,\ldots,\ell_t$ be the first $t$ primes at least $7$. Set $M=\prod_{i=1}^t\ell_i$. Among the $\varphi_2(M)=\prod_{\ell\mid M}(\ell-2)$ admissible classes $a\pmod M$, the fraction for which some even integer $0\le d\le H$ has $d^2+4a$ a square or zero modulo every $\ell\mid M$ is at most
+\begin{equation}\label{reject}
+ (1+H/2)2^{-t}\prod_{\ell\mid M}\left(1+\frac{3}{\ell-2}\right)
+ \ll (H+1)2^{-t}(\log(3t))^3.
+\end{equation}
+Every class outside this exceptional set excludes every factorization $n=u(u+d)$ with $n$ odd, $u\ge1$, $0\le d\le H$. In particular, on such a class and in the dyads of Lemma~\ref{gate}, $B_H(n)=\one_{n\in\PP}$ exactly.
+
+As $H\to\infty$ one can choose $t=(1+o(1))\log_2 H$ so that the rejected fraction tends to zero, and
+\begin{equation}\label{size}
+ \log M=\left(\frac1{\log 2}+o(1)\right)\log H\log\log H.
+\end{equation}
+Thus for fixed $c>0$, $K>c/\log 2$, and $H=\exp(c\log\log X/\log\log\log X)$, one can take $M\le(\log X)^K$ for sufficiently large $X$.
+\end{theorem}
+\begin{proof}
+Choose $a_\ell$ independently and uniformly from $\mathbb F_\ell\setminus\{0,-2\}$. For a given $d$, the map $a_\ell\mapsto d^2+4a_\ell$ is bijective. At most $(\ell+1)/2$ of the allowed values can be squares or zero. The probability of survival at every prime is at most
+\[
+ \prod_{\ell\mid M}\frac{\ell+1}{2(\ell-2)}
+ =2^{-t}\prod_{\ell\mid M}(1+3/(\ell-2)).
+\]
+The union bound over the $\lfloor H/2\rfloor+1$ even $d$ proves the first inequality. By Mertens' prime reciprocal estimate,
+\[
+ \log\prod_{\ell\mid M}(1+3/(\ell-2))
+ \le 3\sum_{\ell\le\ell_t}\frac1\ell+O(1)
+ =3\log\log\ell_t+O(1),
+\]
+and $\ell_t\sim t\log t$ by the prime number theorem. This gives the second bound in \eqref{reject}. CRT identifies these independent choices with the uniform measure on admissible classes.
+
+For a good class and a putative factorization, oddness forces $u$ odd and $d$ even. But $(2u+d)^2=4n+d^2$, contradicting the definition of a good class. This includes $d=0$ and the endpoint $d=H$ when $H$ is even. Lemma~\ref{gate} proves the prime-indicator assertion.
+
+Take, for example, $t=\lceil\log_2(H+2)+5\log_2\log(\log(H+10)+10)+C_0\rceil$ with a sufficiently large absolute $C_0$. The right side of \eqref{reject} is $O((\log\log H)^{-2})$ as $H\to\infty$. The prime number theorem for $\sum_{p\le y}\log p$ gives $\log M=(1+o(1))t\log t$. Substituting the displayed choice gives \eqref{size}. With $L=\log X$, the specified $H$ satisfies $\log H\log\log H=(c+o(1))\log L$, proving the final assertion.
+\end{proof}
+
+\begin{proposition}[Prime modulus variant]\label{primegate}
+For $H\to\infty$ there is also a prime modulus $\ell=\exp((\log 2+o(1))H)$ with an admissible class excluding all those factorizations.
+\end{proposition}
+\begin{proof}
+Put $k=\lfloor H/2\rfloor+1$. Choose a prime $\ell>\max(H^2,(16k2^k)^2)$, at most twice this threshold, by Bertrand's postulate (increasing the threshold to an integer if necessary). The $d^2$ for the selected nonnegative even $d$ are distinct modulo $\ell$. With the quadratic character $\chi$ modulo $\ell$, expand
+\[
+ \frac{1}{2^k\ell}\sum_{a\bmod\ell}\prod_d(1-\chi(d^2+4a)).
+\]
+The empty term is $2^{-k}$. Every nonempty term contains the character of a squarefree product of distinct linear factors; the classical complete multiplicative-character bound is at most $(j-1)\sqrt\ell$ for $j$ selected factors \cite{IK}. The total error is at most $k/\sqrt\ell$. Away from at most $k$ values of $a$ with a zero argument the product divided by $2^k$ is precisely the desired indicator. Correct these values at cost $k/\ell$ and remove the at most two nonadmissible classes. Our choice of $\ell$ leaves a positive count. Its logarithm is $2k\log 2+O(\log H)$, as claimed. The exact exclusion then follows as in Theorem~\ref{crt}. No distribution of primes in these growing classes is used.
+\end{proof}
+
+\section{Allowing only the genuine gap two among factor pairs}
+\begin{theorem}[Descent gate]\label{descent}
+For every $H\ge2$ there is an odd squarefree $M_H$, with $\log M_H=O(H\log(2H))$, such that for odd $n\equiv-1\pmod{M_H}$ every factorization $n=u(u+d)$ with positive integer $u$ and integer $0\le d\le H$ has $d=2$. For $H=o(\sqrt X)$ the same assertion on $B_H(n)=1$ implies that $n$ is prime or $n=p(p+2)$ with both factors prime. Therefore, an unbounded set of genuine shifted-prime rows
+\[
+ n+2\in\PP,\quad n\equiv-1\pmod{M_H},\quad B_H(n)=1
+\]
+with $H=o(\sqrt n)$ would imply infinitely many twin primes. No quantitative lower bound on these rows is asserted.
+\end{theorem}
+\begin{proof}
+For every even $d\in[0,H]$ other than $2$, choose an odd prime $\ell_d$ with $((d^2-4)/\ell_d)=-1$. For $d=0$ take $3$. For even $d\ge4$, $d^2-4$ is strictly between $(d-1)^2$ and $d^2$. Write $m=d^2-4=f^2D$ with squarefree $D>1$. Quadratic reciprocity gives a nonprincipal quadratic Dirichlet character of conductor dividing $4D$ whose value at any odd prime not dividing $m$ is $(m/\ell)$. The induced character on the unit group modulo $4m$ is still nonprincipal, since reduction onto the conductor's unit group is surjective. Choose a positive representative $a\le4m$ of a unit with value $-1$. Some prime divisor of $a$ has value $-1$ by multiplicativity; it is odd and coprime to $m$. Thus $\ell_d\le4m$. This elementary construction uses no least-prime-in-a-progression estimate.
+
+Take $M_H$ to be the product of the distinct $\ell_d$. The bound on their sizes gives $\log M_H=O(H\log(2H))$. In particular, $H\ll\log L/\log\log L$ with $L=\log X$ is sufficient for $M_H\le L^K$ for some fixed $K$. If $n=u(u+d)\equiv-1\pmod{M_H}$, then $(2u+d)^2\equiv d^2-4\pmod{\ell_d}$, impossible unless $d=2$. Lemma~\ref{gate} proves the remaining claims. Each row has either twin primes $(n,n+2)$ or twin primes $(p,p+2)$ at the smaller factors. A finite set of smaller twins gives only finitely many $p(p+2)$, so unbounded rows force infinitude. This reasoning does not assume a density lower bound. In particular $-1$ and $+1$ are both units modulo $M_H$.
+\end{proof}
+
+The case $H=2$ needs no modulus when $n+2$ is prime and $n$ is sufficiently large: the square case $p^2+2$ is divisible by $3$ for $p>3$, and the only other allowed gap is $2$. This does not permit descent for an arbitrary composite. The following recorded example (\S308IG) illustrates the distinction:
+\begin{equation}\label{bad}
+ N=13\cdot37\cdot401=192881,\qquad N+2=192883\in\PP.
+\end{equation}
+The six values $d+2$ for nonunit proper divisors $d\mid N$ are
+\[
+ 15=3\cdot5,\quad39=3\cdot13,\quad403=13\cdot31,
+ \quad483=3\cdot161,\quad5215=5\cdot1043,\quad14839=11\cdot1349.
+\]
+Primality of $N+2$ can be checked by trial division through $439$. The example disproves a proposed unconditional pointwise assertion that every such $N$ has a smaller nonunit divisor with prime shift. It does not invalidate the explicitly gated descent theorem.
+
+\begin{proposition}[Uniform composite upper]\label{three}
+Fix $K>0$, assume $H=o(\sqrt X)$, and assume the modulus in Theorem~\ref{descent} satisfies $M_H\le L^K$, $L=\log X$. The number of composite $X<n\le2X$ in its gated genuine shifted-prime population is
+\begin{equation}\label{upper}
+ \ll_K\frac{\sqrt X}{M_H L^3}\prod_{\ell\mid M_H}
+ \left(1-\frac{3+\chi_4(\ell)}{\ell}\right)^{-1}
+ \ll_K\frac{\sqrt X}{M_H L^3}(\log\log(3M_H))^4,
+\end{equation}
+where $\chi_4$ is the nonprincipal character modulo $4$. If instead of prime factors one allows any near-square integer-factor representation, the composite witnesses for $n+2\in\PP$ have the upper bound
+\begin{equation}\label{upper2}
+ \ll_K\frac{\sqrt X}{M_H L}(\log\log(3M_H))^2.
+\end{equation}
+The latter bound alone gives no smaller twin, since the factors may be composite.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{descent} the first population is exactly the integers $n=r^2-1$ in the dyad for which $r-1,r+1,r^2+1$ are all prime and $r\equiv0\pmod{M_H}$. Indeed $r=p+1$ and $r^2\equiv0\pmod{M_H}$ is equivalent to $M_H\mid r$ by squarefreeness. Write $r=M_H v$. The interval for $v$ has length $\asymp\sqrt X/M_H$. For odd $\ell\nmid M_H$ the two linear roots are distinct; neither equals a root of the third polynomial $M_H^2v^2+1$. The number of forbidden residues is $3+\chi_4(\ell)$, strictly below $\ell$ even at $3$ and $5$. At primes dividing $M_H$ there are no roots. At $2$ the permitted parity is $v$ even; it costs a constant. All polynomial values on the interval exceed a fixed small power of $X$.
+
+For precision about the upper sieve, apply the standard fixed-dimensional upper-bound sieve \cite{Ford,IK} to the three polynomials on this interval, with $D=X^{1/8}$ and $z=D^{1/s}$ for a sufficiently large fixed $s$. Each squarefree $d\le D$ has at most $4^{\omega(d)}$ forbidden classes and its floor error is bounded by that number. The usual upper weights cost at most a fixed divisor power, so the total error is $O(D(\log X)^{C_1})=o(\sqrt X/(M_H L^3))$. The dimension-three product follows from $\sum_{\ell\le z}\chi_4(\ell)/\ell=O(1)$ and Mertens' product estimate: the complete product is $\asymp (\log z)^{-3}$ before the deletion of the primes dividing $M_H$. The standard dimension condition is uniform after deleting these local factors, since each deletion decreases the quotient of reciprocal products on any subinterval of prime sizes. Eventually all primes dividing $M_H$ are below $z$. This proves the first bound in \eqref{upper}. The deleted factors are at most a fixed constant times $\prod_{\ell\mid M_H}(1-1/\ell)^{-4}$: beyond $3,5$ the logarithmic discrepancy is $O(\ell^{-2})$. The classical bound $M/\varphi(M)\ll\log\log(3M)$ gives the second inequality.
+
+For the representation-only variant the same algebra forces $n=r^2-1$ and $r\equiv0\pmod{M_H}$, with no condition on $r\pm1$. Sieve only $M_H^2v^2+1$, with root count $1+\chi_4(\ell)$ off $2M_H$; the corresponding product has dimension one and the deleted local factors are bounded by $O((\log\log(3M_H))^2)$. The same floor budget proves \eqref{upper2}. Repeated representations do not multiply the count of $n$: $r=\sqrt{n+1}$ is unique.
+\end{proof}
+
+For any fixed $K$, Siegel--Walfisz gives an asymptotic for the number of primes $n+2\equiv1\pmod{M_H}$ on a dyad when $M_H\le L^K$. Similarly it supplies the unfiltered source on a class from Theorem~\ref{crt}. It supplies no lower for the additional test $B_H(n)$. The descent conclusion requires even one actual successful row on arbitrarily large dyads, and \eqref{upper} shows that a lower above the composite bound would directly imply original-scale twins there. Neither lower follows from an asymptotic for the unfiltered prime progression. The fixed-quadratic root theorem of Duke, Friedlander and Iwaniec \cite{DFI} concerns distribution of roots among prime moduli, not the special lift $r^2+1=P$ and the additional prime conditions $r\pm1$. It cannot replace this missing estimate.
+
+\section{Very small exceptional class mass, and its actual meaning}
+The counting argument in Theorem~\ref{crt} gives an absolute estimate even if the modulus exceeds fixed powers of $L$. Fix $D,A>0$ and $2\le H\le L^D$. Choose $t=\lceil(A+D+2)\log_2 L\rceil$ for sufficiently large $X$. Then \eqref{reject} gives a rejected fraction $\eta\ll L^{-A-1}$; $\log M=O_{A,D}(\log L\log\log L)=o(L)$. The number of integers in the dyad lying in rejected admissible classes is at most
+\begin{equation}\label{floor}
+ \eta\,\varphi_2(M)(X/M+1)\le\eta(X+M)\ll_{A,D}XL^{-A}.
+\end{equation}
+This is a floor count, not an application of prime distribution for these moduli. The source restriction to eligible classes is essential: on any collection of odd $X^\delta$-rough $n$ with $n+2$ prime, $\delta>0$ fixed, every row is eligible eventually. On unrestricted composite rows some may not be eligible, so their omission is not licensed by \eqref{floor}. Fixed divisor-power weights on either site can be included at arbitrary fixed log precision by Cauchy--Schwarz and the standard divisor moments, choosing $A$ larger before applying the floor count.
+
+If classes are chosen from all residues with no unit exclusions, the local survival probability for a given $d$ is $(\ell+1)/(2\ell)$ instead. Then the same argument removes the exceptional classes from all integers, at the cost of losing the admissibility conclusion. In fact the ambient near-square composite count $O(H\sqrt X+\sqrt X)$ follows directly by enumerating the smaller integer factor and its possible partners. The significance of the CRT construction is the predetermined class-measurable prohibition, not a stronger global rarity bound. It does not prove that a large positive sieve count survives the near-square gate; almost all ordinary rough composite shapes are far from that gate.
+
+The archive also gives a claimed direct/switching sieve debit and a quantitative Chen-prime comparison on the chosen progressions (combined lines 32216--32238). These require additional convolution-distribution and uniform-sieve checks not supplied by this paper. We do not quote their numerical constants as established here. The unconditional results of Sections 2--4 alone give no such signed or positive main-term comparison.
+
+\section{Averaged paired-sieve windows do not select a prescribed lift}
+This section is recovered from Checkpoint 60. It gives an independent exact finite-period obstruction, relevant to attempts to infer a genuine survivor from plentiful admissible residue classes.
+
+Let $P=\prod_{p\le y}p$, $y\ge2$, and let $f(t)=\one_{\gcd(t(t+2),P)=1}$, $\delta=P^{-1}\sum_{t\bmod P}f(t)$. For integer $J\ge1$, put $C_J(t)=\sum_{i=1}^J f(t+i)$, with $t$ uniform modulo $P$.
+\begin{theorem}[Full-period variance]\label{var}
+For every $y\ge2$ and $J\ge1$, $\mathbb E C_J=J\delta$ and $\mathrm{Var}(C_J)\le J/2$. If the cyclic gaps of the surviving residue classes are $g_1,\dots,g_N$, then
+\[
+ \#\{t\bmod P:C_J(t)=0\}=\sum_{i=1}^N(g_i-J)_+,
+ \quad \Pr(C_J=0)\le\min(1,1/(2J\delta^2)).
+\]
+\end{theorem}
+\begin{proof}
+For $y\ge3$ the two-point correlation $\rho(h)=P^{-1}\sum_t f(t)f(t+h)$ has the exact CRT expression $\prod_{p\le y}(1-\nu_p(h)/p)$, where $\nu_p(h)$ counts the distinct residues $0,-2,-h,-h-2$. The factors at $2,3$ give $(1/6)\one_{6\mid h}$. For $p\ge5$ the factor is
+\[
+ \frac{p-4}{p}+\frac2p\one_{p\mid h}+\frac1p\one_{p\mid h-2}+\frac1p\one_{p\mid h+2}.
+\]
+All coefficients are nonnegative. Expanding gives a positive sum of residue-class indicators with total coefficient $1/6$; the mean of $\rho$ over a full period is $\delta^2$. A single residue class has discrepancy at most $1$ on an interval. Consequently $|\sum_{h=1}^m(\rho(h)-\delta^2)|\le1/6$ for every $m\ge0$. Thus
+\begin{align*}
+ \mathrm{Var}(C_J)&=J\delta(1-\delta)+2\sum_{h=1}^{J-1}(J-h)(\rho(h)-\delta^2)\\
+ &\le J\delta(1-\delta)+(J-1)/3\le J/2,
+\end{align*}
+since $\delta\le1/6$. The same bound for $2\le y<3$ follows by alternating parity. The exact empty-window formula counts starts at or after a surviving residue and strictly before the next survivor, with precisely $(g_i-J)_+$ starts; it also holds if $J\ge P$. Chebyshev's inequality gives the probability bound.
+\end{proof}
+At $J\asymp y^2$, Mertens gives $\delta\asymp (\log y)^{-2}$ and hence an exceptional proportion $O((\log y)^4/y^2)$. This proportion bound does not select any particular start; the number of exceptional starts may be very large. The exact gap formula only yields a largest gap $\ll\sqrt P/\delta$ by optimizing $J+P/(2J\delta^2)$. The classical dimension-two lower sieve gives $G(P(y))\ll_\epsilon y^{4.2665+\epsilon}$ for every fixed $\epsilon>0$. This is a known sieve consequence, not claimed as original: use the DHR lower-sieve theorem in Alkan--Ford--Zaharescu \cite{AFZ}, as checked in the archive. For a translated integer interval of length $J=\lceil y^{4.2665+\epsilon}\rceil$, the count of rows with $d\mid n(n+2)$ is $J\rho(d)/d+E_d$, $|E_d|\le\rho(d)$, with $\rho$ multiplicative on squarefree $d$, $\rho(2)=1$, $\rho(p)=2$ for odd $p$. Translate the interval by a multiple of $P(y)$ to make its start nonnegative; the positive values $n(n+2)$ are then distinct. The dimension-two condition and product $V_2(y)\asymp(\log y)^{-2}$ follow from Mertens. At level $D=y^{4.2665+\epsilon/2}$ the source's weighted error satisfies
+\[
+ \sum_{d<D,\,d\mid P(y)}(1+4^{\omega(d)})|E_d|\le 2\sum_{d<D}\tau_8(d)\ll D(1+\log D)^7=o(JV_2(y)).
+\]
+Here $\tau_8$ is the eightfold divisor function. The positive lower-sieve function at $s=4.2665+\epsilon/2$ gives the claimed uniform gap bound. Neither bound ensures a survivor in the particular interval where the sieve itself certifies primality. This last bound is included only to place the window-variance result in context; it is a direct application of the cited dimension-two lower sieve, not a new Jacobsthal estimate.
+
+\begin{theorem}[Conditional lift variance]\label{cond}
+Fix $3\le w\le y$, $Q=\prod_{p\le w}p$, $R=P/Q$ and a residue $t_0\pmod Q$. Define
+\[
+ I=\{1\le i\le J:\gcd((t_0+i)(t_0+i+2),Q)=1\},\quad A=|I|,
+ \qquad \theta=\prod_{w<p\le y}(1-2/p).
+\]
+Let $m$ be the number of nonempty residue progressions modulo $Q$ occurring in $I$. With $k$ uniform modulo $R$ and $t=t_0+Qk$,
+\[
+ \mathbb E(C_J(t))=A\theta,\qquad
+ \mathrm{Var}(C_J(t))\le A m(1-\theta^2).
+\]
+For $A>0$ the conditional empty fraction is at most $\min(1,m(1-\theta^2)/(A\theta^2))$. If $A=0$, every lift is empty.
+\end{theorem}
+\begin{proof}
+Only the $i\in I$ can survive. Since $Q$ is a unit modulo each tail prime, their one-point expectations are $\theta$. The tail two-point correlation has the positive residue expansion used in Theorem~\ref{var}, now with total coefficient one and constant mean $\theta^2$. For a class modulo $d\mid R$, and for each fixed $i\in I$, count $j\in I$ with $j-i$ in that class. Each of the $m$ progressions of $j$ modulo $Q$ has discrepancy at most $1-1/d$ because its step is invertible modulo $d$. Thus the discrepancy for the ordered pair count is at most $Am(1-1/d)$. Sum it against the nonnegative expansion coefficients. Their weighted sum of $1/d$ equals $\theta^2$. This proves the variance bound, including the empty-tail case, where $\theta=1$. Chebyshev now proves the assertion for $A>0$.
+\end{proof}
+
+The archived prescribed-lift counterexample has $y=19$, $Q=6$, $t_0=659$ and $J=149$. The actual window $660\le n\le808$ has no survivor of the two-residue sieve through $19$, whereas $A=24$, $m=1$, and $\theta=405/1729$. The bound in Theorem~\ref{cond} is $353177/492075<1$. Hence some lifts are nonempty, but the specific one is empty. All the numbers are finite and directly reproducible by the following exact check (also verifies \eqref{bad}):
+\begin{verbatim}
+from fractions import Fraction as F
+from math import gcd, isqrt, prod
+p = [2,3,5,7,11,13,17,19]
+I = [n for n in range(660,809) if gcd(n*(n+2),6)==1]
+assert len(I)==24 and len({n%6 for n in I})==1
+assert not any(gcd(n*(n+2),prod(p))==1 for n in I)
+th = prod(F(q-2,q) for q in p[2:])
+assert th==F(405,1729)
+assert (1-th*th)/(24*th*th)==F(353177,492075)
+assert all(192883%d for d in range(2,isqrt(192883)+1))
+\end{verbatim}
+
+There is also an exact natural-interval boundary test. For a prime $p\ge5$ use $Q=\prod_{q<p}q$ and starts $p<n\le p^2-1$ (length $p^2-p-1$). The number of old survivors is the number of twins with start in this interval plus $\one_{p^2-2\in\PP}$. Indeed the only possible composite among the two odd surviving entries, both greater than $p$ and at most $p^2+1$, is $p^2$; the upper even start $p^2-1$ cannot survive, so a surviving entry is at most $p^2$. The sole extra start is $p^2-2$. If there are no twins on the interval but this extra start exists, it is removed by the last prime $p$ at the prescribed lift. Averaging over all lifts modulo $p$ gives empty fraction exactly $2/p$. This is why an almost-everywhere lift statement cannot solve the anchored twin problem. The record also notes the elementary independent-events example: the $q+1$ lines through the origin of $\mathbb F_q^2$ each have probability $1/q$ under the uniform law, distinct lines intersect with probability $1/q^2$, and their union is the whole space. Pairwise independence alone does not guarantee a point avoiding all events. This abstract example is not a model of the CRT sieve.
+
+\section{Archival scope and corrections}
+All line numbers here refer to the combined 47,198-line file. Subtract 277 for the standalone 46,921-line archive. The source of Lemma~\ref{gate} and Theorem~\ref{descent} is combined 32184--32190, the polynomial exceptions and their bounds are 32192--32201, the adaptive residue construction is 32202--32213, the prime-modulus variant is 32222, and the exceptional-class floor count is 32235--32240. Checkpoint 60 is 6896--6985. The pointwise counterexample is 35668. The combined source was checked byte for byte against the supplied numbered source parts. Its 46,921-line archive component has the digest given in \cite{archive}. The proof of the gate uses the inclusive least-factor cutoff, explicitly allows prime squares, and distinguishes the all-gap-excluding classes from the $-1$ class which permits $d=2$. The latter is not prime-exclusive. The prime-source upper in Proposition~\ref{three} is an upper only, not an application of the Hardy--Littlewood conjecture.
+
+\paragraph{Relation to the companion papers.} The supplied 12 December 2026 snapshot of the eighteen current public TeX manuscripts and README was used to check overlap. The growing-modulus paper \cite{growing}, Sections 2--5, constructs surrogate integer sets, whereas Theorems~\ref{crt} and \ref{descent} constrain factorizations of actual integers in prescribed classes. The paired Jacobsthal paper \cite{paired}, Sections 1 and 3--4, controls a different polynomial roughness cutoff and gives a parity counterexample on freely translated intervals. Its statements do not give the full-period and conditional-lift variance bounds here. The rough-neighbor geometry paper \cite{geometry}, Theorem 2.1 and its exponent-measure corollary, bounds balanced divisor incidences at fixed polynomial roughness; it does not impose the simultaneous quadratic-nonresidue prohibition. The finite divisor-descent example \eqref{bad} has already appeared in the project's public exact-check supplement \cite{checks}; it is retained as an illustration, not claimed as new data. The distinct contributions here are the quantitative residue exclusions, their descent and sieve consequences, and the exact paired-window variance estimates. These comparisons do not assert priority in the wider literature.
+
+\textbf{AI disclosure.} The original research record was developed with ChatGPT and Codex. OpenAI ChatGPT (GPT-6.2) reconstructed and checked the displayed archival arguments and prepared this manuscript. No independent human peer review or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}\raggedright
+\bibitem{archive} Twin-Prime project, research history, Checkpoint 60, \S308HR and \S308IG, in the archive member \path{research/Saved ChatGPT Research/2026-11-19/Twin-prime-full-record.txt}, preserved at \url{https://github.com/cosmosgeek0/Twin-Prime}. Original archive SHA-256: \path{d18ba2e2d406021bdcd1d97abbf56e6fc9c778c6c816933620a39f0b4992e7e9}.
+\bibitem{growing} Twin-Prime project, \emph{Prime-like integer models without gap two: distribution at growing moduli}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/no-gap-two-progression-tests.tex}.
+\bibitem{paired} Twin-Prime project, \emph{Omitted branches in a paired Jacobsthal lower sieve and finite divisor tests on translated intervals}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/paired-jacobsthal.tex}.
+\bibitem{geometry} Twin-Prime project, \emph{Divisor sizes and sparse couplings of rough neighbors}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/rough-neighbor-divisor-geometry.tex}.
+\bibitem{checks} Twin-Prime project, \emph{Exact checks for selected archive examples}, \url{https://github.com/cosmosgeek0/Twin-Prime/blob/main/verify_archive_examples.py}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004 (quadratic characters, complete character-sum bounds and classical upper-bound sieves).
+\bibitem{Ford} K. Ford, \emph{Sieve Methods}, notes, 2023, cited in Checkpoint 60, \url{https://ford126.web.illinois.edu/sieve2023.pdf}.
+\bibitem{AFZ} E. Alkan, K. Ford and A. Zaharescu, \emph{Diophantine approximation with arithmetic functions, I}, arXiv:0805.2867v1, theorem DHR, \url{https://arxiv.org/html/0805.2867v1}.
+\bibitem{DFI} W. Duke, J. Friedlander and H. Iwaniec, \emph{Equidistribution of roots of a quadratic congruence to prime moduli}, Ann. of Math. 141 (1995), \url{https://annals.math.princeton.edu/1995/141-2/p08}.
+\end{thebibliography}
+\end{document}

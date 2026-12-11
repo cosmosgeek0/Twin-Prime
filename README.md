@@ -1,5 +1,9 @@
 # Twin Prime
 
+**Near-square exclusion by admissible residue classes and variance bounds for paired-sieve windows.** A simultaneous congruence test rules out short factor gaps. The paper bounds fluctuations over a full period and under conditional lifting. [Read the PDF](near-square-residue-gates.pdf) · [LaTeX](near-square-residue-gates.tex).
+
+**Positive composite cells and sign obstructions for truncated divisor filters.** An explicit family of composites survives a single filter, and two finite certificates rule out a class of sign arguments through degree four. [Read the PDF](divisor-filter-obstruction-certificates.pdf) · [LaTeX](divisor-filter-obstruction-certificates.tex).
+
 **Prime-like integer models without gap two.** A single model sequence can lack pairs two apart while matching the stated distribution tests over growing moduli and the prescribed correlations at other gaps. A separate construction gives dyadic tuple estimates with different quantifiers. Both constructions are proved in the paper. [Read the PDF](no-gap-two-progression-tests.pdf) · [LaTeX](no-gap-two-progression-tests.tex).
 
 
