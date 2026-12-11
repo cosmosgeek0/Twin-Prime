@@ -1,5 +1,8 @@
 # Twin Prime
 
+**Prime-like integer models without gap two.** A single model sequence can lack pairs two apart while matching the stated distribution tests over growing moduli and the prescribed correlations at other gaps. A separate construction gives dyadic tuple estimates with different quantifiers. Both constructions are proved in the paper. [Read the PDF](no-gap-two-progression-tests.pdf) · [LaTeX](no-gap-two-progression-tests.tex).
+
+
 **False positives in Fermat tests for semiprimes and for pairs two apart.** [Read the manuscript](Twin%20Prime.pdf) · [LaTeX source](Twin%20Prime.tex)
 
 The working papers are available as PDFs with editable LaTeX. The [research archive](history/twin-prime-research-history-2026-11-25.tar.xz) and [original chat records](history/hosted-research-responses-2026-11-25.md) are preserved in this repository. A [source supplement](history/hosted-proofs-supplement.md) preserves two later mathematical replies on primitive three-square counts and the parity of divisor cutoffs, together with their verification status.

@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\definecolor{ink}{rgb}{0.10,0.23,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Prime-like integer models without gap two: distribution at growing moduli},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Prime-like integer models without gap two}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}\newcommand{\one}{\mathbf 1}\newcommand{\Sg}{\mathfrak S}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{plain}
+{\centering\LARGE\bfseries Prime-like integer models without gap two:\\[3pt] distribution at growing moduli\par}
+\vspace{7pt}
+{\centering\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\quad\href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}\par}
+\vspace{4pt}
+{\centering\small Recovered mathematical argument, 11 December 2026\par}
+\vspace{9pt}
+\textbf{Abstract.}
+Two constructions show that very strong distribution information, by itself, does not force a pair at distance two in an integer-valued prime surrogate. There exists a single deterministic sequence taking values $0$ or $\log n$, with no gap-two pair, whose reduced-residue progression discrepancies are summably small through $X^{1-1/\log\log X}$ and whose pair correlations at every other positive gap have the Hardy--Littlewood main term with uniform additive error $O_A(X/(\log X)^A)$ for every fixed $A$. A separate family of dyadic sets gives analogous primitive-progression counts for fixed-rank admissible patterns of polylogarithmic diameter avoiding difference two, through $X\exp(- (\log\log X)^{2+\eta})$ for each fixed $\eta>0$. We prove these assertions by an exact independent-bit filter, short inclusion--exclusion, and simultaneous concentration. We specify the nonuniformity at the logarithmic endpoint, give finite checks, and explain the extra arithmetic information that would be needed to transfer any positive conclusion to genuine primes. The constructions are not supported on primes and do not resolve the twin-prime conjecture.
+
+\section{Statements and conventions}
+Write $L=\log X$, $U=\log L$, with natural logarithms; asymptotic statements concern sufficiently large positive integers $X$. For a nonempty finite set $H\subset\Z$ let $k=|H|$ and let $\nu_p(H)$ be its number of distinct residues modulo the prime $p$. Define
+\begin{equation}\label{eq:ss}
+\Sg(H)=\prod_p\frac{1-\nu_p(H)/p}{(1-1/p)^k},\qquad S(h)=\Sg(\{0,h\}).
+\end{equation}
+The pattern is admissible if $\nu_p(H)<p$ for all primes. Its singular series is then positive: for primes above its diameter the factors are $1+O_k(p^{-2})$. Inadmissible patterns have singular series zero. In particular, $S(h)=0$ for odd $h$, and for positive even $h$,
+\[
+ S(h)=2C_2\prod_{p\mid h,\,p>2}\frac{p-1}{p-2},\qquad
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+These are the usual Hardy--Littlewood singular series \cite{HL}. The estimates below reproduce specified predicted main terms, not a theorem about the corresponding prime correlations.
+
+\begin{theorem}[One sequence; Checkpoint 38]\label{thm:one}
+There exists one deterministic infinite sequence $b(n)\in\{0,\log n\}$, $n\ge2$, such that $b(n)b(n+2)=0$ for every $n\ge2$. Set
+\[
+ Q=\lfloor X^{1-1/U}\rfloor.
+\]
+For every fixed $A>0$, with this same sequence and for all sufficiently large integer $X$,
+\begin{align}
+ \sum_{2\le n\le X}b(n)&=X+O_A(XL^{-A}),\label{eq:mass}\\
+ \sum_{2\le n\le X}b(n)^2&=X\log X-X+O_A(XL^{-A}),\label{eq:squares}\\
+ \sum_{q\le Q}\max_{(a,q)=1}\sup_{0\le y\le X}
+ \left|\sum_{\substack{2\le n\le y\\ n\equiv a\bmod q}}b(n)-\frac{y}{\varphi(q)}\right|
+ &\ll_A XL^{-A}.\label{eq:ap1}
+\end{align}
+Uniformly for integer $1\le h<X$, $h\ne2$,
+\begin{equation}\label{eq:pairs}
+ \sum_{2\le n\le X-h} b(n)b(n+h)=(X-h)S(h)+O_A(XL^{-A}).
+\end{equation}
+The constants and thresholds may depend on $A$ and the chosen realization. The error in \eqref{eq:pairs} is additive on the $X$ scale even when $X-h$ is small. There is no relative asymptotic asserted for such short end intervals.
+\end{theorem}
+
+For an interval $I\subset(X,2X]$, a residue $a$ modulo $q$ is called \emph{primitive for $H$} if $\gcd(q,\prod_{h\in H}(a+h))=1$. For admissible $H$ such classes exist by the Chinese remainder theorem. If $E\subset(X,2X]\cap\Z$, let
+\[
+ N_E(H;q,a,I)=\#\{n\in I\cap\Z:n\equiv a\pmod q,\ n+H\subset E\}.
+\]
+Define the coefficient and logarithmic density
+\[
+ c(H;q)=\frac{\Sg(H)}q\prod_{p\mid q}(1-\nu_p(H)/p)^{-1},\qquad
+ w_H(t)=\prod_{h\in H}(\log(t+h))^{-1}.
+\]
+All logarithms in $w_H$ are positive on the stated intervals for large $X$.
+
+\begin{theorem}[Dyadic family; \S308HR]\label{thm:dyadic}
+Fix $\eta>0$, integer $k\ge1$ and $C>0$. Put
+\[
+ Q'=\left\lfloor X\exp(-U^{2+\eta})\right\rfloor.
+\]
+There is a family of deterministic sets $E_X\subset(X,2X]\cap\Z$, indexed by sufficiently large integer $X$, each with no pair at distance two, with the following property. For every fixed $A>0$, uniformly over admissible $k$-element sets $H\subset[-L^C,L^C]\cap\Z$ satisfying $2\notin H-H$,
+\begin{equation}\label{eq:ap2}
+ \sum_{q\le Q'}\max_{a\ \mathrm{primitive\ for}\ H}\sup_{I\subset(X,2X]}
+ \left|N_{E_X}(H;q,a,I)-c(H;q)\int_I w_H(t)\,dt\right|
+ \ll_{A,k,C,\eta} XL^{-A}.
+\end{equation}
+Here the supremum is over intervals. For the fixed $k,C,\eta$, the family can be chosen independently of $A$. The sets may depend on $X$; no consistency between different scales or simultaneous growing rank is required. In particular, $H=\{0\}$ gives the logarithmic-integral progression main term with coefficient $1/\varphi(q)$.
+\end{theorem}
+
+The different quantifiers are part of the result. Theorem \ref{thm:one} concerns one infinite sequence and all other pair shifts up to $X-1$. Theorem \ref{thm:dyadic} allows the set to change with the dyad, controls fixed-rank tuples and their primitive progressions, and reaches much larger moduli. Neither asserts the conclusions of the other outside its own ranges.
+
+\section{The local filter and the elementary counting bound}
+\subsection{Exact independent-bit filter}
+For $z\ge2$ write
+\[
+ V(z)=\prod_{p\le z}(1-1/p),\qquad r_z(n)=\one_{p\nmid n\ \text{for every prime }p\le z}.
+\]
+We use the elementary Mertens estimates $V(z)^{-1}\ll\log z$ and $\sum_{p\le z}1/p=\log\log z+O(1)$ \cite{Mertens}. All local normalizations below use the \emph{exact} product $V(z)$; no expansion of its asymptotic error is required.
+
+\begin{lemma}[Local filter]\label{lem:bits}
+Let a finite integer block have prescribed probabilities $p_n\in[0,1/4]$, zero at its last two positions. Define $q_n=0$ at those two positions and, going backwards, $q_n=p_n/(1-q_{n+2})$ at the other positions. Set the bits $B_n$ independently with $\Pp(B_n=1)=q_n$, and use $Y_n=B_n(1-B_{n+2})$ at interior positions and $Y_n=0$ at the last two. Then $\E Y_n=p_n$, $Y_nY_{n+2}=0$, and for any finite set of positions with no difference two the corresponding $Y_n$ are jointly independent. The last claim also holds across independently constructed blocks with two zero terminal positions.
+\end{lemma}
+\begin{proof}
+By backward induction $0\le q_n\le1/2$, since $p_n/(1-q_{n+2})\le(1/4)/(1/2)$. Independence of the two bits gives $\E Y_n=q_n(1-q_{n+2})=p_n$. The adjacent gap-two product contains $B_{n+2}(1-B_{n+2})=0$. Distinct index pairs $\{n,n+2\}$ are disjoint except at difference two. Thus joint independence holds for each no-gap-two pattern, including across blocks. Boundary positions are deterministically zero and do not change these assertions.
+\end{proof}
+
+\subsection{Short inclusion--exclusion, including incomplete intervals}
+We record the exact error budget used in both proofs. Let $I$ be an interval with integer endpoints, of length $s$, and restrict $n\in I\cap\Z$ to a fixed class $a\pmod q$. For a collection of primes $p\le z$ with $p\nmid q$, let the forbidden residues modulo $p$ have cardinality $\rho(p)\le k$. Let $G=\sum_p\rho(p)/p$. For an even positive integer $J$, inclusion--exclusion of orders $J-1$ and $J$ bounds the avoidance indicator from below and above. The same inequalities bound the corresponding product density $\prod_p(1-\rho(p)/p)$, and the width between the two density sums is at most
+\begin{equation}\label{eq:bonfwidth}
+ \epsilon=\frac{G^J}{J!}\le(eG/J)^J.
+\end{equation}
+Indeed, the last sum is the $J$th elementary symmetric sum in the nonnegative numbers $\rho(p)/p$, and each distinct ordered $J$-tuple occurs $J!$ times in $G^J$. A selected squarefree divisor $d$ has $\rho(d)=\prod_{p\mid d}\rho(p)$ possible forbidden classes; by CRT, each combined class modulo $qd$ has $s/(qd)+O(1)$ integers in the incomplete interval. Therefore the actual count equals
+\begin{equation}\label{eq:bonf}
+ \frac{s}{q}\prod_p(1-\rho(p)/p)
+ +O\left(\frac{s}{q}\epsilon+\sum_{\substack{d\ \mathrm{retained}}}\rho(d)\right).
+\end{equation}
+All retained $d$ are squarefree products of at most $J$ primes. If $z^J\le D$, then for one form the floor sum is $O(D)$; for two forms it is $O(D\log(2D))$, using $2^{\omega(d)}\le\tau(d)$ and $\sum_{d\le D}\tau(d)\ll D\log(2D)$. For $k$ forms a useful bound is $O(z^J k^J)$, since $d\le z^J$ and $\rho(d)\le k^J$. No estimate for counts over a full primorial period is substituted for a count over an incomplete interval. These are classical Bonferroni and CRT sieve arguments; see also \cite{Tao}.
+
+\subsection{Concentration}
+For independent inputs, if a real function $F$ changes by at most $c_i$ when the $i$th input alone is changed, the bounded-differences inequality \cite{McD} gives
+\begin{equation}\label{eq:mc}
+ \Pp(|F-\E F|>t)\le 2\exp\left(-2t^2/\sum_i c_i^2\right).
+\end{equation}
+For completeness, expose the independent inputs one at a time and form the Doob martingale of conditional means. Its $i$th difference, conditional on earlier inputs, has mean zero and lies in an interval of length at most $c_i$. The elementary exponential bound for a centered random variable in an interval of length $c_i$ is $\E e^{sD_i}\le e^{s^2 c_i^2/8}$ (by convexity of the exponential followed by optimization of the two-point bound). Iteration, Markov's inequality and optimization in $s$ give \eqref{eq:mc} and the lower-tail analogue. We use this for independent \emph{bits}, not independent site values.
+
+\section{Proof of the one-sequence theorem}
+\subsection{Construction on all dyadic blocks}
+Take disjoint blocks $(Y,2Y]$, $Y=2^j$, starting at a fixed sufficiently large integer $j_0$. Put $z_Y=\exp((\log\log Y)^2)$. On this block set
+\[
+ p_n=\frac{1}{V(z_Y)\log n}
+\]
+except at its last two positions, where $p_n=0$. Since $V(z_Y)^{-1}\ll(\log\log Y)^2$, one $j_0$ makes all these probabilities at most $1/4$. Use Lemma \ref{lem:bits} independently on all blocks, and set
+\[
+ b(n)=(\log n)r_{z_Y}(n)Y_n
+\]
+there, and $b(n)=0$ initially. Every realization has no gap two. The deterministic means $m(n)=\E b(n)$ equal $r_{z_Y}(n)/V(z_Y)$ in the interior and zero at omitted positions. For $h\ne2$, joint independence yields $\E[b(n)b(n+h)]=m(n)m(n+h)$, also across blocks. Moreover $b(n)^2=b(n)\log n$ pointwise.
+
+\subsection{Uniform preparatory estimates}
+For a large global $X$, let $z_*=\exp((U-\log 3)^2)$. On blocks meeting $\sqrt X<n\le X$,
+\[
+ z_*\le z_Y\le e^{U^2},\qquad m(n)\ll U^2,
+\]
+for all sufficiently large $X$: $Y>\sqrt X/2$ implies $\log\log Y\ge U-\log3$. The same bound on $m$ holds for all $n\le X$. Discarding starts $n\le\sqrt X$ and at most $O(L)$ boundary positions costs at most
+\begin{equation}\label{eq:discard1}
+ O\big(U^2(\sqrt X L+QL)\big)
+\end{equation}
+in the sum of maximal progression errors. For the initial segment this follows from $\#\{n\le\sqrt X:n\equiv a\pmod q\}\le\sqrt X/q+1$ and $\sum_{q\le Q}1/\varphi(q)\ll L$; for the latter estimate use $n/\varphi(n)=\sum_{d\mid n}\mu^2(d)/\varphi(d)$ and the convergent series $\sum_d\mu^2(d)/(d\varphi(d))$. Removed lengths in the main term are covered by the same bound. For the pair count discard the initial starts and boundary positions of either argument; their total cost, including their predicted main terms, is
+\begin{equation}\label{eq:discard2}
+ O\big((\sqrt X+L)(U^4+L)\big).
+\end{equation}
+Here $S(h)\ll L$ uniformly for $h<X$: in the even case each factor $(p-1)/(p-2)$ differs from $(1-1/p)^{-1}$ by $1+O(p^{-2})$, and Mertens bounds the product through $X$. The same bound holds for truncated singular series. The odd case is zero. Both discarded-error bounds save every fixed power of $L$ since $Q\le X e^{-L/U}$.
+
+Set $D=X^{1/(2U)}$, and take the largest even $J$ such that $\exp(JU^2)\le D$. Then $J\sim L/(2U^3)$ and the one- or two-form density sum is $G\ll\log U$ (use $\log\log(e^{U^2})=2\log U$). By \eqref{eq:bonfwidth},
+\begin{equation}\label{eq:exp1}
+ \epsilon_X\le\exp(-cL/U^2)
+\end{equation}
+for some absolute $c>0$ and large $X$. All retained sieve products are at most $D$. Notice that $QD\le X^{1-1/(2U)}$.
+
+\subsection{Progression means}
+Partition each retained prefix into $O(L)$ block segments of length $s$, with the presieve cutoff fixed on each. For $(a,q)=1$ primes dividing $q$ are already avoided. After normalization by $V(z_Y)$ the main term of \eqref{eq:bonf} is
+\begin{equation}\label{eq:local1}
+ \frac{s}{q}\prod_{p\mid q,\,p\le z_Y}(1-1/p)^{-1}
+ =\frac{s}{\varphi(q)}\prod_{p\mid q,\,p>z_Y}(1-1/p).
+\end{equation}
+For any $q\le X$, the missing reciprocal sum is at most $L/(z_*\log z_*)$: there are at most $L/\log z_*$ distinct prime divisors above $z_*$. The error in replacing the last product by one is bounded by that sum. The per-segment error in \eqref{eq:bonf} after normalization is $O(U^2(s\epsilon_X/q+D))$. Uniformly over residue classes and prefix endpoints, summing these errors and the error in \eqref{eq:local1} over all segments and $q\le Q$ gives
+\begin{equation}\label{eq:err1}
+ O\left(U^2(LQD+XL\epsilon_X)+\frac{XL^2}{z_*\log z_*}\right).
+\end{equation}
+The maximum can be taken before summation because all upper bounds are independent of the class and of the prefix. The total segment lengths are at most $X$, and $\sum_{q\le Q}q^{-1}\ll L$. Together with \eqref{eq:discard1}, \eqref{eq:err1} is $O_A(XL^{-A})$ for every fixed $A$ (in particular $z_*$ grows faster than any fixed power of $L$). This proves \eqref{eq:ap1} for the means. Real prefixes rather than integer prefixes change the main term by at most $\sum_{q\le Q}1/\varphi(q)\ll L$.
+
+\subsection{Pair means at every other shift}
+Fix $1\le h<X$, $h\ne2$. For odd $h$ the product vanishes identically, since every nonzero position is odd. For even $h$, retain $\sqrt X<n\le X-h$ and partition at both sets of dyadic boundaries of $n$ and $n+h$. There are $O(L)$ segments, each with constant cutoffs $z_1,z_2$. Put $z=\min(z_1,z_2)$. For primes $p\le z$, the two sites avoid the residues $0,-h$; these coincide exactly when $p\mid h$. For primes between the smaller and larger cutoffs there is just one forbidden residue, whose density cancels against the appropriate one-site normalizer. The resulting normalized local main term is $s S_z(h)$, the singular series for the pair truncated at $z$. The product of normalizers is $O(U^4)$. By \eqref{eq:bonf} the total floor and truncation error is
+\[
+ O\big(U^4(X\epsilon_X+LD\log(2D))\big).
+\]
+At primes not dividing $h$ the relative tail error in completing the singular series is $O(1/z)$; the exceptional factors from $p\mid h$, $p>z$ contribute $O(L/(z\log z))$ relatively. The latter sum tends to zero, so conversion from a logarithmic to a relative error is harmless. Using $S_z(h)\ll L$ yields the uniform absolute estimate
+\[
+ |S_z(h)-S(h)|\ll L^2/z_*.
+\]
+Thus the completion error is $O(XL^2/z_*)$. Adding \eqref{eq:discard2} proves \eqref{eq:pairs} for the means with every claimed additive precision, uniformly in all the shifts. This calculation neither assumes the shifted-prime asymptotic nor uses any arithmetic distribution theorem for actual primes.
+
+\subsection{One infinite realization and the diagonal}
+On a progression prefix up to $X$, only $O(X/q+1)$ independent bits can influence the sum; each bit changes at most two terms of magnitude at most $L$. The squared-sensitivity sum in \eqref{eq:mc} is $O(L^2(X/q+1))$. At threshold $L^2\sqrt{X/q+1}$ the failure probability is $\le2e^{-cL^2}$. For a fixed integer $X$ there are at most $O(XQ^2)$ choices of modulus, class and integral prefix. The union of the failure events is summable over integer $X$. The summed maximal fluctuation is bounded by
+\begin{equation}\label{eq:fluc1}
+ O\left(L^2(\sqrt{XQ}+Q)\right)=O_A(XL^{-A})
+\end{equation}
+for every fixed $A$, using $\sum_{q\le Q}q^{-1/2}\ll\sqrt Q$.
+
+For the pair sum each bit affects at most four summands, each by at most $L^2$. There are $O(X)$ relevant independent bits. At threshold $X^{3/4}$, \eqref{eq:mc} bounds failure by $2\exp(-c\sqrt X/L^4)$. Its union over $h<X$ and integer $X$ is also summable. Borel--Cantelli now gives one infinite realization satisfying both families of fluctuation bounds for every sufficiently large integer $X$. The explicit bounds, not a new choice of random bits for each $A$, give all fixed inverse-logarithmic precisions. Combining them with the deterministic mean estimates proves \eqref{eq:ap1} and \eqref{eq:pairs} on that realization.
+
+Taking $q=1$ and $y=X$ proves \eqref{eq:mass}. Since $b(n)^2=b(n)\log n$, ordinary partial summation gives, with $B(t)=\sum_{2\le n\le t}b(n)$,
+\[
+ \sum_{2\le n\le X} b(n)^2=B(X)\log X-\int_2^X B(t)\frac{dt}{t}.
+\]
+Insert $B(t)=t+O_{A+2}(t/(\log t)^{A+2})$ for large $t$ (real endpoints cost $O(1)$ in the main term). The bounded initial interval contributes $O(1)$. The integral of the error is $O_A(XL^{-A-2})$ after splitting at $\sqrt X$, and the endpoint error is $O_A(XL^{-A-1})$. This proves \eqref{eq:squares} and completes Theorem \ref{thm:one}. The use of actual nonnegative sequence values also ensures positivity of every genuine finite Gram matrix of its translates; no formal covariance matrix has been substituted for a realization.
+
+\section{Proof of the dyadic-family theorem}
+\subsection{A smaller wheel and simultaneous patterns}
+Fix $k,C,\eta$ as in Theorem \ref{thm:dyadic}, choose $0<\delta<\eta$, and put $R=\exp(U^{1+\delta})$. On $(X,2X]$ use Lemma \ref{lem:bits} with
+\[
+ p_m=\frac{1}{V(R)\log m}
+\]
+except at the two terminal positions. The probabilities are $O(U^{1+\delta}/L)=o(1)$; hence they are admissible for large $X$. Set $E_X$ equal to the positions satisfying $r_R(m)Y_m=1$, and take no positions outside the block. For a start $n$ such that every $n+h$ is in the interior of the block, the expected tuple indicator is exactly
+\begin{equation}\label{eq:tupmean}
+ V(R)^{-k}w_H(n)\prod_{h\in H} r_R(n+h).
+\end{equation}
+The input pairs $\{n+h,n+h+2\}$ are disjoint because $2\notin H-H$. This is exact independence for the selected sites, not an approximate thinning factor. The strip of starts near either endpoint where this calculation may fail has width $O(L^C+2)$ uniformly in $H$. It can be removed and restored at total cost $O(Q'(L^C+2)(1+V(R)^{-k}))$ in the sum of maximal discrepancies; see below also the bound on the completed coefficient.
+
+\subsection{Mean counts in primitive classes}
+For a primitive class $a\pmod q$ the primes dividing $q$ cannot divide any of the $n+h$. For the other primes at most $R$, apply \eqref{eq:bonf} with $\rho(p)=\nu_p(H)$. Given an auxiliary accuracy $B>0$, take an even $J\asymp_{B,k,\eta} U$ with a sufficiently large fixed constant. Since $G\ll_{k,\eta}\log U$, \eqref{eq:bonfwidth} gives $\epsilon\ll_{B,k,\eta} L^{-B}$. All divisor products satisfy $d\le R^J$ and each has at most $k^J$ residue classes. After multiplication by $V(R)^{-k}$ the normalized count of candidates on an interval has error at most
+\begin{equation}\label{eq:err2row}
+ O_{B,k,\eta}\left(V(R)^{-k}\left[\frac Xq L^{-B}+R^J k^J\right]\right).
+\end{equation}
+This estimate holds uniformly for every subinterval of the interior and every allowed $H,q,a$. Multiplication by $w_H(n)$ in \eqref{eq:tupmean} and partial summation preserve this (loose) upper: $\sup|w_H|+\int|w'_H|\ll_k L^{-k}$ on the dyad and its endpoint collars. The resulting principal coefficient, before multiplication by $1/q$, is
+\begin{equation}\label{eq:local2}
+ A_R(H;q)=V(R)^{-k}\prod_{p\le R,\,p\nmid q}(1-\nu_p(H)/p).
+\end{equation}
+For sufficiently large $X$, $R>2L^C$ and $R>2k$. Hence every prime above $R$ sees distinct shifts. The full coefficient $q c(H;q)$ divided by \eqref{eq:local2} is the ordinary convergent product of the missing singular factors, multiplied by the missing local inverse factors for primes dividing $q$ above $R$. Its relative difference from one is
+\[
+ O_k\left(1/R+L/(R\log R)\right),
+\]
+by the same reciprocal-sum estimate as before. Since $A_R\le V(R)^{-k}\ll_k (\log R)^k$, the completion error summed over $q\le Q'$ is $O_A(XL^{-A})$ for every fixed $A$; the harmonic sum contributes only $O(L)$. This also bounds the completed coefficient uniformly by $O_k(V(R)^{-k}/q)$, justifying the endpoint-strip cost in the preceding subsection. Real interval endpoints can be replaced by integer endpoints at a cost at most $O(Q'(1+V(R)^{-k}))$.
+
+The sum of the density errors in \eqref{eq:err2row} is $O_{B,k,\eta}(XV(R)^{-k} L^{1-B})$. Choose $B$ after $A$. For the floor errors,
+\begin{equation}\label{eq:floor2}
+ Q' V(R)^{-k}R^J k^J
+ \le X\exp\left(-U^{2+\eta}+O_{B,k,\eta}(U^{2+\delta})\right),
+\end{equation}
+which saves every fixed power of $L$ because $\delta<\eta$. The strip and rounding costs also save every such power. This proves the deterministic mean estimate in \eqref{eq:ap2}.
+
+\subsection{Realization uniformly over the finite bank}
+For a fixed tuple, class, modulus and integer prefix, at most $O_k(X/q+1)$ independent bits enter the tuple count. Each bit affects at most $2k$ of its starting positions (a bit can occupy either position of the filter for one of the $k$ labels). Thus the squared-sensitivity sum is $O_k(X/q+1)$. With $t=L\sqrt{X/q+1}$, \eqref{eq:mc} gives failure probability at most $2e^{-c_k L^2}$. There are $O(X^3(1+L^C)^k)$ choices of integral prefix, modulus, residue class and allowed tuple, a deliberately generous polynomial bound. Their union has probability tending to zero. Subtract two prefix estimates to handle any interval. On a successful realization the sum of fluctuations in \eqref{eq:ap2} is at most
+\begin{equation}\label{eq:fluc2}
+ O_k\left(L(\sqrt{XQ'}+Q')\right),
+\end{equation}
+which is $O_A(XL^{-A})$ for every fixed $A$. Choose one such realization for each sufficiently large $X$; the concentration event and the underlying wheel depend on $k,C,\eta$, not on $A$. The choice of $J$ in the deterministic proof does not change that wheel or the chosen set. The mean estimates, strip estimates and \eqref{eq:fluc2} therefore prove Theorem \ref{thm:dyadic} with the claimed quantifiers.
+
+\section{Further recorded consequences and limitations}
+\subsection{Fixed-precision variant of the modulus range}
+The end of \S308HR also records the following useful, different quantifier. It is not needed for either main theorem.
+\begin{proposition}[Precision chosen first]\label{prop:fixedA}
+For fixed $A,k,C>0$ with integer $k\ge1$, there is a constant $D_A>0$ (also depending on $k,C$) and dyadic sets as in Theorem \ref{thm:dyadic} for which \eqref{eq:ap2} holds at this prescribed precision $XL^{-A}$ with $Q'=\lfloor X e^{-D_A U^2}\rfloor$. The sets and constant may depend on $A$.
+\end{proposition}
+\begin{proof}
+Use $R=L^K$ with a fixed $K$ chosen after $A,k,C$. Take $K>C+1$, so that $R$ exceeds the tuple diameter and $2k$. In the completion bound following \eqref{eq:local2}, choose $K>A+4$ as well; the factor $V(R)^{-k}=O_{K,k}(U^k)$ and the harmonic modulus sum cost at most $O(U^kL)$, so the completion error is $O(XL^{-A})$. Take even $J\asymp_{A,k,K} U$ for $B>A+3$ in \eqref{eq:err2row}, which is sufficient since $G=O_{k,K}(\log U)$, and $V(R)^{-k}=O(U^k)$. The logarithm of $R^Jk^J V(R)^{-k}$ is at most $D_0 U^2$ for a fixed $D_0$. Choose $D_A>D_0+1$; the floor, endpoint and concentration bounds now save the required inverse-logarithmic power. The independent-bit construction is otherwise unchanged.
+\end{proof}
+This is an explicitly recorded precision-dependent statement, not a claim of all-log precision with one fixed $D_A$. In particular, neither this variant nor the two main theorems reaches $X/L^B$ for fixed $B$. That limit is a cost of the particular short wheel proof, not a universal obstruction. Integer rounding alone need not prevent a level $X/L^B$: a unit error per modulus costs $O(X/L^B)$, smaller than $X/L^A$ when $B>A$.
+
+\subsection{What this says about genuine primes}
+The estimates disprove specific implications for prime-like integer data, even with nonnegative values and genuine finite Gram positivity. They cannot prove the nonexistence of infinitely many twin primes. The support of the constructed sequence is only free of primes below its local wheel cutoff, not necessarily prime. It does not satisfy the von Mangoldt convolution identity or the numerical factorization restrictions on genuine primes. No assertion about Type II sums with actual prime factors follows. The progression conclusion in Theorem \ref{thm:dyadic} is restricted to primitive classes: a class excluded only by a prime divisor of $q$ larger than $R$ need not have zero surrogate count. Nor do the two theorems assert any genuinely prime off-gap correlation asymptotic.
+
+There is a pointwise combinatorial observation in the same \S308HR source that remains valid when the sites really are prime. Let $H$ be a finite set of distinct offsets, and make a graph on $H$ by joining two offsets at distance two. Its components are paths, in the two parity classes, with gaps breaking paths. The maximum independent-set size is
+\begin{equation}\label{eq:ind}
+ \alpha(H)=\sum_{D\ \mathrm{component}}\left\lceil |D|/2\right\rceil.
+\end{equation}
+For every gap-two-free indicator $I$, $\sum_{h\in H}I(n+h)\le\alpha(H)$ pointwise: along each path at most alternating vertices may be chosen, and alternating vertices attain the displayed bound. Thus for any nonnegative weights $W(n)$,
+\[
+ \sum_n W(n)\sum_{h\in H}I(n+h)\le\alpha(H)\sum_n W(n).
+\]
+For the genuine prime indicator, a strict reverse inequality on an interval (with all shifted sites in the intended range) forces at least one pair two apart. On arbitrarily large intervals with fixed offsets it would force infinitude. A mere assertion of at least $r\le\alpha(H)$ selected vertices does not force a gap-two edge on combinatorial grounds alone; the independent configuration is allowed. This does not restrict the arithmetic force of a stronger weighted estimate that uses the actual primes. In particular we do not claim that the surrogate realizes all possible number-theoretic hypotheses used by GPY or Maynard. The independent-set observation and Proposition \ref{prop:fixedA} are useful separate statements from \S308HR, preserved here rather than conflated with the uniform dyadic theorem.
+
+\section{Finite checks of the information-loss mechanisms}
+\subsection{The two-block filter test (38A)}
+Here is the exact finite experiment used in the source. Take the two blocks $\{1,\ldots,6\}$ and $\{7,\ldots,12\}$, with $p_i=1/(10+i)$ at $i\in\{1,2,3,4,7,8,9,10\}$ and zero at $i=5,6,11,12$. Recursively compute $q_i$ as in Lemma \ref{lem:bits}. Only eight bits can be nonzero. For an assignment $e$ of those bits its rational weight is
+\[
+ w(e)=\prod_{i\ \mathrm{live}}q_i^{e_i}(1-q_i)^{1-e_i}.
+\]
+The selected positions are the live $i$ with $e_i=1$ and $e_{i+2}=0$, setting the other bits to zero. Enumerating the $2^8=256$ assignments checks
+\[
+ \sum_e w(e)=1,\qquad \sum_e w(e)Y_i(e)=p_i,
+\]
+\[
+ \sum_e w(e)Y_i(e)Y_j(e)=
+ \begin{cases}0,&j-i=2,\\p_i p_j,&j-i\ne2,\end{cases}\qquad 1\le i<j\le12.
+\]
+This is 12 marginal and 66 pair checks, plus pointwise exclusion in every assignment. The recovered verifier was run unchanged and passed. This example is before presieving; it verifies the exact probabilistic algebra rather than any asymptotic error estimate.
+
+\subsection{An analogous finite ambiguity for factor-share tests (\S308HH)}
+This independent finite example is included to clarify the distinction between matching a specified family of observations and determining an untested statistic. It concerns factor-share models, not the distribution of the integers in Theorems \ref{thm:one}--\ref{thm:dyadic}.
+
+A row $P=(p_1,\ldots,p_r)$ in Table \ref{tab:rows} partitions eleven units; its shares are $p_i/11$. Form two probability laws, one on even ranks and one on odd ranks, by dividing the listed weights by 231 within each parity. Their total weights are both 231. For a multiset of selected parts $T$ let
+\[
+ D(T)=\sum_P(-1)^{|P|}w_P\prod_{a}\binom{m_a(P)}{m_a(T)},
+\]
+where $m_a$ denotes multiplicity of the part $a$, with a binomial coefficient zero if the selection is impossible. This counts indexed selections, not just distinct subset sums. Short selections have $\sum T\le6$, equivalent to total share $\le5/8$. The empty selection is included.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Even-rank partition & Weight & Odd-rank partition & Weight\\\midrule
+$(1,1,1,8)$&5&$(1,1,1,4,4)$&5\\
+$(1,1,4,5)$&22&$(1,1,3,3,3)$&8\\
+$(1,2,2,6)$&24&$(1,1,9)$&14\\
+$(1,2,3,5)$&48&$(1,2,8)$&96\\
+$(1,10)$&84&$(1,4,6)$&14\\
+$(2,2,2,5)$&24&$(1,5,5)$&46\\
+$(2,3,3,3)$&12&$(2,2,2,2,3)$&16\\
+$(4,7)$&2&$(2,3,6)$&20\\
+$(5,6)$&10&$(3,3,5)$&12\\\midrule
+Total&231&Total&231\\\bottomrule
+\end{tabular}
+\caption{The 18-row witness from \S308HH (archive lines 30424--30430). The even ranks are 2 and 4; the odd ranks are 3 and 5.}
+\label{tab:rows}
+\end{table}
+
+Direct finite summation gives $D(T)=0$ on every short multiset except
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+$T$&$D(T)$\\\midrule
+$(1,1,3)$&$-24$\\
+$(1,2,2)$&$24$\\
+$(1,1,4)$&$-8$\\
+$(1,2,3)$&$48$\\
+$(2,2,2)$&$-40$\\\bottomrule
+\end{tabular}
+\end{center}
+These remaining differences cancel when pooled by selected count and total. Consequently, the laws agree on the expected sum over all short selections of \emph{any} function of selected count and selected total, and on any function of the individual selected shares for at most two tags. All five discrepancies are three-tag tests, and three-tag information can distinguish the laws. The balanced rank-two atom $(5,6)/11$ has probability $10/231$ in the even law and zero in the odd law. The equality is of first moments of the stipulated tests, not of their full joint distribution or their conditional distribution given the ambient rank. The table and formula for $D$ are sufficient to reproduce the check by finite arithmetic. It has also been verified by the exact-arithmetic companion program \cite{recovered}.
+
+The source includes two other variants of this witness: a ten-row example that already fails at two fully specified tags, and a seventeen-row signed change that cancels every short multiset but has mixed signs on the odd rows. The latter cannot simply be tensored into a nonnegative two-site opposite-parity model. We do not promote the 18-row equality to the stronger full short-tag assertion. The other independent examples in the companion program (reflected polynomial signs, cutoff neutrality, seven-tile correlation and divisor descent) concern different observables; their existing source and verifier remain separate rather than being incorporated into this paper.
+
+\section{Source reconciliation, overlap, and provenance}
+The mathematical source is the original consolidated 46,921-line archive \cite{archive}, not a reconstruction from paper titles. Its byte count is 11,229,257, and its SHA-256 is
+\begin{center}\small\ttfamily d18ba2e2d406021bdcd1d97abbf56e6fc9c778c6c816933620a39f0b4992e7e9\end{center}
+The archive was checked against this digest in preparing the present edition. The original body text of the two recovered arguments is Checkpoint 38A--E (lines 4873--4949) and \S308HR (lines 31884--31905), with the latter's independent-set observation near its end. The finite local test is in 38A; the factor-share witnesses are in \S308HH, especially lines 30356--30364 and 30420--30430. Line numbers refer to the standalone record, not the combined copy with its 277-line prefix. The recovered Markdown and exact Python verifier \cite{recovered} were reopened and the latter rerun. No fresh asymptotic or finite search is needed for the proofs.
+
+\textbf{Corrections and scope.} The earlier stationary-wheel calculation in \S308HR averages over a common random wheel shift; its residue-class extension instead fixes the wheel and counts by CRT on the actual class. The latter is what is used here. The variable probabilities from 38A implement the exact $1/\log n$ intensity without introducing a relative thinning error. The archive's discussion of the closer endpoint mentions $\exp(-U^{1+\eta})$ before deriving a floor exponent of order $U^{2+\delta}$; the proven all-log range is the later $\exp(-U^{2+\eta})$, not the former. The maximum in the tuple theorem is over primitive classes, the patterns are admissible, and the endpoint errors are additive. In both arguments the all-log quantifier is obtained by a mean-estimation precision chosen after $A$, with the realization independent of that choice. The one-sequence proof does not depend on an unproved global gluing of the larger-modulus dyadic construction. The source's fixed-precision alternative is explicitly separated in Proposition \ref{prop:fixedA}. No logarithmic-endpoint claim is made.
+
+\textbf{Relation to the project papers.} The preceding recovery audit compared the body texts of the 17 public manuscript sources at the pinned revision \cite{project}. In particular \path{prime-tuple-model.tex}, lines 39--204 of that revision, already treats fixed patterns in fixed progressions. The local hard-core filter and fixed-pattern singular-series mechanism overlap with that paper; the contribution selected for this edition is the quantitative modulus range, maximal discrepancies, and the single-sequence versus dyadic-family quantifiers. The archived \S308HH example is related to the angular-overlap discussion of \path{two-site-fractional-moments.tex}, lines 825--897 in the same pinned revision. It is included only as a finite illustration. The fixed-rank shifted-prime paper and its replay, and the truncation and rough-neighbor papers, concern different arithmetic or angular tests; none was identified in the prior comparison as providing the two displayed growing-modulus statements.
+
+A fresh retrieval of the public repository, its README and the pinned raw prime-tuple source failed in the present environment. Therefore the overlap statement is explicitly limited to the previously inspected 17-source revision and the recovered comparison record; it is not a newly verified comparison against every current PDF or any newly posted supplement. The archive proof itself is fully readable and independent of that access issue. No claim of priority relative to the full literature is made. The standard probabilistic and sieve inputs are classical; related finitely dependent constructions include Holroyd and Liggett \cite{HLcolor}. The specific parameter choices and complete error accounting are the recovered project work.
+
+\textbf{AI use and responsibility.} The original mathematical research involved ChatGPT and Codex. The December 11 recovered proofs and verifier disclose substantive assistance by OpenAI ChatGPT (GPT-6). This manuscript edition was prepared and checked with OpenAI ChatGPT (GPT-6.2), using the existing research and finite checker. No independent human peer review or proof of twin-prime infinitude is claimed. Correspondence: \href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}; \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{HL} G. H. Hardy and J. E. Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math. 44 (1923), 1--70.
+\bibitem{Mertens} F. Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie}, J. Reine Angew. Math. 78 (1874), 46--62. The standard prime harmonic sum and Mertens product bounds are the only prime-distribution input in the sieve argument.
+\bibitem{McD} C. McDiarmid, \emph{On the method of bounded differences}, in Surveys in Combinatorics, 1989, London Math. Soc. Lecture Note Ser. 141, Cambridge University Press, 1989, 148--188. \href{https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-1989/on-the-method-of-bounded-differences/AABA597B562BDA7D89C6077E302694FB}{Publisher record}.
+\bibitem{Tao} T. Tao, \emph{254A, Notes 4: Some sieve theory}, 21 January 2015. \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Author's notes}.
+\bibitem{HLcolor} A. E. Holroyd and T. M. Liggett, \emph{Finitely dependent coloring}, Forum Math. Pi 4 (2016), e9. Cited for the broader context of finitely dependent processes; the two-bit construction here is proved directly.
+\bibitem{project} Twin-Prime project, public repository, pinned revision \texttt{0e72f3ae3cd4347cdb46cb656d88c7ecf65d4240}. \href{https://github.com/cosmosgeek0/Twin-Prime/tree/0e72f3ae3cd4347cdb46cb656d88c7ecf65d4240}{Repository}; \href{https://github.com/cosmosgeek0/Twin-Prime/blob/0e72f3ae3cd4347cdb46cb656d88c7ecf65d4240/prime-tuple-model.tex#L39-L204}{prime-tuple model}; \href{https://github.com/cosmosgeek0/Twin-Prime/blob/0e72f3ae3cd4347cdb46cb656d88c7ecf65d4240/two-site-fractional-moments.tex#L825-L897}{angular overlap discussion}. Earlier body-text comparison at this revision; not newly retrieved in this edition.
+\bibitem{archive} Twin-Prime project, \href{https://github.com/cosmosgeek0/Twin-Prime/blob/0e72f3ae3cd4347cdb46cb656d88c7ecf65d4240/history/twin-prime-research-history-2026-11-25.tar.xz}{research history archive}, member \texttt{research/}\allowbreak\texttt{Saved ChatGPT Research/}\allowbreak\texttt{2026-11-19/}\allowbreak\texttt{Twin-prime-full-record.txt}, Checkpoint 38A--E, \S308HR and \S308HH. The attached byte-identical standalone source was used.
+\bibitem{recovered} Recovered supplement, \texttt{no-gap-two-progression-tests.md} and \texttt{verify\_archive\_examples.py}, 11 December 2026, in the previously delivered \texttt{twin-prime-additional-checks.zip}. The ZIP has 13,349 bytes and SHA-256 \texttt{e617e8687ee16622e4f9e092feef95628d7219e3538bc30dac1126d6eb1294b3}. All mathematical statements and data needed for this edition are included above; the earlier archive package is supplementary only.
+\end{thebibliography}
+\end{document}
