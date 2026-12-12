@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Signed factor densities and absolute divergence of midpoint Möbius divisor sums.** An explicit signed density law at fixed factor count accompanies a growing-rank lower bound for integers where the absolute sum equals two. The shift-two estimate is an upper bound. The lower bound for pairs averages over shifts. [Read the PDF (12 pages)](midpoint-divisor-profiles.pdf) · [LaTeX](midpoint-divisor-profiles.tex).
+
 **Exact degree thresholds for a cosine sieve.** The full-period minimization has an explicit threshold. The same optimizer loses its mean square on typical short translates. [Read the PDF](cosine-sieve-degree.pdf) · [LaTeX](cosine-sieve-degree.tex).
 
 **Polynomial von Mangoldt detectors at changing degree.** A fixed degree limits the formal moment coefficient. A growing-degree construction illustrates the gap between that coefficient and the actual shifted average. [Read the PDF](polynomial-von-mangoldt-detectors.pdf) · [LaTeX](polynomial-von-mangoldt-detectors.tex).

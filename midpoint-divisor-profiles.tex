@@ -1,0 +1,801 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\om}{\omega}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sfq}{\mu^2}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title{Signed factor densities and absolute divergence of midpoint M\"obius divisor sums}
+\author{\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\qquad
+\small\href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\date{Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a squarefree integer $n>1$, consider the signed sum of M\"obius
+values over divisors below $n^\theta$. On each fixed prime-factor
+stratum its dyadic mean, in units of $X/\log X$, is evaluated explicitly
+as the imaginary part of a power of
+$\log((1-\theta)/\theta)+i\pi$. At the midpoint the even strata vanish
+identically, while the odd signed coefficients decay factorially.
+In contrast, a construction with two large prime factors and a
+superincreasing sequence of smaller prime logarithms gives exponentially
+large absolute coefficients. An exponential change of measure in the
+successive ratios shows that for every $\epsilon>0$ there are
+$\gg_\epsilon X/(\log X)^{1-\gamma+\epsilon}$ odd squarefree integers in
+$(X,2X]$ on which the midpoint sum has absolute value exactly two.
+Here $\gamma$ is determined by $2\int_0^{1/2}r^\gamma\dd r/(1-r)=1$.
+The same construction proves a uniform obstruction to approximating the
+midpoint by probability mixtures of cutoffs just below it, even on the
+even-factor strata alone. We give the uniform prime-box transfer for
+growing factor count and a separate upper bound for the small-factor
+tail at shift two on any fixed pair of strata. The lower bounds for
+shifted products obtained here are averaged over shifts, not for the
+single shift two.
+\end{abstract}
+
+\section{Statements and context}
+Write $L=\log X$, use natural logarithms, and let $\om(n)$ denote the
+number of distinct prime factors of $n$. All arithmetic sums in the main
+results below are over odd squarefree $n$ in $(X,2X]$, unless otherwise
+specified. Define, for $0<\theta<1$,
+\[
+ b_\theta(n)=\sum_{\substack{d\mid n\\d<n^\theta}}\mu(d),\qquad b=b_{1/2}.
+\]
+One may define these functions to be zero on the other integers. For
+squarefree $n$, the prime logarithms $x_i=\log p_i/\log n$ form a point
+of the simplex $\D_k=\{x_i>0:\sum_{i=1}^k x_i=1\}$ with $k=\om(n)$.
+On this simplex put
+\[
+ B_\theta(x)=\sum_{A\subseteq\{1,\ldots,k\}}(-1)^{|A|}
+                 \one_{\sum_{i\in A}x_i<\theta},\quad
+ \dd m_k(x)=\frac{1}{k!}\frac{\dd x_1\cdots\dd x_{k-1}}{x_1\cdots x_k}.
+\]
+The simplex measure uses $x_k=1-\sum_{i<k}x_i$. It is invariant under
+permuting coordinates; on $\D_1$ the integral is evaluation at $1$.
+Write $B=B_{1/2}$. Because no squarefree integer greater than one is a
+square, complementary divisors show that $b$ is identically zero when
+$\om(n)$ is even. The analogous statement for $B$ holds off a finite
+union of null hyperplanes.
+
+\begin{theorem}[Signed fixed-rank law]\label{th:signed}
+For each fixed $k\ge1$ and $0<\theta<1$, $B_\theta$ is integrable in
+absolute value against $m_k$. Moreover
+\begin{align}
+ I_k(\theta)&:=\int_{\D_k}B_\theta\dd m_k
+   =\frac{\operatorname{Im}\!\left[(\log((1-\theta)/\theta)+i\pi)^k\right]}{\pi k!},\label{eq:Ik}\\
+ \frac{L}{X}\sum_{\om(n)=k} b_\theta(n)&\longrightarrow I_k(\theta),\qquad
+ \frac{L}{X}\sum_{\om(n)=k}|b_\theta(n)|
+   \longrightarrow\int_{\D_k}|B_\theta|\dd m_k.\label{eq:physical}
+\end{align}
+The imaginary part in \eqref{eq:Ik} is taken after exponentiation.
+At $\theta=1/2$, $I_k$ is zero for even $k$, and is
+$(-1)^{(k-1)/2}\pi^{k-1}/k!$ for odd $k$.
+\end{theorem}
+
+\begin{theorem}[Absolute midpoint lower bounds]\label{th:renewal}
+For every odd $j\ge1$,
+\begin{equation}\label{eq:ranklower}
+ \int_{\D_{j+2}}|B|\dd m_{j+2}\ge\frac18(2\log2)^{j-1}.
+\end{equation}
+Let $\gamma>0$ be the unique root of
+\begin{equation}\label{eq:gamma}
+ 2\int_0^{1/2}\frac{r^\gamma}{1-r}\dd r=1.
+\end{equation}
+Then, for each fixed $\epsilon>0$ and all sufficiently large $X$,
+\begin{equation}\label{eq:count}
+ \#\{X<n\le2X:n\text{ odd squarefree},\ |b(n)|=2\}
+ \gg_\epsilon \frac{X}{L^{1-\gamma+\epsilon}}.
+\end{equation}
+In particular the absolute mass divided by $X/L$ tends to infinity.
+The exponent $\gamma\simeq0.22515$ is a lower-bound exponent from the
+construction; no optimality claim is made.
+\end{theorem}
+
+\begin{theorem}[Failure of below-midpoint absolute approximation]\label{th:smooth}
+For $0<h_0<1/8$, let $\mathcal V(h_0)$ be the probability measures
+on $[h_0,2h_0]$. For $\nu\in\mathcal V(h_0)$ put
+\[
+ f_\nu(t)=\int \one_{t<1/2-h}\dd\nu(h),\qquad
+ F_\nu(n)=\sum_{d\mid n}\mu(d) f_\nu(\log d/\log n).
+\]
+For every $\epsilon>0$ there are $c_\epsilon,h_\epsilon>0$ such that,
+for $0<h_0<h_\epsilon$,
+\begin{equation}\label{eq:smooth}
+ \liminf_{X\to\infty}\ \inf_{\nu\in\mathcal V(h_0)}
+ \frac L X\sum_{\om(n)\ {\rm even}}|F_\nu(n)|
+ \ge c_\epsilon h_0^{-\gamma+\epsilon}.
+\end{equation}
+In particular this is a uniform lower bound over the mixtures, including
+smooth monotone transitions supported in the prescribed window. The
+limit in $X$ is taken at fixed $h_0$. It is not a joint asymptotic for an
+arbitrary $h_0=h_0(X)$.
+\end{theorem}
+
+\begin{theorem}[Tightness within fixed paired strata]\label{th:pairtail}
+Fix $k,l\ge3$. For $0<\delta<1/20$, let $P^-(n)$ denote the least
+prime divisor of $n$. Then
+\begin{multline}\label{eq:tail}
+ \sum_{\substack{X<n\le2X;\ n,n+2\ {\rm odd\ squarefree}\\
+          \om(n)=k,\ \om(n+2)=l\\
+          \min(P^-(n),P^-(n+2))\le X^\delta}}
+       |b(n)b(n+2)|\\
+ \ll_{k,l}\bigl(\delta(1+\log(1/\delta))^{k+l-3}+o(1)\bigr)
+       \frac{X}{L^2}.
+\end{multline}
+The $o(1)$ is for each fixed $\delta,k,l$. No uniform summability over
+$k,l$ and no joint asymptotic for the interior of the strata is asserted.
+\end{theorem}
+
+These statements concern the moving cutoff $R=n^\theta$, with a
+squarefree mask and factor-count restrictions. The closest classical
+framework is the study of truncated M\"obius sums and their smoothings
+by Granville, Koukoulopoulos and Maynard \cite{GKM}. Their fixed-$R$
+moments, support bounds and smallest-factor difference identity are
+important antecedents. In particular their support estimate (1.4),
+proved in Section 5 for $x\ge R^4$, is much stronger as an unrestricted
+support exponent than the exponent in \eqref{eq:count}, but concerns
+a different range and does not prescribe absolute value two at the
+moving midpoint. Ford's divisor-interval theorem \cite{Ford} gives
+sharp unsigned support and isolated-divisor results; our use of
+disjoint intervals is in the signed, normalized factor simplex.
+A recent preprint of Aquila \cite{Aquila} also treats absolute moments
+of a fixed cutoff and reflected-prime rows. Its stated results are not
+used as inputs here. We make no assertion of exhaustive literature
+coverage or priority. In particular we do not claim an improvement on
+the multiplication-table exponent or on a fixed-cutoff support theorem.
+The new scope considered here is the explicit fixed-stratum signed
+law, the constrained exact-value construction and the below-midpoint
+mixture obstruction. No previously obtained integrated folded-divisor
+shift-two correlation is required for their proofs.
+
+The analytic facts about primes used in Sections 2--6 are the classical
+prime number theorem with error $O(t\exp(-c\sqrt{\log t}))$, and its
+consequences $\sum_{p\le t}1/p=\log\log t+O(1)$ and
+$\sum_{p\le t}\log p/p=\log t+O(1)$ (see, e.g., \cite{MV}).
+We use no distribution assumption on prime pairs. The additional
+one-site comparisons in Section 7 are kept separate from the renewal
+construction.
+
+\section{Least-factor pairing and the signed density law}
+\subsection{Integrability at the boundary}
+If $x_1=a$ is a smallest coordinate, pairing the subsets with and
+without index 1 gives the exact formula
+\begin{equation}\label{eq:least}
+ B_\theta(x)=\sum_{A\subseteq\{2,\ldots,k\}}(-1)^{|A|}
+       \one_{\theta-a\le\sum_{i\in A}x_i<\theta}.
+\end{equation}
+This is the moving-cutoff version of the standard smallest-prime
+difference; it also explains why absolute integrability here cannot
+be checked simply by integrating all the unpaired subset indicators.
+For $k\ge3$ and small $a$, the two groups of remaining coordinates in
+a surviving term have total sizes within $O(a)$ of $\theta$ and
+$1-\theta$. Designate a largest coordinate in each group. Both are
+$\gg_{k,\theta}1$. With all other coordinates held fixed, their sum is
+prescribed and one lies in an interval of length at most $a$.
+Changing the two free coordinate labels to these group representatives
+has Jacobian of absolute value one. Their reciprocal weights are bounded.
+The remaining $k-3$ coordinates are at least $a$, and the factor $1/a$
+from the least coordinate is canceled by the interval length. Summing
+all finitely many choices bounds the integral of $|B_\theta|$ on the
+set $\min x_i\le\delta$ by
+\begin{equation}\label{eq:geomtail}
+ \ll_{k,\theta}\int_0^\delta(1+\log(1/a))^{k-3}\dd a
+ \ll_{k,\theta}\delta(1+\log(1/\delta))^{k-3}.
+\end{equation}
+For $k=2$, if $a$ is sufficiently small in terms of $\theta$, there is
+no term in \eqref{eq:least}. The case $k=1$ is immediate. The bounds
+are uniform for $\theta$ in a compact subinterval of $(0,1)$.
+
+\subsection{Damped Fourier inversion}
+Extend $B_\theta$ to the positive orthant by comparing a subset sum to
+$\theta$ times the total $u=\sum_i x_i$. Multiplication by $ue^{-u}$
+and radial integration give
+\[
+ I_k(\theta)=\frac1{k!}\int_{(0,\infty)^k}
+             ue^{-u}B_\theta(x)\prod_i\frac{\dd x_i}{x_i}.
+\]
+Indeed $\prod_i\dd x_i/x_i=\dd u/u$ times the unnormalized simplex
+measure, and $\int_0^\infty e^{-u}\dd u=1$. Absolute convergence was
+established above. For the Fourier calculation first restrict all
+$x_i\ge a>0$ and use
+\[
+ \one_{y>0}=\frac12+\frac1\pi\lim_{\eta\downarrow0}
+       \int_0^\infty e^{-\eta t}\frac{\sin(ty)}t\dd t
+ \quad (y\ne0).
+\]
+The signed sum of the constant halves is zero, and the signed
+exponential factors into a product. Set
+\begin{align*}
+ H_a(t)&=\int_a^\infty e^{-x}
+        \bigl(e^{i\theta tx}-e^{-i(1-\theta)tx}\bigr)\frac{\dd x}{x},\\
+ G_a(t)&=\int_a^\infty e^{-x}
+        \bigl(e^{i\theta tx}-e^{-i(1-\theta)tx}\bigr)\dd x.
+\end{align*}
+The factor $u$ gives $k$ identical integrals, each having one $G_a$
+and $k-1$ factors $H_a$. The damped integrals are justified by Fubini
+for $a,\eta>0$. For $0<t\le1$, both functions are $O(t)$, uniformly
+in $a$. For $t\ge1$, the explicit exponential integral gives
+$G_a(t)=O_\theta(t^{-1})$. To bound $H_a$, split at $1/t$ if this
+point exceeds $a$. On the small part use the difference of the two
+exponentials, of absolute value at most $tx$. On the remaining part,
+integrate the two oscillatory terms separately by parts, using the
+monotonicity of $e^{-x}/x$. Each is $O_\theta(1)$. Thus
+\[
+ \left|G_a(t)H_a(t)^{k-1}/t\right|
+       \ll_{k,\theta}\min(t^{k-1},t^{-2}).
+\]
+This gives a single integrable envelope, first for removing the damping
+and then for sending $a$ to zero. On the original orthant side the
+first limit follows from boundedness of the damped sign function at
+fixed $a$; the second uses absolute integrability. In particular the
+Fourier inversion is not an analytic continuation of a divergent
+absolute integral.
+
+At $a=0$, Frullani's integral (or differentiation in $t$ followed by
+integration from zero) gives
+\[
+ H(t)=\log\frac{1+i(1-\theta)t}{1-i\theta t},\quad
+ G(t)=\frac1{1-i\theta t}-\frac1{1+i(1-\theta)t}=tH'(t),
+\]
+with the continuous logarithm starting at zero. Hence
+\[
+ I_k(\theta)=\frac{1}{\pi(k-1)!}\operatorname{Im}
+       \int_0^\infty H(t)^{k-1}H'(t)\dd t
+       =\frac{\operatorname{Im} H(\infty)^k}{\pi k!}.
+\]
+The limiting imaginary part of $H$ is $\pi$ (not zero, and not the
+argument of a negative real number with an unspecified branch).
+This proves \eqref{eq:Ik}.
+
+\begin{corollary}[Profile generating law]\label{cor:profile}
+Let $\nu$ be a finite real signed measure supported in a compact
+subinterval of $(0,1)$. For $f(t)=\int\one_{t<\theta}\dd\nu(\theta)$,
+write $I_k[f]=\int_{\D_k}\int B_\theta(x)\dd\nu(\theta)\dd m_k(x)$.
+Then the ordinary generating series of the factorial-normalized
+coefficients is
+\[
+ \sum_{k\ge1} I_k[f]z^k
+     =\frac{\sin(\pi z)}\pi\int
+            \left(\frac{1-\theta}{\theta}\right)^z\dd\nu(\theta).
+\]
+It converges locally uniformly on $\mathbb C$.
+\end{corollary}
+\begin{proof}
+The uniform boundary estimate just proved allows integration in
+$\theta$. The compact support also bounds
+$|\log((1-\theta)/\theta)|$ and permits termwise summation of the
+exponential series for the two conjugate complex powers in
+\eqref{eq:Ik}. The formula holds first for real $z$ and then for all
+complex $z$ by the two entire series. It does not sum the absolute
+integrals of the factor weights over all strata.
+\end{proof}
+
+\section{Transfer to integers at fixed rank}
+\subsection{Compact prime-factor domains}
+For fixed $k$, on a compact subset of $\D_k$ away from its small-factor
+faces the normalized prime-product counting measure is $m_k$. More
+precisely, for a bounded Riemann integrable test $V$ supported in such
+a set,
+\begin{equation}\label{eq:pntbox}
+ \frac{L}{X}\sum_{\om(n)=k}V((\log p_i/\log n)_{i=1}^k)
+ \longrightarrow \int_{\D_k}V\dd m_k,
+\end{equation}
+where $V$ is symmetric, or is made symmetric by averaging over the
+prime orders. To see this, count ordered $k$-tuples of distinct odd
+primes and divide by $k!$. For the first $k-1$ primes use boxes in
+$\log p_i/L$; let $P$ be their product. In the last prime variable the
+interval is $(X/P,2X/P]$. Uniform PNT in the polynomial-size range
+counts $X/(P L x_k)(1+o(1))$ primes, with $x_k=1-\sum_{i<k}\log p_i/L$.
+Harmonic PNT in the first boxes gives $\prod_{i<k}\dd x_i/x_i$. Replacing
+$\log n$ by $L$ changes each share by $O(1/L)$. The Riemann upper and
+lower approximations apply since the discontinuity set has measure
+zero; diagonals of repeated primes have power-saving measure on the
+compact domain. These facts prove \eqref{eq:pntbox}, including for the
+indicators of finitely many strict subset-sum inequalities.
+
+\subsection{A uniform arithmetic boundary bound}
+For the full limit in \eqref{eq:physical}, geometric integrability
+alone does not control the arithmetic near the small-factor faces.
+We give the missing bound. If $b_\theta(n)\ne0$ and the least prime
+$a\le X^\delta$, then \eqref{eq:least} yields a factorization
+$n=aDE$ with
+\begin{equation}\label{eq:factorbalance}
+ n^\theta/a\le D<n^\theta,\qquad E=n/(aD).
+\end{equation}
+Choose $\delta$ small in terms of $\theta$, so that $D,E$ are both
+$\gg X^{c_0}$ with $c_0>0$ depending only on $\theta$. There is a
+largest prime $p$ of $D$ and $q$ of $E$, both at least $X^c$ for a
+fixed $c>0$ depending on $k,\theta$. Write $D=pd$, $E=qe$.
+Fix $a,d,e$ and the distribution of the other $k-3$ prime factors.
+The possible $p$ lie in an interval of logarithmic length
+$O(1+\log a)$ by \eqref{eq:factorbalance}; hence
+\begin{equation}\label{eq:pharm}
+ \sum_p\frac1p\ll_{k,\theta}\frac{1+\log a}{L}.
+\end{equation}
+For example cover the interval by multiplicative dyadic intervals and
+use $\pi(2t)-\pi(t)\ll t/\log t$ with $t\gg X^c$. For each $p$, the
+possible $q$ lie in $(Q,2Q]$ with $Q=X/(apde)$, so their number is
+$O(X/(apde L))$ whenever this interval is nonempty in the required
+range. All other factors exceed or equal $a$. Thus their reciprocal
+prime sums are bounded by $O(1+\log(L/\log a))$. The number of
+choices of factor labels and the magnitude of $b_\theta$ are bounded
+in terms of $k$. Summing gives
+\[
+ \sum_{\substack{\om(n)=k\\P^-(n)\le X^\delta}}|b_\theta(n)|
+ \ll_{k,\theta}\frac{X}{L^2}\sum_{\substack{a\le X^\delta\\a\ {\rm prime}}}
+       \frac{1+\log a}{a}(1+\log(L/\log a))^{k-3}.
+\]
+For any fixed nonnegative integer $m$, dividing the range of
+$\log a$ into intervals $(2^{-i-1}\delta L,2^{-i}\delta L]$ and using
+$\sum_{p\le t}\log p/p\ll\log t$ gives
+\begin{equation}\label{eq:least-sum}
+ \sum_{\substack{a\le X^\delta\\a\ {\rm prime}}}\frac{1+\log a}{a}
+        (1+\log(L/\log a))^m
+ \ll_m \delta L(1+\log(1/\delta))^m+(1+\log L)^m.
+\end{equation}
+For $a\ge2$, the factor $1+\log a$ is comparable to $\log a$; the last
+term also safely covers the terminal interval. This proves the
+arithmetic analogue of \eqref{eq:geomtail}. The cases $k=1,2$ need
+no such estimate because the small-factor portion is empty for
+sufficiently small $\delta$ (or zero under the test). Applying
+\eqref{eq:pntbox} off the small-coordinate faces, then letting
+$\delta\downarrow0$, proves both limits in Theorem~\ref{th:signed}.
+
+\section{A superincreasing construction and its arithmetic lower bound}
+\subsection{Exact values on disjoint intervals}
+Take $j$ small coordinates $0<x_1,\ldots,x_j$, with
+\begin{equation}\label{eq:super}
+ S_i=\sum_{h\le i}x_h,\qquad x_i>S_{i-1}\ (i\ge2),\quad
+ T=S_j\in[1/32,1/16].
+\end{equation}
+The remaining two coordinates are
+\[
+ u=\tfrac12-s,\qquad v=\tfrac12-T+s,\qquad 0<s<T/2.
+\]
+They are the largest two, in the order $v<u$. Neither-giant subsets
+have total alternating contribution zero, and both-giant subsets are
+above the midpoint. Put
+\[
+ C(s)=\sum_{A\subseteq[ j]}(-1)^{|A|}\one_{\sum_{i\in A}x_i<s}.
+\]
+Then, off the threshold endpoints, $C(T-s)=(-1)^{j+1}C(s)$ by
+complementation, and
+\begin{equation}\label{eq:Btwo}
+ B=-C(s)-C(T-s).
+\end{equation}
+Pairing the smallest small coordinate $x_1$ gives signed intervals
+$(t_A,t_A+x_1)$, $t_A=\sum_{i\in A}x_i$, $A\subseteq\{2,\ldots,j\}$.
+Any two distinct $t_A$ differ by at least $x_1$: at their largest
+differing index $i$ the difference is bounded below by
+$x_i-\sum_{2\le h<i}x_h>x_1$. Thus the intervals are disjoint, and
+$|C|=1$ on their union, zero off it. The union is reflection-invariant
+about $T/2$ and has length $2^{j-1}x_1$. If $j$ is odd, $B=-2C$;
+in particular $|B|=2$ on the selected intervals in $(0,T/2)$. For
+odd $j\ge3$ half the full interval measure has each sign, since the
+subsets of $\{2,\ldots,j\}$ are equally divided by parity and
+reflection preserves signs. We use only the absolute lower bound.
+
+The $k!$ normalization of $m_k$ disappears on the ordered simplex.
+With $u,v$ as above the free-coordinate Jacobian in $s$ is one, and
+$1/(uv)\ge4$. Therefore the absolute integral on this cone is at least
+\[
+ 4\int 2^{j-1}x_1\prod_{i=1}^j\frac{\dd x_i}{x_i}.
+\]
+Set $r_i=S_{i-1}/S_i$ for $2\le i\le j$. Each lies in $(0,1/2)$ and
+\begin{equation}\label{eq:jac}
+ x_1\prod_{i=1}^j\frac{\dd x_i}{x_i}
+      =\dd T\prod_{i=2}^j\frac{\dd r_i}{1-r_i}.
+\end{equation}
+Indeed at one step $(S_{i-1},x_i)=(r_i S_i,(1-r_i)S_i)$,
+so $\dd S_{i-1}\dd x_i/x_i=\dd S_i\dd r_i/(1-r_i)$. Iteration proves
+the identity, with the empty product interpreted as one when $j=1$.
+Integrating $T$ over $[1/32,1/16]$ now proves \eqref{eq:ranklower}.
+It also shows that the power series of absolute coefficients has radius
+at most $(2\log2)^{-1}$, even though the signed series is entire.
+
+\subsection{Renewal exponent via exponential tilting}
+The construction must be transferred with growing $j$ to obtain the
+power of $\log X$ in \eqref{eq:count}; the fixed-rank limit does not
+suffice. Fix $r_0<1/2$ with $2\log(1/(1-r_0))>1$. There is a unique
+$\gamma_0>0$ with $2\int_0^{r_0}r^{\gamma_0}\dd r/(1-r)=1$.
+These roots increase to $\gamma$ as $r_0\uparrow1/2$, by continuity
+and strict monotonicity of the defining integrals. The measure
+\[
+ \dd\sigma(r)=\frac{2r^{\gamma_0}}{1-r}\dd r\quad(0<r<r_0)
+\]
+is a probability. The random variable $-\log r$ has a finite positive
+mean $m_0$ and finite variance. Let $0<\alpha<1/8$ be fixed. Choose
+$j$ odd such that
+$(j-1)m_0=(1-3\alpha)\log L+O(1)$.
+By the weak law (equivalently Chebyshev's inequality), the independent
+ratios satisfy
+\begin{equation}\label{eq:typ}
+ (1-4\alpha)\log L\le Z:=\sum_{i=2}^j(-\log r_i)
+                      \le(1-2\alpha)\log L
+\end{equation}
+with probability $1-o(1)$. Undoing the tilt in \eqref{eq:jac} multiplies
+this measure by $\exp(\gamma_0 Z)$. Also
+$x_1=T\prod_{i=2}^jr_i=T e^{-Z}\gg L^{-1+2\alpha}$.
+Because $r_i\le r_0$, the strict inequalities in \eqref{eq:super}
+have slack at least $c_{r_0}x_1$, and the gaps between consecutive
+subset-sum endpoints are at least $c'_{r_0}x_1$. The latter follows
+from the largest differing index, also for subset sums including
+$x_1$. Keep the middle halves of the selected signed intervals, and
+remove a strip of width $x_1/10$ at $s=T/2$ to separate $u$ from $v$.
+One can also keep $T$ in a fixed smaller closed interval inside its
+original interval. For sufficiently large $j$ these changes retain a
+fixed positive fraction of $2^{j-1}x_1$ in $(0,T/2)$, uniformly in
+the ratios. Each selected point has all relevant threshold margins
+and ordering margins $\gg_{r_0} x_1$.
+The ordered harmonic volume of the resulting exact-$|B|=2$ region is
+therefore at least $c L^{(1-4\alpha)\gamma_0}$.
+
+\subsection{Uniform prime boxes with growing dimension}
+Here is a relative-error argument for the passage to actual integers.
+It is essential that the number of boxes need not be bounded.
+Use a rectangular grid of step $d_L=L^{-1+\alpha}$ in the $j+1$
+coordinates $x_1,\ldots,x_j,v$, and set $u=1-v-\sum x_i$.
+Keep every half-open box meeting the selected region from the
+preceding paragraph. There are finitely many boxes for each $L$.
+Moving to another point of such a box changes any subset sum by at
+most $2(j+1)d_L=o(x_1)$, because $j=O(\log L)$. Thus every point of
+each box still has $|B|=2$, strictly ordered coordinates, two largest
+coordinates separated by $\gg x_1$, and minimum coordinate
+$\gg L^{-1+2\alpha}$. This assertion uses the margins, not stability of
+the defining inequalities \eqref{eq:typ}; boxes need not stay in the
+ratio event. The union has at least the original harmonic volume.
+On each box the remaining large coordinate stays bounded away from
+zero and varies by $O(jd_L)=o(1)$.
+
+For each of the first $j+1$ coordinates in a retained box, count primes
+with $\log p/L$ in the specified interval $[a,a+d_L)$. Since
+$aL\gg L^{2\alpha}$ and the logarithmic width is $L^\alpha$, PNT by
+partial summation gives, uniformly in every such interval,
+\begin{equation}\label{eq:uniformPNT}
+ \sum_{X^a\le p<X^{a+d_L}}\frac1p
+  =\bigl(1+O_A(L^{-A})\bigr)\int_a^{a+d_L}\frac{\dd x}{x}
+       \qquad\text{for every fixed }A>0.
+\end{equation}
+For clarity, the PNT endpoint errors in the reciprocal sum are
+$O(\exp(-c\sqrt{aL})(1+d_LL)/(aL))$, which, divided by an integral
+$\gg d_L$, are smaller than every inverse power of $L$. This also
+follows by splitting the log interval and applying partial summation
+with the error $O(t\exp(-c\sqrt{\log t}))$. All constants can depend
+on the fixed $\alpha$. In the last prime variable, with product $P$
+of the chosen primes, PNT counts $X/(P L u)(1+o(1))$ uniformly in
+$(X/P,2X/P]$; the normalized share differs from $u$ by $O(1/L)$.
+All changes from replacing $L$ by $\log n$ in the first coordinates
+have total $O(1/L)$, smaller than the margins. No repeated prime or
+prime 2 is included because of the strict separation and the lower
+bound on the smallest prime. These ordered prime factorizations are
+unique and the grid boxes are disjoint. The relative errors multiply
+to $1+o(1)$ since $j=O(\log L)$; a uniform relative error can be summed
+without a factor equal to the number of boxes. Therefore the positive
+count from the union is $\gg (X/L)L^{(1-4\alpha)\gamma_0}$.
+Finally choose $r_0$ close enough to $1/2$, and then $\alpha$ small
+enough, that $(1-4\alpha)\gamma_0>\gamma-\epsilon$.
+These choices are made before $X$ grows. This completes the proof of
+Theorem~\ref{th:renewal}.
+
+\section{The one-sided smoothing obstruction}
+In the two-giant construction of Section 4 take $j$ even. For
+$h\in[h_0,2h_0]$, provided $h_0$ is small, the subsets containing
+neither or both giants still give zero. At quota $1/2-h$, the
+single-giant terms are $-C(s-h)-C(T-s-h)$. Since $j$ is even,
+complementation gives
+\begin{equation}\label{eq:below}
+ B_{1/2-h}=C(s+h)-C(s-h)
+\end{equation}
+except on cutoff faces. We will use regions strictly away from
+those faces for all $h$ in the window. For ratios $r_i\le r_0<1/2$,
+the signed intervals for $C$ have length $x_1$ and endpoint
+separation at least $c_{r_0}x_1$. If $x_1/h_0$ is sufficiently large,
+take the interval of length $h_0$ centered at each jump $t$ of $C$.
+Remove those within $3h_0$ of the endpoints of $(0,T/2)$. For all
+$s$ in the remaining intervals and all $h\in[h_0,2h_0]$ exactly one
+jump is crossed between $s-h$ and $s+h$. Thus \eqref{eq:below} is
+identically $+1$ or identically $-1$ there, with the sign independent
+of $h$. The jump set consists of all $2^j$ subset sums, is symmetric
+about $T/2$, and has separation at least $c_{r_0}x_1$; the deletion at
+the endpoints costs $O(1)$ jumps. The resulting $s$-length is
+$\gg2^jh_0$, and on it $|\int B_{1/2-h}\dd\nu(h)|=1$ for every
+probability measure $\nu$.
+
+Use the probability law of Section 4, with $j$ even and chosen so that
+$(j-1)m_0=(1-3\alpha)\log(1/h_0)+O(1)$. The corresponding typical
+event is
+\[
+ (1-4\alpha)\log(1/h_0)\le Z\le(1-2\alpha)\log(1/h_0).
+\]
+It has probability tending to one as $h_0\downarrow0$.
+On it $x_1\gg h_0^{1-2\alpha}$, while $x_1\ll h_0^{1-4\alpha}$, so
+$x_1/h_0\to\infty$ and $h_0/x_1\gg h_0^{4\alpha}$. The selected
+$s$-measure, compared to the one in Section 4, replaces $x_1$ by
+$h_0$ up to fixed multiplicative constants. Using \eqref{eq:jac}
+and undoing the tilt shows that its harmonic volume is
+\[
+ \gg_{r_0,\alpha} h_0^{-(1-4\alpha)\gamma_0+4\alpha}.
+\]
+Choose $r_0$ close enough to $1/2$ and $\alpha$ small enough that
+$(1-4\alpha)\gamma_0-4\alpha>\gamma-\epsilon$.
+For each fixed sufficiently small $h_0$, the rank is fixed and the
+small coordinates are bounded below on the selected region. Exhaust
+that region by compact interiors, retaining, say, half its volume,
+with strict inequalities ensuring the one-jump property for every
+$h$ in the closed window. This is possible because all boundary
+sets of the finite coordinate and subset-sum conditions have measure
+zero. The compact prime-factor transfer \eqref{eq:pntbox} now counts
+actual integers on which the property holds for all $h$, hence all
+$\nu$ simultaneously. This proves the infimum inside the liminf in
+\eqref{eq:smooth}; it is stronger than taking a separate limit for each
+fixed $\nu$. There is no requirement that the PNT threshold be uniform
+as $h_0\downarrow0$. At $h_0=0$ the even-rank weight is exactly zero,
+so the order of limits and the absolute norm in this obstruction are
+indispensable.
+
+\section{A genuine two-site upper bound and an averaged-shift lower bound}
+\subsection{Uniform two-form sieve used in the paired tail}
+We record an elementary upper sieve argument to make the dependence
+on the growing coefficients in the two forms explicit.
+Suppose an interval of $J$ consecutive integers is sifted by excluding
+two distinct roots at every odd prime outside a set of at most $M$
+exceptional primes. Use only good primes up to $D$ and squarefree
+divisors of their product. Put $g(d)=2^{\om(d)}/d$ and
+$H(r)=\prod_{p\mid r}(1/g(p)-1)$, with $g(1)=H(1)=1$.
+For any real coefficients $\lambda_d$, supported on these divisors
+$d\le D$ with $\lambda_1=1$, the Selberg square upper-bounds the
+indicator of survival. The CRT interval count has main $Jg([d,e])$
+and error at most $2^{\om([d,e])}$. Its quadratic main is
+\[
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])
+ =\sum_r H(r)\left(\sum_{r\mid d}\lambda_d g(d)\right)^2,
+\]
+since $1/g((d,e))=\sum_{r\mid(d,e)}H(r)$. Let
+$G(D)=\sum_{r\le D}1/H(r)$ on these squarefree divisors.
+By finite M\"obius inversion one can set the inner sums equal to
+$\mu(r)/(H(r)G(D))$. The inversion gives $\lambda_1=1$ and
+$|\lambda_d|\le 1/g(d)\le d$. The main then equals $1/G(D)$.
+The total CRT error is $O(D^6)$ by this crude coefficient bound.
+To bound $G(D)$ below, retain products of good primes up to $D^a$ for
+a sufficiently small absolute $a>0$. Their total $1/H(r)$ mass is
+$\prod_{p\le D^a}(1+2/(p-2))\gg_M(\log D)^2$ by Mertens, with
+exceptional primes deleted. Under the normalized product measure the
+expected $\log r$ is $\sum_{p\le D^a}2\log p/p\le(2a+o(1))\log D$.
+Markov's inequality leaves a fixed positive fraction of that mass
+at $r\le D$. Thus the survival bound is
+\begin{equation}\label{eq:sieve}
+ O_M(J/(\log D)^2+D^6).
+\end{equation}
+The estimate applies to two primitive linear forms with nonzero fixed
+determinant whenever all but $M$ primes have two distinct roots; it is
+uniform in their other coefficients and in the interval location.
+This is a standard Selberg quadratic minimization, given here so no
+unverified short-interval uniformity is needed.
+
+\subsection{Proof of Theorem~\ref{th:pairtail}}
+Orient the two sites so that the least prime of the pair is $a=P^-(n)$
+(the reversed orientation has shift $-2$). Since $b(n)\ne0$ is
+necessary, \eqref{eq:factorbalance} at $\theta=1/2$ supplies
+$n=aDE$, with $D,E\gg X^{.44}$ for $a\le X^{.05}$.
+Let $p,q$ be their largest prime factors, $D=pd,E=qe$. We may take
+$c=.4/k$ so that $p,q\ge X^c$ for all sufficiently large $X$.
+Fix $a,d,e$ as in Section 3 and sum over $p$ using \eqref{eq:pharm}.
+Fix each such $p$ and reveal the product $R$ of \emph{all} right-hand
+primes at most $X^{c/(4l)}$. The other right factors are rough to this
+threshold, and $R\le X^{c/4}$. All factors in $R$ are at least $a$.
+As the two odd integers have gcd one, $(R,apde)=1$. Put $A=apde$;
+the requirement $R\mid Aq+2$ gives $q=q_0+R t$ in a single reduced
+class modulo $R$, with $q_0$ an integral representative. Now the two
+linear forms are
+\[
+ q_0+R t,\qquad (Aq_0+2)/R+A t.
+\]
+Their determinant is $2$. Both are integral and primitive (the first
+because $(q_0,R)=1$, the second by the determinant identity and the
+oddness of $A$). Outside primes dividing $2AR$ they have distinct
+roots; at most $k+l+1$ primes are excluded. For the reversed orientation the dyadic interval for the first site is $(X+2,2X+2]$ and the determinant has sign $-2$. The interval for $q$ is contained in $(Q,2Q+2/(apde)]$, $Q=X/(apde)$, with $Q\gg X^c$ whenever a permitted $q$ exists. This bounded endpoint enlargement has no effect on the estimates. After restricting to the residue class, the enlarged interval
+has length $\asymp Q/R\gg X^{3c/4}$.
+
+Sieve both forms by \eqref{eq:sieve} with $D=X^z$, where
+$0<z<\min(c/(4l),c/100)$ is fixed. Primality of $q\ge X^c$ and
+roughness of $(n+2)/R$ imply survival. Its count is
+$O_{k,l}(Q/(R L^2))$, since the remainder $D^6$ is smaller by a fixed
+power. The argument also covers $R=1$ and needs no equidistribution
+of primes in the resulting individual modulus $R$.
+The possible assignments of $d,e,R$ contain at most $k+l-3$ remaining
+prime labels. Their reciprocal sums are each
+$O(1+\log(L/\log a))$. The sum over $p$ contributes
+$O_k((1+\log a)/L)$; summing over $a$ now gives
+\[
+ \ll_{k,l}\frac{X}{L^3}\sum_{\substack{a\le X^\delta\\a\ {\rm prime}}}
+          \frac{1+\log a}{a}(1+\log(L/\log a))^{k+l-3}.
+\]
+There are only boundedly many choices of divisor partition and
+label assignments for fixed $k,l$, and $|b(n)b(n+2)|\le2^{k+l}$.
+Apply \eqref{eq:least-sum} and sum both orientations. This proves
+\eqref{eq:tail}. No lower bound on this fixed-shift arithmetic
+population follows from the upper sieve.
+
+\subsection{Averaging differences of actual integers}
+The single-site lower bound does imply an averaged absolute
+correlation with a growing range of shifts. Put $\beta=1-\gamma$.
+Take $0<\epsilon<\gamma$, and let $H=\lfloor L^{\beta+2\epsilon}\rfloor$.
+From \eqref{eq:count} take a set $E_X$ with $|b|=2$ and
+$M=|E_X|\gg_\epsilon X/L^{\beta+\epsilon}$. Divide the dyadic
+interval into $O(X/H)$ consecutive intervals of length $\le H$.
+If $m_I$ counts selected points in a subinterval, Cauchy--Schwarz gives
+$\sum_I\binom{m_I}{2}\gg HM^2/X$ since $HM/X\to\infty$.
+Each counted pair has nonzero even difference $\le H$. Hence
+\begin{corollary}\label{cor:avg}
+ With the functions extended by zero off their squarefree odd support,
+\[
+ \frac1H\sum_{1\le h\le H}\ \sum_{X<n<n+h\le2X}|b(n)b(n+h)|
+       \gg_\epsilon \frac{X}{L^{2\beta+2\epsilon}}.
+\]
+Thus the average, normalized by $X/L^2$, tends to infinity at least
+as a power of $L$.
+\end{corollary}
+This conclusion is for absolute values and the average over $h$.
+It neither bounds the signed average from below nor gives a lower
+bound at $h=2$. In particular the fixed-stratum tail of
+Theorem~\ref{th:pairtail} cannot be summed over growing ranks to
+supply a single-shift estimate.
+
+\section{Further one-site comparisons}
+The following comparisons explain the distinction between a fixed
+smooth profile, a sharp cutoff and an increasingly narrow smoothing.
+Their use does not change any of the limit orders in the preceding
+theorems.
+
+\begin{proposition}[Two marginal means and a sign obstruction]\label{prop:marginal}
+Let $f$ be real, continuously differentiable on $[0,1/2]$, with
+$f(0)=1$, twice continuously differentiable near zero, and set
+\[
+ F(n)=\mu^2(n)\sum_{d\mid n,\ d<\sqrt n}\mu(d)f(\log d/\log n),
+ \qquad r=-f'(0).
+\]
+For odd $X<n\le2X$,
+\begin{equation}\label{eq:marginal}
+ \sum_n F(n)=(r+o(1))X/L,\qquad
+ \sum_n\lambda(n)F(n)=O_A(X/L^A)
+\end{equation}
+for each fixed $A$, where $\lambda(n)=(-1)^{\Omega(n)}$. The signed
+means on even-rank composites and odd-rank composites, respectively,
+in units $X/L$, tend to $r/2$ and $r/2-1$. In particular a pointwise
+nonnegative composite profile requires $r\ge2$, and a pointwise
+nonpositive composite profile requires $r\le0$.
+\end{proposition}
+\begin{proof}
+Here and only here we also use the classical Mertens bound
+$\sum_{m\le Y}\mu(m)\ll Y\exp(-c\sqrt{\log Y})$, another standard
+consequence of the zeta zero-free region \cite{MV}.
+For odd squarefree $d$, counting odd squarefree $e$ coprime to $d$ by
+square-divisor inversion gives density
+$c_d=\frac{2}{3\zeta(2)}\prod_{p\mid d}p/(p+1)$ and error
+$O(\tau(d)\sqrt E)$ up to any endpoint $E$. Indeed write $e=a^2b$,
+$(a,2d)=1$, and count $b$ coprime to $2d$ by inclusion-exclusion; the
+floor errors are $O(\tau(d)\sqrt E)$, and the convergent square tail
+has the same bound. Opening $n=de$ and using partial summation on
+$t=de$ over $(X,2X]\cap(d^2,\infty)$ costs $O_f(X^{3/4}L^{O(1)})$
+in the total counting error. The main is
+\[
+ \frac{2}{3\zeta(2)}\int_X^{2X}\sum_{d<\sqrt t,\ d\ {\rm odd}}
+       \frac{\mu(d)}{\prod_{p\mid d}(p+1)} f(\log d/\log t)\dd t.
+\]
+The Dirichlet series of the inner coefficients equals $H(s)/\zeta(1+s)$,
+where
+\[
+ H(s)=\frac{1}{1-2^{-1-s}}
+       \prod_{p>2}\frac{1-p^{-s}/(p+1)}{1-p^{-1-s}},
+ \qquad H(0)=3\zeta(2)/2.
+\]
+Its auxiliary product is absolutely convergent as a Dirichlet series
+in a neighborhood of zero. Convolution with $\mu(m)/m$, splitting the
+auxiliary variable at the square root of the summation cutoff, and
+Mertens imply that the zeroth and first log moments of the coefficients
+are $0$ and $-H(0)$ respectively, with tails
+$O_A((\log Y)^{-A})$ beyond $Y$. The same argument applies to any fixed
+logarithmic moment: for the short auxiliary variable use partial
+summation with the Mertens bound, and for the long one use absolute
+convergence at a negative real part of $s$. This also identifies the
+moments with the derivatives at zero of the displayed series by
+approaching from the right. Taylor expand $f$ up to the linear term
+for $\log d\le (\log X)^{1/5}$. The absolute quadratic error is at
+most $O_f(L^{-2}(\log X)^{3/5})$, by bounding the coefficient by
+$1/d$ and summing $\log^2d/d$. Beyond that cutoff, summation by parts
+with the arbitrarily log-small harmonic tails and bounded total
+variation of the profiles controls the remainder, including the
+endpoint at $\sqrt t$. This yields the first formula in
+\eqref{eq:marginal}, with main $r\int_X^{2X}\dd t/\log t$.
+
+For the second formula, after opening $n=de$ we have
+$\lambda(de)\mu(d)=\mu(e)$ on the squarefree coprime row. The $e$
+variable is at least a constant times $X/d\gg\sqrt X$, and must be
+coprime to $2d$. Uniform Mertens for this row follows by writing
+$\mu(e)\one_{(e,2d)=1}$ as the convolution of $\mu$ with the
+indicator of integers supported on primes dividing $2d$. The latter's
+absolute weighted norm at exponent $1/2$ is
+$\prod_{p\mid 2d}(1-p^{-1/2})^{-1}=\exp(o(\sqrt L))$ uniformly for
+$d\le\sqrt{2X}$. For instance split the prime sum at $L$:
+$\sum_{p\le L}p^{-1/2}\ll\sqrt L/\log L$, while there are
+$O(L/\log L)$ prime factors above $L$, each contributing at most
+$L^{-1/2}$. Splitting the convolution at $\sqrt{X/d}$ and using Mertens
+on the short part gives $O((X/d)e^{-c'\sqrt L})$ uniformly, including
+partial interval endpoints on this scale. Bounded-variation partial
+summation and summing $1/d$ prove the second formula. Every prime has
+$F(p)=1$ and $\lambda(p)=-1$; the squarefree mask makes the two rank
+parities exactly the two Liouville signs. Subtracting the prime mass
+from the odd part proves the remaining assertions.
+\end{proof}
+
+\begin{remark}
+For the sharp midpoint $f\equiv1$ this proposition gives
+$\sum_n b(n)=o(X/L)$, despite Theorem~\ref{th:renewal}. There is no
+conflict with \eqref{eq:Ik}. The factorially summable signed limiting
+coefficients do not prove uniform signed tail estimates or license
+interchanging the full arithmetic sum and an infinite rank limit.
+The marginal composite sign test also explains why a slope of zero
+cannot make every composite contribution nonnegative.
+\end{remark}
+
+\section{Scope and dependencies}
+The principal lower bounds in Theorems~\ref{th:renewal} and
+\ref{th:smooth} use sequential prime counting in a \emph{single integer}
+factorization, with the last prime restricted to a dyadic product interval. They do not transfer to a prescribed simultaneous
+prime condition across two integers. Theorem~\ref{th:pairtail} is an
+actual shift-two estimate, but is an upper bound on the discarded
+small-factor faces at fixed rank. In particular, combining the
+signed constants $I_k(1/2)$ on two independent simplexes is not an
+asymptotic for $b(n)b(n+2)$.
+
+The one-site results require only classical prime number and Mertens
+estimates, the finite Selberg minimization written above, and elementary
+integration and probability. We do not invoke a fixed-residue
+prime-distribution theorem at a moving square-root endpoint, or a
+uniform signed-correlation estimate for rough composite pairs.
+A comparison of such endpoint transfers would need its own analytic
+hypotheses and is outside the present argument. None of these results
+proves or disproves the twin-prime conjecture.
+
+\paragraph{AI assistance.} This manuscript reconstructs mathematics
+from a human-directed research project. OpenAI ChatGPT assisted in
+the mathematical development, checking, selection and drafting of the
+arguments. The contacts above are the human project contacts. The
+proofs are presented for mathematical scrutiny; independent external
+verification and any claim of priority are not asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Ford} K. Ford, The distribution of integers with a divisor in a given interval,
+\emph{Ann. of Math.} (2) \textbf{168} (2008), 367--433.
+\href{https://doi.org/10.4007/annals.2008.168.367}{doi:10.4007/annals.2008.168.367}.
+\bibitem{GKM} A. Granville, D. Koukoulopoulos and J. Maynard, Sieve weights and their smoothings,
+\emph{Ann. Sci. \`Ec. Norm. Sup\'er.} (4) \textbf{54} (2021), 1089--1177.
+\href{https://doi.org/10.24033/asens.2478}{doi:10.24033/asens.2478}.
+\href{https://arxiv.org/abs/1606.06781}{arXiv:1606.06781v4}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97,
+Cambridge University Press, 2007.
+\bibitem{Aquila} W. Aquila, Fractional moments of the sharp M\"obius divisor sum on integers and reflected primes,
+preprint, 26 November 2026,
+\href{https://hexagonmath.org/2611.01098v1}{Hexagon 2611.01098v1} (comparison of stated scope only).
+\end{thebibliography}
+\end{document}
