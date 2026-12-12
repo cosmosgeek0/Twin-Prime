@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Common prime factors and synchronized progressions.** The paper studies factorizations of integers two apart. It finds progressions of each fixed length sharing an actual prime factor. The remaining factor can still be a product of two primes throughout. [Read the PDF (16 pages)](synchronized-prime-fibers.pdf) · [LaTeX](synchronized-prime-fibers.tex).
+
 **Fourth-order increments of Möbius divisor apertures.** The paper reconstructs the corrected leading term, evaluates a fourth moment in the short range and separates two nonnegative sums whose difference detects primes. The difference on the full shifted-prime population remains unestimated. [Read the PDF (19 pages)](signed-fourth-apertures.pdf) · [LaTeX](signed-fourth-apertures.tex).
 
 **Exponential divisor variation and complete smooth parts.** The paper derives rank laws and convolution identities involving the Dickman and Buchstab functions. The limiting averages concern ordinary integers. Transfer to shifted primes requires separate estimates. [Read the PDF (15 pages)](exponential-divisor-variation.pdf) · [LaTeX](exponential-divisor-variation.tex).

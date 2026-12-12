@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\K}{\mathfrak S_2}
+\newcommand{\Li}{\operatorname{li}}
+\DeclareMathOperator{\supp}{supp}
+\title{Common-prime fibers and synchronized progressions\protect\\in factorizations of integers two apart}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\hypersetup{pdftitle={Common-prime fibers and synchronized progressions in factorizations of integers two apart},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count representations $qr+2=am$ with $q,r,a$ genuine primes, $qr\in(X,2X]$, prescribed polynomial-size windows for $q,a$, and $m$ either prime or the product of two distinct primes with an explicit polynomial lower bound on its prime factors. A separated-error linear sieve and two applications of fixed-residue distribution, with a switch to the fully factored opposite integer for the high-rank debit, give a positive lower bound at the scale $X/(\log X)^4$ on every pair of tag dyads. In two different windows the lower bound persists for almost every numerical tag on one specified side. Consequences include common numerical long primes across many distinct tag pairs, growing synchronized families with a fixed tag, and monochromatic arithmetic progressions of every fixed length on rich fixed-tag, fixed-prime fibers. The progression argument uses a two-form divisor-square majorant with a uniform local verification, including the parallel forms in each direction. A further disintegration gives genuine two-prime affine fibers at their natural density scale, irrespective of which residual branch supplies the mass. The coefficients and the steps may grow with $X$; no result forces the residual prime branch, or primes at distance two. All quantitative margins used here have elementary or explicit rational proofs.
+\end{abstract}
+
+\section{Setting and main results}
+Let $L=\log X$, $\Pp$ be the primes, $P^-(m)$ the least prime factor of $m>1$, and $\Omega(m)$ the number of prime factors with multiplicity. Write
+\[
+ \K=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+For intervals $[Q,2Q)$ and $[A,2A)$, write $q\sim Q$, $a\sim A$. All such tags in this paper are genuine primes. Put $t_q=\log q/L$, $u_a=\log a/L$ and define
+\[
+ H_Q(w)=\sum_{q\sim Q,\ q\in\Pp}\frac{w(q)}{q(1-t_q)},\qquad
+ H_A(v)=\sum_{a\sim A,\ a\in\Pp}\frac{v(a)}{\ph(a)}.
+\]
+Omitted weights are identically one. Fix any compact interiors of the exponent intervals in the following table; both endpoints of the respective dyads must satisfy the stated bounds. This convention supplies uniform polynomial slack, though the estimates below also have slack at the displayed endpoints.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Panel & $t_q$ & $u_a$ & $\xi$\\
+\midrule
+Large-tag (L)&$(.252,.254)$&$(.120,.121)$&$.188$\\
+Small-tag (S)&$(.015,.016)$&$(.017,.018)$&$.172$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The decimals specifying the exponents throughout are exact rationals. Define $E_X(w,v)$ to be the number, weighted by $w(q)v(a)$, of triples of primes $(q,r,a)$ with
+\begin{equation}\label{eq:configuration}
+ \begin{gathered}
+ X<qr\le 2X,\qquad qr+2=am,\qquad P^-(m)>X^\xi,\\
+ m\ \text{prime or a product of two distinct primes}.
+ \end{gathered}
+\end{equation}
+For large $X$, $q$ and $r$ are distinct, $q$ is the least prime of $qr$, and $a$ is the unique least prime of $qr+2$. Each counted integer $qr$ therefore corresponds to just one triple within the specified tag windows.
+
+\begin{theorem}[Tagged alternatives]\label{th:tag}
+Uniformly over the allowed dyads and over $0\le w,v\le1$, the following one-sided selector estimates hold for any fixed $B>0$:
+\begin{align}
+ E_X(1,v)&\ge .05\,\K\frac{X}{L^2} H_Q(1)H_A(v)-O_B(XL^{-B}) &&\text{(L)},\label{eq:large}\\
+ E_X(w,1)&\ge .10\,\K\frac{X}{L^2} H_Q(w)H_A(1)-O_B(XL^{-B}) &&\text{(S)}.\label{eq:small}
+\end{align}
+In particular each unweighted count is $\gg X/L^4$. In panel L, all but $o(A/L)$ primes $a\sim A$ have
+\begin{equation}\label{eq:gooda}
+ E_X(1,\one_a)\ge .04\,\K\frac{X H_Q(1)}{\ph(a)L^2}\gg \frac{X}{aL^3}.
+\end{equation}
+In panel S, all but $o(Q/L)$ primes $q\sim Q$ have
+\begin{equation}\label{eq:goodq}
+ E_X(\one_q,1)\ge .09\,\K\frac{X H_A(1)}{q(1-t_q)L^2}.
+\end{equation}
+Here $\one_a$ and $\one_q$ denote singleton selectors, not weights inserted into a short Siegel--Walfisz row. No simultaneous individual-tag assertion is made.
+\end{theorem}
+
+\begin{theorem}[Distinct-tag synchronization]\label{th:distinct}
+In panel S, for every fixed $1\le k\le54$, there are $k$ numerical pairs $(q_i,a_i)$ in the specified dyads, with all $q_i$ distinct and all $a_i$ distinct, and
+\[
+ \gg_k \frac{X}{QA^k L^{k+1}}
+\]
+distinct genuine primes $r$ for which all $k$ equations $q_i r+2=a_i m_i$ satisfy \eqref{eq:configuration}. In particular the number of common $r$ grows by a positive power of $X$. These are common primes in the original integers, not just equal residue labels.
+\end{theorem}
+
+\begin{theorem}[Growing families and progressions]\label{th:grow}
+In panel L fix any prime $a$ satisfying \eqref{eq:gooda}. There are constants $c_1,c_2,c_3>0$ independent of $a,X,k$ such that, for each integer $1\le k\le c_1Q/(aL^2)$, some $k$ distinct primes $q_i\sim Q$ all in one class modulo $a$ have at least
+\begin{equation}\label{eq:growing}
+ c_2\frac{X}{QaL}\left(\frac{c_3}{L}\right)^k
+\end{equation}
+common primes $r$ satisfying \eqref{eq:configuration} for every $i$. For each such $r$ the $m_i$ are pairwise coprime. If $0<\lambda<.625$, the choice $k=\lfloor\lambda L/\log L\rfloor$ leaves at least $X^{.625-\lambda+o(1)}$ common primes, in the sense of a lower bound with an $o(1)$ exponent uniform on the dyads.
+
+Moreover, there are $\gg X/(QL^3)$ genuine primes $r$ for which the set of eligible $q$ in the common class modulo $a$ has size $\gg Q/(aL^2)$. For each such $r$ and every prescribed fixed $k\ge2$, it contains $\gg_k Q/(aL^2)$ pairwise disjoint progressions
+\begin{equation}\label{eq:syncAP}
+ q_i=q_*+ias,\qquad m_i=m_*+irs,\qquad 0\le i<k,\quad s>0,
+\end{equation}
+where all $q_i$ are prime and either all $m_i$ are prime or all $m_i$ are products of two distinct primes exceeding $X^{.188}$. Each term satisfies the original relation $q_ir+2=am_i$.
+\end{theorem}
+
+The common prime $r$ is of order $X/Q$ in both panels; the long prime and all tags are allowed to vary with $X$. A progression in \eqref{eq:syncAP} is not a progression of twin primes. In fact the integers $q_i r$ and $a m_i$ are composite. The homogeneous residual-semiprime alternative cannot be dropped.
+
+The method is a tagged version of a switched Chen sieve, followed by incidence counting and relative Szemer\'edi. Chen's theorem and its progression refinements by Green--Tao \cite{GTrestriction} and Zhou \cite{Zhou} are the relevant qualitative precedents. They establish prime/semiprime neighbor patterns and progressions of Chen primes, not the polynomial-size common factors and fixed numerical fibers asserted here. The new issue in this study is retaining both tags and the actual long prime through the sieve and the subsequent density argument. We do not claim priority over all related results. We use the distribution theorems as proved black boxes and supply their precise applications rather than treating an arbitrary joint factor gate as a separated coefficient.
+
+\section{Analytic inputs and bookkeeping}\label{sec:inputs}
+We give the needed forms of the distribution and sieve results explicitly. All implied constants in what follows can depend on the fixed exponent margins, the number of source factors, the sieve tolerance, and the required logarithmic precision, but not on a selected subset of tags.
+
+\paragraph{Fixed-residue distribution.}
+Use Pascadi \cite[Definition 4.3 and Proposition 4.4, (4.15), version 2]{Pascadi} at fixed residue $b=2$ or $-2$. For $N_0M_0\asymp X$ and three modulus factors of dyadic sizes $D_1,D_2,D_3$, suppose for some fixed $\epsilon>0$
+\begin{equation}\label{eq:pascadi}
+ D_1\le N_0X^{-\epsilon},\quad
+ N_0^2D_2D_3^2\le X^{1-15\epsilon},\quad
+ N_0^2D_2^5D_3^2\le X^{2-40\epsilon}.
+\end{equation}
+For bounded coefficients $\alpha_n,\beta_m,\gamma_i(d_i)$, with the modulus factors coprime to $b$, the weighted sum of
+\[
+ \one_{nm\equiv b\ (d_1d_2d_3)}
+ -\frac{\one_{(nm,d_1d_2d_3)=1}}{\ph(d_1d_2d_3)}
+\]
+over $n\sim N_0,m\sim M_0,d_i\sim D_i$ is $O_B(X/L^B)$, provided $\alpha_n$ satisfies the stated Siegel--Walfisz condition and is supported on $P^-(n)\ge X^{1/(\log\log X)^3}$. The Siegel--Walfisz condition includes a supplementary coprimality condition $(n,d)=1$ with an allowed fixed divisor-power factor in $d$. The coefficients can be divided by fixed bounds, or by fixed powers of $L$ if those occur in a decomposition. In this paper the short $n$ is always a single genuine prime in an unweighted numerical interval of polynomial size. It satisfies the required condition: use Siegel--Walfisz for moduli up to $\log^C X$, the trivial interval progression bound and $\ph(q)\gg q^{1/2}$ above that threshold (choose $C$ after $B$), and remove the primes dividing the supplementary $d$, at cost at most $O(\omega(d))$. Subintervals of a dyad satisfy the same absolute error bound by subtraction. All short primes exceed the roughness threshold for large $X$.
+
+We also use the ordinary maximum-over-reduced-residues Bombieri--Vinogradov estimate \cite{Bombieri,Vinogradov} for primes at scale $Y$, with an arbitrary fixed power of the logarithm saved for moduli $\le Y^{1/2-\eta}$, $\eta>0$. The two endpoint counts give the interval version. A fixed divisor-power weight in the modulus sum is harmless: if $e(d)$ is the maximum absolute discrepancy at $d$, then $e(d)\ll Y\tau(d)^C/d+1$ trivially. Cauchy--Schwarz bounds $\sum \tau(d)^C e(d)$ by $(\sum e(d))^{1/2}(\sum \tau(d)^{2C}e(d))^{1/2}$; the latter sum is $O(Y\log^{C'}Y)$ by divisor moments. Request twice the requisite saving. We use PNT, Mertens and Siegel--Walfisz in their classical forms.
+
+\paragraph{Separated-error linear sieve.}
+Here we use precisely Theorem 1 of Iwaniec \cite{IwaniecError}, pp.~308--309, rather than assuming that individual sharp Rosser coefficients are well-factorable. For a nonnegative finite multiset with divisibility counts $A_d=Tg(d)+r(d)$, take on odd primes
+\[
+ g(d)=1/\ph(d),\qquad V(z)=\prod_{2<p<z}(1-g(p)).
+\]
+For any split $D=D_1D_2$, $z\le D^{1/2}$, and any fixed tolerance $\rho>0$, that theorem bounds the sifted count below by $TV(z)(f(s)-\rho)$ minus an error and above by $TV(z)(F(s)+\rho)$ plus an error, for sufficiently large $D$, where $s=\log D/\log z$. Each error is bounded by a fixed finite number (depending on $\rho$) of sums of the shape
+\begin{equation}\label{eq:sep}
+ \left|\sum_{d_1\le D_1,\ d_2\le D_2}
+       c_1(d_1)c_2(d_2)r(d_1d_2)\right|,
+ \qquad |c_i|\le1,
+\end{equation}
+with $d_i$ supported on products of odd primes below $z$ (the original remainder may be used without imposing an extra squarefree constraint on the product). The theorem allows the prescribed split; the actual remainder coefficients, not necessarily the sharp sieve weights, separate. Its dimension condition follows from Mertens for $g(p)=1/(p-1)$ and the absolutely convergent correction to the usual dimension-one product. Its prime-power condition follows from $\sum_{e\ge2}g(p^e)=1/(p-1)^2$. In particular
+\begin{equation}\label{eq:V}
+ V(z)\sim\frac{e^{-\gamma}\K}{\log z},\qquad
+ F(2)=e^\gamma,\qquad f(s)=\frac{2e^\gamma}{s}\log(s-1)\quad(2\le s\le4).
+\end{equation}
+Finite nonnegative real selector weights follow by integration over indicator selectors; equivalently the sieve bounds are linear in the multiset. In the applications, we request sufficiently small fixed $\rho$ and use strict positive margins, not a limit of the distribution theorem in a growing number of sieve factors.
+
+\begin{lemma}[Physical clips and principal terms]\label{lem:book}
+In applications of \eqref{eq:pascadi} below, products of a fixed number of genuine prime factors may be restricted to the stated physical interval and to a fixed choice of least prime, with the other factors grouped in the bounded long row. The error remains $O_B(X/L^B)$. The principal terms may be evaluated using $1/\ph(d)$ for a sieve divisor $d=d_1d_2$, independently of the prime modulus tag, at a cost $O_B(X/L^B)$ in the remainder sums \eqref{eq:sep}.
+\end{lemma}
+\begin{proof}
+The product row with a fixed number of prime labels has bounded multiplicity, by unique factorization (at most a fixed factorial); numerical selectors on its designated factor only decrease this bound. Divide by that bound before applying Proposition 4.4. For the physical restrictions, divide the polynomial-size factor ranges into dyads and then intervals of multiplicative width $1+L^{-C}$. On a full box, the short prime lies in an ordinary interval, and the remaining factors form a bounded coefficient on the product; split that product dyadically. This is a polynomial number of logarithmic boxes. The incomplete boxes touching a product boundary or an ordering boundary can be covered by full boxes of this mesh. For each boundary, fixing all but one factor restricts the last factor to relative length $O(L^{-C})$; all factors are at least a fixed power of $X$. The number of integer tuples in such boxes is $O(XL^{-C+O(1)}+X^{1-c}L^{O(1)})$ for some $c>0$, by summing reciprocals of the fixed factors. For a product boundary use the factor whose value is constrained by the product; for an ordering boundary use either of the two compared factors. All comparisons are among a fixed number of labels. The principal sum over modulus labels costs at most a fixed power of $L$, since $\sum_{d\le X^C}\tau(d)^C/\ph(d)\ll L^{O_C(1)}$. On boundary boxes the actual error is bounded by the congruence count with absolute coefficient weights plus the corresponding principal sum. Use the distribution theorem on those full boxes with nonnegative coefficients; the short prime remains unweighted. This bounds the former by the latter plus an arbitrarily small logarithmic error. Choose the mesh precision first and the distribution precision afterwards. This proves the clip assertion, including the shifted interval $(X+2,2X+2]$. When a smallest-prime interval is needed to choose the sieve split, its endpoints are fixed before this subdivision. Restrictions to distinct primes can be imposed by subtracting equality cases, also within the ordering-boundary estimate. Repeated prime bases of size at least $X^c$ in an actual integer can alternatively be removed at cost $\ll X\sum_{p\ge X^c}p^{-2}$, with bounded multiplicity.
+
+For the principal assertion let $a_0$ be a prime modulus tag. The exact denominator is $\ph(a_0d)$, not $\ph(a_0)\ph(d)$. If $a_0\mid d$ the ratio of the former to the latter is $a_0/(a_0-1)$; otherwise they are equal. The discrepancy in replacing the reciprocal is at most $1/a_0$ times the factored main term. The modulus tag has polynomial size. Moreover if a source prime factor $p$ divides the modulus, the exact principal includes zero via the coprimality indicator. In the sieve part the correction is bounded using
+\[
+ \sum_{d\le X^C,\ p\mid d}\frac{\tau(d)^C}{\ph(d)}\ll_C \frac{L^{O_C(1)}}p.
+\]
+This follows by writing $d=p^e d'$ with $(p,d')=1$ and summing the geometric prime-power tail; the remaining divisor-harmonic sum is bounded by its Euler product. If a source factor equals the prime tag, the tag harmonic sum for that particular tuple loses at least a fixed power of $X$, as it contains at most the fixed number of source factors, each of polynomial size. In every case the total source tuple count is $O(XL^{O(1)})$, and all correction primes are of polynomial size. Thus the total correction, even with the bounded number of separated sums and dyadic pieces, is $O(X^{1-c'}L^{O(1)})$. This implies the assertion. No coprimality of separate sieve factors with each other was presumed, and $g(d)$ is defined on powers as well as squarefree integers.
+\end{proof}
+
+\section{The two tagged sieve bounds}
+\subsection{Forward lower bounds}
+Let $S_X$ count the configurations $qr+2=am$ with the prime tags and true prime $r$ as in \eqref{eq:configuration}, but require only $P^-(m)>X^\xi$. Work first with the complete source, before any bound on $\Omega(m)$. The natural model total is
+\begin{equation}\label{eq:Tforward}
+ T=\sum_{q\sim Q,\ q\in\Pp} w(q)\#\{r\in\Pp:X<qr\le2X\}\,H_A(v)
+ =(1+o(1))\frac X L H_Q(w)H_A(v),
+\end{equation}
+with the last error uniform relative to the nonnegative harmonic mass. This is PNT in the interval $(X/q,2X/q]$. Divisibility of $m$ by $d$ is exactly $qr\equiv-2\pmod{ad}$.
+
+In panel L take $w=1$, and use the genuine $q$ as the short Siegel--Walfisz row in \eqref{eq:pascadi}, with $v(a)$ in the independent third modulus slot. Use the lower sieve with exponent $D=X^{.500}$ split as $d_1\le X^{.251},d_2\le X^{.249}$. The three slots are $(d_1,d_2,a)$, and $t_q>.252$. The exponent checks in \eqref{eq:pascadi} are
+\[
+ \begin{gathered}
+ .251<.252,\qquad 2(.254)+.249+2(.121)=.999<1,\\
+ 2(.254)+5(.249)+2(.121)=1.995<2.
+ \end{gathered}
+\]
+Constant dyadic factors and logarithmic mesh costs fit in the fixed slack (take, for example, the distribution parameter smaller than $10^{-5}$). By Lemma \ref{lem:book}, the separated errors are $O_B(X/L^B)$ with the principal model \eqref{eq:Tforward} and $g(d)$ as above. In particular arbitrary $v(a)$ has not been placed on the short prime. The lower constant in units $\K X H_Q(1)H_A(v)/L^2$ is, to within an arbitrarily small fixed tolerance and a uniform $o(1)$,
+\begin{equation}\label{eq:lL}
+ \ell_L=\frac2{.500}\log\left(\frac{.500}{.188}-1\right).
+\end{equation}
+Here $z=X^{.188}\le D^{1/2}$, and $s$ lies between 2 and 4. The difference between strict and weak threshold at a single prime is harmless: use the sieve prime set $2<p\le X^\xi$ (equivalently a cutoff immediately above $X^\xi$); the limiting product is unchanged.
+
+In panel S take $v=1$ and allow arbitrary $w(q)$. Fix each numerical $q$ first. The progression for the true prime $r$ is $r\equiv-2q^{-1}\pmod{ad}$. The lower sieve at $D=X^{.473}$ has every modulus $ad\le X^{.491}$; at the scale $Y=X/q\ge X^{.984}$ this is less than $Y^{1/2-\eta}$ for a fixed $\eta>0$ (e.g. $\eta=.0005$). If $q\mid ad$ there is no solution, and the factored principal error from this case is polynomially small after summing the sieve moduli, by the same divisor-harmonic estimate as in Lemma \ref{lem:book}. All other residue classes are reduced. For each fixed $q$ the multiplicity of writing a modulus as $ad$ (and splitting $d$ if the separated form is used) is divisor-bounded. Weighted Bombieri--Vinogradov as above gives absolute error $O_B((X/q)L^{-B})$. Summing over $q$, with $w(q)$, costs at most another logarithmic factor; no SW assertion about $w$ is needed. Repeated $a$ in $d$ is handled by the exact $\ph(ad)$ ratio of Lemma \ref{lem:book}. Thus the lower constant in units $\K X H_Q(w)H_A(1)/L^2$ is
+\begin{equation}\label{eq:lS}
+ \ell_S=\frac2{.473}\log\left(\frac{.473}{.172}-1\right),
+\end{equation}
+again to arbitrary fixed tolerance and a uniform $o(1)$. Both forward bounds count the full rough cofactor, including all its possible high ranks.
+
+\subsection{Switching the entire high-rank population}\label{sec:switch}
+Squares of primes exceeding $X^\xi$ in $m$ occur for at most $O(X^{1-\xi})$ physical integers (up to harmless constants); their tags are unique. Remove these with a negligible error. Since $m\le(2X+2)/a$, the only unwanted ranks $j=\Omega(m)\ge3$ are $j=3,4$ in L and $j=3,4,5$ in S. We bound every such rank, now taking $am=a p_1\cdots p_j$ as the genuinely factored source. Put the primes $p_1<\cdots<p_j$ in their exact order, each $>X^\xi$. For each source and each true tag $q\sim Q$ dividing $am-2$, primality of $r=(am-2)/q$ is majorized by sifting $r$ by the odd primes $p<X^{D'/2}$, where $D'$ denotes the level \emph{exponent}. We use the upper sieve at level $X^{D'}$ and $s=2$; in both panels $r$ is larger than the sifting threshold by a fixed power of $X$. The switched progression is $am\equiv2\pmod{qd}$. The source coefficient retains the whole high-rank factorization, not a conjectural distribution of its parity.
+
+In L, use $D'=.363$. To retain arbitrary $v(a)$ in the long row, put the smallest residual genuine prime $p_1$ in the short row, never $a$. Its exponent lies between $.188$ and $.88/3+o(1)<.295$. Divide this compact range into finitely many intervals $[\nu_0,\nu_0+\delta]$, with $\delta\le.0001$. Split the sieve level as
+\[
+ d_1\le X^{\nu_0-\eta},\qquad d_3\le X^{.363-\nu_0+\eta},\qquad \eta=.0001,
+\]
+using the three slots $(d_1,q,d_3)$. All exponents are positive. For a short size $N_0\le X^{\nu_0+\delta}$ the first slot has slack $\eta$, and the other two checks are
+\[
+ 2(\nu_0+\delta)+.254+2(.363-\nu_0+\eta)=.980+2(\delta+\eta)<1,
+\]
+\[
+ 2(\nu_0+\delta)+5(.254)+2(.363-\nu_0+\eta)=1.996+2(\delta+\eta)<2.
+\]
+A single sufficiently small fixed $\epsilon$ in \eqref{eq:pascadi} works for all these intervals and constant endpoint factors. The long row is the product of $a$ with all residual primes except $p_1$, with the selector $v(a)$; it is bounded by a fixed multiplicity. The physical order and product clips are legitimate by Lemma \ref{lem:book}. We use Iwaniec's prescribed two-factor error split separately on each $p_1$ interval. The number of such intervals is fixed. The resulting upper main term adds over the disjoint source populations, not with a multiplicity equal to the number of splits.
+
+In S take $D'=.605$, with unweighted true $a$ as short row, leaving all residual factors in the bounded long row. The slots are $(q,d_2,d_3)$ with $d_2\le X^{.249}$ and $d_3\le X^{.356}$. Arbitrary $w(q)$ is in the first modulus slot. The checks are
+\[
+ \begin{gathered}
+ .016<.017,\qquad 2(.018)+.249+2(.356)=.997<1,\\
+ 2(.018)+5(.249)+2(.356)=1.993<2.
+ \end{gathered}
+\]
+These checks include the small-$a$ end; it is not a subpower short factor. Apply \eqref{eq:pascadi} to the separated remainder and then Lemma \ref{lem:book}. In particular $q$ may divide the sieve divisor in this panel, and some source primes may divide a sieve divisor in either panel. The exact modulus is $qd$, with the actual totient and coprimality indicator; the factored principal is used only after the correction estimate. The lower and upper sieve operations do not require a simultaneous arbitrary selector on the two tags.
+
+\subsection{Uniform simplex counts and the signed debit}\label{sec:constants}
+For $S>j\xi$ define the sorted prime-simplex density
+\begin{equation}\label{eq:Ij}
+ I_j(S,\xi)=\frac1{j!}\int_{\substack{x_i\ge\xi\ (1\le i\le j)\\ x_1+\cdots+x_j=S}}\frac{dx_1\cdots dx_{j-1}}{x_1\cdots x_j},
+ \quad x_j=S-\sum_{i<j}x_i;
+\end{equation}
+otherwise set it to zero. Uniformly in $a$ in the dyad, the number of $j$ distinct primes $p_i$ in increasing order, all $>X^\xi$, with $X< a\prod p_i-2\le2X$, is
+\begin{equation}\label{eq:factor-count}
+ \frac{X}{aL}\bigl(I_j(1-u_a,\xi)+o(1)\bigr).
+\end{equation}
+For completeness, count labelled tuples and divide by $j!$. Fix the first $j-1$ factors and use PNT for the last one in the interval with endpoints $(X+2)/(a\prod_{i<j}p_i)$ and $(2X+2)/(a\prod_{i<j}p_i)$, intersected with $p_j>X^\xi$. Outside an $O(1/L)$ collar of the last-factor boundary the interval is untruncated. Its count equals $(1+o(1))X/(a\prod_{i<j}p_i\,Lx_j)$, uniformly since the last-factor size is polynomial. The collar contributes $o(X/(aL))$ by the same upper PNT estimate and the harmonic prime measure; the density is bounded on the compact domain $x_i\ge\xi$. The measures $\sum_p p^{-1}\delta_{\log p/L}$ converge on compact positive exponent intervals to $dx/x$ by partial summation. Approximation by a finite mesh, with the hyperplane boundary of zero measure, proves \eqref{eq:factor-count}, uniformly for the compact $S$ ranges, including their moving endpoints. Repeated primes have negligible reciprocal-square tails. The uniform statement also follows for a sum of disjoint smallest-prime boxes; it does not assume any joint shifted-prime density.
+
+By \eqref{eq:V}, the switched upper sieve costs $2\K/(D'L)$ times its model total, up to an arbitrarily small fixed tolerance. This model total is the genuine count \eqref{eq:factor-count}, summed over $a$ with its selector, multiplied by $\sum_{q\sim Q}w(q)/\ph(q)$. The difference between $1/\ph(a)$ and $1/a$, or $1/\ph(q)$ and $1/q$, is polynomially small relative to the corresponding harmonic masses. In the normalization of \eqref{eq:Tforward} the ratio of the $q$ harmonic sum to $H_Q(w)$ is at most $1-\inf t_q+o(1)$. Hence the upper debit coefficient is bounded by
+\begin{equation}\label{eq:debit}
+ \frac{2(1-\inf t_q)}{D'}\max_{S=1-u_a}\sum_{j\ge3} I_j(S,\xi),
+\end{equation}
+with just the indicated ranks in each panel. This factor $1-t_q$ is essential; the switched source is normalized in a different prime variable from the forward source. All relative $o(1)$ terms are uniform in selectors since the ordinary factor-count asymptotic is uniform per numerical tag.
+
+\paragraph{Panel L: a simple analytic upper.}
+If the $x_i$ in \eqref{eq:Ij} have sum $S$ and each is at least $\xi$, then
+\[
+ \prod_{i=1}^j x_i\ge\xi^{j-1}(S-(j-1)\xi).
+\]
+Indeed shifting excess from the smaller of two coordinates to the larger decreases their product, until only one excess coordinate is left. The simplex volume is $(S-j\xi)^{j-1}/(j-1)!$. For $.879\le S\le.880$, $\xi=.188$, we obtain the rational bounds
+\[
+ I_3\le\frac{1560250}{3333381},\qquad I_4\le\frac{409600}{58867641}
+\]
+by using $.880$ in the numerator and $.879$ in the denominator of
+\[
+ \frac{(S-j\xi)^{j-1}}{j!(j-1)!\xi^{j-1}(S-(j-1)\xi)}.
+\]
+The resulting debit \eqref{eq:debit} is at most $1912939218800/977143972959<1.958$. In \eqref{eq:lL} the logarithm has exact argument $\frac{.500}{.188}-1=\frac{78}{47}$. The positive series $\log y=2\sum_{i\ge0} ((y-1)/(y+1))^{2i+1}/(2i+1)$ yields
+\[
+ \ell_L>8\left(\frac{31}{125}+\frac{(31/125)^3}{3}\right)
+ =\frac{11863328}{5859375}>2.0246.
+\]
+Thus there is a margin exceeding $.0666$. The lower bound $.05$ in \eqref{eq:large} follows by taking the sieve tolerances sufficiently small and then $X$ large. This intentionally weaker constant needs no fine angular numerical integration.
+
+\paragraph{Panel S: a short rational bound.}
+For $k=S/\xi$ and $b_j(k)=SI_j(S,\xi)$, symmetry and $S=\sum x_i$ in the integral give the useful identity
+\begin{equation}\label{eq:bj}
+ b_j(k)=\frac1{(j-1)!}\int_{\substack{y_i\ge1\ (i<j)\\ \sum_{i<j}y_i\le k-1}}\prod_{i<j}\frac{dy_i}{y_i}.
+\end{equation}
+To see this, multiply the integrand by $S$ and sum the $j$ terms obtained by canceling one of the denominators. Permuting the variables preserves the coordinate simplex measure; after scaling by $\xi$, every term is the displayed integral. In particular $b_j$ is nondecreasing in $k$.
+
+Here $.982\le S\le.983$. The following small rational certificate is included to make the strict margin reproducible without any analytic quadrature assumption. Set $k_*=983/172$, $G=40$, $B_*=10^8$. Partition the $y$ coordinates into intervals $[1+i/G,1+(i+1)/G]$. A cell intersecting the simplex in \eqref{eq:bj} has $\sum i\le m_j=\lfloor G(k_*-j)\rfloor$, and each integral of $dy/y$ over the full interval is at most $1/(G+i)$. Define integers
+\[
+ W_i=\left\lceil\frac{B_*}{G+i}\right\rceil,\quad C_0(0)=1,\ C_0(t)=0\ (t>0),\qquad
+ C_{r+1}(t)=\sum_{i=0}^t W_i C_r(t-i).
+\]
+Then exactly
+\begin{equation}\label{eq:certificate}
+ b_j(k_*)\le \frac{\sum_{t=0}^{m_j}C_{j-1}(t)}{(j-1)!B_*^{j-1}}.
+\end{equation}
+The integer comparisons (rounding upward) are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$j$ & $m_j$ & upper numerator & denominator\\\midrule
+3&108&62035&100000\\
+4&68&5727&100000\\
+5&28&36&100000\\\bottomrule\end{tabular}
+\end{center}
+Each entry means the right side of \eqref{eq:certificate} is smaller than the stated rational. The recurrence and these comparisons are also specified as integer-only pseudocode in Appendix \ref{app:integer}; no numerical output from a supplied checker is needed. Consequently \eqref{eq:debit} is bounded by
+\[
+ \frac{2(.985)}{.605\cdot .982}\frac{62035+5727+36}{100000}
+ =\frac{6678103}{2970550}<2.249.
+\]
+The forward logarithm has argument $.473/.172-1=7/4$. The same first two positive series terms show
+\[
+ \ell_S>\frac4{.473}\left(\frac3{11}+\frac{(3/11)^3}{3}\right)
+ =\frac{1488000}{629563}>2.3635.
+\]
+The resulting margin exceeds $.1145$, proving \eqref{eq:small} with constant $.10$ after fixed tolerances and uniform relative errors. All three possible high ranks are included. In both panels any $m$ with $\Omega(m)=2$ but not squarefree was removed in the polynomially small square error; no prime-power residual is passed off as two distinct primes.
+
+This completes the two aggregate bounds in Theorem \ref{th:tag}. To obtain \eqref{eq:gooda}, let $v$ be the indicator of the primes violating that bound. Comparing their sum with \eqref{eq:large} gives $H_A(v)\ll_B L^{3-B}$ because $H_Q(1)\asymp L^{-1}$. Taking $B>4$ yields $o(A/L)$ exceptional primes. This is a dualization in a coefficient slot actually allowed by the distribution input. The proof of \eqref{eq:goodq} uses \eqref{eq:small} in the same way and $H_A(1)\asymp L^{-1}$. This proves Theorem \ref{th:tag}.
+
+\section{Incidences with a true common prime}
+\begin{proof}[Proof of Theorem \ref{th:distinct}]
+Make a bipartite graph whose vertices on one side are the numerical pairs $(q,a)$ of tags and on the other are the actual long primes $r\in[X/(2Q),2X/Q]$. Use exactly the edges counted by $E_X(1,1)$. There are $\gg X/L^4$ edges, at most $CQA/L^2$ tag-pair vertices and at most $CX/(QL)$ long-prime vertices, by PNT. For fixed $r$, two incident edges cannot share $q$, because the tag $a$ is the unique least prime factor of $qr+2$. Nor can they share $a$: since $a\nmid r$, the two $q$ would be congruent modulo $a$, whereas $2Q<A$ in panel S.
+
+Pad the prime vertex set by zero-degree vertices to an integer $R_0\asymp X/(QL)$ bounding its size. Its average degree is $\gg Q/L^3\to\infty$. The function $d\mapsto\binom{d}{k}$ on nonnegative integers has convex piecewise-linear interpolation (for $k=1$ it is linear; for $k\ge2$ the second differences are nonnegative). Jensen therefore gives
+\[
+ \sum_r\binom{\deg r}{k}\gg_k \frac{X}{QL}\left(\frac{Q}{L^3}\right)^k.
+\]
+There are at most $(CQA/L^2)^k$ possible $k$-sets of tag pairs. Some such set has at least the asserted number of common numerical primes. The lower bound has exponent at least $1-.016-k(.018)$ before logarithms, positive for $k\le54$.
+
+For an explicit affine description of the common fiber put $M=\prod_{i=1}^k a_i$. CRT selects a reduced class $b\bmod M$ via $b\equiv-2/q_i\pmod{a_i}$. Write $r=Mh+b$ and
+\[
+ m_i=\frac{q_iM}{a_i}h+\frac{q_i b+2}{a_i}.
+\]
+These forms are primitive. At $q_i$ the constant of $m_i$ is $2/a_i$ modulo $q_i$; at $a_j$ for $j\ne i$ it is $2(1-q_i/q_j)/a_i$, which is nonzero since $q_i,q_j<a_j$ are distinct. Their pairwise determinants with the $r$ form have absolute value $2M/a_i$, and among two $m$ forms have absolute value $2M|q_i-q_j|/(a_i a_j)$. They are distinct affine forms on a parameter interval of length $\asymp X/(QM)$. We have not asserted simultaneous primality of these forms; the incidence count retains the exact residual alternative.
+\end{proof}
+
+\begin{proof}[Proof of the growing-family part of Theorem \ref{th:grow}]
+Fix a good $a$. Use the graph between genuine primes $q\sim Q$ and $r\asymp X/Q$ with edges \eqref{eq:configuration}. By \eqref{eq:gooda} the number of edges is at least $cX/(aL^3)$. For every $r$ all its neighbors lie in the single reduced class $q\equiv -2/r\pmod a$. Since $Q/a$ is polynomially large, the one-form case of Lemma \ref{lem:upper} below gives at most $CQ/(aL)$ possible prime neighbors in a given class: the slope is the polynomial-size prime $a$. This is also the ordinary Brun--Titchmarsh upper estimate; no prime lower bound in an individual growing progression is used.
+
+Pad the $r$ vertices to $R_0\asymp X/(QL)$, so the average degree is at least $d_0=c'Q/(aL^2)$. For $1\le k\le d_0/4$ the convexity argument gives
+\[
+ \sum_r\binom{\deg r}{k}\ge R_0\binom{\lfloor d_0\rfloor}{k}
+ \ge \frac{R_0(d_0/2)^k}{k!}.
+\]
+Every counted tuple of $q$'s lies in one class modulo $a$. The total number of possible $k$-sets is at most $a(CQ/(aL))^k/k!$. Division proves \eqref{eq:growing} with absolute-in-$k$ constants. Since $1-t_q-u_a\ge.625$, $k=\lfloor\lambda L/\log L\rfloor$ gives the stated power lower bound; $k$ is far below $d_0/4$.
+
+For two distinct neighbors, $m_i-m_j=r(q_i-q_j)/a$. No common prime divisor can be $r$, as $am_i\equiv2\pmod r$. Every prime factor of the nonzero integer $(q_i-q_j)/a$ is at most $O(Q/a)\le O(X^{.134})$, smaller than $X^{.188}$. The residuals are therefore pairwise coprime. In the all-semiprime branch a family of size $k$ consequently exhibits $2k$ distinct residual prime bases, with no loss through repeated factors.
+
+For the rich-fiber assertion discard $r$ with degree below $d_0/2$. They carry at most half the edges. Each remaining $r$ has degree at most $O(Q/a)$ even without a prime upper bound, so their number is $\gg X/(QL^3)$. (The one-form upper sieve could save another logarithm here.) Writing $q=q_0+ah$, the permissible $h$ lie in an interval of length $H\asymp Q/a$. Each rich fiber has at least $cH/L^2$ realized $h$. The remaining progression claim follows from the uniform lemma in the next section.
+\end{proof}
+
+\section{A uniform two-form transference lemma}\label{sec:AP}
+The usual fixed-coefficient linear-forms theorem cannot simply be invoked on these moving fibers. Also the two forms on any one progression direction have parallel linear parts. We therefore verify the needed local conditions explicitly.
+
+\begin{lemma}[Progressions in a dense subset of a rough two-form fiber]\label{lem:trans}
+Let $H$ be between $X^\kappa$ and $X^C$ for fixed positive constants $\kappa,C$. Let $L_1(h)=Ah+b$ and $L_2(h)=Bh+c$ be integral affine forms, with positive odd slopes $A,B$, and $Ac-Bb=\pm2$. Suppose all prime divisors of $AB$ exceed $X^\kappa$ (a slope may be 1). In an integer interval of length $H$ let $\mathcal T$ consist of at least $\delta H/L^2$ integers, for fixed $\delta>0$, such that both values are positive and have no prime factors $\le X^\kappa$. For each fixed $k\ge2$ and sufficiently large $X$, $\mathcal T$ contains $\gg_{k,\kappa,C,\delta} H/L^2$ disjoint nonconstant $k$-term arithmetic progressions. The same conclusion holds for any subset of the indicated size, uniformly in the slopes and intercepts.
+\end{lemma}
+\begin{proof}
+For $k=2$ pairing distinct integers suffices. Let $k\ge3$. The proof uses the relative Szemer\'edi theorem of Conlon--Fox--Zhao \cite[Definition 2.1 and Theorem 2.4]{CFZ}. It states that a measure $\nu\ge0$ on a large cyclic group satisfying the $k$-linear forms condition majorizes a nonnegative function of fixed positive mean only if that function has a positive normalized $k$-AP count, with a bound depending on $k$ and the mean. We verify exactly this condition.
+
+Take a slowly increasing $w$, and $W=\prod_{p\le w}p$. For large $X$ every such prime is coprime to the slopes. The number of possible residues $h\bmod W$ at which both values are units is
+\[
+ W\cdot\frac12\prod_{2<p\le w}(1-2/p)\asymp W\left(\frac{\ph(W)}W\right)^2.
+\]
+At two there is one forbidden residue, at every odd prime two distinct forbidden residues, because the resultant is $\pm2$. Thus some viable class $h=h_c+Wz$ contains at least $c_0(H/W)(W/\ph(W))^2/L^2$ members of $\mathcal T$. Translate $z$ so its interval $I$ begins at 0, with length $H_0\asymp H/W$. Embed $I$ in $\mathbb Z/P\mathbb Z$ for a prime $P$ between $4H_0$ and $16H_0$. Choose $R=H_0^\varepsilon$, where $\varepsilon>0$ depends only on $k,\kappa,C$ and is sufficiently small that $R<X^\kappa$. Define
+\[
+ \Lambda_R(n)=\sum_{d\mid n,\ d\le R}\mu(d)\log(R/d),\qquad
+ \nu(z)=\prod_{i=1}^2\left(\frac{\ph(W)}{W}\frac{\Lambda_R(L_i(h_c+Wz))^2}{\log R}\right)
+ \quad (z\in I),
+\]
+and $\nu=1$ outside $I$ (translation absorbed into $h_c$). Set $g=\nu\one_{\mathcal T\cap (h_c+W\mathbb Z)}$ in $I$, zero outside it, with the indicator understood in the $z$ coordinate. At every member, $\Lambda_R$ equals $\log R$, hence $0\le g\le\nu$, $g\ll L^2$ and
+\[
+ \E g\gg \delta\frac{(\log R)^2}{L^2}\gg_{k,\kappa,C,\delta}1.
+\]
+Here the loss from the $W$ class is precisely compensated by the two divisor-square normalizations. We choose $w$ so slowly that $W=H^{o(1)}$.
+
+\paragraph{Local verification.}
+The CFZ linear forms condition tests products of subsets of the $k2^{k-1}$ forms in $2k$ variables
+\[
+ \psi_{j,\omega}(x)=\sum_{i\ne j}(i-j)x_i^{(\omega_i)},\quad
+ 1\le j\le k,\quad \omega\in\{0,1\}^{[k]\setminus\{j\}}.
+\]
+Distinct such direction vectors are nonproportional: different omitted indices give different nonzero coordinate supports, as do different replicas at the same index. Their integer minors are bounded in terms of $k$; for all primes above a fixed bound they are pairwise independent over the residue field. Within one direction our test has two sites, with the same representative for that direction.
+
+Consider an integer coordinate box in which the chosen directions have fixed wrap representatives $\bar\psi=\psi-eP$ and each selected occurrence has a fixed status inside or outside $I$. The nonconstant factors are divisor squares for $L_i(h_c+W\bar\psi)$. Let $m$ be their number of affine sites, at most $2k2^{k-1}$. At primes $p\le w$, all nonempty root intersections have density zero. At $p>w$ not dividing $AB$, each singleton root has density $1/p$. Any intersection involving two different directions has density at most $p^{-2}$ by the bounded-minor observation, once $w$ is large. The two sites in a single direction have disjoint roots by $Ac-Bb=\pm2$. Thus every intersection of at least two distinct sites has density at most $p^{-2}$. At primes dividing $AB$ one may not claim the singleton density; these primes all exceed $R$ and cannot occur in the finite divisor-square expansion. For the Euler calculation one can assign them artificial local densities with each singleton probability $1/p$ and all higher intersections zero (disjoint sets of events, possible since $p>m$). This changes no term of the truncated expansion. We have not replaced the actual local densities at any prime which can occur in a divisor label.
+
+\paragraph{Evaluation of the divisor-square mean.}
+We spell out how the local check gives the analytic input, rather than citing a linear-forms statement with inapplicable nonparallel hypotheses. Expand the $m$ squares into divisors $d_i,d'_i\le R$. CRT evaluates a complete residue box by the product of the local intersection probabilities. On a box of shortest side $H_1$, the incomplete residue error for each term is $O_k(R^{2m}/H_1)$, since the combined modulus is at most $R^{2m}$; summing over the $R^{2m}$ divisor tuples and their logarithms costs $O_k(R^{4m}(\log R)^{2m}/H_1)$. With $\varepsilon$ sufficiently small this is negligible for $H_1\asymp P/T$ and any slowly increasing mesh parameter $T$.
+
+For the resulting complete Euler sum use the Mellin identity for the positive-part logarithm and the residue estimate in Green--Tao \cite[\S10, (10.5)--(10.9), Lemma 10.4]{GT}. Here is its local reduction. For complex variables $z_i,z'_i$ the Euler factor is
+\[
+ E_p=\sum_{U,V\subseteq[ m]}(-1)^{|U|+|V|}\,\omega_{U\cup V}(p)\,p^{-\sum_{i\in U}z_i-\sum_{i\in V}z'_i},
+\]
+where $\omega_\varnothing=1$ and $\omega_J$ is the checked intersection density. For $p>w$ this equals
+\[
+ 1-\sum_i\bigl(p^{-1-z_i}+p^{-1-z'_i}-p^{-1-z_i-z'_i}\bigr)+O_m(p^{-2+4m\sigma})
+\]
+when all real parts are at least $-\sigma$, for a fixed sufficiently small $\sigma>0$. At $p\le w$, $E_p=1$. Divide the Euler product by
+\[
+ \prod_{i=1}^m\frac{\zeta(1+z_i+z'_i)}{\zeta(1+z_i)\zeta(1+z'_i)}.
+\]
+The quotient $G$ is analytic in the region of Lemma 10.4, taking for instance $\sigma<1/(16m)$. For $p>w$ its product and each fixed derivative norm converge absolutely by the displayed error and the corresponding logarithmic derivative bounds. At zero that portion is $1+O_m(\sum_{p>w}p^{-2})=1+o(1)$. The finite factors $p\le w$ give $(W/\ph(W))^m$ at zero and derivative norms bounded in terms of $m,w$ alone. Take $w$ sufficiently slowly increasing that these norms are $(\log R)^{o(1)}$. The Mellin integrals on initial lines of real part 1 converge absolutely, so the artificial large-prime assignments do not affect the truncated sum: every term containing such a prime has a vanishing positive-part cutoff. Lemma 10.4, applied to $G$ and the above zeta ratios with factors $R^{z_i+z'_i}/(z_i^2(z'_i)^2)$, evaluates the main term as
+\[
+ (1+o(1))(W/\ph(W))^m(\log R)^m.
+\]
+Its derivative errors are $O_m((\log R)^{m-1+o(1)})$ under the preceding slow-growth choice. Normalizing each site by $(\ph(W)/W)/\log R$ gives $1+o(1)$. The constants are uniform in the physical affine coefficients and all fixed wrap representatives, since the only local input used is the proved singleton and pair-intersection bounds. This is the same contour evaluation as in the cited proof, applied to the checked Euler factors, not Proposition 9.5 as a black box for parallel forms.
+
+\paragraph{Wrapping and support.}
+Partition the $2k$ cyclic coordinate intervals into $T$ pieces of comparable length. There are $O_k(T^{2k-1})$ boxes meeting one of the finitely many wrap or support boundary hyperplanes: fix all but one interval index on a nonzero coefficient and only $O_k(1)$ choices can meet the hyperplane. On the other boxes the preceding calculation gives normalized mean $1+o(1)$. On a boundary box bound the nonnegative product by a finite sum of tests: for each \emph{whole direction} select either the constant 1 or its two-site product with a possible common wrap representative. Each alternative is one of the tests just evaluated on a full box, with $O_k(1)$ mean. This never splits the two sites of a direction into different representatives, which would invalidate the resultant check. The boundary contribution is $O_k(1/T)$; first choose the slow mesh and $w$, then let $X\to\infty$. The full set of CFZ linear forms tests is therefore $1+o(1)$.
+
+The relative theorem now supplies a positive cyclic $k$-AP count for $g$. Zero steps contribute at most $O_k(L^{2k}/P)=o(1)$. Since $I$ has length less than $P/4$, each nonzero cyclic progression whose terms all lie there is an ordinary integer progression: the second differences vanish modulo $P$ and have absolute value less than $P$. Reverse the progression if its step is negative. Returning to the $h$ coordinate gives a nonconstant progression in $\mathcal T$. The argument works uniformly for every subset of at least half the initial lower size, with a freshly chosen viable residue class. Greedily remove whole $k$-progressions until fewer than half of the original set remain; this yields $\gg H/L^2$ disjoint progressions with an implied constant depending on $k$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{th:grow}]
+For a rich fixed $a,r$ the two forms in the variable $h$ are $q=q_0+ah$, $m=m_0+rh$, with $am_0-rq_0=2$. Their slopes are odd genuine primes, and $H\asymp Q/a$ is polynomially large (exponents between $.131$ and $.134$, up to constants). Both values on the selected set are free of primes $\le X^\kappa$ for a sufficiently small fixed $\kappa$ (for example $.05$); the same is true of the slopes. Color the selected $h$ by the two exact residual alternatives. At least one color has half the density. Apply Lemma \ref{lem:trans} to that color. The affine identities give precisely \eqref{eq:syncAP}, with a common positive step, and the coprimality proof already given applies to every pair of terms. The progression length is fixed before $X$ tends to infinity; the growing-$k$ incidence assertion does not authorize growing-length transference.
+\end{proof}
+
+\section{Disintegration into two genuine prime forms}\label{sec:pin}
+We record a further consequence in which the prime-or-semiprime uncertainty is resolved by keeping an additional genuine factor, not by proving a prime residual. This is a natural density statement on affine fibers and a limitation on using them to descend to a unit-slope shift.
+
+\begin{lemma}[Uniform elementary upper sieve]\label{lem:upper}
+Let $j$ be fixed and let $j$ nonconstant primitive integral affine forms be pairwise nonproportional. On an integer interval of length $B\ge X^\kappa$ suppose their coefficients have polynomially bounded heights. Let $E\ne0$ be the product of their slopes and pairwise resultants. The number of parameters at which all forms are positive primes is
+\[
+ \ll B L^{-j}\prod_{p\mid E}(1-1/p)^{-j}\ll B L^{-j}(\log L)^j.
+\]
+If all exceptional prime factors of $E$ other than 2 exceed $X^c$ for a fixed $c>0$, the last logarithmic factor may be omitted.
+\end{lemma}
+\begin{proof}
+Take $R=B^{1/20}$ and remove at most $O_j(R)$ parameters at which some form equals a positive prime at most $R$. For the remaining simultaneous primes the product $F$ of the forms has no prime factor at most $R$. Let $\rho(p)$ count its roots modulo $p$. If some $p\le R$ has $\rho(p)=p$, no remaining parameter qualifies. Omit primes with $\rho(p)=0$ and on the others put $g(p)=\rho(p)/p$ and $h(p)=(1-g(p))/g(p)$, extending both multiplicatively on squarefree integers supported on these primes. All divisor labels below are of this kind and at most $R$.
+
+For real $\lambda_d$ with $\lambda_1=1$, the sum of $(\sum_{d\mid F(t)}\lambda_d)^2$ over the interval majorizes the remaining prime count. CRT gives its main term $B\sum_{d,e}\lambda_d\lambda_e g([d,e])$. Since $g([d,e])=g(d)g(e)/g((d,e))$, expansion on the common divisor rewrites the quadratic form as $\sum_l h(l)y_l^2$, where $y_l=\sum_{l\mid d}\lambda_d g(d)$. Put
+\[
+ G=\sum_{l\le R}\frac{1}{h(l)},\qquad y_l=\frac{\mu(l)}{h(l)G}.
+\]
+M\"obius inversion gives $\lambda_1=\sum_l\mu(l)y_l=1$, the quadratic form $1/G$, and $|\lambda_d|\le1/(g(d)h(d))\le d$. The latter follows by writing $l=dt$ in the inversion and using $\sum_{t\le R/d}1/h(t)\le G$. The interval counting error is $O(\sum_{d,e}|\lambda_d\lambda_e|\rho([d,e]))=O(R^6)$, using $\rho([d,e])\le[d,e]\le R^2$. These two discarded errors are negligible at the asserted scale.
+
+For $p>j$ with $p\nmid E$ there are exactly $j$ distinct roots, so $1/h(p)=j/(p-j)\ge j/p$. Set $Y=R^{1/(10j)}$. In the finite product $\prod_{j<p\le Y,\ p\nmid E}(1+j/p)$, select each prime independently with probability $(j/p)/(1+j/p)$. The mean logarithm of the selected product is at most $j\sum_{p\le Y}\log p/p\le 2j\log Y$ for large $X$. By Markov's inequality at least half its weight has product at most $R$. Thus
+\[
+ G\gg (\log Y)^j\prod_{p\mid E}(1-1/p)^j.
+\]
+Here Mertens gives the bound for the complete product, and removing the exceptional primes costs at most the displayed factors, since $1+j/p\le(1-1/p)^{-j}$. This proves the first estimate. For $p\le L^2$ the inverse Euler product is $O((\log L)^j)$ by Mertens; for larger primes the total reciprocal sum is $O(\omega(E)/L^2)=O(1/L)$ because $|E|\le X^{O(1)}$. If all exceptions besides 2 are polynomially large, that sum is instead $o(1)$ over all odd exceptions. This proves the lemma uniformly, including the one-form estimate used for growing prime progressions.
+\end{proof}
+
+\begin{theorem}[Pinned genuine prime-pair alternatives]\label{th:pin}
+Fix a good $a$ of panel L. At least one of the following two conclusions holds, with fixed positive density constants independent of the dyads.
+\begin{enumerate}
+\item A positive harmonic share of the genuine $q\sim Q$ have $\gg X/(aqL^2)$ pairs of true primes $(r,s)$ satisfying $qr+2=as$, with $X<qr\le2X$ and the original residual prime bound.
+\item A positive harmonic share of the pairs of genuine primes $(q,\ell)$, $q\sim Q$, $X^{.188}<\ell\le\sqrt{(2X+2)/a}$, have $\gg X/(aq\ell L^2)$ pairs of true primes $(r,s)$ satisfying $qr+2=a\ell s$, with $X<qr\le2X$, $X^{.188}<\ell<s$. Here the harmonic reference on pairs has weight $1/(q\ell)$.
+\end{enumerate}
+In each alternative, on each fiber with the indicated lower bound, the two true prime forms admit synchronized progressions of every prescribed fixed length. In the second alternative the additional tag $\ell$ is the actual smaller residual prime, not an auxiliary sieve prime.
+\end{theorem}
+\begin{proof}
+At least half the mass in \eqref{eq:gooda} is in one of its two exact residual ranks. If the first, disintegrate over $q$, and use the natural per-row reference $B_q/L^2$, $B_q=X/(aq)$. Its total is $\asymp X/(aL^3)$. At fixed $a,q$ the equation $as-qr=2$ gives an integer parameterization $r=b+ak$, $s=c+qk$, with $ac-qb=2$. The interval length is $O(B_q)$, and the two slopes are genuine distinct polynomial-size primes; their determinant is 2. Lemma \ref{lem:upper} is $O(B_q/L^2)$ uniformly. Remove rows whose counts fall below a sufficiently small fixed multiple of their reference. They carry at most half the surviving mass. The remaining rows must have positive reference share by the uniform upper. On each, the parameter subset of size $\gg B_q/L^2$ can be put in an interval of length $\asymp B_q$ with the two form values genuine primes of polynomial size. Lemma \ref{lem:trans} supplies synchronized progressions.
+
+In the second case, let $\ell$ be the smaller residual prime, uniquely. Then $\ell\le\sqrt{(2X+2)/a}$ and $s>\ell$. The equal-factor case was removed at the beginning of the sieve argument. The new parameterization is $r=b+a\ell k$, $s=c+qk$, where $a\ell c-qb=2$. Since $qr$ and $am$ are odd and differ by two, $q$ and $\ell$ are distinct; also $q\ne a$ and $\ell>a$. This gives coprime odd slopes with all their prime factors polynomially large. Write $B_{q,\ell}=X/(aq\ell)$. Uniformly $B_{q,\ell}\ge X^{.18}$ for sufficiently large $X$, since $t_q\le.254$, $u_a\le.121$ and $\log \ell/L\le.440+o(1)$. The upper bound $O(B_{q,\ell}/L^2)$ holds as before, and the natural reference satisfies
+\[
+ \sum_{q,\ell}\frac{B_{q,\ell}}{L^2}\asymp\frac{X}{aL^3},
+\]
+by the prime harmonic dyad for $q$ and the fixed positive exponent range for $\ell$. Including pairs with $\ell=q$ in the reference, but with zero actual mass, has no effect on this assertion. The same density argument gives a positive reference share of genuine fibers. Lemma \ref{lem:trans} applies uniformly on them; it is enough that both true prime forms exceed a fixed power of $X$ on the counted set. The progressions have steps $a\ell d$ and $qd$ in the second case, $ad$ and $qd$ in the first. The physical product interval and the condition $s>\ell$ are preserved by taking progressions inside the actual selected parameter set.
+\end{proof}
+
+\section{Limitations of synchronization and of determinant descent}
+The conclusions above do not invoke unproved parity independence or a prime-only lower sieve. At fixed $a,r$ in the large-tag graph, the parameter interval has length $H\asymp Q/a\le X^{.134+o(1)}$. Every residual prime factor exceeds $X^{.188}$. Thus every possible actual semiprime-separating base exceeds $H$ by a fixed power of $X$. Since $r$ is coprime to any residual prime base, divisibility by such a base selects at most one parameter value on the entire interval. This explains why completing periods in this parameter cannot itself distinguish the two residual colors. There is no contradiction if the entire rich fiber has semiprime residuals, even with disjoint factors and homogeneous progressions of arbitrary fixed length.
+
+The pinned affine pair has determinant 2, but the Euclidean algorithm on its slopes does not preserve the prime property. For example $39\cdot37-11\cdot131=2$, with 37 and 131 prime. Replacing the coefficient 39 by $39-3\cdot11=6$ replaces 131 by $131-3\cdot37=20$, which is composite. In general $As-Br=2$ becomes $(A-tB)s-B(r-ts)=2$. The transformation is exact algebra, not an arithmetic primality identity.
+
+There is also a quantitative version of this limitation. Fix one of the genuine prime-pair fibers of Theorem \ref{th:pin} with parameter interval length $B_0\ge X^{.18}$ and pair count $\gg B_0/L^2$ (in the first branch the lower bound for $B_0$ is even larger). For any third nonconstant integral affine form of polynomial height not proportional to either original form, Lemma \ref{lem:upper} shows that at most $O(B_0 L^{-3}(\log L)^3)$ of these prime pairs have a third prime value. For an imprimitive form there is at most one possible positive prime value parameter, since every value is divisible by the content. Any affine with negative slope is handled by reversing the parameter; values too small for the sieve are bounded by the same short-interval exception. Uniformity holds for a fixed polynomial bound on all heights because the nonzero resultant product has polynomial size. Consequently one may remove all occurrences of a new prime in any list of $o(L/(\log L)^3)$ such distinct proposed forms and retain the original order of prime-pair mass, hence also its fixed-length progressions by Lemma \ref{lem:trans}. This applies to any such list of initial nontrivial Euclidean replacements with polynomial height, not to a full chain of $O(L)$ possible stages. A new arithmetic correlation is needed to ensure primality at an extra coordinate. We make no claim that the full descent is impossible, only that these incidence and density statements do not supply it.
+
+In the other common-prime construction the $k$ distinct tag moduli are growing and their product consumes the available length; the bound $k\le54$ is for that construction, whereas Theorem \ref{th:grow} reuses one tag modulus. Neither gives a fixed affine coefficient pair on an unbounded sequence, nor a prescribed common progression step, nor a lower bound on actual twins. No conditional or unchecked stronger distribution input is used.
+
+\paragraph{Provenance and scope.}
+The questions, source selection, and publication constraints were human-directed. The original research, proof reconstruction, independent arithmetic checks and manuscript preparation involved OpenAI ChatGPT. The paper is an extraction and audit of that mathematical work, not a claim of independent peer review or formal verification. No priority claim is made. The stronger numerical sieve margins are unnecessary here: we retain conservative analytically or rationally certified constants and only the one-selector distribution statements proved above. The prime-only branch and any global twin-sensitive signed correlation remain unresolved.
+
+\appendix
+\section{Integer check for the small-tag margin}\label{app:integer}
+The proof of \eqref{eq:certificate} reduces the numerical bound to finite integer sums. The following pseudocode gives the complete arithmetic comparisons used in the table. The loops only evaluate the stated recurrence; upward division is exact. This is not an experimental quadrature or a call to a sieve or prime-counting routine.
+\begin{verbatim}
+B = 100000000; G = 40
+for (j,m,U) in [(3,108,62035),(4,68,5727),(5,28,36)]:
+    W[i] = (B+G+i-1) div (G+i)   for 0 <= i <= m
+    C = [1,0,...,0]              # m+1 entries
+    repeat j-1 times:
+        D[t] = sum(C[t-i]*W[i] for i=0,...,t)
+                               # 0 <= t <= m
+        C = D
+    assert 100000*sum(C) < U*factorial(j-1)*B**(j-1)
+\end{verbatim}
+For instance $m_j$ is $\lfloor40(983/172-j)\rfloor$, so the list covers every cell meeting the compact simplex, including those partially outside it. There is no missing boundary correction: using the entire last cell and its lower-coordinate reciprocal is an upper estimate. All comparisons can equally be performed by multiplication of positive rationals. The remaining margins in \S\ref{sec:constants} are rational comparisons and positive-term lower bounds for logarithms.
+
+\begin{thebibliography}{99}
+\bibitem{Bombieri} E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225. \href{https://doi.org/10.1112/S0025579300005313}{doi:10.1112/S0025579300005313}.
+\bibitem{Vinogradov} A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934.
+\bibitem{IwaniecError} H.~Iwaniec, \emph{A new form of the error term in the linear sieve}, Acta Arith. \textbf{37} (1980), 307--320. Theorem 1, pp.~308--309. \href{https://doi.org/10.4064/aa-37-1-307-320}{doi:10.4064/aa-37-1-307-320}.
+\bibitem{Pascadi} A.~Pascadi, \emph{On the exponents of distribution of primes and smooth numbers}, arXiv:2505.00653v2 (2025), Definition 4.3, Proposition 4.4 and (4.15). \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}.
+\bibitem{GTrestriction} B.~Green and T.~Tao, \emph{Restriction theory of the Selberg sieve, with applications}, J. Th\'eor. Nombres Bordeaux \textbf{18} (2006), 147--182. \href{https://doi.org/10.5802/jtnb.538}{doi:10.5802/jtnb.538}.
+\bibitem{GT} B.~Green and T.~Tao, \emph{The primes contain arbitrarily long arithmetic progressions}, Ann. of Math. \textbf{167} (2008), 481--547, especially \S10 and Lemma 10.4. \href{https://doi.org/10.4007/annals.2008.167.481}{doi:10.4007/annals.2008.167.481}.
+\bibitem{Zhou} B.~Zhou, \emph{The Chen primes contain arbitrarily long arithmetic progressions}, Acta Arith. \textbf{138} (2009), 301--315. \href{https://doi.org/10.4064/aa138-4-1}{doi:10.4064/aa138-4-1}.
+\bibitem{CFZ} D.~Conlon, J.~Fox and Y.~Zhao, \emph{A relative Szemer\'edi theorem}, Geom. Funct. Anal. \textbf{25} (2015), 733--762. \href{https://arxiv.org/abs/1305.5440}{arXiv:1305.5440}.
+\end{thebibliography}
+\end{document}
