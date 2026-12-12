@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Parity obstructions for partial factor tests, rank moments and signed divisor data.** The paper separates what partial divisor data can determine from what genuinely paired information can detect. Its integer constructions include a weight supported on primes with no surviving twin pair and small changes in arithmetic progression sums. This concerns weighted sequences. [Read the PDF (18 pages)](parity-information-obstructions.pdf) · [LaTeX](parity-information-obstructions.tex).
+
 **Paired semiprime errors, external marks and balanced divisors.** A fixed-profile variance estimate controls an external mark. A separate argument produces three-prime integers whose shifted neighbors are prime or semiprime. It does not isolate the prime alternative. [Read the PDF (19 pages)](paired-semiprime-boundaries.pdf) · [LaTeX](paired-semiprime-boundaries.tex).
 
 **Extreme square roots of unity on rough shifted primes.** The paper bounds the scale of the first additional root for a prime times its rough neighbor. It derives a Poisson limit for roots indexed by selected factors, taking the size limit before the roughness limit. The full set of roots is outside the Poisson conclusion. [Read the PDF (20 pages)](extra-root-laws.pdf) · [LaTeX](extra-root-laws.tex).

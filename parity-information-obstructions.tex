@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Parity obstructions for partial factor tests, rank moments, and signed divisor data},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Div}{\mathcal D}
+\newcommand{\Liou}{\lambda}
+\title{Parity obstructions for partial factor tests,\\ rank moments, and signed divisor data}
+\author{\href{mailto:admin@cosmosgeek.org}{\texttt{admin@cosmosgeek.org}}\\\href{mailto:b321014@iiit-bh.ac.in}{\texttt{b321014@iiit-bh.ac.in}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine four precise information-loss mechanisms relevant to parity-sensitive prime sieves. First, a cycle construction on a finite collection of positive real atoms gives opposite-parity factor-shape laws agreeing on every indexed partial divisor test below any prescribed exponent budget less than one. Two couplings have identical one-site laws but different simultaneous one-factor masses. This agreement persists for a particular cut-dependent two-site convolution functional. Second, a positive perturbation of the Poisson rank law preserves all nonnegative-integer moments of its exponential divisor count, together with an increasing range of mixed rank moments, while its odd-rank probability tends to zero. A bounded-rank interpolation calculation describes the stronger absolute moment precision that would defeat this obstruction. Third, on the actual integers a moving square-sensitive phase constructs a nonnegative, prime-free reference sequence with the shifted-prime divisor densities, arbitrary logarithmic precision at every fixed unsigned level below one, and simultaneous M\"obius and Liouville cancellation through a growing polylogarithmic divisor range. The sequence retains positive polynomially rough semiprime mass and admits an exact two-valued logarithmic-weight realization. Finally, reweighting the actual prime support by independent choices on twin edges preserves linear progression counts and specified nonempty decorated correlations, but destroys idempotence by an explicitly quantified second-moment defect. These are distinct model classes, not a single model having all the properties simultaneously. None proves or disproves the infinitude of twin primes.
+\end{abstract}
+
+\section{Information classes and scope}
+The classical parity problem concerns the information lost by linear divisor measurements. Selberg's example, as recalled in Ford's work on Bombieri's asymptotic sieve \cite{Ford}, uses the weight $1+\lambda(n)$: cancellation on divisor progressions is compatible with the absence of prime mass. Ford also studies the additional information supplied by a M\"obius mean, including a growing range of divisibility conditions. The parity discussion of the Polymath collaboration \cite[Section 8]{Polymath} illustrates the related difficulty for simultaneous prime values. Such observations are not a prohibition on using stronger, genuinely joint arithmetic information.
+
+Here we keep the following four settings separate.
+\begin{enumerate}
+\item A \emph{factor shape} is a finite collection of positive real shares summing to one. It is an abstract model of the distinct prime factors of a squarefree integer, with each share representing a logarithmic size. It need not be the factorization of any integer.
+\item A \emph{rank law} is a probability distribution on the nonnegative integers. A squarefree shape of rank $j$ has $2^j$ indexed divisors, so the moments of $2^j$ are natural count-only tests. A rank law is not a full shape law.
+\item A \emph{reference sequence} is a weight on actual integers, with specified divisibility means. Our reference sequence has a fixed local exclusion at the neighbor $n+2$, but does not require that neighbor to be prime.
+\item A \emph{prime-supported reweighting} uses actual primes and actual shifts, but permits weights other than the unit prime indicator.
+\end{enumerate}
+The results in these settings cannot be combined by simply adjoining the lists of matched observations. In particular, the rank and shape laws do not certify Hardy--Littlewood asymptotics, and the reference sequence is not $\Lambda(n+2)$. The fourth model preserves certain actual-prime data only relative to their genuine values, not relative to conjectural asymptotics that have not been established.
+
+We use $\mu$ for the M\"obius function, $\lambda(n)=(-1)^{\Omega(n)}$ for the Liouville function, $\omega(n)$ for the number of distinct prime factors, $P^-(n)$ for the least prime factor, and $\varphi$ for Euler's function. Implied constants may depend on fixed parameters. Every limit involving a growing parameter is specified in its statement.
+
+\section{Permutation-cycle laws for partial factor tests}
+\subsection{The observation budget}
+Let $k\geq3$ and $t_1,\ldots,t_k>0$ satisfy $\sum_i t_i=1$. For a permutation $\pi$ of $[k]=\{1,\ldots,k\}$, write $\mathcal C(\pi)$ for its collection of cycles. Give each cycle $C$ a share
+\[
+ x_C=\sum_{i\in C}t_i.
+\]
+The shares of these indexed cycles form a factor shape $x$. Even if shares happen to coincide, the cycles are distinct factors. Write $P(x)=\one_{\{|\mathcal C(\pi)|=1\}}$ for the one-factor indicator. For a subset $D$ of cycles put $x_D=\sum_{C\in D}x_C$ and $\mu_x(D)=(-1)^{|D|}$, with $x_\varnothing=0$ and $\mu_x(\varnothing)=1$.
+
+\begin{definition}
+For $0<\theta<1$, a partial test of budget $\theta$ is a finite linear combination of sums over indexed selected cycles, or over finitely many groups of such cycles, in which the union of all selected cycles has total share at most $\theta$. Each summand is an arbitrary bounded measurable function of the selected data, their sizes, their grouping and overlap, and the total unselected share (which is determined by the union). It must not test the number or individual sizes of unselected cycles. The empty selection is allowed. In particular, products of partial divisor sums are included whenever their joint selected union obeys the same budget.
+\end{definition}
+
+The sums count indexed selections, not only distinct numerical subset sums. This distinction matters for divisor moments. We work with equality of expectations of tests, not equality of the full joint law of every observable without a joint budget.
+
+\begin{theorem}[Exact partial-test matching]\label{th:cycles}
+Assume $\max_i t_i<1-\theta$. Let $U$ be the law of the factor shape of a uniform permutation conditioned to have the sign $(-1)^{k-1}$ of a $k$-cycle. Let $V$ be the corresponding law for the other sign. Then every partial test $G$ of budget $\theta$ satisfies
+\[
+ \E_U G=\E_V G.
+\]
+The two laws have disjoint rank parities and
+\[
+ \E_U P=\frac2k,\qquad \E_V P=0.
+\]
+For the unrestricted uniform-permutation law $M=(U+V)/2$, every bounded measurable $f:[0,1]\to\R$ satisfies
+\begin{equation}\label{eq:cyclemean}
+ \E_M\sum_{D\subseteq\mathcal C(\pi)}\mu_x(D)f(x_D)
+ = f(0)-\frac1k\sum_{i=1}^k f(t_i).
+\end{equation}
+The conclusions hold also after averaging the atom vector against any common probability law satisfying the hypotheses, independent of the permutation.
+\end{theorem}
+\begin{proof}
+For any fixed summand of the test, fix the set $S$ of atoms belonging to the marked cycles, the entire permutation restricted to these cycles, and their marking data. Since $\sum_{i\in S}t_i\leq\theta$, the complement has total share at least $1-\theta$. It cannot consist of zero or one atom. There are thus at least two unmarked atoms. The permutation on the complement ranges over all permutations of that complement. Composing with the transposition of two fixed unmarked atoms pairs completions of opposite sign. This bijection preserves all the marked data, and the test summand is unchanged. Hence its signed sum over completions is zero. Summing over the marked configurations proves equality of the sign-conditioned means, because the two sign classes each have $k!/2$ permutations.
+
+The relation $\sgn(\pi)=(-1)^{k-|\mathcal C(\pi)|}$ gives the parity assertion. Exactly $(k-1)!$ permutations are $k$-cycles, all in the sign class defining $U$. Dividing by $k!/2$ gives the claimed one-factor probabilities.
+
+For \eqref{eq:cyclemean}, fix a subset $S\subseteq[k]$ which is the union of a selected collection of cycles. Its contribution in the uniform mean equals
+\[
+ \frac{(k-|S|)!}{k!}\,f\left(\sum_{i\in S}t_i\right)
+ \sum_{\tau\in\mathfrak S(S)}(-1)^{|\mathcal C(\tau)|}.
+\]
+Indeed, a permutation preserving $S$ decomposes freely into a permutation on $S$ and one on its complement, and the selected cycles are then exactly those in $S$. For $|S|\geq2$ the sign sum vanishes: $(-1)^{|\mathcal C(\tau)|}=(-1)^{|S|}\sgn(\tau)$ and a transposition balances the signs. The empty set gives $f(0)$ and $S=\{i\}$ gives $-f(t_i)/k$. This proves the formula. All statements hold for each admissible atom vector, so they hold after the indicated common mixing.
+\end{proof}
+
+For any fixed $\theta<1$, a sufficiently large $k$ allows an open neighborhood of $(1/k,\ldots,1/k)$ in the positive simplex with the strict inequality of the theorem. One may choose a distribution with a smooth density supported in a compact subregion of that neighborhood. All shares then have a positive lower floor and the ranks are bounded by $k$. On a fixed cycle partition with $r\geq2$ blocks, the map from the atom simplex to the $r$ block sums has rank $r-1$; indeed, transferring mass between an atom in each of two blocks gives each direction in the output tangent space. The image law is absolutely continuous with respect to $(r-1)$-dimensional Lebesgue measure. Thus the matching is not restricted to a finite grid of logarithmic sizes. The one-cycle shape remains the single atom $(1)$. No ties at specified interior subset-sum boundaries need be imposed.
+
+\subsection{Two-site coupling and a cut-dependent convolution}
+Define probability laws on pairs of shapes by
+\[
+ J_s=\tfrac12(U\otimes U+V\otimes V),\qquad
+ J_o=\tfrac12(U\otimes V+V\otimes U).
+\]
+The coordinates within each product law are independent; the mixture couples their parity classes. For bounded one-site functions $F,G$ put $\Delta F=\E_UF-\E_VF$. Direct expansion gives
+\begin{equation}\label{eq:couple}
+ (\E_{J_s}-\E_{J_o})(F(x)G(y))=\tfrac12\Delta F\,\Delta G.
+\end{equation}
+Both marginal laws are $M$. In particular the two expectations agree whenever either factor is a budget-$\theta$ test. They also agree for finite sums of such products and for bounded kernels obtained by evaluating a budget test on one site with the other site frozen. The latter assertion follows by conditioning on that other site: for each of its two sign laws the budget-test mean does not depend on the selected sign on the first site. Yet
+\begin{equation}\label{eq:PP}
+ \E_{J_s}P(x)P(y)=\frac2{k^2},\qquad
+ \E_{J_o}P(x)P(y)=0.
+\end{equation}
+The laws agree on every test of the specified budget simultaneously; they are not selected separately for each test.
+
+The following explicit application includes several intersecting cut conditions used in long-divisor convolutions. It is an algebraic statement on shapes, not an estimate for the arithmetic convolution on neighboring integers. Fix
+\[
+ \eta=\kappa=0.0005,\qquad h=0.4997,
+\]
+and take $f$ continuous, equal to one on $[0,1/2]$ and zero on $[1,\infty)$. For a shape $x$ and a subset $u$ of its factors put $v=x\setminus u$ (the complementary indexed subset), $a=x_u$ and $b=x_v=1-a$. Define
+\[
+ \beta(v)=\sum_{C\in v,\,x_C>\eta}x_C,
+ \qquad A(y)=\sum_{d\subseteq y}(-1)^{|d|} f(y_d/\kappa).
+\]
+All subsets, including the empty one, are taken with multiplicity given by their labels. For a factor $p$ of the second shape $y$, let $z=y_p$, $m=y\setminus\{p\}$ and $c=y_m=1-z$. The left row and right row are
+\begin{align*}
+ L(x)&=\sum_{a>\eta}(-1)^{|u|}\beta(v),\\
+ R(y)&=\sum_{z>h,\ c>\kappa/2} z A(m).
+\end{align*}
+Here and below $A(m)$ uses the actual subset shares of $y$, not shares rescaled by the mass of $m$. If $b\leq\eta$ then $\beta(v)=0$, so the omitted condition $b>\eta$ is redundant. The sum over $p$ runs over every eligible factor, not a distinguished largest factor.
+
+Write $C_0(x,y)=L(x)R(y)$. For $t\in[0,1]$ set
+\[
+ \sigma(t)=\begin{cases}.534&.08<t\leq .12,\\ .519&.12<t\leq .14,\\ .499&\text{otherwise},\end{cases}
+ \qquad
+ \rho(t)=\begin{cases}.534&.08<t\leq .12,\\ .519&.12<t\leq .14,\\ h&\text{otherwise}.\end{cases}
+\]
+Define $C_*(x,y)$ to be the same double sum over $u,p$ as $C_0$, retaining the summand only when
+\begin{equation}\label{eq:cuts}
+ a>\sigma(c),\qquad z>\rho(b),\qquad (z>.53\text{ or }a>.586).
+\end{equation}
+\begin{proposition}[Cut-dependent shape ambiguity]\label{prop:cuts}
+For any $\theta>\max(.586+\eta,.534+\kappa)$ with $\theta<1$, choose the laws in Theorem~\ref{th:cycles}. Then
+\begin{align}
+ (\E_{J_s}-\E_{J_o})C_0
+ &=(\E_{J_s}-\E_{J_o})C_*=-\frac2{k^2},\label{eq:compensate}\\
+ (\E_{J_s}-\E_{J_o})\{P(x)P(y)+C_*(x,y)\}&=0.\label{eq:total}
+\end{align}
+\end{proposition}
+\begin{proof}
+The complete left divisor sum over all $u$ equals $P(x)$: interchange the sums over a factor $C$ with $x_C>\eta$ and subsets $u$ avoiding it, and use the full alternating sum on the other factors. Only the one-factor shape survives, with share one. Thus $L=P-L_0$, where
+\[
+ L_0(x)=\sum_{a\leq\eta}(-1)^{|u|}
+ \left(1-a-\sum_{C\notin u,\,x_C\leq\eta}x_C\right).
+\]
+This is a budget-$2\eta$ test: a summand can be expressed with the subset $u$, and at most one extra small factor.
+
+For the right row, $z>h>\kappa$ implies $A(m)=A(y)$ by the support of $f$. If $m$ is nonempty and $c\leq\kappa/2$, its alternating sum is zero since all of its subset shares lie on the plateau. If $m$ is empty, the omitted term is precisely $P(y)$. Therefore $R=R_0-P$, where
+\[
+ R_0(y)=A(y)\left(1-\sum_{z\leq h}z\right).
+\]
+The union of a selected divisor in $A(y)$ and a selected small factor in the second term has share at most $\kappa+h$. They may share factors; the union bound is still valid. Thus $\Delta L_0=\Delta R_0=0$ and $\Delta L=2/k$, $\Delta R=-2/k$. Equation \eqref{eq:couple} proves the claim for $C_0$.
+
+For $C_0-C_*$ partition the removed summands into those with $a\leq .586$ and the remaining ones. Failure of at least one condition in \eqref{eq:cuts} implies that either $a\leq .586$ or $z\leq .534$. In the first group, freeze $y$ and express $\beta(v)$ as $1-a-\sum_{C\notin u,x_C\leq\eta}x_C$. The cut conditions inspect only $a$ (hence $b$) on the left. Thus the left marked union has share at most $.586+\eta$. In the second group, freeze $x$ and expand $A(m)$, marking the physical factor $p$ and the selected divisor in its complement. Their union has share at most $.534+\kappa$. All tests, including $c=1-z$ in the cut, depend only on these marked data and the frozen side. The two groups are disjoint, so no inclusion-exclusion adjustment is needed. The conditional version of \eqref{eq:couple} gives zero difference for each group. This proves \eqref{eq:compensate}; now use \eqref{eq:PP}.
+\end{proof}
+
+\begin{remark}
+The cycle construction is a positive, exactly matched model for partial-factor observables. It neither calibrates its common baseline to an arithmetic singular series nor realizes the shift $n\mapsto n+2$. It does not cover arbitrary tests of the unseen complement. In particular, a test that reveals the full rank, or identifies the one-factor shape by a nonlinear function of all other observables, is not made admissible by writing each of those observables separately as a short sum.
+\end{remark}
+
+\section{Exponentiated Poisson ranks with suppressed odd mass}
+The moment problem for logarithmic-type distributions is classical. In particular, Ostrovska and Turan \cite[Theorem 2.1 and Example 2.3]{OT} construct discrete Stieltjes classes, using the zeros of a dyadic-type infinite product, for an exponentiated Poisson law. Thus equality of all nonnegative-integer moments of $2^J$ alone is already known not to determine the distribution. We require the stronger statement that the order of vanishing at each moment node grows, and that the perturbation can be made large enough to remove almost all odd mass as the Poisson mean grows.
+
+\begin{theorem}[Mixed moment matching and parity concentration]\label{th:poisson}
+Let $\nu\to\infty$, $p_j=e^{-\nu}\nu^j/j!$ for $j\geq0$, and $s=\lfloor\nu^{1/10}\rfloor$. For all sufficiently large $\nu$ there exists a probability distribution $q_j\geq0$ on $\N_0$ such that, exactly,
+\begin{equation}\label{eq:moments}
+ \sum_{j\geq0}q_j j^r2^{mj}
+ =\sum_{j\geq0}p_j j^r2^{mj}
+ \quad(m\in\N_0,\ 0\leq r<s).
+\end{equation}
+Here $r$ is an integer and the zeroth power is one. Nevertheless $\sum_{j\ \mathrm{odd}}q_j\to0$. All exponential moments of both laws are finite for every fixed $\nu$. The construction is explicit up to a single positive normalization described in the proof.
+\end{theorem}
+\begin{proof}
+Put $\epsilon=\nu^{-1/4}$, $I=\{j:|j-\nu|\leq\epsilon\nu\}$ and
+\begin{align*}
+ F_s(z)&=\prod_{a=0}^{\infty}(1-z/2^a)^s
+       =\sum_{l\geq0}(-1)^l b_lz^l,\\
+ B_s(z)&=F_s(-z)=\sum_{l\geq0}b_lz^l.
+\end{align*}
+For every fixed $s$, the product converges locally uniformly and defines an entire function; away from its displayed zeros it is nonzero, by convergence of $\sum_a |z|/2^a$. Its coefficients $b_l$ are nonnegative by finite product expansion and locally uniform convergence. Define
+\[
+ A_j=\frac1{B_s(1)}\sum_{0\leq l\leq j}b_l p_{j-l}\one_I(j-l),\qquad
+ H=\sup_{j\geq0}\frac{A_j}{p_j},\qquad
+ c_\nu=\min(1,H^{-1}).
+\]
+We show $H\leq1+o(1)$; in particular $H$ is finite and $c_\nu\to1$.
+
+Since $p_{j-l}/p_j=(j)_l/\nu^l\leq(j/\nu)^l$, for $j\leq\nu(1+2\epsilon)$ we have
+\[
+ A_j/p_j\leq B_s(1+2\epsilon)/B_s(1)=\exp(O(s\epsilon))=1+o(1).
+\]
+The bound on the logarithmic derivative follows directly from
+$(\log B_s)'(z)=s\sum_{a\geq0}(2^a+z)^{-1}$ for real $z\geq0$. In the complementary range every nonzero convolution term has $l\geq j-\nu(1+\epsilon)$. Consequently
+\begin{equation}\label{eq:tailratio}
+ A_j/p_j\leq 2^{-j+\nu(1+\epsilon)}B_s(2j/\nu)/B_s(1).
+\end{equation}
+For $t\geq0$ splitting the infinite product at $2^a\leq\max(1,t)$ gives
+\begin{equation}\label{eq:Bgrowth}
+ \log B_s(t)\ll s\bigl(1+\log^2(2+t)\bigr).
+\end{equation}
+Indeed the first group contains $O(1+\log(2+t))$ terms of size at most $\log(1+t)$, and the remaining logarithms have a bounded geometric sum. If $\nu(1+2\epsilon)<j\leq2\nu$, then $j-\nu(1+\epsilon)\geq\epsilon\nu$ dominates $O(s)$. If $j>2\nu$, then for large $\nu$ this difference is at least $j/3$, whereas $s(1+\log^2(2+2j/\nu))\ll s j/\nu=o(j)$ uniformly. Thus \eqref{eq:tailratio} is $o(1)$ uniformly in its entire range. This proves the calibration bound.
+
+Set $q_j=p_j+n_j$ where $n_j=(-1)^jc_\nu A_j$. This is nonnegative by calibration. Its signed perturbation has generating function
+\begin{equation}\label{eq:pgf}
+ N(z)=\sum_j n_jz^j=\frac{c_\nu}{B_s(1)}F_s(z)\sum_{j\in I}p_j(-z)^j.
+\end{equation}
+It is entire, and has a zero of order at least $s$ at every $z=2^m$, $m\geq0$. In particular $N(1)=0$, so $q$ has total mass one. Applying $(z\,d/dz)^r$ to \eqref{eq:pgf} at $2^m$ proves \eqref{eq:moments}: each derivative of ordinary order at most $r<s$ vanishes. All differentiations are justified by absolute convergence on compact sets, also for the sum of absolute perturbation coefficients, whose generating function is $c_\nu B_s(z)\sum_{j\in I}p_jz^j/B_s(1)$ on the positive real axis.
+
+Finally $\sum_j(-1)^jn_j=c_\nu\sum_{j\in I}p_j$. The Poisson law has variance $\nu$, so Chebyshev's inequality gives $\sum_{j\notin I}p_j\leq1/(\nu\epsilon^2)=o(1)$. Hence
+\[
+ \sum_j(-1)^jq_j=e^{-2\nu}+c_\nu\sum_{j\in I}p_j\longrightarrow1.
+\]
+This is equivalent to the claimed suppression of odd mass.
+\end{proof}
+
+\subsection{A bounded-rank version and the precision needed for interpolation}
+In factor problems the rank may have a finite upper bound. Exact equality of all ordinary exponential-count moments for two different finite-support laws is impossible: polynomial interpolation at the distinct nodes $2^j$ recovers every mass. The following quantitative truncation records the scope of the preceding construction rather than extending exact equality improperly to finite rank.
+
+\begin{proposition}\label{prop:trunc}
+In Theorem~\ref{th:poisson}, take $u=\lfloor e^\nu\rfloor$ and let $p^{[u]}$ and $q^{[u]}$ be the respective laws conditioned on $j\leq u$. For each fixed pair of integers $m,r\geq0$, for sufficiently large $\nu$ (so $r<s$),
+\[
+ \left|\E_{q^{[u]}}j^r2^{mj}-\E_{p^{[u]}}j^r2^{mj}\right|
+ \ll_{m,r}\exp(-c u^2/s)
+\]
+for an absolute $c>0$. The odd mass of $q^{[u]}$ still tends to zero.
+\end{proposition}
+\begin{proof}
+For $z=e^t\geq1$, \eqref{eq:Bgrowth} and the central support of the finite factor in \eqref{eq:pgf} give
+\[
+ \sum_j |n_j|e^{tj}\leq\exp\{C s(1+t^2)+t\nu(1+\epsilon)\}.
+\]
+For fixed $m,r$ use $j^r2^{mj}\ll_r\exp((1+m\log2)j)$, and bound its product with the perturbation for $j>u$ by a larger exponential moment at $t=\xi u/s$, where $\xi>0$ is a sufficiently small absolute constant. Its tail is bounded by
+\[
+ \exp\{C s(1+t^2)+t\nu(1+\epsilon)-(t-1-m\log2)u\}
+ \ll_{m,r}e^{-c_0u^2/s}.
+\]
+The inequality holds because $u\gg\nu$, $s=o(u)$, and the negative quadratic term in $u$ dominates for sufficiently small $\xi$. The same bound applies to the perturbation's total tail. The original Poisson tail above $u$ is $o(1)$ (for example by Markov's inequality), so the normalizing denominators are $1-o(1)$. The difference of truncated unnormalized moments is the negative perturbation tail, by \eqref{eq:moments}. The error caused by using two different denominators is at most a constant times the perturbation's total tail times $\E_p j^r2^{mj}$. For fixed $m,r$ the latter is $\exp(O_{m,r}(\nu))$ by the Poisson generating function, and can be absorbed into a smaller $c$. The odd-mass assertion follows by conditioning on an event of probability $1-o(1)$.
+\end{proof}
+This estimate compares the two \emph{conditioned} laws. Comparison of either conditioned law to the untruncated Poisson law must also retain the Poisson tail; the faster perturbation-tail bound does not apply to that tail. Nor is the estimate asserted uniformly for growing $m,r$.
+
+\begin{proposition}[Uniform coefficient norm for parity interpolation]\label{prop:newton}
+For each integer $u\geq0$, the interpolation polynomial $P_u$ of degree at most $u$ specified by $P_u(2^j)=(-1)^j$ for $0\leq j\leq u$ has monomial coefficient norm $\sum_m|[z^m]P_u(z)|\leq C$ with an absolute constant $C$. Consequently, for two laws supported on $\{0,\ldots,u\}$ the absolute parity-mean discrepancy is at most $C$ times the maximum of their absolute $2^{mj}$-moment discrepancies for $0\leq m\leq u$.
+\end{proposition}
+\begin{proof}
+In the Newton expansion at $x_j=2^j$ the coefficient of $\prod_{i<d}(z-2^i)$ is
+\[
+ c_d=\frac{\prod_{i=0}^{d-1}(-1-2^i)}{\prod_{i=0}^{d-1}(2^d-2^i)}.
+\]
+To see this, replace the sampled values $(-1)^j$ temporarily by $t^j$. The $d$th divided difference is a polynomial in $t$ of degree $d$. It vanishes at $t=2^i$ for $i<d$, where the sampled values are those of the polynomial $x^i$ of degree $i<d$. Its leading coefficient in $t$ is the inverse of $\prod_{i<d}(2^d-2^i)$ by the Lagrange formula. Set $t=-1$.
+
+The monomial coefficient norm of the $d$th Newton term is at most
+\[
+ |c_d|\prod_{i<d}(1+2^i)
+ = 2^{-d}\frac{\prod_{i=0}^{d-1}(1+2^{-i})^2}{\prod_{a=1}^{d}(1-2^{-a})}
+ \ll 2^{-d}.
+\]
+Both infinite product bounds are uniform, since the geometric series converges and the factors in the denominator are positive. Summation over $d$ proves the first claim (including $d=0$). Taking expectations of $P_u(2^j)$ gives the second.
+\end{proof}
+\noindent Thus the polynomial coefficient norm alone is not a barrier to parity recovery on a bounded rank set. What is missing in ordinary moment asymptotics is simultaneous \emph{absolute} precision through a growing order, not a fixed number of relative asymptotics. Propositions~\ref{prop:trunc} and \ref{prop:newton} are compatible: the former prices fixed moment orders, not all orders up to $u$.
+
+\section{A square-sensitive model on the integers}
+We now reconstruct an arithmetic reference sequence with both signed divisor means small. In contrast to the shape and count laws, the divisibility conditions here are those of actual integers, and the estimates are maximal prefix estimates. The sequence nevertheless has no primality requirement on the translated site. We use the same local divisor density as that in Ford's discussion of the shifted-prime sieve \cite[(1.1) and the following example]{Ford}, namely
+\begin{equation}\label{eq:g}
+ g(d)=\begin{cases}1/\varphi(d)&d\text{ odd},\\0&d\text{ even}.\end{cases}
+\end{equation}
+
+\begin{theorem}[Simultaneous signed divisibility and a rough parity bias]\label{th:arith}
+Fix an integer $w\geq5$. There exists a nonnegative sequence $a(n)$ satisfying all of the following properties.
+\begin{enumerate}
+\item For every $n$, $a(n)=0$ unless $(n+2,\prod_{p\leq w}p)=1$. It vanishes at every sufficiently large prime $n$. It satisfies $a(n)\ll_w\log\log(3n)$.
+\item For every fixed $0<\theta<1$ and $A>0$,
+\begin{equation}\label{eq:unsignedglobal}
+ \sum_{d\leq x^\theta}\left|\sum_{n\leq x,\,d\mid n}a(n)-xg(d)\right|
+ \ll_{w,\theta,A}x(\log x)^{-A}.
+\end{equation}
+\item For $\sigma=\mu$ and $\sigma=\lambda$, for every fixed $A>0$,
+\begin{equation}\label{eq:signedglobal}
+ \sum_{d\leq(\log x)^{0.09}}\left|\sum_{n\leq x,\,d\mid n}\sigma(n)a(n)\right|
+ \ll_{w,A}x(\log x)^{-A}.
+\end{equation}
+\item For all sufficiently large dyadic $Y$, the weighted population with $Y<n\leq2Y$ and $P^-(n)>Y^{0.29}$ consists entirely of products of two distinct primes and has mass $\gg_wY/\log Y$. In particular both signed sums on this population equal its unsigned mass.
+\end{enumerate}
+There also exists a sequence $a'(n)\in\{0,\log(n+2)\}$ satisfying the same gate, prime exclusion, \eqref{eq:unsignedglobal}, \eqref{eq:signedglobal}, and rough population conclusion (not the smaller pointwise height bound in part 1). It obeys $a'(n)^2=\log(n+2)a'(n)$ exactly. Both sequences satisfy the corresponding dyadic maximal prefix estimates proved below, with $a'$ satisfying them at the same unsigned range and signed range stated in \eqref{eq:signedglobal}.
+\end{theorem}
+
+\subsection{The classical input and the unsigned base}
+Only a fixed-modulus version of classical M\"obius and Liouville cancellation is needed. We state it precisely: for each fixed $Q\geq1$, any $b\pmod Q$, and $N\geq2$,
+\begin{equation}\label{eq:fixedAP}
+ \left|\sum_{n\leq N,\ n\equiv b\ (Q)}\sigma(n)\right|
+ \ll_Q N\exp(-c_Q\sqrt{\log N}),\qquad \sigma=\mu,\lambda.
+\end{equation}
+This is the standard zero-free-region estimate, with the finite set of characters modulo $Q$ fixed before the limit. For reduced residues it follows from character orthogonality and the Dirichlet series $1/L(s,\chi)$ and $L(2s,\chi^2)/L(s,\chi)$, respectively. Moving the truncated Perron contour to $\Re s=1-c/\log T$, with $T=\exp(\sqrt{\log N})$, uses the classical zero-free region and reciprocal bound there. Any real exceptional zero of a fixed character is strictly below one and lies to the left of this contour for all sufficiently large $N$; the finitely many smaller $N$ can be absorbed into the constant. The vertical integral is bounded by $N\exp(-c\sqrt{\log N})$ times a fixed logarithmic power; the horizontal integrals and truncation are $O(N\log^{O(1)}N/T)$. For the exact classical estimates see Montgomery--Vaughan \cite[Chapter 6; Theorems 11.3--11.4 and Section 11.3.1, Exercises 6--11]{MV}. In a non-reduced class put $d=(b,Q)$ and $n=dm$. Liouville is completely multiplicative, and for M\"obius, $\mu(dm)=\mu(d)\mu(m)\one_{(d,m)=1}$, valid also when $d$ is not squarefree. The remaining coprimality condition is periodic of fixed modulus. This reduces to finitely many reduced classes and proves \eqref{eq:fixedAP}. Maximal prefixes in a dyad have the same bound (for small prefixes use the bound at their actual length, increasing the constant). We also use the prime number theorem in fixed reduced residue classes and Mertens' prime product formula. No estimate for M\"obius or Liouville in polynomially growing prime moduli, and no shifted-prime signed correlation theorem, is used.
+
+Write $P_w=\prod_{p\leq w}p$ and define
+\begin{equation}\label{eq:base}
+ H(n)=\prod_{p\mid n,\,p>w}\frac{p-1}{p-2},\qquad
+ B(n)=K_w\one_{(n+2,P_w)=1}H(n),
+\end{equation}
+where
+\[
+ K_w^{-1}=\prod_{p\leq w}(1-1/p)
+          \prod_{p>w}\left(1+\frac1{p(p-2)}\right).
+\]
+The latter product converges absolutely. Put $b(e)=\prod_{p\mid e}(p-2)^{-1}$ on squarefree $e$ composed of primes above $w$, and zero otherwise; $b(1)=1$. Then $H=1*b$, and
+\begin{equation}\label{eq:bnorm}
+ \sum_e b(e)e^{-1/2}<\infty,\qquad
+ \sum_{e\leq T}b(e)\ll_w\log(2T).
+\end{equation}
+The first follows by the Euler product, the second by Mertens applied to $\prod_{w<p\leq T}(1+1/(p-2))$. Also $H(n)\ll_w\log\log(3n)$: primes at most $\log(3n)$ give the Mertens bound, while the product over larger prime divisors is bounded since their number is at most $\log n/\log\log(3n)$ and each reciprocal is $O(1/\log(3n))$.
+
+The mean of $B$ is normalized to one. For each odd prime $p\leq w$ its local measure excludes only $-2$ modulo $p$; the probability of divisibility by $p^j$, $j\geq1$, is $p^{-j}/(1-1/p)$. For $p>w$ the divisibility probability is
+\[
+ \frac{(p-1)/(p-2)}{1+1/[p(p-2)]}p^{-j}
+ =\frac1{p^{j-1}(p-1)}.
+\]
+The gate at two forces odd $n$. Thus the divisor probabilities are precisely \eqref{eq:g}, including prime powers.
+
+\begin{lemma}[Uniform base estimates]\label{lem:base}
+For $Y\leq t\leq2Y$, odd $r\leq Y$, and $N=Y/r\geq1$, put
+\[
+ U_r(t)=\sum_{Y<n\leq t,\ r\mid n}B(n),\qquad
+ V_r(t)=\sum_{Y<n\leq t,\ r\mid n}\lambda(n)B(n).
+\]
+Uniformly in these variables,
+\begin{align}
+ U_r(t)&=(t-Y)g(r)+O_w(H(r)\sqrt N),\label{eq:U}\\
+ |V_r(t)|&\ll_w H(r)\{N\exp(-c_w\sqrt{\log(2N)})+N^{3/4}\}.\label{eq:V}
+\end{align}
+For even $r$ both sums and $g(r)$ vanish.
+\end{lemma}
+\begin{proof}
+For $n=rm$ we have
+\[
+ H(rm)=H(r)\sum_{e\mid m,\,(e,r)=1}b(e).
+\]
+The gate on $m$ is periodic modulo $P_w$. Its proportion of allowed classes is $\prod_{p\leq w,p\nmid r}(1-1/p)$; for odd $p\mid r$ the gate is automatic. Since $e$ is coprime to $P_w$, substituting $m=ej$ preserves the proportion. Counting $j$ on the required interval gives a main term $(t-Y)/(re)$ times this proportion and an $O_w(1)$ error. The errors for $e\leq2N$ are $O_w(H(r)\sqrt N)$ by \eqref{eq:bnorm}, as is the tail after extending the main sum. The Euler product of the main terms is exactly the normalized divisibility density calculated above. This proves \eqref{eq:U}.
+
+For \eqref{eq:V}, substitute $m=ej$ and use $\lambda(rej)=\lambda(re)\lambda(j)$. For $e\leq\sqrt N$, apply \eqref{eq:fixedAP} to $j$ in the fixed-period gate. The remaining variable length is of scale $N/e\geq\sqrt N$, and the main upper bound after summing is $H(r)N\exp(-c'_w\sqrt{\log(2N)})\sum b(e)/e$. For $e>\sqrt N$, the number of terms is at most $2N/e$; \eqref{eq:bnorm} gives $N\sum_{e>\sqrt N} b(e)/e\ll N^{3/4}$. This proves the uniform statement, with bounded $N$ handled trivially.
+\end{proof}
+
+\subsection{Squarefree local measures and simultaneous calibration}
+Under the normalized base, the squarefree submeasure has mass and local divisibility densities
+\begin{equation}\label{eq:sfdensity}
+ \Delta=\prod_{p>2}\left(1-\frac1{p(p-1)}\right)>0,
+ \qquad r_p=\frac{p-1}{p^2-p-1}\quad(p>2).
+\end{equation}
+Indeed the squarefree local condition deletes the $p^2$ divisibility mass $g(p^2)$; the remaining mass divisible by $p$ is $g(p)-g(p^2)=1/p$. Dividing by $1-g(p^2)$ gives $r_p$. We need an error estimate uniform when the imposed squarefree divisor grows.
+
+\begin{lemma}[Uniform squarefree base]\label{lem:sf}
+For every odd squarefree $v$ and $Y\leq t\leq2Y$,
+\begin{equation}\label{eq:sf}
+ \sum_{Y<n\leq t,\ v\mid n} B(n)\mu(n)^2
+ =(t-Y)\Delta\prod_{p\mid v}r_p+O_w(\sqrt Y\log(2Y)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand $H(n)=\sum_{e\mid n}b(e)$ and $\mu(n)^2=\sum_{j^2\mid n}\mu(j)$. For each $e\leq2Y$, $j\leq\sqrt{2Y}$, count multiples of $\lcm(v,e,j^2)$ in the fixed gate. The floor error is $O_w(1)$ per term, with total $O_w(\sqrt Y\log(2Y))$ by \eqref{eq:bnorm}. The main densities can be extended to all $e,j$. To bound the absolute discarded part, the presence of $v$ only decreases the envelope $1/\lcm(e,j^2)$, up to the fixed constant from the periodic gate. For squarefree $e$ and arbitrary $j$,
+\[
+ \sum_e\frac{b(e)}{\lcm(e,j^2)}
+ \ll_w j^{-2}\frac j{\varphi(j)},
+\]
+by the Euler product, since the factors for primes dividing $j$ are $1+1/(p-2)$ for $p>w$. Their quotient by $p/(p-1)$ is $1+1/[p(p-2)]$. Also $\sum_{j\leq T} j/\varphi(j)\ll T$, obtained by expanding $j/\varphi(j)=\sum_{d\mid j}\mu(d)^2/\varphi(d)$. Hence the tail $j>\sqrt{2Y}$ is $O_w(Y^{-1/2})$ before multiplication by $t-Y$. For the other tail sum first over squarefree $j$; its bound is $O(e^{-1}\prod_{p\mid e}(1+1/p))$. Then $e>2Y$ costs $O_w(Y^{-1/2})$ by the convergent half-power norm in \eqref{eq:bnorm} with the additional factors $1+1/p$. The absolutely convergent principal products now give \eqref{eq:sfdensity}: excluding $p^2$ multiplies the mass by $1-g(p^2)$, and imposing $p\mid v$ multiplies its conditional squarefree density by $r_p$. This proves \eqref{eq:sf} without a uniformity loss depending on $v$.
+\end{proof}
+
+For a finite set $\mathcal Q$ of odd primes above $w$, put $P_\mathcal Q=\prod_{q\in\mathcal Q}q$ and
+\[
+ b_0=\prod_{q\in\mathcal Q}(1-g(q)),\qquad
+ b_2=\prod_{q\in\mathcal Q}(1-g(q^2)),\qquad
+ \beta=\prod_{q\in\mathcal Q}(1-r_q).
+\]
+There is the exact local identity
+\begin{equation}\label{eq:calib}
+ \frac{1-g(q)}{1-g(q^2)}=\frac{q(q-2)}{q^2-q-1}=1-r_q,
+ \quad\text{so that }b_0=\beta b_2.
+\end{equation}
+Define
+\[
+ H_0(n)=\one_{(n,P_\mathcal Q)=1},\qquad
+ H_2(n)=\prod_{q\in\mathcal Q}(1-\one_{q^2\mid n}),
+ \qquad \Psi(n)=\frac{H_0(n)-\beta H_2(n)}{1-\beta}.
+\]
+For $\beta\leq1/2$ the only possible values of $\Psi$ are $1,-\beta/(1-\beta),0$, since $H_0\leq H_2$. Thus $|\Psi|\leq1$. The ordinary normalized base mean of $\Psi$ is zero by \eqref{eq:calib}; its squarefree mean is also zero because $H_2$ equals one on squarefree integers and the squarefree conditional avoidance probability is $\beta$. These are two different calibrations, neither obtained by ignoring the squares. The phase changes the parity bias of the weight
+\begin{equation}\label{eq:phaseweight}
+ a_\mathcal Q(n)=B(n)(1+\lambda(n)\Psi(n)),
+\end{equation}
+which is nonnegative and bounded by $2B(n)$. If no prime of $\mathcal Q$ divides $n$, then $\Psi(n)=1$. In particular every prime outside $\mathcal Q$ has zero weight.
+
+\subsection{Moving the prime band and paying the expansion errors}
+For a sufficiently large dyadic $Y$, let $L=\log Y$, $R=L^{1/10}$ and
+\[
+ \mathcal Q_Y=\{q\text{ prime}:R<q\leq R^3\}.
+\]
+Use the definitions above with this band, and denote the weight \eqref{eq:phaseweight} by $a_Y$. Since $r_q=1/q+O(q^{-2})$, Mertens' theorem gives $\beta\to1/3$. Thus the phase is bounded for all sufficiently large $Y$. Chebyshev's estimate gives
+\begin{equation}\label{eq:bandcost}
+ \log P_{\mathcal Q_Y}=O(L^{3/10}),\qquad
+ 2^{\#\mathcal Q_Y}=\exp(O(L^{3/10})).
+\end{equation}
+Every $d\leq R$ is coprime to the band. We prove the two local estimates, uniformly for each fixed $\theta<1,A>0$:
+\begin{align}
+ &\sum_{d\leq Y^\theta}\max_{Y\leq t\leq2Y}
+ \left|\sum_{Y<n\leq t,\ d\mid n}a_Y(n)-(t-Y)g(d)\right|
+ \ll_{w,\theta,A}Y L^{-A},\label{eq:localunsigned}\\
+ &\sum_{d\leq R}\max_{Y\leq t\leq2Y}
+ \left|\sum_{Y<n\leq t,\ d\mid n}\sigma(n)a_Y(n)\right|
+ \ll_{w,A}Y L^{-A}\quad(\sigma=\mu,\lambda).\label{eq:localsigned}
+\end{align}
+For even $d$ the sums vanish. In what follows the remaining $d$ are odd.
+
+For \eqref{eq:localunsigned}, first apply \eqref{eq:U}. Summing the errors costs $O_w(\sqrt Y\sum_{d\leq Y^\theta}H(d)/\sqrt d)\ll_w Y^{(1+\theta)/2}$. We use here and subsequently the bound $\sum_{d\leq D}H(d)\ll_w D$, by its positive divisor expansion and $\sum_e b(e)/e<\infty$. Partial summation gives the corresponding weighted bounds for $d^{-1}$ and $d^{-3/4}$.
+
+The remaining part of \eqref{eq:phaseweight} contains $\lambda B\Psi$. Expanding $H_0=\sum_{e\mid P_{\mathcal Q_Y}}\mu(e)\one_{e\mid n}$ and $H_2=\sum_{e\mid P_{\mathcal Q_Y}}\mu(e)\one_{e^2\mid n}$ reduces it to a linear combination of $V_{[d,e]}$ and $V_{[d,e^2]}$ with coefficients bounded by two. Both new moduli are at most $Y^\theta\exp(O(L^{3/10}))$, hence at most $Y^{\theta'}$ for any fixed $\theta<\theta'<1$ eventually. For $r=[d,e]$ or $[d,e^2]$, $r\geq d$ and $H(r)\leq H(d)H(e)$, with $H(e)\leq\exp(O(L^{3/10}))$ on the expansion range. Thus the first term in \eqref{eq:V}, summed over the whole expansion and $d\leq Y^\theta$, is
+\[
+ \ll_w Y\log(2Y)\exp(-c_{w,\theta'}\sqrt L+O(L^{3/10})).
+\]
+The power error is $O_w(Y^{(3+\theta)/4}\exp(O(L^{3/10})))$. Both are $O_{w,\theta,A}(Y L^{-A})$ for every fixed $A$. This pays the exponentially many terms before weakening the error to an inverse logarithmic power, and proves \eqref{eq:localunsigned}.
+
+For the Liouville estimate in \eqref{eq:localsigned}, use $\lambda a_Y=\lambda B+B\Psi$. The first sum is covered by \eqref{eq:V} for $d\leq R$. In the second, the unsigned expansion with \eqref{eq:U} gives the exact principals $(t-Y)g(d)b_0$ and $(t-Y)g(d)b_2$ because $(d,P_{\mathcal Q_Y})=1$. These cancel by \eqref{eq:calib}. The remaining error is $Y^{1/2+o(1)}$ after summation over $d$ and the band expansion, by \eqref{eq:bandcost} and \eqref{eq:U}.
+
+For M\"obius, use $\mu a_Y=\mu B+\mu^2 B\Psi$, since $\mu\lambda=\mu^2$. If $d$ is not squarefree, its whole M\"obius sum is zero. We first show for odd squarefree $d\leq R$ that
+\begin{equation}\label{eq:muuniform}
+ \max_t\left|\sum_{Y<n\leq t,\ d\mid n}\mu(n)B(n)\right|
+ \ll_{w,A}Y L^{-A-1}.
+\end{equation}
+For $n=dm$ factor out $K_w\mu(d)H(d)$ and write the remaining multiplicative coefficient before the fixed gate as
+\[
+ F_d(m)=\mu(m)\one_{(m,d)=1}
+             \prod_{p\mid m,\,p>w,\,p\nmid d}\frac{p-1}{p-2}.
+\]
+There is an exact Dirichlet convolution $F_d=\mu*h_d$. For $p\mid d$ the Euler factor of $h_d$ is $(1-p^{-z})^{-1}$; for $p\nmid d,p>w$ it is $(1-H(p)p^{-z})/(1-p^{-z})$; elsewhere it is one. At half power, the total absolute coefficient norm is bounded by
+\begin{align*}
+ \sum_{e\geq1}|h_d(e)|e^{-1/2}
+ &\leq C_w\prod_{p\mid d}(1-p^{-1/2})^{-1}\\
+ &\leq C_w\exp(O(\sqrt R)).
+\end{align*}
+Indeed the unrestricted factors for $p>w$ contribute an absolutely convergent product, with their nonconstant parts bounded in half-power norm by $(p-2)^{-1}p^{-1/2}/(1-p^{-1/2})$. The excluded factors are bounded by $\exp(O(\sum_{p\leq R}p^{-1/2}))$. This argument prices coprimality including primes in the convolution variable; no uniform M\"obius progression estimate for that variable as a modulus is needed.
+
+Write $m=ej$ in this convolution, leaving the gate as a function of $de j$ modulo the fixed $P_w$. For $e\leq\sqrt{Y/d}$ use \eqref{eq:fixedAP} for the M\"obius factor at length at least $\sqrt{Y/d}$; for larger $e$ use the absolute half-power norm and the trivial count $2Y/(de)$. The resulting error is at most
+\[
+ \ll_w H(d)e^{O(\sqrt R)}\left\{\frac Yd e^{-c'_w\sqrt{\log(Y/d)}}+(Y/d)^{3/4}\right\}.
+\]
+Since $\sqrt R=L^{1/20}$, this implies \eqref{eq:muuniform}, uniformly in $d\leq R$.
+
+Finally, for the $\mu^2B\Psi$ part, the squarefree gate makes $H_2=1$. Expand $H_0$ and use \eqref{eq:sf} with $v=de$ for odd squarefree $d\leq R$ and $e\mid P_{\mathcal Q_Y}$. These are coprime. The main term of the $H_0$ sum is $(t-Y)\Delta\prod_{p\mid d}r_p\,\beta$, which cancels against $\beta$ times the unconditional squarefree base sum. The total remaining error in this expansion is $O_w(R2^{\#\mathcal Q_Y}\sqrt Y\log Y)=Y^{1/2+o(1)}$. Combining with \eqref{eq:muuniform} establishes the M\"obius part of \eqref{eq:localsigned}.
+
+\subsection{One sequence and the actual rough semiprime population}
+Define $a(n)=a_Y(n)$ on each dyadic interval $Y<n\leq2Y$, starting at a fixed sufficiently large power of two, and zero on earlier integers. The phase bounds give part 1 of Theorem~\ref{th:arith}, including prime exclusion since $R^3<Y$. For \eqref{eq:unsignedglobal}, fix $\theta<\theta'<1$. Use \eqref{eq:localunsigned} with $\theta'$ on blocks $Y\geq x^{\theta/\theta'}$, since $x^\theta\leq Y^{\theta'}$. The sum of the errors is $O_{w,\theta,\theta',A}(x(\log x)^{-A})$ by geometric summation, using the maximal prefix in the last block. On earlier blocks use $a(n)\ll_w\log\log(3n)$, so the sum of all actual masses over $d\leq x^\theta$ is bounded by $\sum_{n\ll x^{\theta/\theta'}}a(n)\tau(n)\ll_w x^{\theta/\theta'}\log^{O(1)}x$. The missing principal contribution satisfies the same bound using $\sum_{d\leq x^\theta}g(d)\ll\log(2x)$ (expand $d/\varphi(d)$ as in the proof of Lemma~\ref{lem:sf}). These are power-small. For \eqref{eq:signedglobal}, discard blocks $Y<\sqrt x$ by the same divisor bound; on the remaining blocks $(\log x)^{0.09}< (\log Y)^{0.1}$ eventually, so use \eqref{eq:localsigned}. This gives the specified single-sequence quantifiers.
+
+On the population $Y<n\leq2Y$, $P^-(n)>Y^{0.29}$, there are at most three prime factors with multiplicity for large $Y$, and no band prime divides $n$. Hence $\Psi(n)=1$ and a nonzero weight requires $\lambda(n)=+1$, forcing $\Omega(n)=2$. Squares $q^2$ are excluded by the gate at $3$, since for $q\ne3$ one has $q^2+2\equiv0\pmod3$, and $q=3$ is excluded by roughness. Thus the support on this population consists of squarefree semiprimes with $\mu=\lambda=+1$.
+
+There is actual mass $\gg_wY/\log Y$ there. Choose distinct primes
+\[
+ Y^{0.30}<r\leq Y^{0.32},\qquad Y/r<s\leq 2Y/r,
+\]
+with $r\equiv1\pmod{P_w}$ and $s\equiv b\pmod{P_w}$, where $b$ is a fixed class satisfying $(b(b+2),P_w)=1$. Such a class exists by CRT, choosing a nonzero class different from $-2$ at every odd prime and the odd class at two. The prime number theorem in these fixed classes gives $\gg_w Y/(r\log Y)$ choices of $s$, uniformly over $r$ in the indicated polynomial range. The harmonic sum over such $r$ is bounded below by a positive constant by partial summation of the same theorem. Distinct products are counted exactly once because their two factor ranges are disjoint. All products satisfy the gate and roughness, and receive weight $2B(rs)\geq2K_w$. This proves the remaining assertion for $a$. The factors are genuine primes of the actual integers $rs$, but no primality of $rs+2$ has been used or proved.
+
+\subsection{Exact two-valued logarithmic weights}
+Enlarge the initial zero segment if necessary so that $0\leq a(n)\leq\log(n+2)$. Independently for each $n$ let $I_n$ be Bernoulli with probability $a(n)/\log(n+2)$ and put $a'(n)=\log(n+2)I_n$. This has the asserted support and pointwise identity. Its expected value is $a(n)$.
+
+For fixed $d$ and $\sigma\in\{1,\mu,\lambda\}$, the independent centered increments $\sigma(n)\one_{d\mid n}(a'(n)-a(n))$ for $n\leq2X$ have total variance $\ll_w (X/d)\log X\log\log(3X)$ for $d\leq X$. The elementary maximal partial-sum inequality bounds the probability that a maximum exceeds $t$ by the total variance divided by $t^2$: stop at the first crossing and use independence of the future centered increments. Integrating this bound, with the trivial probability bound one, gives expected maximum at most twice the square root of that variance. Summing over $d\leq D$ gives
+\begin{equation}\label{eq:round}
+ \E\sum_{d\leq D}\max_{t\leq2X}
+ \left|\sum_{n\leq t,\ d\mid n}\sigma(n)(a'(n)-a(n))\right|
+ \ll_w\sqrt{XD\log X\log\log(3X)}.
+\end{equation}
+For dyadic $X$ and $D=X^\theta$, $\theta<1$ fixed, the probability that the expression inside the expectation exceeds $X^{(3+\theta)/4}$ is at most $O_w(X^{-(1-\theta)/4}\sqrt{\log X\log\log(3X)})$, summable over dyadic $X$. Borel--Cantelli and the countable intersection over rational $\theta<1$ and the three $\sigma$ give a single deterministic realization for which every fixed level below one has this power-saving comparison (enlarge to a rational level as needed). Differences of prefixes give the dyadic maximal versions, and \eqref{eq:round} also controls the smaller signed range. In particular \eqref{eq:unsignedglobal} and \eqref{eq:signedglobal} remain valid, without any choice of realization depending on $A$.
+
+For the rough population in each dyad the variance of its rounded mass is at most $O(\log Y)$ times its mean, since the pointwise variance is at most $\log(n+2)a(n)$. Its mean is at least $c_wY/\log Y$. Chebyshev's inequality gives probability $O_w((\log Y)^2/Y)$ of losing half that mean. Again these probabilities sum over the dyadic blocks. On a realization satisfying all the almost-sure conclusions the rough lower bound persists, and the two signed sums agree with that mass by the support restriction. This completes the proof of Theorem~\ref{th:arith}.
+
+\begin{remark}[What is and is not matched]
+The theorem simultaneously matches both signed divisor means, not only a global M\"obius average. The unsigned range is all fixed levels below one, but the signed range is subpower. It does not supply a fixed positive exponent for the signed range, and does not answer the polynomial-level question discussed by Ford \cite[p. 1666]{Ford}. The two-valued weight has the pointwise quadratic identity of a logarithmically weighted indicator; it is not the indicator of prime translates. Its fixed gate does not grow with $n$, and its distribution in arbitrary reduced residue classes or its bilinear correlations have not been asserted. These limitations apply to the reference sequence even though its support and rough semiprime mass are on actual integers.
+\end{remark}
+
+\section{A comparison retaining genuine prime support}
+The preceding reference sequence need not be supported on prime translates. There is a different obstruction if support on genuine primes is imposed but weights other than zero and one are permitted. This section gives a precise comparison with the actual prime sequence, without assuming any conjecture about it.
+
+\begin{theorem}[Twin-free reweighting of genuine primes]\label{th:primeedit}
+There exists a deterministic function $w:\N\to\{0,1,2\}$ supported on primes, satisfying $w(p)w(p+2)=0$ for all $p$, with the following properties. Write $P(n)=\one_{\{n\text{ prime}\}}$.
+\begin{enumerate}
+\item For sufficiently large dyadic $X$, simultaneously for all $q\leq4X$, $a\pmod q$ and $X\leq t\leq2X$,
+\begin{equation}\label{eq:primeeditAP}
+ \left|\sum_{X<n\leq t,\ n\equiv a\ (q)} (w(n)-P(n))v(n)\right|
+ \ll (\log X)^2\sqrt{X/q+1},
+\end{equation}
+where either $v(n)=1$ or $v(n)=\log n$. In particular the corresponding sum of maximal discrepancies over $q\leq X^\theta$ is $O_A(X/\log^A X)$ for each fixed $\theta<1$ and $A>0$; the prefix version from $1$ to $x$ holds as well.
+\item Fix any countable collection of predetermined test families. At each dyadic $X$ a family consists of at most $X^{O(1)}$ arrays $c_X(A,r)$, each supported on $1<A\leq X^{1/10}$ and $X<Ar\leq2X+2$, with $r,Ar-2$ prime. Assume $\sup|c_X(A,r)|=X^{o(1)}$ uniformly within each family. The same $w$ may be chosen so that for every family and each fixed $\epsilon>0$, eventually every one of its arrays satisfies
+\begin{equation}\label{eq:decor}
+ \left|\sum_{A,r} c_X(A,r)\bigl(w(r)w(Ar-2)-1\bigr)\right|
+ \ll X^{3/5+\epsilon}.
+\end{equation}
+Here the array and its support are independent of the choices defining $w$. This is not a uniform estimate over all possible arrays chosen after those choices.
+\item For every interval $I$ of integers, with its lower endpoint above $7$, write $T(I)$ for the number of genuine twin pairs with both endpoints in $I$. Then
+\begin{align}
+ \sum_{p\in I\text{ prime}}(w(p)-1)^2&=2T(I)+O(1),\label{eq:editdefect}\\
+ \sum_{n\in I}\bigl(w(n)^2-w(n)\bigr)&=2T(I)+O(1).\label{eq:editdefect2}
+\end{align}
+The equalities have no boundary error when the interval contains either both or neither endpoint of each twin edge.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Above $7$, the twin edges among genuine primes form a matching: three numbers $p,p+2,p+4$ include a multiple of three, and cannot all be primes there. For each edge independently choose which endpoint receives weight two, with probability $1/2$ for each choice, and give the other endpoint weight zero. Give every isolated prime above $7$ weight one, and set all other integers to zero. The finitely many small primes have been removed to avoid the initial overlapping edges. The support has no gap-two pair, and every prime above $7$ has expected weight one.
+
+For a progression and prefix in \eqref{eq:primeeditAP}, its error is a sum of independent symmetric signs, one per twin edge meeting the row. The coefficient of such a sign is the difference of the two endpoint weights $v$ restricted to the row (only endpoints actually in the row contribute). The number of nonzero coefficients is at most the number of integers in the row, which is $O(X/q+1)$; the coefficients have magnitude $O(\log X)$, including the unweighted case. For independent symmetric signs $\varepsilon_i$ and real coefficients $b_i$, the inequality $\cosh(t b_i)\leq\exp(t^2b_i^2/2)$ and Markov's inequality give
+\[
+ \Prob\left(\left|\sum_i b_i\varepsilon_i\right|\geq u\right)
+ \leq2\exp\left(-\frac{u^2}{2\sum_i b_i^2}\right).
+\]
+If all coefficients are zero the assertion is automatic. Applying this with the right side of \eqref{eq:primeeditAP} as threshold gives an exceptional probability $O(\exp(-c(\log X)^2))$. There are only $O(X^3)$ choices of $q,a,t$ and the two weights: the count over $t$ uses integer endpoints. The union bound and Borel--Cantelli give \eqref{eq:primeeditAP} for all sufficiently large dyads, simultaneously. Summing its bound over $q\leq D$ gives $\ll(\log X)^2(\sqrt{XD}+D)$ for $D\leq4X$, which is a power saving when $D=X^\theta$, $\theta<1$. To obtain the version starting at one, sum over dyadic subintervals of $[1,x]$, using maximal prefixes on the final interval. When the modulus exceeds four times a given dyad scale, a row contains at most one point and its trivial error is $O(\log(2x))$. This adds $O(D\log^2(2x))$ over the dyads. The finitely many small blocks give $O(D\log^{O(1)}x)$. Together with the geometric sum of the large-block errors this proves the claimed prefix assertion.
+
+For \eqref{eq:decor}, every pair $r,Ar-2$ on the indicated support consists of distinct primes that cannot lie on the same twin edge: $r>X^{9/10}$ and $(A-1)r-2>2$ for large $X$. Their choices are therefore independent (isolated primes contribute deterministic weights one), so $\E(w(r)w(Ar-2))=1$. This proves that the signed sum has mean zero, without evaluating the genuine decorated prime-pair count.
+
+Changing the choice on one twin edge changes only the terms involving one of its two endpoints. If an endpoint is $r$, there are at most $X^{1/10}$ possible labels $A$. If it is $Ar-2$, then $A$ is a divisor of that endpoint plus two, and there are at most $X^{o(1)}$ choices by the elementary divisor bound. Thus the sum changes in absolute value by at most $X^{1/10+o(1)}$, including its predetermined array weights. The number of relevant independent edge choices is $O(X)$ because both endpoints in the test are at most $2X+2$. For clarity, a bounded-difference estimate follows by exposing these choices successively, taking the martingale of conditional expectations. Its increments have conditional mean zero and absolute size at most the corresponding single-choice bound $b_i$. The convexity bound for a zero-mean variable in $[-b_i,b_i]$ gives conditional exponential moment at most $\cosh(t b_i)\leq\exp(t^2 b_i^2/2)$. Iteration and Markov's inequality give the same two-sided bound as above with $\sum_i b_i^2\ll X^{6/5+o(1)}$. Apply it separately to real and imaginary parts if necessary. At the threshold $X^{3/5+\epsilon}$ the exceptional probability is $O(\exp(-X^{\epsilon}))$ for all sufficiently large $X$. Polynomially many arrays and the dyadic sum are harmless. A countable intersection over test families and positive rational $\epsilon$ yields one realization for all stated tests, also satisfying the linear progression conclusion.
+
+On a complete twin edge the weights are $(2,0)$ or $(0,2)$. The sum of the two squared deviations from one is two, and the sum of the two terms $w^2-w$ is also two. Isolated primes give zero to each expression, as do composites to the second. Only a bounded number of edges can cross the two boundaries of $I$, since an edge has length two. This proves \eqref{eq:editdefect}--\eqref{eq:editdefect2} and finishes the proof.
+\end{proof}
+
+\begin{remark}
+The power-saving decorated comparison is for \emph{nonunit} labels $A>1$. The case $A=1$ is precisely an adjacent pair, and is deliberately deleted by the reweighting. The result proves preservation of linear and specified decorated data relative to the genuine prime sequence, even when their values are not known. It cannot transfer arbitrary identities involving products of prime indicators at every shift. In particular, any additional measurement of idempotence at the twin-pair scale detects the exact defect \eqref{eq:editdefect2}. If only finitely many genuine twins exist, that defect is eventually zero on dyads. No infinitude assertion is hidden in this construction.
+\end{remark}
+
+\section{Comparison with known obstructions and limitations}
+The preceding statements extend different kinds of model tests and should be used with their separate hypotheses.
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
+\toprule
+Model & Information retained & Information not established\\
+\midrule
+Cycle laws & All indexed selections below a fixed union budget; one-site marginals; specified two-site kernels & Actual neighboring integers, full-rank observations, or joint laws of unrestricted collections of short tests\\[2pt]
+Poisson perturbation & All integer exponential-count moments and mixed ranks of order less than $s$ & Uniform absolute moments of all orders on bounded support; factor sizes or arithmetic distribution\\[2pt]
+Square-sensitive sequence & Unsigned divisor means below every fixed level one; both signs through polylogarithmic divisors & Prime neighbor, growing signed polynomial level, or actual prime bilinear data\\[2pt]
+Genuine-prime reweighting & Linear progression counts and predetermined nonunit decorated correlations & Unit prime weights and idempotence; the missing adjacent product\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The classical Selberg example and its refinements in Ford \cite{Ford} already show the inadequacy of unsigned divisor information. The construction in Section 4 treats the shifted-prime local density $1/\varphi(d)$ on odd moduli and adds simultaneous small M\"obius and Liouville divisor means using the exact identity \eqref{eq:calib}. It does not answer the stronger polynomial signed-distribution question. The logical form is related to the parity reweighting argument in \cite[Section 8]{Polymath}; our assertions specify the exact measurements that are preserved rather than extend that heuristic argument to arbitrary sieves.
+
+The log-Poisson example of \cite{OT} already provides a discrete Stieltjes class with matching exponential-count moments. Section 3 uses the same infinite-product mechanism, raised to a growing multiplicity and convolved with a central Poisson window to obtain the stronger mixed moments and near-total suppression of odd rank. The central-window calibration is important: a perturbation of merely bounded nonzero amplitude does not by itself yield parity concentration. We make no claim that ordinary log-Poisson moment indeterminacy is new.
+
+The cycle proof extends finite factor-share ambiguities, such as the limited-tag example in the companion study \cite[finite factor-share example]{CompanionAP}, to arbitrary fixed proper-size budgets. The matching-edge method also occurs in the companion tuple model \cite{CompanionTuple}; the new scope in Theorem~\ref{th:primeedit} is reweighting on actual prime support, comparison of the growing progression and nonunit-decorated test banks to their genuine values, and the exact second-moment defect. Neither companion construction is repeated here. The continuum extension of the cycle construction is simply mixing common atom vectors, with the transposition exact before mixing. The cut-dependent calculation uses this exact finite-sign involution, not an assumption of independent arithmetic factorizations. It is not a reconstruction of a continuous arithmetic reference measure on adjacent prime factorizations. The model families from the different sections are not asserted to coexist on a single common sequence.
+
+No attempt is made here to infer a new lower bound on the number of actual twin primes. A useful conclusion is the more restricted one: an inference based solely on any one of the stated observation classes requires an additional input distinguishing the corresponding matched laws. The finite-rank coefficient estimate in Proposition~\ref{prop:newton} and the exact defect in \eqref{eq:editdefect2} describe two specific ways in which the corresponding information loss can be resolved by stronger data.
+
+\paragraph{Human direction and AI assistance.}
+This manuscript is based on mathematical investigations conducted under human direction. OpenAI ChatGPT assisted in developing and checking arguments, reconstructing proofs, comparing references, and drafting and typesetting the exposition. The contact addresses on the title page are the only author-contact information supplied. No claim of exhaustive novelty, independent external validation, or resolution of the twin-prime conjecture is made.
+
+\begin{thebibliography}{9}
+\bibitem{Ford} K. Ford, On Bombieri's asymptotic sieve, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 1663--1674. \href{https://doi.org/10.1090/S0002-9947-04-03579-2}{doi:10.1090/S0002-9947-04-03579-2}; \href{https://arxiv.org/abs/math/0401215}{arXiv:math/0401215}.
+\bibitem{Polymath} D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, \emph{Res. Math. Sci.} \textbf{1} (2014), Article 12, especially Section 8. \href{https://doi.org/10.1186/s40687-014-0012-7}{doi:10.1186/s40687-014-0012-7}.
+\bibitem{OT} S. Ostrovska and M. Turan, Stieltjes classes for discrete distributions of logarithmic type, \emph{Filomat} \textbf{34} (2020), 2533--2540, especially Theorem 2.1 and Example 2.3. \href{https://doi.org/10.2298/FIL2008533O}{doi:10.2298/FIL2008533O}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007. Chapter 11, in particular the zero-free region, reciprocal bounds, prime number theorem in progressions, and the M\"obius and Liouville estimates in the exercises to that chapter.
+\bibitem{CompanionAP} \emph{Prime-like integer models without gap two: distribution at growing moduli}, companion working paper (December 2026), Finite factor-share example. \href{https://github.com/cosmosgeek0/Twin-Prime}{Twin-Prime research collection}, file \texttt{no-gap-two-progression-tests.tex}.
+\bibitem{CompanionTuple} \emph{A sifted set with the Hardy--Littlewood tuple counts outside difference two}, companion working paper (November 2026). \href{https://github.com/cosmosgeek0/Twin-Prime}{Twin-Prime research collection}, file \texttt{prime-tuple-model.tex}.
+\end{thebibliography}
+\end{document}
