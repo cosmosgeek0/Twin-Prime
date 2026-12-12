@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Extreme square roots of unity on rough shifted primes},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ee}{\mathrm e^{2\pi i}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\Li}{\operatorname{li}}
+\newcommand{\sfm}{\mathrm{sf}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[2]
+\title{Extreme square roots of unity on rough shifted primes\\\large Two-sided scale bounds and a selected-factor Poisson law}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P$ be a prime in $(X,2X]$, let $M=P+2$ have no prime factor at most $X^\beta$, and put $D=PM$. The four roots $\pm1,\pm(P+1)$ of $x^2=1\pmod D$ are always present. For the smallest positive extra root $R\le D/2$ (with $R=\infty$ if none exists), we prove, as $X\to\infty$ and then $\beta\downarrow0$, that $2^{\omega(M)}R/D$ is bounded away from zero and infinity in probability. Quantitative lower and upper tails are $O(\sqrt t)$ and $O(1/\log T)$, respectively. The logarithm of the root scale consequently has a Gaussian limit. For the roots indexed by subsets of the prime factors in $(X^\beta,X^{(\log(1/\beta))^{-2}}]$, the normalized absolute angles converge to a Poisson point process of intensity two. We establish the required joint angular transfer by Kloosterman sums, a primitive-character first moment, and positive sieve majorants; the Poisson proof accounts for linearly dependent subsets. We also give a wider inverse-angle estimate using the square-modulus large sieve, a two-site angular upper bound for products with a large prime factor at each site, and an exact near-half root criterion. No Poisson law for the full root set, asymptotic for the no-extra-root atom, or lower bound for twin primes is asserted.
+\end{abstract}
+\noindent\textbf{Keywords.} shifted primes; roots of unity; unitary divisors; Kloosterman sums; upper-bound sieve; Poisson point process.\\
+\textbf{MSC 2020.} 11N36, 11N69, 11L05, 11L20.
+
+\section{Statements and scope}
+All logarithms are natural. For $m>1$, let $P^-(m)$ denote its least prime factor, $\omega(m)$ its number of distinct prime divisors, $\tau(m)$ its divisor count, and $\varphi(m)$ Euler's function. Put $P^-(1)=\infty$. We write $\T=\mathbb R/\mathbb Z$, $e(t)=\exp(2\pi i t)$, $e_a(t)=e(t/a)$, and $\|t\|=\dist(t,\mathbb Z)$. A unitary divisor of $m$ is a divisor coprime to its complementary divisor.
+
+For $0<\beta<1/1000$ and large $X$, sample uniformly from
+\[
+ \mathcal P_\beta(X)=\{X<P\le2X:\ P\text{ prime},\ P^-(P+2)>X^\beta\}.
+\]
+For the sampled prime set $M=P+2$, $D=PM$, $K=\omega(M)$ and $\ell=\log(1/\beta)$. All probabilities below refer to this sampling unless indicated otherwise. We use the nested limiting convention: $X$ tends to infinity with all other parameters fixed, and then $\beta$ decreases to zero. For a distributional assertion this means convergence of probabilities of continuity events in the sense that $\lim_{\beta\downarrow0}\limsup_{X\to\infty}$ of the absolute discrepancy is zero. In particular, it is not a statement uniform for an arbitrary moving $\beta=\beta(X)$. We discard nonsquarefree $M$ in some proofs, with an explicit negligible error. Sampling with weights $\log P$ instead gives the same results, since $\log P=\log X+O(1)$.
+
+Let $R$ be the least positive representative in $[1,D/2]$ of a root other than the four forced roots $\pm1,\pm(P+1)$ modulo $D$, and set $R=\infty$ if no such root exists.
+
+\begin{theorem}[The full extra-root scale]\label{th:full}
+There are absolute constants $C,t_*,T_*>0$ such that
+\begin{align}
+ \limsup_{\beta\downarrow0}\limsup_{X\to\infty}
+ \PP(2^K R/D<t)&\le C\sqrt t &&(0<t<t_*),\label{eq:smalltail}\\
+ \limsup_{\beta\downarrow0}\limsup_{X\to\infty}
+ \PP(2^K R/D>T)&\le C/\log T &&(T>T_*).\label{eq:bigtail}
+\end{align}
+Consequently $R/D=2^{-K}\exp(O_{\PP}(1))$ in the nested sense, and
+\begin{equation}\label{eq:normal}
+ \frac{\log(D/R)-(\log2)\ell}{(\log2)\sqrt\ell}
+ \ \Longrightarrow\ \mathcal N(0,1).
+\end{equation}
+Here the event $R=\infty$ has limiting probability zero; any convention on that event gives the same finite limit law. In particular, for every fixed $\sigma<\log 2$ the probability that $R>D\beta^\sigma$ tends to zero, and for $\sigma>\log2$ the probability that $R<D\beta^\sigma$ tends to zero.
+\end{theorem}
+
+To state the precise Poisson result, for sufficiently small $\beta$ put $u=\ell^{-2}$. List the distinct primes $q_1<\cdots<q_k$ of $M$ in $(X^\beta,X^u]$, and write $G=\prod_{i=1}^k q_i$. When $M$ is squarefree and $G<M$, set
+\begin{equation}\label{eq:angles}
+ \theta_i=\frac{\overline{M/q_i}\bmod q_i}{q_i}\in\T,
+ \qquad \mathcal Z=\sum_{\varnothing\ne I\subseteq\{1,\ldots,k\}}
+ \delta_{\,2^k\|\sum_{i\in I}\theta_i\|}.
+\end{equation}
+The overline denotes a modular inverse. Set $\mathcal Z$ equal to the empty process on the exceptional event $M$ nonsquarefree or $G=M$; this event will have vanishing nested probability.
+
+\begin{theorem}[Selected-factor local process]\label{th:poisson}
+For every fixed family of disjoint bounded intervals $J_1,\ldots,J_s\subset[0,\infty)$, the vector $(\mathcal Z(J_i))_{i=1}^s$ converges to independent Poisson random variables with respective means $2|J_i|$. Equivalently the selected-factor point measure converges locally in distribution to a homogeneous Poisson process of intensity two. The minimum selected distance (infinity for an empty process) converges to an exponential variable of rate two. The same process limit holds with the angles replaced by the least absolute representatives of their associated extra roots divided by $D$, still multiplied by $2^k$.
+
+The joint limit with $(K-\ell)/\sqrt\ell$ is the product of the standard normal law and this Poisson process, in the sense of finite interval counts and real continuity thresholds.
+\end{theorem}
+
+The distinction between the two theorems is necessary. The unselected large factors need not have independent angles. The full list of unitary angles has sum $1/M$ modulo one, and proper subsets and their complements satisfy exact relations. Theorems \ref{th:full} and \ref{th:poisson} neither assert a full-set Poisson process nor compute the limiting atom at infinity for a fixed $\beta$. The latter atom is exactly the prime-power successor event, not an event to be estimated by extrapolating a continuous extreme-value law.
+
+\paragraph{Relation to earlier results.}
+The Kubilius-type approximation of Ford \cite{ford} gives a general framework for the distributions of prime divisors of shifted primes. We use the familiar sieve marginals, but require in addition the actual inverses of complementary factors modulo selected primes. Hooley's average root equidistribution and the general Chinese-remainder equidistribution results of Kowalski--Soundararajan \cite{ks} concern the distribution of residues over moduli. Kurlberg--Rudnick \cite{kr} and Granville--Kurlberg \cite{gk} establish Poisson spacings for certain CRT sets. Those results are not a direct transfer to the present thin prime-supported ensemble or to extremes near a prescribed point: in particular, the local set consisting of two roots has local spacing of order the prime, not the density regime of \cite[Theorem 1]{gk}. The factorial-moment argument for random subset angles has a related probabilistic mechanism to the local energy laws of Borgs--Chayes--Mertens--Nair \cite{rem}. We prove the particular torus statement needed here. These comparisons identify antecedents, not an exhaustive priority claim.
+
+\section{Classical inputs and the probability normalization}\label{sec:inputs}
+We use the following standard results, in the explicit forms recorded here. Their deep proofs are not reproduced. All applications below are proved from these inputs; there are no assumptions of unproved prime-pair asymptotics.
+
+\paragraph{Prime distribution.} Let $L=\log X$ and $J(X)=\int_X^{2X}dt/\log t\sim X/L$. With $\pi_I(q,a)$ denoting the number of primes in an interval $I\subset [1,3X]$ in the reduced class $a\pmod q$, Bombieri--Vinogradov gives, for each fixed $b<1/2$ and $A>0$,
+\begin{equation}\label{eq:bv}
+ \sum_{q\le X^b}\max_{(a,q)=1}\max_{I\subset[1,3X]}
+ \left|\pi_I(q,a)-\frac{\int_{I\cap[2,3X]}dt/\log t}{\varphi(q)}\right|
+ \ll_{A,b} X L^{-A}.
+\end{equation}
+We also use its logarithmically weighted version. The usual proof from the maximal von Mangoldt version by partial summation and removal of powers applies. We only need intervals inside fixed proportional ranges about the prime scale; the displayed maximal estimate is convenient. Fixed divisor-function powers multiplying the error in \eqref{eq:bv} are harmless: write $E_q$ for the maximal error, use $E_q\ll X(1+L^C)/q$ for $q\le X^b$, and Cauchy--Schwarz together with $\sum_{q\le X^b}\tau(q)^B/q\ll_B L^{C_B}$. This proves the same all-logarithm saving with weight $\tau(q)^B$, by requesting a larger precision in \eqref{eq:bv}. The prime number theorem and Mertens' estimates, including
+\[
+ \sum_{X^a<p\le X^b}\frac1p=\log(b/a)+o(1),\qquad
+ \sum_{p\le X^b}\frac{\log p}{p}\sim bL
+\]
+for fixed $0<a<b$, are used with this order of limits.
+
+\paragraph{Positive sieves.} We use the coefficient form of the fundamental lemma (Brun--Hooley or beta sieve, see \cite{fi,ford}). For a fixed dimension bound $\kappa$, assume $0\le g(p)<1$ and
+\begin{equation}\label{eq:dim}
+ \prod_{w<p\le z}(1-g(p))^{-1}\le
+ C_0(\log z/\log w)^\kappa\quad (2\le w\le z),
+\end{equation}
+with fixed constants in the dimension condition. We use the stronger usual dimension condition, with the factor $C_0$ in \eqref{eq:dim} replaced by $1+C_1/\log w$. In our applications it follows from Mertens' product estimate: for $g(p)\le 2/p$ use $(1-2/p)^{-1}=(1-1/p)^{-2}(1+O(p^{-2}))$ at odd primes, and for $g(p)\le 1/(p-1)$ use $(1-1/(p-1))^{-1}=(1-1/p)^{-1}(1+O(p^{-2}))$. The prime 2 is omitted. The error constants are uniform in the selected subsets of primes. There are real weights $\lambda_d^\pm$, supported on squarefree products of sieving primes $\le z$ with $d\le E$, $|\lambda_d^\pm|\le1$, for which the upper divisor sum is nonnegative and majorizes the unsifted indicator, and the lower divisor sum minorizes it. With multiplicative $g(d)$ on squarefree $d$ and $s=\log E/\log z$ sufficiently large, their principal sums satisfy
+\begin{equation}\label{eq:fl}
+ \sum_d\lambda_d^\pm g(d)=\prod_{p\le z}(1-g(p))\{1+O(\epsilon(s))\},
+ \qquad \epsilon(s)=\exp(-c s\log s)
+\end{equation}
+for some $c>0$ and uniform implied constant depending only on the fixed sieve constants. For a fixed large $s$ we use only a uniform upper constant. This statement is valid also for forbidden sets of residues: $\one_{d\mid\text{forbidden pattern}}$ means membership in the prescribed forbidden set at every prime of $d$, and the two pointwise inequalities hold as ordinary subset inclusion--exclusion inequalities. In this paper the local factors are bounded by $2/p$ at odd primes in the integer sieves, or by $1/(p-1)$ in the prime-supported sieves. Omitting primes, or replacing two forbidden residues by one, preserves a uniform dimension bound. This verifies the dimension hypotheses independently of the chosen omissions. We use a fixed parity condition rather than sieving the prime 2. For $E=X^{0.10}$ and $z\le X^{0.001}$ the sieve ratio is at least 100. For the asymptotic arguments we will take $s\to\infty$ in the outer limit.
+
+\paragraph{Character first moment.} Theorem 1.2 of Akbary--Hambrook \cite{ah}, a form of Vaughan's inequality, implies
+\begin{equation}\label{eq:vaughan}
+ \sum_{f\le F}\sum_{\chi\bmod f}^{*}\max_{I\subset[1,3Y]}
+ \left|\sum_{p\in I}\log p\,\chi(p)\right|
+ \ll \log^C(3Y)\left(Y+\sqrt Y F^2+Y^{2/3}F^{3/2}+Y^{5/6}F\right)
+\end{equation}
+when $F\le Y^{O(1)}$. The star restricts to primitive characters, including conductor one. In the published statement the left side is the maximal von Mangoldt sum with the additional factor $f/\varphi(f)\ge1$. Removing proper powers costs $O(F^2\sqrt Y\log^2(3Y))$ since there are $O(F^2)$ characters, and thus fits in \eqref{eq:vaughan}. The same bound with harmless logarithms holds for prime counts in intervals comparable to $Y$ by partial summation. We use the primitive version, not an assertion about all characters at square moduli.
+
+\paragraph{Complete Kloosterman sums.} For squarefree $a$ we use
+\begin{equation}\label{eq:weil}
+ |S(h,j;a)|=\left|\sum_{b\bmod a}^{*}e_a(hb+j\bar b)\right|
+ \le \tau(a)\sqrt a\,(h,j,a)^{1/2}.
+\end{equation}
+This follows from Weil's prime-modulus bound \cite{weil}, CRT, and the degenerate Ramanujan sums at primes (the complete zero pair is $\varphi(a)$). Only squarefree $a$ is required for our analytic results.
+
+\subsection{Size of the rough prime row and two marginal estimates}
+Write $C_2=\prod_{p>2}(1-1/(p-1)^2)$ and set
+\[
+ V_X(v)=\prod_{2<p\le X^v}\left(1-\frac1{p-1}\right)
+ \sim \frac{2C_2 e^{-\gamma_E}}{vL},
+ \qquad \mathcal N_\beta(X)=|\mathcal P_\beta(X)|.
+\]
+Here $\gamma_E$ is Euler's constant. The local factor is forced by counting the one forbidden reduced residue $P\equiv-2\pmod p$ among the $p-1$ units; the prime 2 is already avoided. The identity with the twin singular series follows by dividing the odd-prime product by $\prod_{2<p\le X^v}(1-1/p)$.
+Applying \eqref{eq:fl} at $E=X^{0.10}$ to the divisibility of $M$, and \eqref{eq:bv} to all opened odd moduli, proves
+\begin{equation}\label{eq:denom}
+ \mathcal N_\beta(X)=J(X)V_X(\beta)\bigl(1+O(\epsilon_\beta)+o_{\beta}(1)\bigr),
+ \quad \epsilon_\beta\ll\exp[-c_1\beta^{-1}\log(1/\beta)] .
+\end{equation}
+As usual the equality with $O$ means upper and lower sieve bounds, not an asymptotic at a fixed polynomial sifting level with zero relative error. In particular $\mathcal N_\beta(X)\asymp X/(\beta L^2)$ with absolute constants for sufficiently small fixed $\beta$. The number of $M\le2X+2$ divisible by $q^2$ for a prime $q>X^\beta$ is $O(X^{1-\beta}+\sqrt X)$ by summing $X/q^2+1$; thus nonsquarefree rows have negligible probability at every fixed $\beta$.
+
+For $\beta<u<0.001$ let $k$ and $G$ denote the number and product of the $S$-primes in $(X^\beta,X^u]$ dividing $M$. Uniformly for such sufficiently small fixed parameters,
+\begin{equation}\label{eq:Gmean}
+ \EE(\log G/L)\ll u+o_{\beta,u}(1),\qquad
+ \EE\#\{q\mid M:X^u<q\le X^{0.30}\}\ll \log(1/u)+o_{\beta,u}(1).
+\end{equation}
+Indeed mark one prime $q$ in the indicated range and use the upper sieve at $X^\beta$ for $M/q$ (equivalently for $M$ since $q>X^\beta$), with $E=X^{0.10}$. The opened modulus $qd$ is at most $X^{0.40}$; it is odd and the residue $-2$ is reduced. Each modulus has at most a divisor-function number of representations. The summed errors, even with $\log q/L$, are $O_A(X/L^A)$ by \eqref{eq:bv}. The principal upper for a mark $q$ is $C J(X)V_X(\beta)/\varphi(q)$, since $q$ lies outside the sifting primes. Sum over the marks, using Mertens and \eqref{eq:denom}. This proves \eqref{eq:Gmean} with a constant independent of $u,\beta$ after $X$-limsup. In particular
+\begin{equation}\label{eq:Gbad}
+ \limsup_{X\to\infty}\PP(G>X^{0.08})\ll u .
+\end{equation}
+There are at most three distinct prime factors exceeding $X^{0.30}$ for large $X$; deterministically $K-k\le2/u$ for large $X$. When $u=\ell^{-2}$, \eqref{eq:Gmean} and Markov's inequality give $K-k=O_{\PP}(\log\ell)$.
+
+\section{Exact root geometry and endpoint bounds}\label{sec:geom}
+\begin{lemma}[Unitary parametrization]\label{lem:crt}
+For an odd prime $P>2$ and $M=P+2$, every root of $x^2\equiv1\pmod D$ has the form $\pm(Pj+1)$, where $j^2\equiv j\pmod M$. The forced roots are $j=0,1$. If $M=ab$ is a proper unitary split with $a,b>1$, then $j\equiv0\pmod b$, $j\equiv1\pmod a$ has representative $j=b(\bar b\bmod a)$. If $M$ is squarefree, the idempotent indexed by a set $I$ of its prime factors satisfies
+\begin{equation}\label{eq:crtangle}
+ j_I/M\equiv\sum_{q\in I}\frac{\overline{M/q}\bmod q}{q}\pmod1.
+\end{equation}
+For all idempotents the least absolute representative of $Pj+1$, divided by $D$, is $\|j/M+1/D\|$. Replacing a split by its complement changes the distance $\|j/M\|$ by at most $1/M$.
+\end{lemma}
+\begin{proof}
+The residue at $P$ is $\pm1$; change the overall sign to get $1$. Write $x=Pj+1$. Modulo $M$, $P=-2$, so $x^2-1=4j(j-1)$, and 4 is a unit. CRT on whole prime powers gives the idempotents and their complements $1-j$. The explicit representative and \eqref{eq:crtangle} follow from the CRT basis elements $(M/q)\overline{M/q}$. The distance statement follows by dividing by $D$, and by $\|1/M-j/M\|$ for the complementary idempotent. Distinct choices $j$ give distinct pairs of opposite roots since $1\ne-1\pmod P$. For a prime power $M$ only the two forced choices exist.
+\end{proof}
+For fixed $\beta$ one has $K\le2/\beta$ for sufficiently large $X$. Hence errors $1/M+1/D$ in the distance formulas are negligible compared with $c2^{-K}$ for every fixed $c>0$, uniformly on that row. Neither the empty nor the full factor subset counts as an extra root.
+
+\begin{lemma}[Inverse counts on a line]\label{lem:line}
+Let $a$ be odd squarefree, $(e,a)=(g,a)=1$, and $I$ an integer interval of length $B$. Let $J$ be the union of a bounded number of intervals of residues modulo $a$, of total relative length $O(c)$, $0<c\le1/2$. For any residue $r\pmod e$ the number of $b\in I$ such that $b\equiv r\pmod e$, $(b,a)=1$, and $g\bar b\pmod a\in J$ is
+\begin{equation}\label{eq:line}
+ \frac{B}{e}\frac{U_a(J)}a+O\left(\tau(a)^C\sqrt a\log^2(2a)+1\right),
+ \qquad U_a(J)=|J\cap(\mathbb Z/a\mathbb Z)^\times|.
+\end{equation}
+The constant is uniform in the length and position of the intervals and all indicated residues. Moreover $U_a(J)/a\ll c+\tau(a)/a$.
+\end{lemma}
+\begin{proof}
+Write $b=el+r$, split the $l$ interval into full periods of length $a$ and one remainder. Each full period contains exactly $U_a(J)$ allowed values, independent of $r,e,g$. Complete the two remainder indicators modulo $a$ by finite Fourier inversion, using Fourier coefficients with $1/a$ normalization. The zero--zero term contributes exactly the corresponding fraction of $U_a(J)$ (the terms zero in the $l$ frequency can alternatively be grouped first). To bound the other terms, for an interval indicator $F$ one has $|\widehat F(h)|\ll\min(1,1/\min(h,a-h))$ for $h\ne0$, and
+\[
+ \sum_{h\ne0}|\widehat F(h)|(h,a)^{1/2}\ll\tau(a)\log(2a).
+\]
+For the latter inequality sum first over divisors of $(h,a)$ and use the harmonic sum on the multiples of a divisor. Changes of variables by the two invertible multipliers preserve these gcd bounds. Apply \eqref{eq:weil} to the completed sum; if one frequency is zero use the same bound or the Ramanujan sum. The exact remainder main can be taken as its interval length times $U_a(J)/a$, since the zero $l$-frequency term is the sum of the complete inverse indicator. This gives \eqref{eq:line}, with an additional $O(1)$ for integer endpoints. Finally count the reduced residues in each interval by divisor inversion to obtain $U_a(J)=O(c\varphi(a)+\tau(a))$. The exact $U_a(J)$, not its upper bound, will be used in signed sieve expansions.
+\end{proof}
+
+\begin{proposition}[Weighted small-root bound]\label{prop:weighted}
+There is an absolute $C$ such that for sufficiently small fixed $\beta>0$ and every fixed $0<c<1/5$,
+\begin{equation}\label{eq:ba1}
+ \limsup_{X\to\infty}\EE\big[2^{-K}\one_{R<cD}\big]\le Cc.
+\end{equation}
+For each such fixed $\beta$, the unweighted probability is $O_\beta(c)$ in $X$-limsup.
+\end{proposition}
+\begin{proof}
+Discard nonsquarefree $M$ as in Section \ref{sec:inputs}. By Lemma \ref{lem:crt} a hit has a proper unitary split $M=ab$ with smaller side $X^\beta<a\le\sqrt{2X+2}$ and $\|\bar b/a\|\ll c$. The orientation change and the representative error are absorbed for large $X$. Bound the weighted indicator by the sum over these splits. For fixed $a$, restrict $b$ to the interval $X<ab-2\le2X$, $b\ge a$, odd and coprime to $a$. Its length is at most $2X/a$. We bound the factor $2^{-\omega(b)}$ on the rough prime-supported row by a positive random sieve, as follows.
+
+Fix $z_0=X^{0.001}$ and $E=X^{0.10}$. At odd primes $q\le z_0$ not dividing $a$, forbid the residue $ab-2\equiv0\pmod q$. For $q\le X^\beta$ also forbid $b\equiv0\pmod q$. Above $X^\beta$ up to $z_0$ forbid the latter residue independently with probability $1/2$. Omit primes dividing $a$ since $b$ is already coprime to $a$ and the prime form has no root there. On the target rows the mean of the unsifted indicator is at least $2^{-\omega(b)}$. Each fixed choice of forbidden residues has dimension at most two, with uniform sieve constants from \eqref{eq:dim}. Apply the pointwise nonnegative upper weights at level $E$.
+
+For each squarefree sieve label $e\le E$, CRT yields at most $2^{\omega(e)}$ residue classes; $(e,a)=1$ and parity may be included by replacing $e$ with $2e$. Use \eqref{eq:line}, keeping $U_a(J)/a$ exact and independent of $e$ and the residue before summing signed coefficients. The error, summed over $a\le\sqrt{2X+2}$ and $e\le E$, is
+\[
+ X^{o(1)} X^{1/2+0.10+1/4}=X^{0.85+o(1)}.
+\]
+The number of dyadic or interval endpoint choices is bounded here, and divisor multiplicities have been included. The principal upper is the nonnegative exact angle factor times a constant times the local product. Below $X^\beta$ there are two distinct forbidden residues; above it the averaged factor is $1-3/(2q)$. Omitting the primes of $a$, all $>X^\beta$, changes the product by $1+o_\beta(1)$ uniformly since $\omega(a)\le2/\beta$. By Mertens the averaged product is
+\[
+ \ll (\beta L)^{-2}(\beta/0.001)^{3/2}\ll \beta^{-1/2}L^{-2}.
+\]
+Since $a,b$ are coprime, the remaining weight is $2^{-\omega(a)}$. Its harmonic sum over the admitted $a$ is bounded by
+\[
+ \sum_{P^-(a)>X^\beta,\ a\le\sqrt{2X+2}}\frac{2^{-\omega(a)}}a
+ \le\prod_{X^\beta<q\le\sqrt{2X+2}}\left(1+\frac1{2(q-1)}\right)
+ \ll\beta^{-1/2}.
+\]
+The angle correction $\tau(a)/a$ is $X^{-\beta+o(1)}$. The total upper is thus $Cc X/(\beta L^2)+o_\beta(X/L^2)$; divide by \eqref{eq:denom}. For the unweighted version use the same sieve without random deletion, i.e. no additional $b=0$ roots above $X^\beta$. The local product is $O(\beta^{-1}L^{-2})$ and the harmonic sum is $O(\beta^{-1})$. This proves the asserted fixed-$\beta$ upper.
+\end{proof}
+
+\begin{corollary}[A positive population with large extra roots]\label{cor:large}
+For each sufficiently small fixed $\beta>0$ there exists $c_\beta>0$ such that $\gg_\beta X/L^2$ genuine primes in $\mathcal P_\beta(X)$ have composite squarefree $M$ and $R\ge c_\beta D$.
+\end{corollary}
+\begin{proof}
+The elementary two-form upper sieve gives $O(X/L^2)$ twins on the dyad with absolute constant (apply \eqref{eq:fl} for the two forbidden residues modulo odd primes at any fixed sufficiently small power cutoff). For small fixed $\beta$ this is less than half the lower bound in \eqref{eq:denom}. Remove the negligible powers, then choose $c_\beta$ sufficiently small in Proposition \ref{prop:weighted}. All remaining composite squarefree successors have at least two distinct prime factors, hence extra roots.
+\end{proof}
+
+For perspective there is also an elementary much shorter-range exclusion, requiring neither roughness nor the character estimates. On $X<P\le2X$, $P$ prime, the number of rows admitting an extra root at most $H$, $H\ge2X$, is
+\begin{equation}\label{eq:shortroot}
+ O\big((1+H/X)\log^2(2+H/X)\big)\qquad (H\le X^2/8).
+\end{equation}
+Indeed $x=Pj\pm1$ with $j\ll 1+H/X$ and $M\mid j(j\mp1)$. Exclude $j=0$ and, for the plus sign, $j=1$ (forced choices). The number of possibilities for $M$ for each remaining $j$ is at most $\tau(j(j\mp1))$. Since $j$ and $j\mp1$ are coprime, the sum is $O(J\log^2(2J))$ for $j\le J$: use $\tau(n)\le2\sum_{d\mid n,d\le\sqrt n}1$ twice, and count compatible residue classes modulo $de$, costing $J/(de)+1$. The pair of short divisor caps has product $O(J)$. Small $j$ cases with zero factors have already been removed. Taking $H\ll X^2/L^B$, $B>4$, gives $o(X/L^2)$ rows, also for the variable threshold $D/L^B$ by a constant enlargement of $H$. This is a count of possible rows, not a sufficient test for a prime successor.
+
+\section{Joint inverse angles with a small product}\label{sec:fourier}
+We now give the angular estimate on the actual prime sequence. The crucial modulus is the square of the active product, not just the product of the marked primes.
+\begin{lemma}[Primitive-conductor aggregation]\label{lem:angles}
+Fix $\beta>0$, a number $j$ of labels and a fixed integer frequency vector $h=(h_i)_{i=1}^j\ne0$. Sum over distinct marked primes $q_i>X^\beta$ whose product $G$ divides $M=P+2$, with $G\le X^g$. One may give the tuple and a supplementary squarefree divisor $e\mid M/G$, $e\le X^d$, $(e,G)=1$, arbitrary complex coefficients of fixed divisor-function growth, depending on the labels and $e$ but not on the prime $P$. Restrict the active inverses to units, as in \eqref{eq:angles}. Partition the active product $A=\prod_{h_i\ne0}q_i$ into dyads $A_0<A\le2A_0$ with $A_0=X^{\alpha+o(1)}$. Write $B=e\prod_{h_i=0}q_i$, and suppose $B\le X^v$. If
+\begin{equation}\label{eq:range}
+ 5\alpha+3v<1,\qquad 3\alpha/2+v<1/3,\qquad
+ \alpha/2+v/2<1/6
+\end{equation}
+with fixed strict margins and $\alpha\ge\beta+o(1)$, the sum over $X<P\le2X$ of $\log P$ times the resulting nonconstant angular monomial, with these divisibility restrictions, is $O(X^{1-\delta})$ for some $\delta>0$. The same holds for unweighted primes. Inactive square exclusions may be included on the polynomially large marked primes. Constants can depend on the fixed parameters, $j$, frequencies and divisor bound. In particular $G\le X^{0.08}$ and $e\le X^{0.03}$ satisfy the conditions.
+\end{lemma}
+\begin{proof}
+Let $W=M/A$. At an active prime $q_i$, the complementary inverse is $( (A/q_i)W)^{-1}\pmod {q_i}$. Hence the product monomial is exactly $e_A(H\overline W)$ for a CRT coefficient $H\pmod A$ with $H\equiv h_i\pmod {q_i}$. For large $X$, $(H,A)=1$ because the nonzero frequencies are fixed. Here and throughout the proof the inactive product and $e$ are coprime to $A$. The constraints on the prime variable are $P\equiv-2\pmod B$ and $P=-2+AW\pmod {A^2}$ with $W$ a unit modulo $A$.
+
+Expand this function on reduced residues modulo $A^2B$ in Dirichlet characters. For a character $\chi=\chi_A\chi_B$ modulo $A^2B$, the coefficient is, up to a constant of modulus one,
+\begin{equation}\label{eq:coeff}
+ \frac{1}{\varphi(A^2)\varphi(B)}
+ \sum_{W\bmod A}^{*} e_A(H\bar W)\overline{\chi_A(-2+AW)}.
+\end{equation}
+The kernel $1+A z\pmod {A^2}$ is isomorphic to the additive group $\mathbb Z/A\mathbb Z$. Since $A$ is odd, $\chi_A(-2+AW)$ is a constant times $e_A(\kappa W)$ for some $\kappa\pmod A$. Thus \eqref{eq:coeff} is a Kloosterman sum, including the possibly degenerate additive frequency $\kappa=0$. By \eqref{eq:weil} it is
+\begin{equation}\label{eq:coefbd}
+ O(X^{o(1)} A_0^{-3/2}/B).
+\end{equation}
+No primitivity of the original character is assumed in this calculation. The factor $A^{-3/2}$, which uses the full $A^2$ modulus in the denominator, is essential.
+
+Here is the primitive aggregation with all imprimitive lifts retained. For any fixed primitive character of conductor $f$, decompose $f=f_1f_2$ with $f_1\mid A^2$, $f_2\mid B$, $(f_1,f_2)=1$. Since $A$ is squarefree, divisibility by $f_1$ requires $A$ to be divisible by $\prod_{p^b\parallel f_1}p^{\lceil b/2\rceil}\ge\sqrt{f_1}$. There are $O(A_0/\sqrt{f_1})$ possible $A$ in the dyad whenever any exist. For each $f_2$ the sum of $1/B$ over multiples of $f_2$ up to $X^v$ is $O(\log(2X)/f_2)$. The reconstructions of the marked primes and $e$ from $A,B$ are bounded by fixed divisor powers, as are the original coefficients. The number of conductor decompositions is also divisor bounded. There is at most one inducing lift of a given primitive character at each modulus. Consequently the sum of the absolute coefficients at this primitive character is
+\begin{equation}\label{eq:groupbd}
+ O\left(X^{o(1)}A_0^{-1/2}/\sqrt f\right),
+\end{equation}
+using $f_2^{-1}\le f_2^{-1/2}$. For actual primes in $(X,2X]$, primitive and imprimitive lifts agree because every prime factor of $A^2B$ is smaller than $P$. Repeated inactive marked primes in $M$ cost $O(X^{1-\beta+o(1)}+X^{1/2+o(1)})$ before Fourier expansion, using the square-divisor count and divisor bounds for all labels. The active unit restriction was already exact in \eqref{eq:coeff}.
+
+Apply \eqref{eq:vaughan} in conductor dyads $f\asymp F\le4A_0^2X^v$ with multiplier \eqref{eq:groupbd}. Apart from $X^{o(1)}$, the four exponents are bounded respectively by
+\[
+ 1-\alpha/2,\quad 1/2+5\alpha/2+3v/2,
+ \quad 2/3+3\alpha/2+v,\quad 5/6+\alpha/2+v/2.
+\]
+The first uses $F\ge1$ and the lower bound on the active modulus. Each is strictly below one by hypothesis. This includes conductor one, so the nonconstant mode has no unpriced principal term. Logarithmic dyadic partitions and partial summation do not change the power saving. For the displayed product cap one has $\alpha\le0.08+o(1)$ and $v\le0.11-\alpha+o(1)$, which leaves strict room in all three inequalities. This proves the lemma.
+\end{proof}
+
+\begin{remark}[What is not a consequence of the lemma]
+The estimate is a summed estimate in the marked products. It is not equidistribution of the angle of a single preassigned prime divisor, nor an assertion uniform in a growing frequency vector. In particular it cannot be applied directly to an indicator of a growing-dimensional microscopic event at a moving $\beta(X)$. We next show exactly how positive upper bounds and the order of limits make the required events accessible.
+\end{remark}
+
+\section{A bounded-event comparison with the torus model}\label{sec:compare}
+For $\beta<u<0.001$ sufficiently small and fixed, let $k$ and $G$ refer to all primes of $M$ in $(X^\beta,X^u]$. Write $\mu_u=\log(u/\beta)$, and let $m_k$ be Haar probability measure on $\T^k$ ($m_0$ is unit mass). On squarefree $M$ the angles are ordered by the increasing marked primes. Values on nonsquarefree $M$ may be assigned arbitrarily. A test $E_k\subset\T^k$ is allowed to depend on $\beta,u,k$ and other fixed parameters but not on $X$ or on the individual numerical labels. Its boundary is required to be Haar-null.
+
+\begin{proposition}[Joint event comparison]\label{prop:comparison}
+For all such families $(E_k)_{k\ge0}$,
+\begin{equation}\label{eq:comparison}
+ \limsup_{X\to\infty}
+ \left|\PP(\theta\in E_k)-\sum_{k\ge0}e^{-\mu_u}\frac{\mu_u^k}{k!}m_k(E_k)\right|
+ \le C\big(u+\epsilon_\beta+\epsilon'_u\big),
+\end{equation}
+where $\epsilon'_u\ll\exp[-c_2 u^{-1}\log(1/u)]$. The constant is absolute. This is a comparison for fixed boundary-null tests at the inner limit, not a total variation bound for the discrete angular measures against continuous Haar measure.
+\end{proposition}
+\begin{proof}
+Remove the rows with $G>X^{0.08}$, at cost $O(u)$ by \eqref{eq:Gbad}, and nonsquarefree rows at cost $o_\beta(1)$. On the remaining rows $G$ consists of the full list of $S$-primes, not a chosen subset; $b=M/G$ is $X^u$-rough. Thus summing over increasing tuples and imposing roughness on the complement counts each target row exactly once.
+
+For a fixed $\beta$ there are at most $2/\beta$ labels on any target row. For each such $k$, extend the sum over all increasing distinct $q_i$ in the $S$-interval with $G\le X^{0.08}$, keeping $G\mid M$. Use upper weights for the roughness of $b$ at level $X^{0.03}$, omitting the primes of $G$ in the sieve. This relaxation is valid for the squarefree target and gives a nonnegative upper weight on every extended row. Approximate $\one_{E_k}$ from above by a nonnegative trigonometric polynomial $F_k$ with Haar integral at most $m_k(E_k)+\xi$ for arbitrarily small fixed $\xi>0$. Such majorants exist by continuous upper approximation of a boundary-null set followed by uniform trigonometric approximation and addition of a constant. In the extension, if an angle is undefined because its marked prime divides the remaining quotient, integrate $F_k$ over an independent uniform coordinate at that prime. This is still nonnegative, agrees with $F_k$ on the genuine squarefree rows, and has the exact Fourier effect that a nonzero frequency there contributes zero. It avoids any unjustified evaluation of an inverse at a nonunit.
+
+Open the upper sieve. For each nonconstant Fourier monomial, the surviving term is the filter of Lemma \ref{lem:angles}, with no inactive square exclusions required by this convention. The product of inactive labels and the sieve modulus is within its stated range. Thus for each fixed $\beta,u,k,F_k$ its sum is $o(X/L^2)$, including division by $\log P$ if prime counts are used. The zero mode is the ordinary prime progression sum in residue $-2$ modulo $Ge$. Here $e\le X^{0.03}$, $(e,G)=1$, and $Ge\le X^{0.11}$. Weighted \eqref{eq:bv} applies after grouping all reconstructed tuples, whose multiplicities are bounded by fixed divisor powers. The constant-mode principal per tuple is at most
+\[
+ J(X)\frac{V_X(u)}{\varphi(G)}(1+O(\epsilon'_u)+o_{\beta,u}(1)).
+\]
+In fact \eqref{eq:fl} gives the stated relative upper for the product with primes dividing $G$ omitted; the ratio to $V_X(u)$ is $1+o_{\beta,u}(1)$ uniformly since all these primes exceed $X^\beta$ and their number is fixed at the inner limit.
+
+All main factors are now nonnegative. Drop the cap on $G$ in this upper main, and sum the harmonic weights of increasing tuples. At fixed $\beta,u,k$ their sum of $1/\varphi(G)$ is at most $(\mu_u+o(1))^k/k!$ by Mertens. This upper alone suffices; the mass of omitted or repeated tuples is not silently used as an asymptotic. Divide by the lower bound in \eqref{eq:denom}, use $V_X(u)/V_X(\beta)\sim\beta/u=e^{-\mu_u}$, then send $\xi$ to zero after summing the finitely many inner-limit estimates. We obtain
+\[
+ \limsup_{X\to\infty}\PP(\theta\in E_k)
+ \le C u+(1+C(\epsilon_\beta+\epsilon'_u))
+ \sum_{k\ge0}e^{-\mu_u}\frac{\mu_u^k}{k!}m_k(E_k).
+\]
+The bound is valid also when the test restricts $k$ to any subset of the integers: use empty or full torus events. Extending the nonnegative sum to all $k$ is legitimate. The reference weights sum exactly to one. Apply the identical upper argument to the complementary family and subtract from one. This gives \eqref{eq:comparison} in both directions, without a lower trigonometric approximation multiplied by a signed lower sieve. The constants of the nonconstant estimates may depend on the dimension and polynomial, which is harmless because the entire finite sum and the $\xi$ limit precede the outer limit. This ordering, together with the use of the full $S$-list, is essential.
+\end{proof}
+
+Taking $u=\ell^{-2}$ in Proposition \ref{prop:comparison} shows that the distribution of $k$ approaches that of a Poisson variable of mean $\mu_u=\ell-2\log\ell$ in the nested sense, for all rank events. The elementary Poisson central limit theorem follows, for example, by expanding its characteristic function at frequency $t/\sqrt{\mu_u}$. Combining it with \eqref{eq:Gmean}, we obtain
+\begin{equation}\label{eq:Knormal}
+ \frac{k-\ell}{\sqrt\ell}\Longrightarrow\mathcal N(0,1),\quad
+ K-k=O_{\PP}(\log\ell),\quad
+ \frac{K-\ell}{\sqrt\ell}\Longrightarrow\mathcal N(0,1).
+\end{equation}
+In particular $k$ tends to infinity in probability, and $G<M$ with probability tending to one by \eqref{eq:Gbad}. The rank approximation is closely related to the shifted-prime anatomy in \cite{ford}; the additional result of Proposition \ref{prop:comparison} is the comparison of the actual inverse angles.
+
+\section{Proof of the full root-scale bounds}\label{sec:tails}
+\subsection{A uniform bound for the upper tail}
+For Haar-distributed $\theta\in\T^k$, each nonempty subset sum is uniform on $\T$. Two distinct nonempty subsets have linearly independent indicator vectors over $\mathbb Q$, so the map to their two torus sums is surjective and pushes Haar measure to product Haar. For $0<c<1/2$, the number of nonempty subsets with distance at most $c$ from an integer therefore has mean $2c(2^k-1)$ and variance at most its mean. The probability of no hit is at most its reciprocal by Chebyshev.
+
+Fix $u>0$ sufficiently small, then let $\beta\downarrow0$ with $\beta<u$. Put $t=(T/2)2^{-2/u}$ for a fixed large $T$. If there is a selected subset with angle at most $t2^{-k}$, it is a proper subset on $G\le X^{0.08}$, and its root is at distance at most $t2^{-k}+1/D$ from zero in normalized units. Since $K-k\le2/u$ and $2^K$ is bounded at fixed $\beta$, this is at most $T2^{-K}$ for large $X$. Thus the event $R/D>T2^{-K}$, on the good rows, implies the void event for the selected angles. Its Haar probability for $k\ge1$ is $O(1/t)$, by the preceding second moment (and zero if the threshold is at least $1/2$). The boundary of each void test is Haar-null. Proposition \ref{prop:comparison} applies, and the reference probability of $k=0$ tends to zero. Reinstating the discarded $G$ rows adds $O(u)$. In the nested limits this gives
+\[
+ \limsup_{\beta\downarrow0}\limsup_X\PP(R/D>T2^{-K})
+ \ll u+\epsilon'_u+\frac{2^{2/u}}T\ll u+\frac{2^{2/u}}T.
+\]
+Take $u=4\log2/\log T$, for $T$ large enough that $u<0.001$. This proves \eqref{eq:bigtail}. In particular this argument controls the event $R=\infty$ as well, but only after the outer limit.
+
+\subsection{A uniform bound for the lower tail}
+Fix $0<u<0.001$ and a fixed small $t>0$, then take sufficiently small $\beta<u$. Discard nonsquarefree rows and $G>X^{0.08}$ at cost $o_\beta(1)+O(u)$. For a proper split $M=ab$ with $a\le b$, assign the full set of $S$-primes to the two sides, writing
+\[
+ a=G_a a',\quad b=G_b b',\quad G=G_aG_b,
+ \qquad P^-(a'),P^-(b')>X^u.
+\]
+Both $G_a,G_b$ may be units; their product includes every $S$-prime. The total number of these primes is $k$. If $R/D<t2^{-K}$, Lemma \ref{lem:crt} gives such a split with inverse angle $\|\bar b/a\|\ll t2^{-k}$, including the orientation error. Here $a>X^\beta$, and the tiny additive representative error is absorbed for fixed $\beta,t$ before $X$ tends to infinity.
+
+Fix $a,G_b$, so $G_a$ is determined by the small factors of $a$, and restrict $b'$ to the interval from $X<aG_b b'-2\le2X$, $b\ge a$. Apply the nonnegative dimension-two upper sieve to the prime form $aG_b b'-2$ through $z_0=X^{0.001}$ and to $b'$ through $X^u$. At primes dividing $aG_b$ omit the restrictions; this only enlarges the majorant and changes the product by $1+o_\beta(1)$. For other primes the two forbidden residues below $X^u$ are distinct, and only the prime-form residue is forbidden above. The upper local product is therefore $O(1/(uL^2))$ with absolute constant. Keep the additional condition $(b',a)=1$ in the inverse count; the multiplier $\bar G_b$ is a unit modulo $a$. The exact main of Lemma \ref{lem:line} is independent of the sieve residues and is retained before summing the upper coefficients. The resulting principal upper is
+\[
+ C\big(t2^{-k}+\tau(a)/a\big)\frac{X}{aG_b}\frac{1}{uL^2}.
+\]
+Since $G_b\le X^{0.08}$, $a\le\sqrt{2X+2}$, and the sieve level is $X^{0.10}$, the accumulated incomplete and floor error is $O(X^{0.93+o(1)})$ (the exponents are $0.08+1/2+0.10+1/4$). All multiplicities for the fixed $\beta$ are divisor bounded, and the product restrictions are kept in this error sum. No extra sum over a guessed rank is needed: for a given $a,G_b$ the rank $k$ is determined. The $\tau(a)/a$ term is negligible, using $a>X^\beta$ and the same harmonic sums as below.
+
+In the nonnegative principal upper we may relax product restrictions. The harmonic sum of $a'$ up to $\sqrt{2X+2}$, including 1, is $O(1/u)$ by the Euler product over primes $>X^u$. For $k$ sorted $S$-primes their total harmonic weight is at most $(\mu_u+o(1))^k/k!$, and their placements in the two sides contribute at most $2^k$. This cancels the $2^{-k}$ in the angle width, not the unobserved rank of the large factors. Summing over the finitely many possible actual ranks and extending the nonnegative main to all ranks gives
+\[
+ \#\{\text{good rows}: R/D<t2^{-K}\}
+ \le \frac{Ct X}{u^2L^2}\exp(\mu_u)+o_{\beta,u,t}(X/L^2)
+ =\frac{Ct X}{\beta u L^2}+o_{\beta,u,t}(X/L^2).
+\]
+For the negligible angle correction one may instead retain the factor $X^{-\beta+o(1)}$ and sum $2^k(\mu_u+o(1))^k/k!$, finite at fixed $\beta,u$, with no effect after the inner limit. Divide by \eqref{eq:denom} and restore the discarded rows. The nested upper is $O(u+t/u)$. Choose $u=\sqrt t$ for sufficiently small $t$ to obtain \eqref{eq:smalltail}.
+
+The two tails give logarithmic tightness, including exclusion of a nonvanishing atom at infinity in the nested sense. Combining this with \eqref{eq:Knormal} proves \eqref{eq:normal} by Slutsky's theorem. The two power-threshold assertions follow by dividing $\log(D/R)$ by $\ell$. This finishes Theorem \ref{th:full}.
+
+\section{The Poisson limit and its arithmetic transfer}\label{sec:pois}
+\begin{lemma}[Haar subset process]\label{lem:haar}
+Let $\theta_1,\ldots,\theta_k$ be independent Haar variables on $\T$. Then
+\[
+ \sum_{v\in\{0,1\}^k\setminus\{0\}}\delta_{2^k\|v\cdot\theta\|}
+\]
+converges locally in distribution to the Poisson process of intensity two as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+Consider disjoint bounded intervals $J_1,\ldots,J_s$ and fixed nonnegative factorial orders $m_i$ with sum $m$. The joint factorial moment of their counts is a sum over ordered tuples of $m$ distinct nonzero binary vectors. For a tuple of rank $m$ over $\mathbb Q$, the integer linear map to $\T^m$ is onto (a real right inverse gives a preimage of each lifted real vector). It therefore pushes Haar measure to Haar measure. For large $k$, each prescribed distance interval has Haar mass exactly $2|J_i|/2^k$, so the full-rank tuples give a contribution tending to $\prod_i(2|J_i|)^{m_i}$ once the deficient tuples are shown negligible.
+
+Here is the needed count, stronger than pairwise independence. For any $1\le r<m$ there are at most
+\begin{equation}\label{eq:deficient}
+ C_m(2^r-1)^k
+\end{equation}
+ordered tuples of rank $r$ consisting of distinct nonzero binary vectors. Choose the $r$ basis rows. Each dependent row is a rational linear combination of them with numerators and denominators bounded solely in terms of $m$, by solving on a nonsingular binary $r\times r$ minor. There are therefore only finitely many choices of all coefficient vectors, bounded by $C_m$. At least one dependent row is neither zero nor a repeated basis row. Its coefficient vector cannot send all $2^r$ binary column patterns to binary outputs: evaluating on the standard vectors first forces coefficients in $\{0,1\}$, and evaluating on all pair sums then forces at most one nonzero coefficient. Hence at least one column pattern is forbidden for each such fixed coefficient system. Each of the $k$ columns has at most $2^r-1$ choices, proving \eqref{eq:deficient}. This proof includes all rational dependencies, not just relations of two vectors or a repeated coordinate.
+
+For a rank-$r$ tuple, the $r$ independent rows already impose $r$ independent distance conditions. Their joint probability is at most $C_{m,J}2^{-kr}$. Thus the rank-deficient contribution is $O_{m,J}((1-2^{-r})^k)$ for each $r$. The number of full-rank tuples is consequently $(1+o(1))2^{km}$, and the joint factorial moments tend to those of independent Poisson variables with the indicated means. The factorial moments of every fixed order converge; tightness follows from the first moments, and the Poisson distribution is moment determinate (its moment generating function is entire). The multivariate method of moments gives convergence of all finite vectors of counts. Equivalently, these count laws together with tightness on compact intervals give local weak convergence of the point measures. For instance continuous compactly supported test functions can be approximated by step functions, with the approximation error bounded by the total count in a compact interval. This proves the lemma and includes the limiting void probability in $[0,t]$.
+\end{proof}
+
+To prove Theorem \ref{th:poisson}, take $u=\ell^{-2}$ and use Proposition \ref{prop:comparison} with $E_k$ any prescribed event in the vector of interval counts of the selected subset process. At fixed $\beta,k$ its boundary is contained in a finite union of preimages of the interval endpoints under nonzero torus linear forms; these have Haar measure zero. The error in \eqref{eq:comparison} tends to zero in the nested limits. In the reference experiment $k\sim\Poi(\mu_u)$ tends to infinity in probability. Lemma \ref{lem:haar} implies that the mixture of its Haar process laws tends to the same Poisson process: for every fixed count event the Haar probabilities converge as the integer $k\to\infty$, hence uniformly over all $k$ beyond a sufficiently large fixed integer. No moment growth in a moving $X$ is used for the arithmetic transfer.
+
+The same argument applies when the test also restricts $(k-\ell)/\sqrt\ell$ to a fixed interval, by replacing $E_k$ by the empty event when the rank is outside the interval. In the reference experiment the conditional Haar count law converges to a law independent of $k$, and the rank has the standard normal limit. This proves the joint product limit with $(k-\ell)/\sqrt\ell$, and \eqref{eq:Knormal} replaces $k$ by $K$. The no-hit probability on $[0,t]$ tends to $e^{-2t}$, proving the exponential minimum law. Finally the selected actual roots are $\pm(Pj_I+1)$ by Lemma \ref{lem:crt}. For every selected subset their normalized distance differs from $\|j_I/M\|$ by at most $1/D$. After scaling by $2^k$ the change is uniformly $o(1)$ for each fixed $\beta$ because $k\le2/\beta$. For a count test the change can only matter if some angle lies in an arbitrarily small fixed enlargement of its scaled boundary. Use the comparison for that event and then Lemma \ref{lem:haar}, before shrinking the enlargement. This proves the actual-root version without a continuity assumption on the arithmetic angles themselves. On the discarded event $G=M$ or $M$ nonsquarefree the assigned empty process affects probabilities by $o(1)$ in the nested sense, as shown above. This completes the proof.
+
+\section{A wider inverse-angle estimate with square moduli}\label{sec:square}
+The small-product range of Lemma \ref{lem:angles} suffices for the preceding distribution laws. The same inverse filter admits a wider range when its active modulus is separated from small supplementary moduli. We give this independent estimate with explicit margins.
+
+\begin{theorem}[Active moduli below the cube-root scale]\label{th:cuberoot}
+Fix $0<\beta\le\alpha<1/3$, $A_0=X^\alpha$, and let $a$ range over odd squarefree moduli $A_0<a\le2A_0$ with $P^-(a)>X^\beta$. Assign to each $a$ any unit $h_a\pmod a$ and coefficient $c_a\ll X^{o(1)}$ (the growth bound is uniform). Then for some $\delta>0$,
+\begin{equation}\label{eq:wide}
+ \sum_a c_a\sum_{\substack{X<P\le2X\ P\ {\rm prime}\\a\mid P+2,\ ((P+2)/a,a)=1}}
+ \log P\ e_a(h_a\overline{(P+2)/a})=O(X^{1-\delta}).
+\end{equation}
+The assertion remains valid on summing an additional odd modulus $d\le X^v$, coprime to $a$, with $d\mid (P+2)/a$ and arbitrary coefficients and unit frequencies depending on $(a,d)$ of the same bounded growth, provided $v>0$ is sufficiently small relative to the fixed margins and $\beta$. Thus active marked-product Fourier tests fit this range; it does not require the complementary quotient to be prime.
+\end{theorem}
+\begin{proof}
+First take $d=1$. Write $F_a(n)$ for the periodic filter equal to zero off $n=-2\pmod a$, and to $e_a(h_a\bar b)$ when $n=-2+ab$ and $(b,a)=1$ (zero when $b$ is not a unit). Its modulus is $a^2$. By the argument of \eqref{eq:coeff}, its character coefficients are $O(a^{-3/2+o(1)})$. We will replace it by its projection onto primitive characters modulo $a^2$.
+
+Factor the filter by CRT over $p\mid a$. At $p$ it is supported on $n=-2\pmod p$, and equals a nonzero reciprocal additive phase on the $p-1$ unit lifts of the quotient, zero on the other lift. Projection onto characters induced from modulus $p$ is the average over the $p$ lifts, since all these residues are units at $p$. It is exactly $-1/p$ on the residue $-2\pmod p$, and zero elsewhere, by the nonzero additive sum over units. Subtract this average at each local factor. The product $F_a^*$ has only characters primitive modulo $a^2$ (each local conductor is $p^2$), and retains the coefficients of $F_a$ at those characters. Also
+\[
+ |F_a(n)-F_a^*(n)|\le \one_{a\mid n+2}
+ \left(\prod_{p\mid a}(1+1/p)-1\right)
+ \ll \one_{a\mid n+2} X^{-\beta+o(1)} .
+\]
+Hence the aggregate error on replacing the filter in a von Mangoldt sum is $O(X^{1-\beta+o(1)})$, since the number of admitted $a$ at any integer $n$ is at most $\tau(n+2)$. This is also the error with fixed divisor-bounded convolution coefficients. Proper powers in replacing the prime sum by a von Mangoldt sum cost $O(X^{1/2+o(1)})$ by the same physical divisor bound. In particular, no sparse-sieve estimate for imprimitive characters is being assumed.
+
+The square-modulus large sieve of Baier--Zhao \cite[Theorem 1]{bz} implies, for an interval of length $N$ and any coefficients $z_n$,
+\begin{equation}\label{eq:bz}
+ \sum_{a\le 2A_0}\sum_{\chi\bmod a^2}^{*}
+ \left|\sum_n z_n\chi(n)\right|^2
+ \ll (A_0N)^\varepsilon(A_0^3+N\sqrt{A_0})\sum_n|z_n|^2 .
+\end{equation}
+Indeed the additive square-modulus theorem has upper factor
+\[
+ (A_0N)^\varepsilon\big(A_0^3+N+\min(N\sqrt{A_0},A_0^2\sqrt N)\big).
+\]
+Expand a primitive character by its Gauss sum of absolute value $a$, sum its square over all characters as an upper bound, and use orthogonality to introduce the factor $\varphi(a^2)/a^2\le1$ before the sum of additive squares at reduced fractions. This proves \eqref{eq:bz}; no restriction to prime $a$ is needed.
+
+Choose $\eta>0$ so small that $(5/2)\alpha+2\eta<1$, and set $U=V=A_0^{1/2}X^\eta$. With $*$ denoting Dirichlet convolution and subscripts denoting support restrictions, the exact identity
+\[
+ \Lambda=\mu_{\le U}*\log-\mu_{\le U}*\Lambda_{\le V}*1
+           +\Lambda_{\le V}+\mu_{>U}*(\Lambda_{>V}*1)
+\]
+follows from $\Lambda=\mu*\log$ and $\log=\Lambda*1$. The small $\Lambda_{\le V}$ term vanishes in the prime scale of interest. The first two terms have one free long variable and a short grouped factor $m\le UV$; the coefficients have fixed divisor and logarithmic bounds. The final term has two variables $m>U,n>V$, with $\sum_{r\mid n,r>V}\Lambda(r)\le\log n$.
+
+For the short-factor terms use the physical filter $F_a$ (the replacement error has already been paid). When $mn+2=0\pmod a$, necessarily $(m,a)=1$, and $n$ runs on one residue line. On that line $(mn+2)/a$ runs in an affine progression of invertible step $m$ modulo $a$. A complete period of its phase has sum $c_a(h_a)=\mu(a)$, the Ramanujan sum (here $c_a(h_a)$ denotes the Ramanujan sum, not the outer coefficient). The mean is bounded by $1/a$ in modulus. The incomplete part is $O(a^{1/2+o(1)})$ by completing the line with \eqref{eq:weil}; the one-frequency interval estimate used in Lemma \ref{lem:line} suffices. Partial summation handles a free logarithmic multiplier. Summing the main and error over the short factors and the $O(A_0)$ moduli gives
+\begin{equation}\label{eq:typeI}
+ X^{o(1)}(X/A_0+A_0^{3/2}UV).
+\end{equation}
+The first term includes the full periods, whose contribution for fixed $a,m$ is $O(X/(ma^2))$, and the second the completed incomplete sum. Both have power savings.
+
+For the final term use $F_a^*$. Split $m,n$ into dyads of sizes $M,N$ with $MN\asymp X$; they satisfy $\min(M,N)\gg\min(U,V)$. The product cutoff can be separated without losing a power: replace the dyadic indicator in $mn/X$ by a smooth function with transition width $X^{-\eta_0}$, where $\eta_0>0$ is fixed and small. The boundary cost in the physical sums is $O(X^{1-\eta_0+o(1)})$ by the divisor bound, even after the convolution expansion. Its Fourier transform in the logarithmic variable has $L^1$ norm $O(\log X)$, using the bounds $O(1)$, $O(1/|t|)$ and $O(X^{\eta_0}/t^2)$ from successive integrations by parts. Thus separation only inserts unit phases in the two coefficient rows and a logarithmic cost. The same observation applies to the short-factor terms by partial summation.
+
+Expand in primitive characters and apply Cauchy--Schwarz with \eqref{eq:bz} to both rows. Their squared norms are at most $M X^{o(1)}$ and $N X^{o(1)}$. The relative bound after division by $X$ is
+\begin{align*}
+ &X^{o(1)} A_0^{-3/2}
+ \sqrt{(A_0^3/M+\sqrt{A_0})(A_0^3/N+\sqrt{A_0})}\\
+ &\hspace{8mm}\ll X^{o(1)}\left(\frac{A_0^{3/2}}{\sqrt X}
+       +\frac{A_0^{1/4}}{\sqrt{\min(M,N)}}+\frac1{A_0}\right).
+\end{align*}
+All three terms save a power because $\alpha<1/3$ and $\min(M,N)\gg A_0^{1/2}X^\eta$. The factor $(A_0N)^\varepsilon$ in \eqref{eq:bz} is absorbed by choosing its $\varepsilon$ smaller than these fixed margins. This proves \eqref{eq:wide}.
+
+For the supplementary modulus, work first at fixed $d$ with $(2a,d)=1$. In the short-factor terms the congruence modulo $d$ imposes another line, now with step $ad$, if $(m,d)=1$; the quotient step $md$ remains a unit modulo $a$. The bounds \eqref{eq:typeI} continue to hold. In the two-variable terms expand $\one_{mn=-2\pmod d}$ in characters modulo $d$. The sum of their absolute scalar coefficients is one, and their values may be absorbed in the two coefficient rows of \eqref{eq:bz}; this theorem allows arbitrary rows. The primitive projection and the power-removal error may be bounded separately for each $d$. Consequently summing $d\le X^v$ costs at most $X^v$ in the above bounds. For example, one can fix $\eta$ as above and take $v$ less than a quarter of the minimum of $\beta,\alpha,1-(5/2)\alpha-2\eta,(1-3\alpha)/2,\eta/2,\eta_0$ (and then take the sieve $\varepsilon$ smaller still). This supplies explicit strict margins and proves the extension. If $a$ arises from labelled products, boundedly many labels or fixed divisor-function multiplicities are included in the original uniform coefficient growth. We do not extrapolate \eqref{eq:wide} to all moduli near $X^{1/3}$ without a fixed margin.
+\end{proof}
+
+\section{Joint angles on products with a giant prime at each site}\label{sec:twosite}
+We record a different use of the conductor argument, giving an upper-measure comparison rather than equidistribution, on a two-site population. The constant is made explicit by a positive Selberg square, so no unproved two-prime asymptotic enters.
+
+Fix integers $j,k\ge0$ with $j+k\ge1$, and a constant $0<\eta<1/2$. The microscopic prime labels $p_1,\ldots,p_j$ and $q_1,\ldots,q_k$ lie in the interval
+\[
+ \exp(L^\eta)<p_i,q_i\le\exp(L^{1-\eta}).
+\]
+Labels at each site are distinct; the two lists are disjoint. Their log--log coordinates $\log\log p/\log L$ may be restricted to prescribed fixed panels in $[\eta,1-\eta]$. Write $A=\prod p_i$, $B=\prod q_i$, with units allowed for empty lists, and consider the actual representations
+\[
+ X<n=A Q\le2X,\qquad n+2=B S,\qquad Q,S\ \text{prime}.
+\]
+The large primes $Q,S$ then have size $X^{1-o(1)}$ uniformly and are distinct from all microscopic labels. For each representation define the $j+k$ unitary angles
+\[
+ \theta_i^L=\frac{\overline{(A/p_i)Q}\bmod p_i}{p_i},\qquad
+ \theta_i^R=\frac{\overline{(B/q_i)S}\bmod q_i}{q_i}.
+\]
+Allow ordering conventions and bounded nonnegative weights $c(\boldsymbol p,\boldsymbol q)$ on the full tuple, not depending on $Q,S$. Define the harmonic reference mass
+\[
+ \mathcal H_X=\sum_{\text{admitted lists}}\frac{c(\boldsymbol p,\boldsymbol q)}{AB}.
+\]
+In particular $\mathcal H_X\ll(1+\log L)^{j+k}$ for uniformly bounded coefficients. The following additive normalization avoids a relative assertion on arbitrarily rare label classes.
+
+\begin{theorem}[Two-site angular upper domination]\label{th:twosite}
+For every fixed nonnegative continuous $F$ on $\T^{j+k}$, and uniformly bounded weights as above, one has
+\begin{equation}\label{eq:twosite}
+ \limsup_{X\to\infty}\frac{1}{(1+\log L)^{j+k}}
+ \left\{\frac{L^2}{2C_2 X}\sum_{\text{actual representations}}c F(\theta^L,\theta^R)
+          -4\mathcal H_X\int_{\T^{j+k}}F\dd m\right\}\le0.
+\end{equation}
+The reference may equivalently be described by product Lebesgue measures of the fixed log--log panels and Haar measure of the angles, with the appropriate ordering convention. For such fixed panels of positive volume the error is little-oh relative to the reference normalization. Formula \eqref{eq:twosite} is upper domination by four, not convergence to that reference measure, and contains no conditional assertion on an exceptional zero-mass shape.
+\end{theorem}
+\begin{proof}
+Fix a small $\varepsilon>0$, set $R_0=X^{1/4-\varepsilon/2}$, and first fix $A,B$. For the integer $S=(AQ+2)/B$ use a Selberg square majorant
+\begin{equation}\label{eq:selsquare}
+ \mathcal W_{A,B}(S)=\left(\sum_{d\mid S}\lambda_d\right)^2,
+\end{equation}
+where $\lambda_1=1$, and the other labels are squarefree, at most $R_0$, odd, and coprime to $AB$. On actual prime $S$ this is exactly one, and it is nonnegative on every extension row. The prime sequence is $Q$ in $I_A=(X/A,2X/A]$ and the condition $d\mid S$ opens residue $AQ=-2\pmod{Bd}$. This is a reduced class since $(A,Bd)=1$ and $Bd$ is odd. In the principal sum relative to the base class modulo $B$, the local density for a prime $p\nmid2AB$ is $g(p)=1/(p-1)$.
+
+We include the finite minimization and its asymptotic. With $h(p)=g(p)/(1-g(p))=1/(p-2)$, extend $g,h$ multiplicatively to squarefree admitted labels, and put $H_0(R_0)=\sum_{r\le R_0}h(r)$ over those labels. The Selberg quadratic form is
+\[
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])
+  =\sum_{r\le R_0}\frac1{h(r)}\left(\sum_{r\mid d}\lambda_d g(d)\right)^2,
+\]
+by $1/g(\gcd(d,e))=\sum_{r\mid\gcd(d,e)}1/h(r)$. Calling the inner sum $y_r$, the constraint is $\sum_r\mu(r)y_r=1$ by finite inversion. The choice $y_r=\mu(r)h(r)/H_0(R_0)$ attains minimum $1/H_0(R_0)$ by Cauchy--Schwarz. Inverting gives
+\[
+ |\lambda_d|\le\frac{h(d)}{g(d)}=\prod_{p\mid d}(1-g(p))^{-1}\le2^{\omega(d)}.
+\]
+Thus the opened coefficients $\xi_f=\sum_{[d,e]=f}\lambda_d\lambda_e$ are bounded by fixed divisor powers, supported on $f\le R_0^2$, squarefree, odd and coprime to $AB$.
+
+Without exclusions at the microscopic labels, the Dirichlet series of the squarefree odd $h(r)$ is $\zeta(1+s)E(s)$ with
+\[
+ E(s)=(1-2^{-1-s})\prod_{p>2}
+ (1+(p-2)^{-1}p^{-s})(1-p^{-1-s}).
+\]
+Its auxiliary series converges absolutely for $\Re s$ in a neighborhood of zero and $E(0)=1/(2C_2)$. Convolution with the harmonic sum therefore gives $H_0(R_0)=\log R_0/(2C_2)+O(1)$ without exclusions. For the excluded primes of $AB$ the total loss is at most the sum of $h(p)\sum_{r\le R_0/p}h(r)$, hence $o(\log R_0)$ uniformly since there are only $j+k$ such primes and each is at least $\exp(L^\eta)$. Thus the actual quadratic minimum is
+\begin{equation}\label{eq:selmin}
+ \frac{2C_2}{\log R_0}(1+o(1)).
+\end{equation}
+This use of the Selberg square also resolves the endpoint constant without requiring equality between an upper and a lower linear-sieve mean.
+
+The zero angular mode of the enlarged sum with \eqref{eq:selsquare} is estimated by \eqref{eq:bv} at the physical prime scale $Y=X/A$. All opened moduli $Bf\le X^{1/2-\varepsilon+o(1)}$ lie below $Y^{1/2}$ by a fixed margin. For each fixed $A$ the reconstructions in $B,f$ have fixed divisor-bounded multiplicity, so the BV errors are $O_D(Y/L^D)$ after grouping. Summing over the labels in $A$ costs at most $X(1+\log L)^j/L^D$. The principal is
+\begin{equation}\label{eq:zerobb}
+ (1+o(1))\frac{X}{A L}\frac1{\varphi(B)}\frac{2C_2}{\log R_0}
+  =(1+o(1))\frac{2C_2 X}{AB L^2}\frac1{1/4-\varepsilon/2}
+\end{equation}
+per admitted list. This is the upper comparison before sending $\varepsilon$ to zero.
+
+We now estimate every fixed nonconstant angular Fourier mode in that same enlarged sum. For extended rows on which a right-hand inverse is undefined, interpret a nonnegative angular test by integration in that coordinate over Haar, just as in Proposition \ref{prop:comparison}. This ensures nonnegativity pointwise, leaves the true representations unchanged and kills precisely the nonzero frequencies at undefined coordinates. No bound on weighted microscopic repeated-square rows is needed. In particular we may keep all inactive right labels with their simple divisibility conditions, not assume their squarefree coprimality on the extended rows.
+
+Fix $A$ and its left labels. Let $A_1$ be the product of active left primes. Split the right product $B=B_1B_0$ into active and inactive labels and put $B_1\asymp H$ in a dyad (including $H=1$ for an empty product). The modulus of the prime $Q$ filter is
+\[
+ A_1 B_1^2 B_0 f,
+\]
+whose displayed factors are pairwise coprime. At $p\mid A_1$ the phase on $Q$ is an additive reciprocal phase with nonzero coefficient; its multiplicative-character coefficients have modulus $\le\sqrt p/(p-1)$ by the Gauss sum (the principal coefficient has numerator $-1$). At $p\mid B_1$, the filter is supported on $AQ=-2\pmod p$ and has phase given by the inverse of $(AQ+2)/p$ on its unit lifts to $p^2$. The character across those lifts is additive as in \eqref{eq:coeff}; the coefficient has magnitude $\le2\sqrt p/\varphi(p^2)$. On $B_0 f$ there is a single reduced residue $AQ=-2$ and coefficient of modulus $1/\varphi(B_0 f)$. All the stated nonzero frequencies are fixed, whereas the labels tend to infinity. Thus each complete character coefficient is bounded by
+\[
+ C_{j,k} L^C A_1^{-1/2}H^{-3/2}/(B_0 f),
+\]
+before including the divisor powers from $\xi_f$. This uses Gauss or ordinary Kloosterman sums, never a general bound for a twisted Kloosterman sum at a powerful modulus.
+
+For a primitive inducing conductor $r$ split $r=r_1r_2r_3$ with $r_1\mid A_1$, $r_2\mid B_1^2$, $r_3\mid B_0 f$. For fixed $r_2$ the possible $B_1$ in its bin are $O(H/\sqrt{r_2})$ by the same required square-root divisibility as in Lemma \ref{lem:angles}. The harmonic sum of $B_0 f$ divisible by $r_3$ with the allowed reconstructions and divisor coefficients is $O(L^C\tau(r_3)^C/r_3)$: bound the reconstruction by a fixed divisor power, use $\tau(r_3 s)\le\tau(r_3)\tau(s)$, and sum $\tau(s)^C/s$. Hence the aggregate coefficient for this primitive character, per conductor decomposition, is at most
+\begin{equation}\label{eq:coefbb}
+ L^C(A_1H)^{-1/2}\,r_2^{-1/2}\tau(r_3)^C/r_3 .
+\end{equation}
+The number of possible conductor decompositions costs only $L^{O_{j,k}(1)}$: $r_1$ is restricted to the fixed left labels, and $r_2$ has at most $k$ prime bases of exponent at most two, so its choices are bounded by a fixed power of $1+\omega(r)$. The reconstruction of the fixed number of labels in a bin costs bounded factors; if labels are ordered, this only changes constants. The factor $\tau(r_3)^C/r_3$ is bounded for fixed $C$. No $X^{o(1)}$ loss in that bound is necessary for low conductors.
+
+In any nonconstant mode, $A_1H\ge\tfrac12\exp(L^\eta)$. Thus, for $r\le X^{0.10}$, the bound \eqref{eq:coefbb} is at most
+\[
+ O(L^C\exp(-0.49L^\eta)).
+\]
+ The primitive first moment \eqref{eq:vaughan} on this range is
+$O(YL^C)$, since $Y=X^{1-o(1)}$. This part has arbitrary-logarithm saving. For larger $r$, multiply \eqref{eq:coefbb} by $r$. Since $r_1\le A_1$ and $\sqrt{r_2}\ll H$, the result is $X^{o(1)}$, using the subpower sizes of $A_1,H$. The largest conductor is at most $X^{1/2-\varepsilon+o(1)}$, owing to $f\le R_0^2$. On a dyad $r\asymp F_0$ above $X^{0.10}$, the four terms in \eqref{eq:vaughan} divided by $F_0$ are
+\[
+ Y/F_0,\qquad \sqrt Y F_0,\qquad Y^{2/3}\sqrt{F_0},\qquad Y^{5/6}.
+\]
+Each is power-small relative to $Y$ at the stated end ranges. All inducing characters give the same values as their primitive originals on the actual large prime $Q$ because every prime divisor of the expanded modulus is smaller than $Q$. The possible conversion from von Mangoldt to prime sums is already included in \eqref{eq:vaughan}. There are $O(L)$ bins and conductor dyads; after summing the harmonics of $A$ and partial summation in $I_A$, the nonconstant modes are $o(X(1+\log L)^{j+k}/L^2)$. This estimate applies to arbitrary bounded label coefficients, including the dependence of the Selberg weights on $A,B$; we used only their uniform divisor bounds.
+
+For a fixed nonnegative continuous angular test $F$, approximate from above by a nonnegative trigonometric polynomial, with its Haar integral arbitrarily close to that of $F$. Integration at undefined coordinates preserves this upper bound on the true representations and its nonnegativity on the auxiliary sieve population. The zero mode is bounded by \eqref{eq:zerobb}, and all nonzero modes have just been estimated. Sum the main over the admitted lists with their nonnegative coefficients, send the approximation error to zero, and then $\varepsilon\downarrow0$. This proves \eqref{eq:twosite}. On fixed log--log panels Mertens gives the corresponding Lebesgue harmonic reference, with equal-label diagonals negligible since the smallest label tends to infinity. This last description does not introduce any claim of lower domination, or any independence of the two large prime factors. The two omitted final angles, when considered, are constrained by the exact CRT sum on their respective integers.
+\end{proof}
+
+\section{An exact near-half boundary for extra roots}\label{sec:nearhalf}
+The preceding probabilistic theorems concern the small-root scale. At the opposite endpoint there is an exact arithmetic obstruction, valid without a roughness hypothesis.
+\begin{theorem}[Near-half aliases]\label{th:alias}
+Let $P>2$ be prime and $M=P+2$. Fix $1/2<C<\sqrt3/2$. For all sufficiently large $M$,
+\[
+ R>D(1/2-C/\sqrt M)
+\]
+holds if and only if either $M$ has one prime base, or $M=ab$ has exactly two distinct prime bases with the corresponding whole prime powers $a<b$ satisfying $b=a+2$. If $0<C<1/2$, only the one-base possibility remains for sufficiently large $M$. In the first range, if $M$ is squarefree and composite the alias is therefore a genuine lower-scale twin pair $a,a+2$ with the further prime $a(a+2)-2=P$. This is a classification, not a lower bound for either class.
+\end{theorem}
+\begin{proof}
+For one prime base there are no extra roots. For at least three bases take the two singleton idempotents corresponding to any two distinct prime powers of $M$. If every extra least absolute root is greater than $D(1/2-C/\sqrt M)$, then by Lemma \ref{lem:crt} both singleton angles are within $C/\sqrt M+1/D$ of $1/2$ modulo one. Their sum is within $2C/\sqrt M+2/D$ of zero. The pair is still a nonempty proper subset, so its root has normalized distance at most $2C/\sqrt M+3/D$, contradicting the assumed near-half lower bound for large $M$. This uses CRT for whole prime powers and includes repeated prime factors without treating them as separate idempotents.
+
+For exactly two bases the proper splits are $a,b$ and its complement. Put $r=\bar b\bmod a$, $1\le r<a$. Their angles are $r/a$ and $1/M-r/a$ modulo one. If the near-half lower bound holds, then
+\[
+ |2r-a|<2C\sqrt{a/b}+2a/D.
+\]
+The left side is a positive odd integer since $a$ is odd. Thus it must equal one, and $b/a\le4C^2+o(1)<3$. In particular $a,b$ both grow. The congruences $2r= a\pm1$, $br=1\pmod a$ give $b\equiv\pm2\pmod a$. In $b=j_0 a\pm2$ the integer $j_0$ is odd. Since $a<b$ and the ratio is bounded strictly below three, one has $j_0=1$ and the plus sign for sufficiently large $M$. Conversely $b=a+2$ implies $r=(a+1)/2$. Both proper idempotent angles give least absolute root fractions $1/2-1/(2a)+O(1/M)$, which exceed $1/2-C/\sqrt M$ eventually since $\sqrt M/a\to1$ and $C>1/2$. For $C<1/2$ the necessary inequality already contradicts the positive odd integer on its left, because $b>a$. This proves the assertion, without a claim at either critical equality $C=1/2$ or $C=\sqrt3/2$.
+\end{proof}
+The two-base aliases involving a proper prime power among $a,b$ account for at most $O(X^{1/4}\log X)$ rows in the dyad: both powers are $\asymp\sqrt X$, and each power fixes its possible neighbor at distance two. One-base proper prime powers account for $O(\sqrt X\log X)$. The classification thus separates a true prime-successor atom from specific composite aliases at that threshold; it does not estimate the number of rows passing the root test.
+
+\section{Limits of the conclusions}
+The main conclusions are unconditional applications of the stated classical sieve, character, and prime-distribution theorems. The new angular estimates are on a true prime-supported sequence, with the modulus costs and all imprimitive characters included. In particular, the comparison of events is not based on assigning independent residues to the actual complementary large factors. The subset process uses only the listed smaller factors and one fixed origin; the joint law in Theorem \ref{th:poisson} is a joint law of that process with the rank statistic, not of all CRT angles or all root spacings.
+
+The tails in Theorem \ref{th:full} are one-sided estimates in the nested limits and need not be optimal. Constants for finite-dimensional Fourier approximations may depend on their dimension and frequencies. None of these arguments allows one to set $\beta$ to a prime-isolating exponent or to let $\beta$ vary with $X$ at an arbitrary rate. The wider character theorem retains fixed strict margins; the two-site theorem is only an upper domination. These distinctions exclude deriving a prime-pair asymptotic or a contradiction to finite twin primes from the results.
+
+\paragraph{Disclosure.} This work was undertaken under human direction, with the problem selection and research constraints supplied by the human project owner. OpenAI ChatGPT assisted in the mathematical development, reconstruction and checking of arguments, literature comparison, and drafting. The manuscript does not represent independent external peer review or formal verification. No priority claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{ah} A. Akbary and K. Hambrook, \emph{A variant of the Bombieri--Vinogradov theorem with explicit constants and applications}, Math. Comp. \textbf{84} (2015), 1901--1932. \href{https://doi.org/10.1090/S0025-5718-2014-02919-0}{doi:10.1090/S0025-5718-2014-02919-0}; \href{https://arxiv.org/abs/1309.2730}{arXiv:1309.2730}. See Theorem 1.2, equation (1.1).
+\bibitem{bz} S. Baier and L. Zhao, \emph{An improvement for the large sieve for square moduli}, J. Number Theory \textbf{128} (2008), 154--174. \href{https://doi.org/10.1016/j.jnt.2007.03.004}{doi:10.1016/j.jnt.2007.03.004}. See Theorem 1, equation (1.7), \href{https://arxiv.org/abs/math/0512271}{arXiv:math/0512271}.
+\bibitem{rem} C. Borgs, J. T. Chayes, S. Mertens and C. Nair, \emph{Proof of the local REM conjecture for number partitioning I: Constant energy scales}, Random Structures Algorithms \textbf{34} (2009), 217--240. \href{https://arxiv.org/abs/cond-mat/0501760}{arXiv:cond-mat/0501760}.
+\bibitem{fi} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications, vol. 57, 2010. See the fundamental lemma, Chapter 6, and the Selberg quadratic form.
+\bibitem{ford} K. Ford, \emph{Poisson approximation of prime divisors of shifted primes}, Int. Math. Res. Not. (2025), rnaf079. \href{https://doi.org/10.1093/imrn/rnaf079}{doi:10.1093/imrn/rnaf079}; \href{https://arxiv.org/abs/2408.03803}{arXiv:2408.03803}. See Section 3, in particular Lemma 3.3. For a coefficient form of the fundamental lemma, see also Ford's \href{https://ford126.web.illinois.edu/sieve2023.pdf}{sieve notes}, Theorem 3.6.
+\bibitem{gk} A. Granville and P. Kurlberg, \emph{Poisson statistics via the Chinese Remainder Theorem}, Adv. Math. \textbf{218} (2008), 2013--2042. \href{https://doi.org/10.1016/j.aim.2008.04.001}{doi:10.1016/j.aim.2008.04.001}; \href{https://arxiv.org/abs/math/0412135}{arXiv:math/0412135}.
+\bibitem{ks} E. Kowalski and K. Soundararajan, \emph{Equidistribution from the Chinese Remainder Theorem}, Adv. Math. \textbf{385} (2021), 107776. \href{https://doi.org/10.1016/j.aim.2021.107776}{doi:10.1016/j.aim.2021.107776}; \href{https://arxiv.org/abs/2003.12965}{arXiv:2003.12965}.
+\bibitem{kr} P. Kurlberg and Z. Rudnick, \emph{The distribution of spacings between quadratic residues}, Duke Math. J. \textbf{100} (1999), 211--242. \href{https://arxiv.org/abs/math/9812046}{arXiv:math/9812046}.
+\bibitem{weil} A. Weil, \emph{On some exponential sums}, Proc. Natl. Acad. Sci. USA \textbf{34} (1948), 204--207. \href{https://doi.org/10.1073/pnas.34.5.204}{doi:10.1073/pnas.34.5.204}.
+\end{thebibliography}
+\end{document}

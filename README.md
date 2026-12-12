@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Extreme square roots of unity on rough shifted primes.** The paper bounds the scale of the first additional root for a prime times its rough neighbor. It derives a Poisson limit for roots indexed by selected factors, taking the size limit before the roughness limit. The full set of roots is outside the Poisson conclusion. [Read the PDF (20 pages)](extra-root-laws.pdf) · [LaTeX](extra-root-laws.tex).
+
 **Signed factor densities and absolute divergence of midpoint Möbius divisor sums.** An explicit signed density law at fixed factor count accompanies a growing-rank lower bound for integers where the absolute sum equals two. The shift-two estimate is an upper bound. The lower bound for pairs averages over shifts. [Read the PDF (12 pages)](midpoint-divisor-profiles.pdf) · [LaTeX](midpoint-divisor-profiles.tex).
 
 **Exact degree thresholds for a cosine sieve.** The full-period minimization has an explicit threshold. The same optimizer loses its mean square on typical short translates. [Read the PDF](cosine-sieve-degree.pdf) · [LaTeX](cosine-sieve-degree.tex).
