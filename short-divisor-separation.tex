@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1.05in}
+\hypersetup{hidelinks,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Short-divisor separation and compensated factor-share measures}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove two obstructions to recovering prime complements from short-divisor observations. On actual squarefree rough integers in a dyadic interval and a fixed reduced class modulo three, arbitrary numerical linear divisor coefficients cannot vanish on all integers without a short prime complement while retaining a nonzero response at aperture $X^{2/5}$. An explicit stability bound holds. At every fixed sub-half aperture, even sign separation is impossible. Separately, on continuous factor-share spaces, we construct signed compensation measures of mass one with vanishing nonempty short-subset incidences. We determine the exact triple-only variation cost on two aperture ranges and exhibit cheaper higher-rank circuits, including a nine-leaf circuit canceling three-tag observations. Small colored perturbations preserve positivity and the specified short projections. The integer theorem does not impose primality of the shifted neighbor; the continuous measures are not distributions of actual shifted primes.
+\end{abstract}
+\section{Integer setting and the only analytic input}
+Fix $0<c<1/2$, $0<\kappa<(1-c)/2$, and $W=X^c$. Let $\mathcal D$ consist of squarefree positive integers $d\le W$ all of whose prime factors exceed $X^\kappa$ and are coprime to six; include 1. Let $\mathcal N$ be the analogous squarefree integers in $(X,2X]$ in one fixed reduced class modulo three. Call $N$ a target if $N=dR$ for $d\in\mathcal D$ and a prime $R$. Such an $R$ is necessarily larger than $W$. For arbitrary numerical coefficients $h:\mathcal D\to\mathbb C$ put
+\[H(N)=\sum_{d\mid N,\ d\le W}h(d),\qquad F(d)=\sum_{e\mid d}h(e).\]
+The coefficients may depend on $X$, and no boundedness, smoothness or factorization assumption is imposed. The results are uniform over these coefficients, for sufficiently large $X$ depending only on the fixed parameters. In particular a linear combination of tests indexed by divisor rank, residue, individual numerical primes, or log size is included.
+
+We use the fixed-modulus prime number theorem of de la Vall\'ee Poussin \cite{pnt}: for either reduced class modulo three and fixed $0<a<b$, the number of primes in $[aT,bT]$ in that class is asymptotic to $(b-a)T/(2\log T)$. This implies uniformly for $T\ge X^\eta$ with fixed $\eta>0$ that any bounded number of forbidden primes can be avoided. All completing intervals below have fixed relative width and polynomially growing scales. The number of forbidden bases of a rough integer of size at most $2X$ is bounded in terms of $\kappa$. No theorem on primes in growing moduli or shifted-prime distribution is used.
+
+For each $d\in\mathcal D$, choose a prime $R\in[1.2X/d,1.7X/d]$ in the necessary class, avoiding its bases. Since $1-c>\max(c,\kappa)$, this gives a target with $H(dR)=F(d)$. This simple completion will be used even when $d=1$.
+\section{All-rank null separation at aperture two-fifths}
+\begin{theorem}\label{null}
+Take $c=2/5$ and $0<\kappa<1/5$. If $H(N)=0$ for every nontarget in $\mathcal N$, then $h(d)=0$ for every $d\in\mathcal D$. More generally if $|H(N)|\le\epsilon$ on all nontargets, then
+\[|F(d)|\le (1+2\cdot3^{\Omega(d)})\epsilon.\]
+For $d\le\sqrt W$ the bound is $\epsilon$, and for $d=Ax$ with prime $x>\sqrt W$ it is $3\epsilon$. Here $\Omega$ counts prime factors with multiplicity (all integers under discussion are squarefree).
+\end{theorem}
+\begin{proof}
+Write $V=\sqrt W$. For $d\le V$, choose distinct primes $B\in[1.03W,1.06W]$ and $C\in[1.2X/(dB),1.7X/(dB)]$, avoiding $d$ and choosing the final color. Since $dW^2\le X$, both exceed $W$. The integer $dBC$ is a nontarget with short divisors precisely the divisors of $d$. Hence $|F(d)|\le\epsilon$.
+
+For $Ax\le W$, $x>V$ prime, $x\nmid A$, choose distinct primes $y,z\in[1.04V,1.06V]$ avoiding $Ax$. Every pair of $x,y,z$ has product exceeding $W$. For each pair $i,j$, $Aij\le 1.124X^{3/5}$ (use $Ax\le W$ for pairs containing $x$, and $A\le V$ otherwise). Choose $R\in[1.2X/(Aij),1.7X/(Aij)]$. Since $1.2>1.124$, $R>W$ even at the power boundary. It is distinct from all other factors and can repair the class. The integer $AijR$ is a nontarget: the cofactor of $R$ exceeds $W$, and all other primes are at most $W$. Put
+\[D_A(i)=\sum_{e\mid A,\ ie\le W}h(ie),\qquad E_{ij}=H(AijR).\]
+The exact equations are $E_{ij}=F(A)+D_A(i)+D_A(j)$, since no short divisor uses two of the pair or $R$. Consequently $2D_A(x)=E_{xy}+E_{xz}-E_{yz}-F(A)$, so $|D_A(x)|\le2\epsilon$ and $|F(Ax)|\le3\epsilon$. For any prime $y>V$ and $ye\le W$, applying this estimate to all divisors of $e$ and inverting gives $|h(ye)|\le2\tau(e)\epsilon$.
+
+For arbitrary $d>V$, append a prime $y\in[1.04V,1.06V]$ avoiding $d$, then a prime $R$ in the same relative interval as above with denominator $dy$. Again $dy>W$, $dy\le1.06X^{3/5}$ and $R>W$. Thus
+\[|F(d)|\le\epsilon+\sum_{e\mid d,ye\le W}|h(ye)|\le\epsilon(1+2\cdot3^{\Omega(d)}),\]
+using $\sum_{e\mid d}\tau(e)=3^{\Omega(d)}$. When $\epsilon=0$ all $F$ vanish and finite M\"obius inversion gives $h=0$. No target sign assumption was used.
+\end{proof}
+The constants in the completing intervals are important at exact endpoints $d=W$ or $V$. The proof works on numerical divisors, not merely on almost-everywhere log shapes. The stability conclusion controls a supremum, not a mean or a one-sided error.
+\section{Every sub-half aperture: sign separation}
+\begin{theorem}\label{sign}
+For the parameters of Section 1 and real $h$, suppose $H\ge0$ on every target and $H\le0$ on every nontarget. Then $h=0$ on $\mathcal D$.
+\end{theorem}
+\begin{proof}
+We already know $F(d)\ge0$ by target completion. Induct on $k=\Omega(d)$, simultaneously for every $d$ of rank $k$. If $d\le1.2X/W^2$, we can append two distinct primes exceeding $W$ and the roughness floor, with product times $d$ in $(X,2X]$. To check the floor even when $c\le\kappa$, choose both near $\sqrt{1.5X/d}$, in the interval $[\sqrt{1.45X/d},\sqrt{1.55X/d}]$. The lower endpoint exceeds $W$ since $1.45>1.2$; it exceeds $X^\kappa$ with fixed power slack since $d\le X^c$. Choose colors with the required product and avoid the bounded set of bases. Then $H(dyz)=F(d)\le0$. Thus $F(d)=0$ and by induction $h(d)=0$. This includes the unit for sufficiently large $X$.
+
+Otherwise choose distinct primes $y,z$ in $[\sqrt{1.04X/d},\sqrt{1.16X/d}]$, avoiding the bases of $d$, with product color prescribed. They lie below $W$ by the strict threshold $d>1.2X/W^2$ and above $X^\kappa$ by the same power slack. Now $N=dyz$ lies in the dyad and every prime factor is at most $W$. Hence it is a nontarget. Every divisor with at least $k+1$ factors is at least $N/W>W$ (there are exactly $k+2$ factors). All short coefficients of rank less than $k$ vanish by induction. For every remaining short divisor $e$ of rank $k$, $h(e)=F(e)\ge0$. Their sum is $H(N)\le0$, so every term, including $h(d)$, is zero. This closes the induction. The case of an empty nonunit support needs only the unit argument.
+\end{proof}
+This proof repairs the floor issue in the original small-$d$ completion by using two balanced hidden primes. It needs no assumption $\kappa<c$. The two-sided theorem is logically stronger at its aperture because it assumes no target sign. Neither theorem excludes nonlinear estimators or weights negative on some targets. In particular the rank-six quadratic detector elsewhere in the notebook is not a contradiction.
+\section{Continuous observations and compensation}
+We now change spaces. Fix a prefix of positive log shares of total $x$, residual total $S=1-x$, and observation aperture $\Theta$. A residual shape is an unordered list of positive coordinates summing to $S$. Put $z=\Theta-x$. For a finite signed measure $C$ on shapes, define its nonempty short incidence measure by integrating, for each shape, the counting measure on all nonempty indexed subsets of coordinates of sum at most $z$. The observation retains the entire unordered list of selected coordinates, not only its sum or cardinality. Repeated coordinates are counted by positions. Write $I_z C=0$ for vanishing of this measure. A compensator has $C(\text{all})=1$ and $I_z C=0$. It replaces the mass of a singleton residual $S>z$ in these observations. Its cost is the total variation $\|C\|_{\TV}$, not half that quantity. This is a norm on the tagged residual space, not on integers.
+
+Use the archive's fixed values $\kappa=.0005$, $h_*=.4997$. We restrict corrective coordinates to $(\kappa,h_*)$, so none is a high marker. The singleton $S$ is a high marker for $.15<x<.4$. We work on compact subintervals away from transition points; boundaries of the integrated formulas have zero Lebesgue measure.
+\section{Sharp cost among triples}
+\begin{theorem}\label{triple}
+For $\Theta=.5$ or $.492$, define $b=(3\Theta-1)/2$ and $a=(4\Theta-1-h_*)/3$. For $.15<x<.4$, excluding $a,b$, the minimum cost of a compensator supported on residual triples is
+\[\begin{cases}5&x<a,\\3&a<x<b,\\1&b<x.\end{cases}\]
+The measures can be chosen with bounded densities on compact interior subintervals of each range.
+\end{theorem}
+\begin{proof}
+No pair of residual coordinates is visible because its sum exceeds $S-h_*>z$. For $x<b$, put $y=S-2z=1-2\Theta+x<z$, and count $n=\#\{t_i\le z\}$ and $s=\#\{t_i< y\}$. Then $n\ge1$. If $n=1$ the small coordinate is below $y$, so $n+s=2$. If $n=2$, the sum $n+s$ is between 2 and 4; attaining 4 requires the third coordinate at least $S-2y>h_*$ when $x<a$. If $n=3$, all coordinates are at least $y$; so $s=0$ even on equality faces. The strict threshold is essential for arbitrary atomic measures. Thus $2\le n+s\le M$ with $M=3$ below $a$ and 4 above. For any compensator $\int(n+s)dC=0$, $\int dC=1$. Subtract the midpoint of $[2,M]$ to obtain $\|C\|_{\TV}\ge(M+2)/(M-2)$.
+
+For attainment below $a$, choose independent smooth labels $u\in(.139,.141)$, $v\in(.234,.237)$, $w\in(.251,.255)$, and $l\in(.0004,.001)$. Use the laws of triples
+\begin{align*}D&=(v,w,S-v-w), & E_v&=(u,v,S-u-v),\\ E_w&=(u,w,S-u-w), & G&=(u,(S-u)/2+l,(S-u)/2-l).\end{align*}
+Their visible lists are respectively $(v,w),(u,v),(u,w),(u)$. Indeed $z\ge .5-.1667667>.3332$ at the half aperture, and $z>.3358$ at $.492$; the hidden coordinate of $D$ exceeds $z$ since $v+w<1-\Theta$; for the other two, $S-u-v-z=1-\Theta-u-v>0$, and likewise for $w$. For $G$, $S-u-2z=y-u\ge .009$, so both hidden slots exceed $z$. All coordinates are below $h_*$: the largest possible hidden slot of $E_v$ is $.85-.139-.234=.477$, and the others are smaller. All exceed the floor. Thus $C=D-E_v-E_w+2G$ (notation denotes laws) has mass one and zero incidence samplewise, and cost at most five. The lower bound gives equality.
+
+For $a<x<b$, choose $u,v$ in a compact open subinterval of $((S-h_*)/2,y)$, also below $z$ and $(S-z)/2$. This interval is nonempty: $x>a$ gives the first strict inequality, $y<z$, and $(S-z)/2=(1-\Theta)/2$ exceeds $y$ for $x<b$. Its lower endpoint exceeds the floor. Then $E=(u,v,S-u-v)$ has exactly two visible labels, with hidden coordinate below $h_*$. For each $u$ choose two hidden slots summing to $S-u$ near their equal split; $u<y$ implies $S-u>2z$, and $S-u<2h_*$ holds since $S\le .85$. This gives a law $D_u$ with only $u$ visible, and similarly $D_v$. The measure $D_u+D_v-E$ has cost at most three and exact zero incidence. Finally for $x>b$, a small neighborhood of the equal triple $S/3$ is entirely hidden and below $h_*$, so a probability law suffices. Mass one gives the lower bound one.
+
+All constructions can use smooth densities on the indicated open intervals; the two free coordinates in each triple have a full-rank linear map from the sampled variables. Hence the densities on the sum plane are bounded on compact interior ranges. The cost lower bounds apply even to singular measures by the strict threshold convention above.
+\end{proof}
+\section{Higher odd ranks: finite incidence circuits}
+Let $L$ be a positive integer and sample $L$ exchangeable positive leaves of sum $S$, with a smooth bounded density in a sufficiently small neighborhood of the equal point. For a partition $\lambda$ of $L$, partition the indices uniformly into blocks of those sizes, and let $D_\lambda$ denote the law of the block sums. A block represents a coordinate in a formal factor-share shape, not a factorization of an actual prime. If $jS/L<z<(j+1)S/L$, choose the neighborhood so that a subset is visible precisely when its blocks use at most $j$ leaves. For a partition pattern $\beta$ of at most $j$ leaves, the number of occurrences in $\lambda$ is
+\[M_{\beta,\lambda}=\prod_{i\ge1}{m_i(\lambda)\choose m_i(\beta)},\]
+where $m_i$ counts blocks of size $i$. Exchangeability makes the law of the selected list depend only on $\beta$, not on the rest of $\lambda$. Thus any coefficients $w_\lambda$ satisfying $\sum w_\lambda=1$ and $\sum w_\lambda M_{\beta,\lambda}=0$ for every nonempty visible pattern give an exact compensator. This proves cancellation for arbitrary bounded measurable functions of the selected list, not just for monomials. By using a sufficiently small neighborhood, all distinct block-size patterns of the same rank have disjoint supports, so the cost is exactly $\sum|w_\lambda|$. The grouping map onto the sum plane of each block list is surjective: vary one leaf of each block against a leaf of the last block. A bounded compactly supported leaf density therefore pushes forward to a bounded density on that plane.
+
+For seven leaves and $j=2$, the two circuits of KI are
+\begin{align*}
+C_5&=(2D_{133}+2D_{223}+D_{11113}-2D_{11122})/3,\\
+C_7&=(D_{1^7}-7D_{11122}+14D_{133}+7D_{223})/15.
+\end{align*}
+Here strings denote block sizes. The full incidence matrix, including the empty selection, is
+\[
+\begin{array}{c|rrrrr}
+ &133&223&11113&11122&1^7\\\hline
+\varnothing&1&1&1&1&1\\
+1&1&0&4&3&7\\
+2&0&2&0&2&0\\
+11&0&0&6&3&21
+\end{array}
+\]
+Multiplying by the stated vectors gives $(1,0,0,0)$ in both cases. The costs are $7/3$ and $29/15$. All residual ranks are odd, and the largest block has three leaves. For five leaves with $j=1$, the circuit $(5D_{122}-D_{1^5})/4$ has mass one, cancels the sole visible pattern $1$, and costs $3/2$. Its largest block has two leaves.
+
+For either aperture in Theorem \ref{triple}, let $d_0=(5\Theta-2)/3$. On $.15<x<d_0$ we have $2S/7<z<3S/7$; on $d_0<x<b$ we have $S/5<z<2S/5$. All the chosen block sums are strictly between the floor and $h_*$. The seven-leaf and five-leaf circuits therefore give the respective upper costs $29/15$ and $3/2$, followed by cost one on $b<x<.4$. These are upper bounds, not optimality claims over arbitrary odd ranks.
+
+A further nine-leaf circuit, from the last paragraph of KI, works whenever $3S/9<z<4S/9$ and $5S/9<h_*$. The following table gives the entire matrix of visible incidences and integer weights with common denominator 400:
+\[
+\begin{array}{c|rrrrrrr}
+ &1^9&1^5 2^2&1^3 3^2&12^4&14^2&2^2 5&234\\\hline
+400w&-5&54&-120&-135&270&96&240\\
+\varnothing&1&1&1&1&1&1&1\\
+1&9&5&3&1&1&0&0\\
+11&36&10&3&0&0&0&0\\
+111&84&10&1&0&0&0&0\\
+2&0&2&0&4&0&2&1\\
+12&0&10&0&4&0&0&0\\
+3&0&0&2&0&0&0&1
+\end{array}
+\]
+The dot products are 400 for the empty row and zero for every other row. The absolute sum is 920, giving cost $23/10$. Every rank is odd. For the archived band $.150<x<.151$ at $\Theta=.5165$ the inequalities are strict: $S/3<z<4S/9$ and $5S/9<h_*$. This is a formal aperture above one-half, not an arithmetic distribution theorem. The earlier seven-leaf circuit is detected there by the newly visible pattern $3$, whose incidence is $7/3$; the nine-leaf circuit cancels it as well as every other visible pattern. No cancellation for arbitrary four-leaf observations is claimed.
+\section{Quantitative variation and colored positivity}
+For an imposed signed scalar change $\delta(x)$ at the singleton, the compensator $-\delta(x)C_x$ has the same negative scalar mass and cancels the nonempty short incidences. If the absolute input flux on disjoint tagged channels is $57\,dx/x$, as in KI, Theorem \ref{triple} gives the exact integrated triple-only cost
+\[57\left[5\log(a/.15)+3\log(b/a)+\log(.4/b)\right].\]
+The higher-rank constructions give the upper cost
+\[57\left[\tfrac{29}{15}\log(d_0/.15)+\tfrac32\log(b/d_0)+\log(.4/b)\right].\]
+These formulas follow by integration of the conditional norms, with the channels kept disjoint. At $\Theta=.5$ they are approximately 126.22 and 73.07; at $.492$ approximately 113.08 and 69.61. The scalar lower bound is $57\log(.4/.15)$. The exact triple-only optimum is an incidence-space statement; merging different prefix representations can change the norm. The formulas do not give a density ceiling or a feasible perturbation of that full macroscopic size.
+
+We explain the precise colored interpretation. Give each prefix and residual coordinate a sign in $\{-1,1\}$, uniformly subject to total product $+1$. For any subset of coordinates $A$ write $\chi_A$ for the product of its signs. Let $M$ be the nonempty full prefix and $R$ the nonempty residual. On this finite group,
+\[\mathbb E(\chi_A\chi_M)=\mathbf1_{A=M\text{ or }A=R}.\]
+Indeed a character indexed by a nonempty proper subset has mean zero, by flipping one sign inside and one outside. This proves the displayed identity by symmetric difference. For any selected tuple, expand an arbitrary function of its signs in the finite Walsh basis (orthogonality proves the expansion). In a perturbation weighted by $\chi_M$, only words equal to $M$ or $R$ contribute. The latter cannot be observed when $S>\Theta$. The former requires the entire prefix to be selected; its additional residual subset has budget $z$. The mass-one and zero-incidence conditions thus make the singleton perturbation minus its compensator invisible to every first-moment short-subset test of selected shares and signs, including the empty test. This argument is valid for fixed prefix coordinates or after integrating them against a common compact density. It does not cover tests of the unselected tail, the ambient rank, or joint laws of several observation sums.
+
+For positivity, choose an ordinary angular background on each relevant rank with density proportional to $\prod t_i^{-1}$ in simplex coordinates, with the usual permutation symmetry and uniform conditional colors. Use a compact interior region containing the support of the perturbation, on which this density is bounded below by a positive constant. The singleton residual uses its zero-dimensional mass at fixed $S$; the other ranks have bounded densities by the grouping or triple constructions. The signed perturbation has bounded density relative to this background on every occupied stratum, say absolute value at most $K$. Hence adding any real multiple of absolute value at most $1/K$ preserves nonnegativity. Here the prefix rank is odd and all residual ranks are odd, so the archive's background multiplier $1+(-1)^r$ equals two on every varied total rank $r$. There is no rank-one change. If the prefix is randomized on compact chambers, the same argument applies to the joint tagged measure; forgetting the tag preserves positivity, and the number of representations at a fixed rank is finite. Invariance of untagged short incidences follows by integrating the preceding character argument for each tagged prefix. No lower bound for the allowed amplitude independent of the chosen compact chambers is asserted.
+\section{Scope, dependencies and comparison with earlier work}
+The integer results concern actual primes as factors but do not require $N-2$ prime. In particular a target with $d=1$ is a prime, yet the completion arguments may use nontargets whose shifted neighbors are composite. No conclusion about the kernel of the restricted matrix on genuine shifted primes follows. The angular constructions use real shares, not numerical primes, and cannot be transferred to arbitrary numerical coefficients by a density approximation. Fixed-class PNT justifies the integer completions, not exact matching of numerical labels across the continuous laws.
+
+The original notebook also proposes arithmetic marginal estimates at aperture $.492$ with a roughness sieve of level $X^{.0075}$ (total modulus exponent $.4995$), and further Maynard-type estimates at $.5165$. These are not inputs to our theorems. At fixed roughness exponent the sieve width does not disappear merely by taking $X\to\infty$. In particular the formal half aperture cannot be treated as an exact finite-$X$ distribution range. We exclude the numerical capacity bounds, periodic BFI extensions and all claims of physical compensation from the present paper. The intermediate two-sided extension to $c<3/7$ in KH is not needed for Theorems \ref{null} and \ref{sign}; its numerical-order boundary proof has not been certified here.
+
+The supplied project collection contains a fixed-rank pinned-bank support obstruction in the fixed-rank shifted-prime paper, a reflected polynomial sign obstruction in the divisor-filter obstruction paper, and ordinary overlap transforms in the two-site fractional-moments paper. These are different from the arbitrary numerical linear separation theorem. The 18-row construction in the growing-modulus paper matches specified short count/total and one- and two-tag observations; it does not give the triple-only compensation optimum or the explicit higher-rank circuits above. We claim distinctness relative to these inspected project texts, not priority over all literature. The general sieve parity problem is much older; our results are specific deterministic and measure-theoretic obstructions, not a universal impossibility theorem for sieves.
+
+\paragraph{Provenance and disclosure.} The arguments are recovered from the human-directed Twin Prime research project, consolidated 47,198-line source, KH lines 46775--46797 and KI lines 46840--46878, and its cumulative checkpoint through line 47198. The research and manuscript reconstruction involved substantive OpenAI ChatGPT and Codex assistance. The human coordinator directed the research, selection and publication scope; no independent human peer review is claimed. The exact incidence tables and completing inequalities were checked afresh without executing archived code. JL--JO and the other candidates remain in the original record for separate review. No claim of a proof of twin-prime infinitude is made.
+\begin{thebibliography}{9}
+\bibitem{pnt} C.-J. de la Vall\'ee Poussin, \emph{Recherches analytiques sur la th\'eorie des nombres premiers}, second part, Les fonctions de Dirichlet et les nombres premiers de la forme lin\'eaire $Mx+N$, 1896. Reprinted in Collected Works, vol. 1, p. 309 ff. See also the author's summary \emph{Sur la th\'eorie des nombres premiers}, \url{https://www.e-rara.ch/download/pdf/2522595.pdf}, which states the primitive linear-form prime asymptotic.
+\bibitem{project} Twin Prime research project, manuscript collection and archived research, \url{https://github.com/cosmosgeek0/Twin-Prime}. Source sections KH and KI, as specified above; comparisons use the supplied local manuscript collection.
+\end{thebibliography}
+\end{document}

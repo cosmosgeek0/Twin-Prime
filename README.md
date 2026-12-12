@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Short divisors and the limits of prime-complement tests.** The integer argument rules out a family of linear separating tests using arbitrary numerical coefficients. A separate continuous construction quantifies the cancellation cost of matching short-subset observations. [Read the PDF (7 pages)](short-divisor-separation.pdf) · [LaTeX](short-divisor-separation.tex).
+
 **Parity obstructions for partial factor tests, rank moments and signed divisor data.** The paper separates what partial divisor data can determine from what genuinely paired information can detect. Its integer constructions include a weight supported on primes with no surviving twin pair and small changes in arithmetic progression sums. This concerns weighted sequences. [Read the PDF (18 pages)](parity-information-obstructions.pdf) · [LaTeX](parity-information-obstructions.tex).
 
 **Paired semiprime errors, external marks and balanced divisors.** A fixed-profile variance estimate controls an external mark. A separate argument produces three-prime integers whose shifted neighbors are prime or semiprime. It does not isolate the prime alternative. [Read the PDF (19 pages)](paired-semiprime-boundaries.pdf) · [LaTeX](paired-semiprime-boundaries.tex).
