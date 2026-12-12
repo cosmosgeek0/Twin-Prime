@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Paired semiprime errors, external marks and balanced divisors.** A fixed-profile variance estimate controls an external mark. A separate argument produces three-prime integers whose shifted neighbors are prime or semiprime. It does not isolate the prime alternative. [Read the PDF (19 pages)](paired-semiprime-boundaries.pdf) · [LaTeX](paired-semiprime-boundaries.tex).
+
 **Extreme square roots of unity on rough shifted primes.** The paper bounds the scale of the first additional root for a prime times its rough neighbor. It derives a Poisson limit for roots indexed by selected factors, taking the size limit before the roughness limit. The full set of roots is outside the Poisson conclusion. [Read the PDF (20 pages)](extra-root-laws.pdf) · [LaTeX](extra-root-laws.tex).
 
 **Signed factor densities and absolute divergence of midpoint Möbius divisor sums.** An explicit signed density law at fixed factor count accompanies a growing-rank lower bound for integers where the absolute sum equals two. The shift-two estimate is an upper bound. The lower bound for pairs averages over shifts. [Read the PDF (12 pages)](midpoint-divisor-profiles.pdf) · [LaTeX](midpoint-divisor-profiles.tex).

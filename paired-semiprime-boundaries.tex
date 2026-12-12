@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Rough}{\mathcal R}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{Paired semiprime errors, external marks, and balanced-divisor almost primes}
+\author{\small\texttt{admin@cosmosgeek.org}\\\small\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give three arithmetic estimates addressing distinct sources of composite contamination in shifted-prime problems. First, a polynomial formed from two continuous half-divisor weights is one on primes and vanishes outside primes and squarefree semiprimes. The shifted product of its two semiprime errors has a bound of order $X/(m^2h^2\log X)$ in logarithmically weighted sums, where $m,h$ are independently fixed profile parameters. The proof uses a two-dimensional sieve and averaged determinant discrepancies, rather than independent-factor heuristics. Second, bounded occupation marks on the external translate $mp-4$ approximate the complete fixed-profile signed cofactor sum over the genuine primes $p,mp-2$, with error $O(b^{-1/2}X/\log X)$ for $b$ independent banks in the comparison model. No independence of actual prime pairs is assumed. Third, balanced-divisor packets of both M\"obius signs have fixed-residue distribution at every exponent below $17/33$. The weighted linear sieve gives positive-order $X/\log^2 X$ mass with prime-or-semiprime neighbors. The same argument gives actual three-prime integers with all factors polynomially large and squarefree prime-or-semiprime neighbors. We distinguish these estimates from an evaluation of the signed twin-prime remainder, which remains open.
+\end{abstract}
+
+\section{Introduction and conventions}
+Let $X$ tend to infinity, let $L=\log X$, and put
+\[
+ J_X=\int_X^{2X}\frac{\dd u}{\log u}\sim X/L,
+ \qquad C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+All prime variables denote genuine primes unless explicitly specified otherwise. Write $P(n)=\1_{n\text{ prime}}$, $P^-(n)$ for the least prime factor ($P^-(1)=\infty$), $\mu$ for the M\"obius function, $\omega$ and $\Omega$ for the numbers of distinct and total prime factors, and $\tau_k$ for the $k$-fold divisor function, with $\tau=\tau_2$. Write $x_+=\max(x,0)$ and $e(t)=\exp(2\pi i t)$. We take $\varepsilon$ in a power-saving estimate sufficiently small after all fixed exponents have been chosen. Constants in logarithmic-saving estimates may depend on the requested saving and fixed parameters.
+
+The main issue in using nonnegative divisor profiles as detectors of simultaneous primality is not their values at primes. It is the mass on composites under the actual shifted arithmetic measure. In particular, bounding two composite errors separately by their absolute first moments does not yield the product of the two errors. The first part of this paper proves such a product-sized upper bound. The second part concerns a different approximation: marking an external affine expression avoids the support obstruction that occurs when a mark requires a small prime in the cofactor itself. The third part obtains positive almost-prime populations by applying distribution of unbalanced convolutions to a balanced-divisor constraint. These results are related by the use of nonnegative arithmetic comparisons but their estimates apply to different measures. We do not combine their conclusions as though they were estimates on a common signed remainder.
+
+Our arguments use classical analytic inputs: the prime number theorem (including Siegel--Walfisz), Mertens estimates, the classical zero-free-region bound for the summatory M\"obius function, the fundamental lemma of the beta sieve, Bettin--Chandee's reciprocal exponential sum estimate, Fouvry--Radziwi\l\l's unbalanced convolution theorem, Greaves's weighted sieve and Chen's theorem. We state the relevant forms and verify their hypotheses. The polynomial identities, the weighted determinant application, the positive comparison for the external marks and the packet reductions are proved below. The term ``distribution'' for the packet always refers to a fixed nonzero residue, not to a maximum over residues.
+
+The related literature includes the smoothing of sieve weights of Granville, Koukoulopoulos and Maynard \cite{GKM}, the arithmetic of integers with divisors in short multiplicative intervals \cite{Ford}, and the restriction and almost-prime applications of the Selberg sieve \cite{GT}. The present focus is the paired arithmetic error and the genuine populations, not a general construction of polynomial approximants to the von Mangoldt function. In particular, identities obtained by complementary-divisor pairing are only preparatory to the arithmetic estimates. We make no assertion of priority for an algebraic detector, an upper sieve, or a reciprocal exponential sum bound. Nor do we assert that the literature on polynomial prime detectors and trigonometric sieve weights has been exhaustively classified.
+
+The companion studies on folded divisor correlations, joint fractional divisor moments, adaptive divisor corrections, quadratic splitting restrictions, and divisor sizes of rough neighbors address related but different estimates. Here the determinant bound is used with two unrestricted smaller-prime weight rows, including the small-prime end, to obtain a product bound for actual semiprime errors. The external marks are placed on a different affine expression from either factor of the cofactor. The balanced-packet lower bounds use a short genuine prime convolution and a weighted sieve rather than a local sign model. The elementary support identity and the quadratic sieve calculation are included only as necessary ingredients of these applications.
+
+We will repeatedly use the elementary divisor moment bound $\sum_{n\le x}\tau(n)^B\ll_B x(1+\log x)^{C_B}$ for fixed $B$. It follows by bounding the multiplicative function $\tau^B$ by a sufficiently high integral divisor function and summing the latter. The same proof, with Euler products or partial summation, gives $\sum_{d\le x}\mu^2(d)\tau(d)^B/\varphi(d)\ll_B(1+\log x)^{C_B}$. By H\"older, products of fixed divisor powers at finitely many shifts satisfy a bound of this type. These facts permit weighted exceptional sets of cardinality $O(XL^{-A})$ for every $A$ to be discarded with arbitrary fixed logarithmic precision; a fixed power saving in cardinality also suffices.
+
+\section{A product bound for semiprime errors}
+\subsection{An exact boundary projector}
+For $j=1,2$ and $n>1$ define
+\[
+ F_j(n)=\sum_{d\mid n}\mu(d)\left(1-\frac{2\log d}{\log n}\right)_+^j.
+\]
+For an integer $m\ge2$ let $U_{m-1}$ denote a Chebyshev polynomial of the second kind, and set
+\begin{equation}\label{eq:Q}
+ Q_m(t)=t^4\left(\frac{U_{m-1}(\sqrt t)}m\right)^4,
+ \quad \widetilde Q_m(t)=(1-m^{-2})Q_m(t)+m^{-2}t^4.
+\end{equation}
+The expression involving $\sqrt t$ defines a polynomial because $U_{m-1}$ has definite parity. Define $M_m(n)=\mu^2(n)F_2(n)Q_m(F_1(n))$ and $\widetilde M_m$ by replacing $Q_m$ with $\widetilde Q_m$. In assertions valid for either choice use $B_m$ for $M_m$ or $\widetilde M_m$, and $E_m=B_m-P$ for its nonnegative composite error. The choices at different sites need not agree.
+
+\begin{lemma}\label{lem:detector}
+Both $B_m$ equal one on primes, vanish off the primes and squarefree semiprimes, and are between zero and one everywhere. For a product of two distinct primes $p<q$, putting $t=2\log p/\log(pq)$, their values are $(2t-t^2)Q_m(t)$ and $(2t-t^2)\widetilde Q_m(t)$. Moreover
+\begin{equation}\label{eq:profile}
+ 0\le Q_m(t)\le t^4\min(1,m^{-4}(1-t)^{-2}),\qquad
+ \int_0^1 Q_m(t)\frac{\dd t}{t}\ll m^{-2},
+\end{equation}
+and the corresponding integral for $\widetilde Q_m$ has the same bound. The constants are absolute.
+\end{lemma}
+\begin{proof}
+If $n$ is squarefree of rank $k$, complementary divisors have M\"obius signs differing by $(-1)^k$. When $k\equiv j\pmod2$, pairing the positive and negative parts of $1-2\log d/\log n$ gives
+\[
+ 2F_j(n)=\sum_{d\mid n}\mu(d)(1-2\log d/\log n)^j.
+\]
+This is a $k$-fold finite difference of a degree-$j$ polynomial, so is zero for $k>j$. Thus $F_1=0$ for odd $k\ge3$, and $F_2=0$ for even $k\ge4$. Both equal one for a prime. The two contributing divisors of a squarefree semiprime are $1,p$, giving $F_1=t$ and $F_2=2t-t^2$. The squarefree mask excludes all proper prime powers. Since $Q_m(0)=0$ and $Q_m(1)=1$, these are the claimed exact support properties. Use
+$U_{m-1}(\cos\vartheta)=\sin(m\vartheta)/\sin\vartheta$ and
+$|\sin(m\vartheta)|\le m|\sin\vartheta|$ to obtain the envelope. To integrate it, on $0<t<1/2$ use $4m^{-4}t^3$, and on the remaining interval use $2\min(1,m^{-4}(1-t)^{-2})$, splitting at $1-t=m^{-2}$. The added term in $\widetilde Q_m$ contributes $1/(4m^2)$ to its harmonic integral. This proves the lemma.
+\end{proof}
+
+\begin{theorem}[Paired composite boundary]\label{thm:paired}
+For independently fixed $m,h\ge2$,
+\begin{equation}\label{eq:paired}
+ \limsup_{X\to\infty}\frac1{J_X}
+ \sum_{X<n\le2X} E_m(n) E_h(n+2)\log(n+2)\ll\frac1{m^2h^2}.
+\end{equation}
+Also
+\begin{equation}\label{eq:single}
+ \limsup_{X\to\infty}\frac1{J_X}
+ \sum_{X<n\le2X} E_m(n) B_h(n+2)\log(n+2)\ll m^{-2},
+\end{equation}
+with the symmetric version obtained by exchanging sites and parameters. All constants in these limiting estimates are absolute. In particular, for $T_X=\sum_{X<n\le2X}P(n)P(n+2)\log(n+2)$, the signed observable
+\begin{equation}\label{eq:minorant}
+ \mathcal M_{m,h}(X)=\sum_{X<n\le2X}
+ [P(n)B_h(n+2)+B_m(n)P(n+2)-B_m(n)B_h(n+2)]\log(n+2)
+\end{equation}
+satisfies $0\le T_X-\mathcal M_{m,h}(X)$ and
+$\limsup (T_X-\mathcal M_{m,h}(X))/J_X\ll(mh)^{-2}$.
+\end{theorem}
+The exact last identity is just $P P-E_m E_h$ at the two sites. The content of the theorem is the upper bound for the actual paired error, which we establish next. All limits are at fixed profile degrees; the theorem makes no assertion of uniformity for degrees growing with $X$.
+
+\subsection{An averaged determinant discrepancy}
+For coprime odd positive integers $A,B$, let
+\[
+ N_X(A,B)=\#\{X<n\le2X:\ n\text{ odd},\ A\mid n,\ B\mid n+2\}.
+\]
+Set $N_X=0$ if $(A,B)>1$, which is the actual count in this case. The principal is $X/(2AB)$ for $(A,B)=1$.
+
+\begin{lemma}[Weighted determinant estimate]\label{lem:CRT}
+Put $D_0=X^{.004}$. Let $H,K$ be arbitrary functions with values in $[0,1]$ on odd primes at most $\sqrt{2X+2}$. For each odd squarefree $d\le D_0$ choose a real $c_d$ of absolute value at most one. Then, for every fixed $A_0>0$,
+\begin{multline}\label{eq:CRT}
+ \sum_{\substack{d\le D_0\\d\text{ odd squarefree}}}c_d
+ \sum_{e_1e_2=d}\sum_{p,r}H(p)K(r)
+ \left(N_X(pe_1,re_2)-\frac{X\1_{(pe_1,re_2)=1}}{2pr e_1e_2}\right)\\
+ \ll_{A_0}X L^{-A_0}.
+\end{multline}
+The assertion also holds with different restrictions on the two prime supports.
+\end{lemma}
+\begin{proof}
+Fix an allocation $e_1,e_2$. For $A=pe_1\asymp U$, $B=re_2\asymp V$ use dyadic boxes; a nonempty box has $U/e_1,V/e_2\gg1$. The number of pairs in it is $O(UV/(e_1e_2))$. First discard boxes with $UV<X/L^{B_0}$ by the individual $O(1)$ floor error (here and below $L^{B_0}$ denotes a fixed logarithmic power). In total the reciprocal allocation cost is
+$\sum_{d\le D_0}\tau(d)/d\ll L^2$, and there are $O(L^2)$ boxes. Taking the power $B_0$ large enough gives the desired small-box error.
+
+For the other boxes, write the count of unrestricted integers with $A\mid n$, $B\mid n+s$ as a difference of floors with arguments $x/(AB)+s\bar A/B$, for the fixed endpoints $x$ and $s=2$; a change of the sign convention for $\bar A$ only changes the sign of the fixed frequency. Here $\bar A$ is the inverse modulo $B$. Subtract the count of even integers by writing $n=2u$, with shift $1$ and endpoints $X/2,X$. This proves the odd-count main term and reduces the discrepancies to finitely many sawtooth sums with $s=1,2$. The endpoint convention at an integer is handled by the positive Fej\'er error envelope in Vaaler's inequality \cite[Theorem 18]{Vaaler} (increasing its constant if necessary for a one-sided floor convention).
+
+Choose the Fourier height
+\[
+ H_0=\left\lceil L^F\max(1,UV/X)\right\rceil.
+\]
+The approximating coefficients for nonzero frequencies $j$ are $O(1/|j|)$, and those of the error envelope are $O(1/H_0)$. The constant envelope term costs $O(UV/(e_1e_2 H_0))\ll X/(e_1e_2 L^F)$; this uses the sparsity of the modulus supports, not their dense norm. For the other terms, the applicable Bettin--Chandee bound \cite[Theorem 1 and Remark 1]{BC}, specialized to a singleton frequency row, is
+\begin{multline*}
+ \abs{\sum_{(A,B)=1}\alpha_A\beta_B e(sj\bar A/B+f(A,B))}\ll_\epsilon
+ \norm{\alpha}_2\norm{\beta}_2
+ \left(1+\frac{|sj|+Z}{UV}\right)^{1/2}\\
+ \times\left((UV)^{7/20+\epsilon}(U+V)^{1/4}
+ +(UV)^{3/8+\epsilon}(U+V)^{1/8}\right),
+\end{multline*}
+where $|f_x(x,y)|\ll Z/(x^2y)$ and $|f_y(x,y)|\ll Z/(xy^2)$ on the box. Intervals in the source theorem of the form $[M/2,M]$ can be used by extending the row by zeros. Here $f=jx/(AB)$ with fixed physical endpoint $x=O(X)$, and $Z=O(1+|j|X)$. All relevant $j$ have $|j|\le H_0$, so the prefactor apart from the norms is bounded by a fixed power of $L$ on these boxes. The coefficients $\alpha_A=H(A/e_1)$ and $\beta_B=K(B/e_2)$, extended by zero, have combined norm $\ll\sqrt{UV}$, even if the stronger sparse norm is ignored. Since $U,V\le X^{.504+o(1)}$, the two resulting powers of $X$ are
+\[
+ .504(1+.70+.25)=.9828,\qquad
+ .504(1+.75+.125)=.945,
+\]
+with a loss $O(\epsilon)+o(1)$. The harmonic sum of Fourier coefficients costs $O(\log(2H_0))$. The total number of allocations is $\sum_{d\le D_0}\tau(d)\ll X^{.004}L$, hence the first exponent increases to only $.9868+O(\epsilon)+o(1)$. Thus every nonzero mode contribution, including that from the envelope, has a power saving after the complete allocation sum. Positivity of $H,K$ allows the pointwise envelope to bound the error before summation. Finally choose $F$ large to absorb the reciprocal allocation and box factors in the constant term. No coprimality restriction on $p,e_1$ or $r,e_2$ was used. This proves \eqref{eq:CRT}.
+\end{proof}
+
+\subsection{Applying the sieve before imposing primality}
+We use the following standard consequence of the fundamental lemma of the beta sieve \cite{FI}: for a fixed bound on the sieve dimension and its product constant, and $D=z^s$ with sufficiently large fixed $s$, there are universal upper and lower squarefree divisor weights $\lambda_d^\pm$ supported on $d\le D$, on primes in the sieve set below $z$, with $|\lambda_d^\pm|\le1$. They majorize and minorize the avoidance indicator in the sense of the sums $\sum_{d\mid n}\lambda_d^\pm$. For a multiplicative root density $g$ with $0\le g(p)<1$ and the dimension bound
+\[
+ \prod_{w\le p<z}(1-g(p))^{-1}\le (\log z/\log w)^\nu(1+C/\log w),\quad 2\le w<z,
+\]
+(or its version with a fixed larger product constant), the principal $\sum_d\lambda_d^+ g(d)$ is $\ll\prod_{p<z}(1-g(p))$, and the lower principal is $\gg\prod_{p<z}(1-g(p))$. The weights can be chosen without dependence on the individual density satisfying the common dimension hypothesis. We only require these two-sided constant-factor bounds at a sufficiently large ratio, and not a vanishing relative error at a fixed polynomial sifting exponent. The same upper bound holds uniformly for $s$ above this fixed threshold.
+
+\begin{proposition}\label{prop:semi}
+For nonnegative prime weights $H,K\le1$ as in Lemma~\ref{lem:CRT}, the number of ordered factorizations $n=pq$, $n+2=rt$, $X<n\le2X$ odd, $q\ge p$, $t\ge r$, all four factors prime, weighted by $H(p)K(r)$, is at most
+\begin{equation}\label{eq:semi}
+ C\frac X{L^2}\left(\sum_p\frac{H(p)}p\right)
+                  \left(\sum_r\frac{K(r)}r\right)+O_{A_0}(XL^{-A_0}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $s_0$ sufficiently large for the dimension-two fundamental lemma, let $z=X^{.004/s_0}$, and sieve $qt$ at level $D_0=X^{.004}$ using odd primes. The desired prime cofactors exceed $z$ since each is at least a constant times $\sqrt X$. Enlarge to the full nonnegative rough population, dropping $q\ge p$ and $t\ge r$ before inserting the upper weights. For fixed $n,p,r$ with $p\mid n$, $r\mid n+2$ we have $(q,t)=1$. A squarefree odd divisor $d\mid qt$ therefore has one allocation $d=e_1e_2$ with $e_1\mid q$ and $e_2\mid t$. Its exact congruences are $pe_1\mid n$, $re_2\mid n+2$. They are incompatible unless $(pe_1,re_2)=1$. Lemma~\ref{lem:CRT} evaluates the opened upper sieve with arbitrary-logarithmic error. In particular it is valid even if $pe_1$ or $re_2$ is not squarefree.
+
+The case $p=r$ has no solutions. For $p\ne r$, factor the principal $X/(2pr)$ times the sieve expression. At an odd prime $\ell\not\mid pr$ the two allocations give density $2/\ell$. At $\ell=p$ only the allocation to $e_1$ survives, giving $1/\ell$; the case $\ell=r$ is symmetric. This follows from the coprimality of the two full moduli, including their squares. Thus the multiplicative density has dimension two and the exceptional factors change its avoidance product by at most
+\[
+ \frac{3-1}{3-2}\frac{5-1}{5-2}=8/3.
+\]
+Mertens' formula supplies the common product bound for every interval of primes and a full product of order $L^{-2}$ at $z$. Apply the upper fundamental lemma and bound the nonnegative prime sums after this evaluation. This gives \eqref{eq:semi}.
+\end{proof}
+
+There is a matching order of lower bound for a \emph{relaxed} population with rough cofactors. This is useful in interpreting the arithmetic content of the estimate.
+\begin{proposition}\label{prop:rough-pair}
+Fix $m,h\ge2$ and put $a_m=\tfrac12\cos^2(1/(2m))$. There are $\gg X/(m^2h^2L^2)$ odd integers $X<n\le2X$ with both endpoints squarefree and factorizations $n=pq$, $n+2=rt$, where $X^{a_m}<p\le\sqrt X$, $X^{a_h}<r\le\sqrt X$ are prime and $q,t$ have no prime factor less than $z=X^{.004/s_0}$, for a sufficiently large fixed $s_0$. The constant is absolute, and $X$ tends to infinity at fixed $m,h$.
+\end{proposition}
+\begin{proof}
+For these supports the smaller-factor conditions are automatic. Insert lower beta-sieve coefficients on the full $qt$-rough count without imposing primality on $q,t$. Their discrepancy is again precisely \eqref{eq:CRT}. Here the marked primes exceed $z$ and the principal lower bound is $cX/L^2$ times the sum of $1/(pr)$ over distinct marked primes. By Mertens, the two harmonic masses tend to $-\log(\cos^2(1/(2m)))\asymp m^{-2}$ and its $h$ analogue; the omitted diagonal is power-small. Since $a_m,a_h>.46$, each endpoint has at most two eligible marked primes for large $X$. Both endpoints are $z$-rough. The number with a square factor on either site is $O(X/z+\sqrt X)$, and the bounded multiplicity of marked pairs preserves negligibility. This proves the assertion.
+\end{proof}
+In this lower bound the unmarked cofactors can be composite. It is not a lower bound for the paired semiprime errors or for simultaneous primes.
+
+\subsection{Single-site bounds and proof of Theorem~\ref{thm:paired}}
+We include a short Selberg quadratic calculation, also needed for the external marks. For an integer sequence of residue conditions with root density $g(\ell)$ equal to either $1/\ell$ or $2/\ell$ (at $2$ use $1/2$), put $h(\ell)=g(\ell)/(1-g(\ell))$ and extend $h$ multiplicatively on squarefree integers. For squarefree $d\le R$ let
+\[
+ G(R)=\sum_{r\le R}\mu^2(r)h(r),\qquad
+ G_d(T)=\sum_{\substack{r\le T\\(r,d)=1}}\mu^2(r)h(r),\qquad
+ \lambda_d=\frac{\mu(d)G_d(R/d)}{G(R)\prod_{\ell\mid d}(1-g(\ell))}.
+\]
+All other $\lambda_d$ are zero. Then $\lambda_1=1$ and
+\begin{equation}\label{eq:selberg}
+ Q=\sum_{d,e}\lambda_d\lambda_e g([d,e])=G(R)^{-1},
+ \qquad |\lambda_d|\ll (1+\log R)^2.
+\end{equation}
+Indeed, writing $y_r=\sum_{r\mid d}\lambda_d g(d)$, the identity
+$1/g(s)=\sum_{r\mid s}1/h(r)$ on squarefree $s$ gives $Q=\sum_r y_r^2/h(r)$ and $\sum_r\mu(r)y_r=1$. The minimum by Cauchy--Schwarz is attained at $y_r=\mu(r)h(r)/G(R)$; inversion over multiples gives the displayed $\lambda_d$. Their bound follows from Mertens and $G_d(R/d)\le G(R)$. If the density is $g_m(\ell)=1/\ell$ when $\ell\mid2m$, $2/\ell$ otherwise, define
+\[
+ D(m)=\prod_{\substack{\ell\mid m\\\ell>2}}\frac{\ell-1}{\ell-2}.
+\]
+Then uniformly for $R\ge2$,
+\begin{equation}\label{eq:G}
+ G(R)\gg (1+\log R)^2/D(m),\qquad G(R)\ll(1+\log R)^2.
+\end{equation}
+For the lower bound restrict the Euler expansion to primes at most $R^{1/8}$. Its product is $\gg(1+\log R)^2/D(m)$ for large $R$. Under the product probability with weights $h(\ell)$ for choosing a prime and $1$ for omitting it, the expected log of the product is $\sum_{\ell\le R^{1/8}}g_m(\ell)\log\ell\le (1/4+o(1))\log R$. Markov's inequality keeps at least half the product mass below $R$. The upper bound follows by the Euler product through $R$. Bounded $R$ is absorbed into the constants. For an interval of length $N$ the count with no forbidden roots at primes at most $R$ is bounded by the positive square $\left(\sum_{d\mid F(t)}\lambda_d\right)^2$. The resulting bound is $NQ+O(R^2(1+\log R)^C)$ because the root-counting error at $[d,e]$ is at most $2^{\omega([d,e])}\le\tau(d)\tau(e)$.
+
+For $k\asymp X$, Lemma~\ref{lem:detector} gives uniformly in the companion degree $h$
+\[
+ B_h(k)\le\min(1,(3\log P^-(k)/L)^4)
+ =\int_0^1 4v^3\1_{P^-(k)\ge X^{v/3}}\,\dd v.
+\]
+Fix the smaller prime $p$ of a semiprime endpoint, and write $k=pq\pm2$ with $q$ prime and $pq\asymp X$. The variable $q$ is on an interval of length $O(X/p)$ and scale at least a constant times $\sqrt X$. For each $v$ use the two affine forms $q,pq\pm2$ in the preceding Selberg square with $R=X^{v/100}$. The density is $g_p$, and $D(p)\le2$. Both forms avoid primes at most $R$ on the desired support. For $R<2$ use the trivial interval count. Equations \eqref{eq:selberg}--\eqref{eq:G} and the power-small floor error give uniformly
+\[
+ \#\{q:\ q\text{ prime},\ P^-(pq\pm2)\ge X^{v/3}\}
+ \ll \frac{X/p}{(1+vL)^2}.
+\]
+Integrate against $4v^3$ to bound the sum of the companion by $O(X/(pL^2))$.
+
+For fixed $m$ replace the physical $t=2\log p/\log(pq)$ by $t_p=\min(1,2\log p/L)$ at a cost $O_m(L^{-1})$ in either profile. The harmonic sum of these errors is $O_m(\log L/L)$. The prime harmonic sum of either profile tends to its integral in \eqref{eq:profile}; this follows from prime harmonic asymptotics on fixed logarithmic intervals and the $t^4$ bound near zero, since $\sum_{p\le X^{\eta/2}}(\log p/L)^4/p\ll\eta^4+o(1)$. The prime harmonic mass between $\sqrt X$ and $\sqrt{2X+2}$ tends to zero. Applying the single-site count just proved, multiplying by $\log(n+2)\sim L$, gives \eqref{eq:single}. For the paired count use Proposition~\ref{prop:semi} with the two weights equal to the respective profiles at $t_p,t_r$, enlarged by their positive $O_m(1/L),O_h(1/L)$ errors and capped at one. The factor $2t-t^2$ in the actual errors is at most one. The two harmonic integrals give \eqref{eq:paired}. Oddness causes no extra error: for large even $n$ any nonzero semiprime detector on both endpoints would require both of them to be twice a prime. Their smaller factor is $2$, so each profile is $O_m(L^{-4})$ and the sum of the even errors is $O_m(XL^{-7})$. Likewise for the single-site estimate the even semiprime factor contributes $O_m(L^{-4})$, and the other site is bounded by one, giving $O_m(XL^{-3})$. (An even prime cannot occur at this scale.) This completes the proof of Theorem~\ref{thm:paired}.
+
+\subsection{One-site normalization and actual mixed lower bounds}
+\begin{proposition}\label{prop:norm}
+For the original profile, the isolated error sum satisfies
+\[
+ \sum_{X<n\le2X} (M_m(n)-P(n))\sim c_m X/L,
+ \qquad c_m=2\int_0^1 Q_m(t)\,\dd t,
+ \qquad \lim_{m\to\infty}m^2c_m=4\log2.
+\]
+For the modified profile the corresponding coefficient is
+$\widetilde c_m=(1-m^{-2})c_m+2/(5m^2)$.
+\end{proposition}
+\begin{proof}
+Fix a small exponent $\eta>0$ and use the prime number theorem for the larger prime with the smaller one in $[X^\eta,\sqrt X]$. Subintervals and the physical logarithmic weight can be treated by partial summation. The two primes' densities give the integral of $(2t-t^2)Q_m(t)$ against $\dd a/(a(1-a))$ for $a=\log p/L\in[\eta,1/2]$, $t=2a$. The end strip of smaller primes in $[\sqrt X,\sqrt{2X}]$ contributes $o(X/L)$ by the upper prime bound and its harmonic mass. The omitted low-exponent strip contributes $O_m(\eta^4 X/L)$ by the same upper bound and the envelope. Squares are negligible and $\eta\downarrow0$ now gives $c_m=2\int Q_m$. Changing variables $t=\cos^2\vartheta$ yields
+\[
+ m^2c_m=\frac4{m^2}\int_0^{\pi/2}
+ \frac{\cos^9\vartheta\sin^4(m\vartheta)}{\sin^3\vartheta}\,\dd\vartheta.
+\]
+After $v=m\vartheta$, the integrand is bounded by a constant times $\min(v,v^{-3})$ and tends to $4\sin^4 v/v^3$. Integration by parts twice gives
+$\int_0^\infty\sin^4v/v^3\,\dd v=\int_0^\infty(\cos 2v-\cos4v)\,\dd v/v=\log2$ (the final integral follows by exponential regularization of Frullani's formula). The added term integrates to $2/(5m^2)$.
+\end{proof}
+
+\begin{proposition}\label{prop:chen}
+For each fixed $m\ge2$,
+\[
+ \liminf_{X\to\infty}J_X^{-1}\sum_{X<p\le2X}\widetilde M_m(p+2)\log(p+2)\gg m^{-2}.
+\]
+For $M_m$ in place of $\widetilde M_m$, the same conclusion holds with $m^{-4}$. Constants are absolute.
+\end{proposition}
+\begin{proof}
+We use the dyadic Chen theorem with the roughness exponent $3/11$ in Green--Tao \cite[Theorem 6.1 and footnote 3]{GT}: $\gg X/L^2$ primes in the dyad have neighbor prime or product of two primes each exceeding the stated polynomial threshold. The published weaker fixed positive roughness threshold would suffice for the modified profile. Remove prime-square neighbors, costing $O(\sqrt X)$ integers. In the remaining semiprime case $t\ge1/2$ for large $X$, hence $(2t-t^2)\widetilde Q_m(t)\gg m^{-2}$. Prime neighbors have detector value one.
+
+For the unmodified profile, on those semiprimes write $\vartheta=\arccos\sqrt t\in[0,\pi/4]$. The subset $|\sin(m\vartheta)|<\eta$ has length $O(\eta)$ uniformly in $m$ (at most $O(m)$ intervals of length $O(\eta/m)$). Also $|\dd t|/t\le2\dd\vartheta$ there. The upper Selberg sieve on the two forms $q,pq-2$ for each smaller prime marker $p$, with a fixed small polynomial cutoff, bounds the number of discarded actual semiprime rows by $O(X/L^2)$ times the prime harmonic mass of this union of $t$-windows. At fixed $m$ the physical argument differs from $2\log p/L$ by $O(1/L)$, so endpoint enlargements have harmonic mass $o_m(1)$. The limiting bad harmonic mass is $O(\eta)$, by the same prime harmonic comparison as above, with an absolute constant. Choose $\eta>0$ sufficiently small relative to the Chen lower constant. On the remaining population, the unmodified profile is at least $c\eta^4m^{-4}$ on semiprimes and equals one on primes. This proves the second assertion.
+\end{proof}
+The positive mixed estimates cannot be added to obtain positivity of \eqref{eq:minorant}. Its single-composite populations cancel exactly, whatever their sizes. The paired error has the product-sized bound \eqref{eq:paired}, but the sign and value of the complete minorant remain unknown. Neither the one-site asymptotics nor Proposition~\ref{prop:rough-pair} provides that missing estimate.
+
+\section{External marks on the complete cofactor range}
+\subsection{The arithmetic comparison to be approximated}
+Fix $0<\kappa\le.004$, $Y=X^\kappa$ and $v=1/2-2\kappa$. Let $f$ be a fixed smooth compactly supported real function on $\mathbb R$, equal to one near zero and vanishing on $[1,\infty)$. For positive integers $m$ put
+\[
+ A_Y(m)=\sum_{d\mid m}\mu(d) f(\log d/\log Y).
+\]
+For odd $m\le (2X+2)X^{-v}$ and any function $G$ of an integer, let
+\begin{equation}\label{eq:kernel}
+ K_X(m;G)=\sum_{\substack{p>X^v,\ p,mp-2\ \mathrm{prime}\\X<mp-2\le2X}}
+ \frac{\log p\log(mp-2)}{\log(mp)}G(mp-4).
+\end{equation}
+The sum is over both actual primes. Set $H_X=\sum_{m>1,\ m\text{ odd}}A_Y(m)K_X(m;1)$, with the indicated cutoff; the unit $m=1$ can also be included in the approximation theorem below. In this formulation we approximate a signed cofactor sum, and do not need an identity relating its value to the twin count. The estimates do not evaluate the signed sum.
+
+Choose fixed positive integers $b,k$ and $0<\rho<1$. Choose $bk$ disjoint bands of primes $\mathcal B_{ji}$ ($1\le j\le b$, $1\le i\le k$), lying between $\exp(L^{.1})$ and $\exp(2L^{.2})$, with harmonic masses $V_{ji}=\sum_{q\in\mathcal B_{ji}}1/q$ bounded above and below by positive absolute constants for all sufficiently large $X$. For example, choose distinct fixed exponents in $(.1,.2)$ and use bands $[\exp(L^\alpha),\exp(2L^\alpha)]$. All bands depend on $X$; the choices of exponents and their number are fixed before the limit. Write $u_{ji}(t)=\sum_{q\in\mathcal B_{ji}}\1_{q\mid t}$. Define
+\[
+ W_j(t)=\prod_{i=1}^k\frac{u_{ji}(t)\rho^{u_{ji}(t)-1}}{V_{ji}},\qquad
+ F_b(t)=\frac1b\sum_{j=1}^b\frac{W_j(t)}{M_j}.
+\]
+The factor at $u=0$ is zero. Here $M_j$ is the expectation of $W_j$ in a model of independent Bernoulli variables, one at each band prime $q$, of parameter $1/q$. These are finite, explicitly specified constants, not expectations on prime pairs. The factors are bounded in terms of $\rho$ and the lower harmonic bound. Their expectations are bounded below by considering exactly one success, since $\prod(1-1/q)$ has a positive lower bound in each band. Thus $M_j\asymp_{k,\rho}1$. In the model the normalized variables have mean one and are independent across $j$, giving $\E|F_b-1|^2\ll_{k,\rho}1/b$.
+
+\begin{theorem}[Global external-mark approximation]\label{thm:marks}
+For all fixed parameters above,
+\begin{equation}\label{eq:variance}
+ K_X(m;|F_b-1|^2)\ll
+ \frac{D(m)J_X}{m}\left(\frac{C_{k,\rho}}b+O_{A,b,k,\rho,\kappa}(L^{-A})\right)
+\end{equation}
+uniformly in the entire odd cofactor range in \eqref{eq:kernel}, and $K_X(m;1)\ll D(m)J_X/m$. Consequently
+\begin{equation}\label{eq:Hmark}
+ \left|H_X-\sum_{m>1} A_Y(m)K_X(m;F_b)\right|
+ \ll_{f,\kappa,k,\rho} J_X/\sqrt b+o_b(J_X).
+\end{equation}
+The same conclusion holds with the unit included. The $b$-dependent limit error means that $X$ tends to infinity first; no uniformity when $b$ grows with $X$ is asserted.
+\end{theorem}
+The feature of the theorem is the external argument $mp-4$. A small prime dividing the cofactor does not need to occur in order for an external mark to be nonzero. This differs from approximating an internal mark only on a selected subset of cofactors.
+
+\subsection{Exact divisor moments under a positive majorant}
+Write $N=X/m$ and consider the full interval $I_m=((X+2)/m,(2X+2)/m]$ of length $N$. In the permitted range $N\gg X^v$, and the actual $p,mp-2$ exceed $R=N^{1/10}$. Use the weights of \eqref{eq:selberg} for the polynomial $t(mt-2)$ with root density $g_m$ (including the root zero at $2$). The nonnegative majorant
+\[
+ w_m(t)=\left(\sum_{d\mid t(mt-2)}\lambda_d\right)^2
+\]
+equals one on the genuine prime pairs in \eqref{eq:kernel}. It has main total mass $NS_m$, where $S_m=G(R)^{-1}$ is the Selberg minimum. By \eqref{eq:G}, $S_m\gg L^{-2}$ and $S_m\ll D(m)L^{-2}$ uniformly. The floor error is power-small relative to $NS_m$.
+
+Let $a$ be a squarefree product of at most $C\log L$ distinct band primes, including $a=1$, for any fixed $C$. Then $a=X^{o(1)}$. If $(a,m)>1$, the condition $a\mid mt-4$ is impossible because the band primes are odd. If $(a,m)=1$, at each $q\mid a$ the residue $t=4/m\pmod q$ is neither a zero of $t$ nor a zero of $mt-2$. Thus an exact CRT opening gives
+\begin{equation}\label{eq:externalCRT}
+ \sum_{\substack{t\in I_m\cap\mathbb Z\\a\mid mt-4}}w_m(t)
+ =\frac N a S_{m;a}+O(R^2 L^{C_1}),\qquad
+ S_{m;a}=\sum_{\substack{d,e\le R\\(de,a)=1}}\lambda_d\lambda_e g_m([d,e]).
+\end{equation}
+The error uses the same root bound as in the Selberg calculation; it does not acquire a factor $a$. All roots of the product away from $a$ have their usual counts, and there is exactly one additional residue modulo $a$. The notation $L^{C_1}$ is a fixed log power, independent of $m,a$. The difference between the two quadratic forms is bounded in absolute value by
+\[
+ \ll L^4\prod_{\ell\le R}(1+3g_m(\ell))\sum_{q\mid a}g_m(q)
+ \ll L^{C_2'}\sum_{q\mid a}1/q .
+\]
+Here the three assignments of a prime to $d$ only, $e$ only or both supply the local factor $3g_m(\ell)$; the sum over $q$ is a union bound for at least one removed label. The product is polylogarithmic by Mertens, and primes in $a$ exceed $\exp(L^{.1})$. Divide by $S_m\gg L^{-2}$, and price the floor error using $aR^2L^{C_1}/N\ll X^{-c+o(1)}$ for a fixed $c>0$. We have proved, uniformly for every such $a$ and every $A>0$,
+\begin{equation}\label{eq:moment}
+ \sum_{t\in I_m}w_m(t)\1_{a\mid mt-4}
+ =NS_m\frac{\1_{(a,m)=1}}a(1+O_A(L^{-A})).
+\end{equation}
+The impossible case is exactly zero. This is a moment comparison under a positive majorant for the arithmetic rows, not a replacement of a prime-pair probability by an independent model.
+
+\subsection{From low-degree occupation moments to the variance}
+We detail the truncation because the bank occupations need not be bounded at fixed $X$. In the Bernoulli model with parameters $1/q$ for $q\nmid m$ and $0$ for $q\mid m$, the joint moments of selected distinct primes equal $\1_{(a,m)=1}/a$. For any occupation $u=\sum_{q\in\mathcal B}\1_{q\mid mt-4}$, $\binom ur$ is the sum over products of $r$ distinct primes from the bank. Products over disjoint banks therefore satisfy \eqref{eq:moment} termwise for total degree $O(\log L)$. In both the model and its arithmetic majorant, after dividing by $NS_m$ in the latter, the positive binomial moments of one bank are bounded by $O(V^r/r!)$, and products by the product of these bounds. This is just the sum over distinct labels and the uniform error in \eqref{eq:moment}.
+
+For $0<s<1$ approximate $u s^{u-1}$ by the first $T$ terms of its binomial expansion around $s=1$:
+\[
+ \sum_{r=1}^T r(s-1)^{r-1}\binom ur .
+\]
+The pointwise error is at most $(T+1)(1-s)^T\binom u{T+1}$, by the Taylor remainder for $(1-x)^{u-1}$. The square of $u\rho^{u-1}$ is $u^2s^{u-1}$ at $s=\rho^2$; this is the sum of $us^{u-1}$ and $s\frac{\dd^2}{\dd s^2}s^u$. Truncating their binomial expansions to degree $T$ gives coefficients bounded by $O_\rho(r+1)^2$ and error $O_\rho((T+1)^2\binom u{T+1})$. This follows from the Taylor remainder after differentiating the finite binomial polynomial, with the factors $(1-s)^j$ at most one. These formulas also cover $u<T$ (where no error remains).
+
+Every term in $F_b$ or $F_b^2$ involves a fixed number of disjoint banks, with the squared-bank formula used when the two marks have the same index. Replace their factors by these truncated polynomials. To bound the error of a product, telescope one factor at a time. An untruncated factor is uniformly bounded, and a truncated factor is bounded by this constant plus its nonnegative remainder. The resulting errors are sums of products of binomial remainders on disjoint banks. Using the preceding positive joint bounds, their normalized sum is $O_A(L^{-A})$ with $T=\lceil C_A\log L\rceil$ for a sufficiently large fixed $C_A$. The degree of each such product is at most $2k(T+1)$. All associated moduli remain $X^{o(1)}$. For the polynomial terms the sum of the absolute coefficients times the corresponding harmonic moments is bounded independently of $T$, by $\sum_r(r+1)^2 V^r/r!$ on each bank. Hence summing \eqref{eq:moment} does not multiply the arbitrary-log error by an uncontrolled number of terms. The normalized moments of $1,F_b,F_b^2$ agree with the modified Bernoulli model to $O_A(L^{-A})$.
+
+Finally the chance, under the full independent model, of any selected prime dividing $m$ being a success is at most
+\[
+ \sum_{\substack{q\mid m\\q\text{ in bands}}}\frac1q\ll L\exp(-L^{.1}).
+\]
+Couple the modified model to the full model by setting these variables to zero. Since $F_b$ is uniformly bounded, their first and second moments differ by arbitrary-log-small errors. Consequently
+\[
+ \sum_{t\in I_m} w_m(t)|F_b(mt-4)-1|^2
+ \le NS_m\left(C_{k,\rho}/b+O_{A,b,k,\rho,\kappa}(L^{-A})\right).
+\]
+The constants controlling the model variance do not increase with $b$: they depend only on the uniform harmonic bounds, $k$ and $\rho$. Restrict to the actual pairs, where the positive square is one, and multiply by the nonnegative logarithmic weight bounded by $O(L)$. Using $NS_m\ll (X/m)D(m)L^{-2}$ gives \eqref{eq:variance}; using $G=1$ in the same majorant gives the unmarked bound.
+
+\subsection{Absolute summability of the fixed cofactor profile}
+Write $f(t)=\int_{\mathbb R}\widehat f(u)e(ut)\,\dd u$ with this Fourier convention. The finite divisor expansion has the exact factorization
+\[
+ A_Y(m)=\int_{\mathbb R}\widehat f(u)\prod_{q\mid m}(1-e(u\log q/\log Y))\,\dd u,
+\]
+where the product is over \emph{all distinct prime bases} of $m$, not only primes up to $Y$. Thus by the positive Euler upper bound
+\begin{multline}\label{eq:harmonic}
+ \sum_{\substack{m\le(2X+2)X^{-v}\\m\text{ odd}}}
+ \frac{|A_Y(m)|D(m)}m\\
+ \le\int_{\mathbb R}|\widehat f(u)|\prod_{2<q\le3X}
+ \left(1+\frac{D(q)}{q-1}|1-e(u\log q/\log Y)|\right)\,\dd u
+ \ll_{f,\kappa}1.
+\end{multline}
+For the last inequality the logarithm of the product is at most an absolute constant plus
+$\sum_{q\le3X}\min(2,2\pi|u|\log q/\log Y)/q$, since $D(q)/(q-1)=1/(q-2)$. Splitting at $\exp(\log Y/(1+|u|))$, Mertens' logarithmically weighted prime sum makes the small-prime part $O(1)$, and the remaining part is $O(1)+O(\log((1+|u|)/\kappa))$. If the splitting point is below $2$, the same bound follows directly from the full prime harmonic sum. Rapid decay of $\widehat f$ proves \eqref{eq:harmonic}. The argument keeps prime powers through the full geometric series $\sum_{j\ge1}q^{-j}$.
+
+Apply Cauchy--Schwarz under the positive measure with weight $|A_Y(m)|$ times the actual kernel row weight. The first factor is bounded by $O(J_X^{1/2})$ from the unmarked estimate and \eqref{eq:harmonic}; the square of the second is $\ll J_X(C/b+O_{A,b}(L^{-A}))$ by \eqref{eq:variance}. This proves \eqref{eq:Hmark}, with or without the unit. All truncations and comparisons have been uniform over the full cofactor interval. The proof used fixed smooth $f$; no bound uniform over narrowing or moving smooth profiles has been asserted.
+
+\begin{remark}[What the approximation does not evaluate]
+If $mp-4=ah$ is opened using selected band factors, the divisor coefficient on $mp=ah+4$ involves the same $a$ as the quotient $h$. The variance theorem gives no cancellation for that joint coefficient in the signed marked sum. In particular, it does not allow a signed estimate with a coefficient depending only on the quotient of an \emph{internal} selected product to be transferred to this external expression. An arbitrarily accurate positive approximation of a mark is not an evaluation of $H_X$.
+\end{remark}
+
+\section{Balanced-divisor packets with almost-prime neighbors}
+\subsection{Statements and distribution input}
+Put $y=\exp(L^{.06})$ and $V_0(y)=\prod_{p\le y}(1-1/p)$. For $X<n\le2X$ let
+\begin{equation}\label{eq:packet}
+ W(n)=\mu^2(n)\sum_{\substack{n=pDE,\ \sqrt y<p\le y\\P^-(D),P^-(E)>y\\ |\log(D/E)|<\log p}}
+ \frac{\log p}{\log n}.
+\end{equation}
+The decompositions are ordered in $D,E$. The factor $p$ is the unique prime in its short range. Extend $W$ by zero outside the dyad, and let $M=\sum_n W(n)$. Fix $s=2$ or $-2$. For $\sigma\in\{-1,1\}$ consider the nonnegative sequence
+\[
+ a_\sigma(j)=W(j-s)\1_{\mu(j-s)=\sigma},\qquad
+ g(d)=\frac{\1_{d\text{ odd}}}{\varphi(d)}\quad(d\text{ squarefree}).
+\]
+In particular $g$ is a multiplicative density on squarefree integers.
+
+\begin{theorem}[Distribution of each sign]\label{thm:packet}
+For each fixed $\theta<17/33$, $h\ge0$ and $A>0$,
+\begin{equation}\label{eq:FRdistribution}
+ \sum_{d\le X^\theta}\mu^2(d)\tau(d)^h
+ \left|\sum_{d\mid j}a_\sigma(j)-\frac M2g(d)\right|\ll_{A,h,\theta}XL^{-A}.
+\end{equation}
+The common total $M$ has the evaluation
+\begin{equation}\label{eq:packetmass}
+ M=V_0(y)^2\left(\sum_{\sqrt y<p\le y}\frac{(\log p)^2}{p}\right)J_X+O_A(XL^{-A})
+ \sim\frac38 e^{-2\gamma}\frac X L.
+\end{equation}
+For both signs separately and either orientation $s$, there are actual positive-order $X/L^2$ weighted almost-prime populations: for some fixed $c>0$,
+\begin{equation}\label{eq:packetP2}
+ \sum_{\substack{X<n\le2X,\ \mu(n)=\sigma\\ \Omega(n+s)\le2,\ P^-(n+s)>X^c\\\mu^2(n+s)=1}}W(n)\gg X/L^2.
+\end{equation}
+The exponent $c$ is not asserted to be the same as the explicit roughness exponent in the simpler three-almost-prime bound below.
+\end{theorem}
+
+\begin{theorem}[A polynomially rough three-prime population]\label{thm:triple}
+For either $s=2$ or $-2$, there is a fixed $c_*>0$ such that, for all sufficiently large $X$, there are $\gg X/L^2$ distinct $n$ in $(X,2X]$ of the form
+\[
+ n=pDE,\quad X^{.0003}<p\le X^{.0004},\quad
+ p,D,E\ \text{distinct primes},\quad |\log(D/E)|<\log p,
+\]
+for which $n+s$ is prime or a product of two distinct primes, all exceeding $X^{c_*}$. In particular every prime factor of $n$ exceeds $X^{.0003}$. Neither primality alternative for $n+s$ is isolated by this result.
+\end{theorem}
+
+We use the fixed-residue convolution theorem of Fouvry--Radziwi\l\l \cite[Corollary 1.1(i), Definition 1]{FR} in the following precise range. Let $\alpha_m,\beta_n$ be supported on dyads $(M_0,2M_0],(N_0,2N_0]$ and bounded by a fixed divisor function. Suppose the short sequence $\beta$ satisfies their Siegel--Walfisz condition, with the additional exclusion of primes dividing any integer $r$ allowed at cost $\tau_k(r)$ for some fixed $k$. For fixed $a\ne0$ the absolute sum over $q\asymp Q$, $(q,a)=1$, of
+\[
+ \sum_{x<mn\le2x}\alpha_m\beta_n
+ \left(\1_{mn\equiv a\bmod q}-\frac{\1_{(mn,q)=1}}{\varphi(q)}\right)
+\]
+is $O_A(x(\log x)^{-A})$ whenever $M_0N_0/2\le x\le4M_0N_0$ and, with a fixed positive margin $\epsilon$,
+\begin{equation}\label{eq:FRrange}
+ \exp((\log x)^\epsilon)\le N_0\le Q^{-11/12}x^{17/36-\epsilon},\qquad |a|\le x/12.
+\end{equation}
+We will use only this part of their theorem, not the stronger short-factor exponent in a different modulus range. The short sequence below is a prime interval with bounded logarithmic weight; we verify the full coprimality version of its Siegel--Walfisz condition. A product prefix with endpoint comparable to $X$ can be recovered from the dyadic-product statement by partition into intervals $(u/2^{j+1},u/2^j]$ up to that endpoint. For each fixed pair of input dyads comparable to the $X$ scale, only $O(1)$ such intervals meet the support. Thus arbitrary endpoints and radial partial summation at this scale are permitted with the same type of estimate, after decreasing the fixed margins if necessary.
+
+\subsection{Freezing the strip and checking the modulus range}
+Fix a sufficiently large $B>0$ and put $\Delta=L^{-B}$. Split the short prime range into cells $w<p\le(1+\Delta)w$, intersected with its exact endpoints. Freeze the strip condition in a cell at $|\log(D/E)|<\log w$. Up to the factor $\log(2w)/\log n$, the short row has weight $\log p/\log(2w)$, with support restricted to that cell. The long row on $m=DE$ for the specified sign is exactly
+\begin{equation}\label{eq:longrow}
+ \alpha_m=\frac{\mu^2(m)-\sigma\mu(m)}2
+ \sum_{DE=m}\1_{P^-(D),P^-(E)>y}\1_{|\log(D/E)|<\log w}.
+\end{equation}
+Indeed $p$ cannot divide either rough factor; a squarefree $n=pDE$ has $\mu(n)=-\mu(DE)$. The long row is bounded by $\tau(m)$ and can be cut into $O(1)$ dyads on the relevant scale $X/w$. No prime distribution or multiplicative structure of this row is required by the cited theorem. The remaining radial multiplier is bounded, with total variation bounded on the physical dyad, and is inserted by partial summation after evaluating the product prefixes.
+
+For the short row, on any dyad meeting its support the prime scale is comparable with $w$. For moduli up to a fixed power of $\log w$, ordinary prime Siegel--Walfisz and partial summation give an arbitrary power saving on this scale, uniformly over the short subinterval. Removing primes dividing an auxiliary integer $r$ costs at most $\omega(r)$ in the progression sum and the same in its reduced-class principal. The loss is bounded by $\tau(r)$ times the allowed logarithmic error scale $w(\log w)^{-A}$ for large $w$. For larger moduli the bound $O(1+w/q+w/\varphi(q))$ on the total discrepancy gives the same condition with the requested log precision by choosing the splitting power large enough. This uses the classical lower bound on $\varphi(q)/q$ for $q\le2w$; for $q>2w$ both the progression count and its principal are bounded. Dyads disjoint from the cell are trivial. Thus the short row satisfies Definition 1 uniformly in the cell with fixed divisor allowance for $r$, not just unweighted equidistribution in small moduli.
+
+In \eqref{eq:FRrange}, $a=-s$ and $N_0\asymp w\ge\sqrt y/2$. For $Q\le X^\theta$ with $\theta<17/33$, choose $\epsilon<.05$ strictly smaller than $17/36-11\theta/12$. Since $w\le y=X^{o(1)}$, both bounds in \eqref{eq:FRrange} then hold eventually with a strict power margin in the upper bound. Constants from endpoint-comparable $x$ do not affect this. There are only polynomially many cells and dyadic decompositions in $L$, so a sufficiently high precision in the convolution theorem absorbs their number.
+
+It remains to verify the error from freezing the strip and from the weighted readout in \eqref{eq:FRdistribution}. The differing tuples lie in the boundary collars $D=(1+O(\Delta))pE$ or its reflection. In the dyad, $E\ll\sqrt X/p$ in the first collar. For each fixed $p$, the number of integer pairs in that collar is $O(\sqrt X/p+\Delta X/p)$, by counting $D$ at each $E$. Summing the reciprocal mass of the short prime band, which is $O(1)$, yields $O(\sqrt X+\Delta X)$ total collar tuples. The count of physical integers in the collar is no larger; their multiplicity is at most $\tau_3(n)$. Thus the total contribution of their progression sums after opening all $d\mid n+s$, with any fixed divisor-function weight, is bounded using the divisor moment and H\"older estimates of Section 1. Taking $B$ sufficiently large in terms of the requested precision makes this $O_A(XL^{-A})$. The coprime principal of the collar is bounded in the same way, using $\sum_{d\le X^\theta}\mu^2(d)\tau(d)^h/\varphi(d)\ll L^{C_h}$. This prices the entire collar before transferring the frozen sums.
+
+For completeness, converting the unweighted absolute distribution estimate to a fixed divisor-weighted one does not follow merely by multiplying by a uniform $X^{o(1)}$ bound. Write $D_d$ for the discrepancy on the original sequence with its actual coprime principal. We have just proved $\sum |D_d|\ll_A XL^{-A}$ over the odd moduli, with arbitrary precision. Positivity of the original sequence gives
+\[
+ \sum_{d\le X^\theta}\mu^2(d)\tau(d)^{2h}|D_d|\ll X L^{C_h}:
+\]
+for the progression term use $W(n)\le\tau_3(n)$ and
+$\sum_{d\mid n+s}\tau(d)^{2h}\le\tau(n+s)^{2h+1}$; for the principal term use the preceding Euler bound. By Cauchy--Schwarz the intervening $\tau(d)^h$ weighted discrepancy has arbitrary fixed logarithmic precision. This establishes the weighted result with actual coprime means.
+
+Every prime divisor of $n$ in this population exceeds $\sqrt y$. Hence after summing the moduli the cost of dropping coprimality of $n$ and $d$ in the principal is negligible: for each $n$,
+\begin{equation}\label{eq:coprime}
+ \sum_{\substack{d\le X^\theta\\(d,n)>1}}
+ \frac{\mu^2(d)\tau(d)^h}{\varphi(d)}
+ \ll_h L^{C_h}\sum_{\ell\mid n,\ \ell\text{ prime}}\frac1{\ell-1}
+ \ll_h L^{C_h+1}/\sqrt y.
+\end{equation}
+Indeed group by one shared prime, factor it out of the squarefree divisor, and use the positive Euler bound for the remaining sum. The packet is odd, so $j=n+s$ is odd and the even-modulus density is exactly zero. This completes the distribution proof with the principal $g(d)\sum_n W(n)\1_{\mu(n)=\sigma}$. We evaluate the sign masses next.
+
+\subsection{Two elementary rough-factor estimates}
+We record the uniformity needed in the following mean calculations. Let $R_y(u)=\1_{P^-(u)>y}$. For $T$ in a fixed polynomial range $X^c\le T\le X^C$, $c>0$, uniformly over intervals $I\subset[1,C' T]$,
+\begin{equation}\label{eq:roughcount}
+ \sum_{u\in I} R_y(u)=|I|V_0(y)+O_A(TL^{-A}).
+\end{equation}
+One proof is to use two consecutive Bonferroni truncations of the product of prime-avoidance indicators through orders $K,K+1$, where $K\asymp_A\log L$ with sufficiently large constant. All opened products are at most $y^{K+1}=X^{o(1)}$; there are at most $X^{o(1)}$ distinct labels, each costing $O(1)$ in the floor error. The difference of the two normalized principal expansions is bounded by $(\sum_{p\le y}1/p)^{K+1}/(K+1)!$. Since the numerator sum is $O(\log L)$, the difference is $O_A(L^{-A})$ by increasing the constant in $K$. The complete Euler product lies between these same principal truncations. This proves \eqref{eq:roughcount} with absolute error on the whole scale $T$, without requiring $I$ to have a fixed relative length.
+
+On the same scales we have
+\begin{equation}\label{eq:roughmu}
+ \sum_{u\le T}\mu(u) R_y(u)\ll_A T L^{-A}.
+\end{equation}
+Indeed $\mu R_y=\mu*\1_{P^+(a)\le y}$, where the function of $a$ includes one and is one on every $y$-smooth integer (not only squarefree). This follows prime-power by prime-power. Expand this convolution and split the smooth factor $a$ at $\sqrt T$. For $a\le\sqrt T$, classical summatory M\"obius cancellation gives an error
+$O(T\exp(-c_1\sqrt{\log T})\sum_{P^+(a)\le y}a^{-1})=O_A(TL^{-A})$.
+For larger $a$ use the trivial bound $T/a$ and the Rankin estimate at exponent $1/\log y$:
+\[
+ \sum_{\substack{a>\sqrt T\\P^+(a)\le y}}\frac1a
+ \le\exp(-\log T/(2\log y))
+ \prod_{p\le y}(1-p^{-1+1/\log y})^{-1}.
+\]
+The product is $O(\log y)$: compared with the ordinary product the logarithmic difference is $O(1)$ by $p^{1/\log y}-1\ll\log p/\log y$ and the logarithmically weighted prime harmonic estimate. This proves \eqref{eq:roughmu}, including arbitrary subintervals in a polynomial dyad by subtraction of endpoints. Both estimates admit bounded-variation weights by partial summation with the corresponding variation factor. Their constants depend on the fixed polynomial ranges and the requested precision.
+
+\subsection{Mean and sign cancellation}
+Removing the squarefree mask for the positive count costs $O_A(XL^{-A})$: the short prime is already coprime to the other two factors, and a square dividing $DE$ must have prime base greater than $y$. The ambient number of such physical $n$ is $O(X/y+\sqrt X)$ by summation over possible square divisors. The divisor moment bounds price the tuple multiplicities. For the signed count, on the squarefree part $\mu(n)=-\mu(D)\mu(E)$, so replacing the masked signed sum by the unrestricted product of the rough M\"obius functions has the same cost.
+
+At fixed $p$, split $D$ into dyads $D\asymp T_1$ on its possible scale near $\sqrt X$ up to subpower factors, and $E\asymp T_2=X/(pT_1)$ up to bounded ratios. Both are in fixed polynomial ranges; the strip ensures this even at its ends. The product and ratio conditions give an interval in $E$ at each $D$, and an interval in $D$ at each $E$. By \eqref{eq:roughmu} on the $D$ scale at fixed $E,p$, inserting $\log p/\log(pDE)$ by partial summation, the signed sum in each dyad is $O_A(T_1T_2 L^{-A})=O_A(Xp^{-1}L^{-A})$. Summing the bounded reciprocal prime mass and the $O(L^2)$ possible boxes shows
+\[
+ \sum_n\mu(n)W(n)=O_A(XL^{-A}).
+\]
+Thus each sign has mass $M/2+O_A(XL^{-A})$. This argument controls the actual balanced packet without assuming independence of the two factor signs when a genuine prime neighbor is required.
+
+For the ordinary positive mass apply \eqref{eq:roughcount} at fixed $p,D$ to the interval of $E$, with the radial weight. Apply it a second time in $D$ to the resulting length integral. Here is a bound for the variation in this operation: in a fixed dyad pair the endpoints of the $E$ interval are maxima or minima of $X/(pD),2X/(pD), D/p,pD$ and the dyad ends. On the pieces where a given endpoint is active its derivative is $O(T_2/T_1)$, using that it is comparable to $T_2$; the pieces where the interval is empty contribute zero, and there are only a bounded number of changes. The function $\log p/\log(pDE)$ has bounded size and derivatives $O(1/T_1)$ and $O(1/T_2)$ on these boxes. Hence the integrated weight has supremum and total variation $O(T_2)$ in $D$. Both errors in replacing the sums by integrals are $O_A(T_1T_2L^{-A})$. The summation costs are therefore $X/p$, not $X$ per short prime; their total with all log factors is $O_A(XL^{-A})$. Strict and non-strict endpoints make at most a floor error already included in \eqref{eq:roughcount}.
+
+In the continuous integral change variables from $(D,E)$ to $(D,u)$ with $u=pDE$. The strip becomes $\sqrt u/p<D<\sqrt u$, and the volume element is $\dd D\,\dd u/(pD)$. The $D$-integration yields $\log p$. Thus the main is exactly the unexpanded expression in \eqref{eq:packetmass}. By PNT and partial summation,
+$\sum_{\sqrt y<p\le y}(\log p)^2/p\sim(3/8)(\log y)^2$;
+Mertens gives $V_0(y)\sim e^{-\gamma}/\log y$. This proves the displayed mean. In the distribution formula the sign-mass error multiplies only a polylogarithmic sum of $g(d)\tau(d)^h$, so increasing its precision proves \eqref{eq:FRdistribution}. No replacement of the exact Euler expression by its leading asymptotic has been made inside an arbitrary-logarithmic remainder.
+
+\subsection{From the distribution theorem to two-almost-prime neighbors}
+We give the sieve application explicitly, including the least-factor qualification. Our density is dimension one with
+\begin{equation}\label{eq:linearproduct}
+ V_g(z)=\prod_{\ell<z}(1-g(\ell))\sim2C_2e^{-\gamma}/\log z.
+\end{equation}
+At odd primes the ratio of $1-1/(\ell-1)$ to $1-1/\ell$ equals $1-1/(\ell-1)^2$; at $2$ the missing ordinary factor supplies two. Moreover $g(\ell)\le1/2$ and $\sum_{w\le\ell<z}g(\ell)\log\ell=\log(z/w)+O(1)$ by Mertens. These give both the upper and lower density hypotheses of the weighted linear sieve. In particular they are the conditions $(\Omega_1),(\Omega_2)$ in Greaves \cite{Greaves}, with bounded constants, on taking his prime-density parameter divided by $\ell$ equal to our $g(\ell)$.
+
+Use level $D_1=X^{.514}$. The remainders are arbitrarily logarithmically small even with weights $3^{\omega(d)}$ by \eqref{eq:FRdistribution}, since $3^{\omega(d)}\le\tau(d)^2$ on squarefree integers. The mass is $M/2\asymp X/L$, and every integer in its support is smaller than $D_1^{1.95}$ for large $X$, since $.514\cdot1.95=1.0023>1$. We use Greaves's published weighted-sieve bound \cite[Theorem 1, (1.4), (1.5)--(1.8), Section 5]{Greaves}, specifically its admissible degree $2-.044560=1.955440$ for two almost-prime factors. Our chosen degree $1.95$ has strict slack in this bound. This numerical threshold is a classical input of the weighted sieve, not a numerical certificate rederived here. The theorem in its weighted form, for sequences satisfying these density, degree and remainder hypotheses, supplies bounded nonnegative least-factor weights $w_*(t)$, at $t=\log P^-(j)/\log D_1$, such that the weighted sum on the two-factor population is $\gg M/\log D_1$. It counts distinct factors below the multiplicity cutoff of its theorem and at least one for every prime base. Thus all integers counted have at most two distinct prime factors. The theorem's weight bound (1.8) in particular gives $w_*(t)\ll t^2$ near zero. For $t\ge1$ the weight has the bounded terminal value. These are the only properties of this weight used here. The sequence formulation with nonnegative real coefficients follows from the multiset formulation of the sieve: the inequalities and remainder bounds are linear in the coefficients (or pass by rational approximation and multiplication of a finite multiset). All constants in the sieve apply to the displayed density and fixed degree, and the summed remainder is $o(M/\log D_1)$.
+
+We do not assume that the weight vanishes identically below a fixed power of $D_1$. To pass to a polynomially rough population, use the dimension-one upper fundamental lemma at level $D_1$ with the same remainders. Uniformly for $2\le z\le D_1^{c_0}$, where $c_0>0$ is sufficiently small fixed, it gives
+\[
+ \sum_{P^-(j)\ge z}a_\sigma(j)
+ \ll M/(1+\log z)+O_A(XL^{-A}).
+\]
+The comparison constants are uniform because the sifting ratio is above a fixed threshold. If $c\le c_0$, partition $t\le c$ into intervals $(c2^{-i-1},c2^{-i}]$ until the lower cutoff corresponds to $z<2$. On such a band the weight is $O(c^2 4^{-i})$ and the count is bounded by the upper estimate with $z=D_1^{c2^{-i-1}}$. The total weighted mass in these bands is
+\[
+ \ll \frac{cM}{\log D_1}+O_A(XL^{-A}),
+\]
+by summing the geometric series. The remaining least-factor weights are $O((\log D_1)^{-2})$ and have total mass $O(M/(\log D_1)^2)$. Choosing $c>0$ sufficiently small compared with the weighted-sieve lower constant preserves a positive lower bound of order $M/\log D_1$ on $P^-(j)>D_1^c$. On this remaining support, integers with a repeated prime factor have ambient count $O(X/D_1^c+\sqrt X)$; the packet multiplicity is bounded by $\tau_3(j-s)$ and fixed moments make their weighted mass negligible. Thus the remaining integers have $\Omega(j)\le2$ and are squarefree. Since the least-factor weight is bounded above, the unweighted packet mass there is $\gg M/\log D_1\asymp X/L^2$. Renaming the resulting positive exponent as the $c$ in \eqref{eq:packetP2} proves that conclusion. This removal is why the theorem does not assert a specific numerical roughness exponent for its two-factor result.
+
+There is also a simpler explicit three-factor statement. The ordinary lower linear sieve at level $X^{.514}$ and cutoff $X^{.252}$ has sifting ratio $.514/.252>2$. Its lower function is positive (on $2<s\le4$, it is $2e^\gamma\log(s-1)/s$). Equations \eqref{eq:FRdistribution} and \eqref{eq:linearproduct} therefore give $\gg X/L^2$ weighted mass for each sign with $P^-(j)\ge X^{.252}$. Since $4(.252)>1$, all these integers have $\Omega(j)\le3$ for sufficiently large $X$. Square factors can again be removed at polynomial cost. This is a different consequence from the two-factor statement and does not transfer its explicit roughness exponent to that statement.
+
+\subsection{Proof of Theorem~\ref{thm:triple}}
+Use the same ordered packet, now with the short prime in $(X^{.0003},X^{.0004}]$ and $D,E$ genuine distinct primes in the balanced strip. Denote its squarefree weighted count by $W_3$ and total by $M_3$. All three factors are distinct; the two larger primes have exponents $1/2+O(.0004)$ and in particular cannot coincide with the short prime. We no longer require or divide by a sign mass: the sign of every such $n$ is negative. The short row is again a prime cell with its logarithmic weight. The long row counts actual ordered distinct-prime factorizations of $m$ in the frozen strip and is bounded by $\tau(m)$, so the Fouvry--Radziwi\l\l theorem applies to it without a hypothesis of joint prime equidistribution. Numerically,
+\[
+ \frac{17}{36}-\frac{11}{12}(.514)=.00105555\ldots>.0004+.00025.
+\]
+Thus $\epsilon=.00025$ satisfies \eqref{eq:FRrange} on the full short-factor range, with positive margin even at the larger endpoint. The same collar estimate, weighted-readout argument and coprime-mean removal apply; the latter is stronger because all factors exceed $X^{.0003}$. We obtain \eqref{eq:FRdistribution} at $\theta=.514$ with the sequence $a_3(j)=W_3(j-s)$ and mass $M_3$ instead of $M/2$.
+
+For the mass evaluation write $a=\log p/L$ and $b_0=\log D/L$. The limiting region for these variables is
+\[
+ .0003<a<.0004,\qquad 1/2-a<b_0<1/2.
+\]
+In fact, with $u=pDE$, the exact strip $\sqrt u/p<D<\sqrt u$ differs from these exponent inequalities by $O(1/L)$, uniformly on $u\in(X,2X]$. On a compact subregion away from the boundary, the admissible interval of the final prime $E$ is precisely $(X/(pD),2X/(pD)]$ for large $X$. PNT counts it uniformly by $(1+o(1))X/(pD(1-a-b_0)L)$. The logarithmic packet weight is $a+O(1/L)$ uniformly. Mertens' prime harmonic asymptotic in $a,b_0$ then gives
+\begin{equation}\label{eq:M3}
+ M_3\sim C_3 X/L,\qquad
+ C_3=\int_{.0003}^{.0004}\int_{1/2-a}^{1/2}
+ \frac{\dd b_0\,\dd a}{b_0(1-a-b_0)}>0.
+\end{equation}
+For rigor, remove fixed exponent-width $\eta$ collars at the displayed boundaries first. Uniform upper prime bounds for $E$ and the bounded compact harmonic densities in $a,b_0$ bound the omitted mass by $O(\eta X/L)+o(X/L)$. Let $X$ tend to infinity, then $\eta\downarrow0$. The weight $a$ cancels the $1/a$ in the harmonic density, and no factor $1/2$ for the two large primes is inserted because the packet is ordered. Repeated larger primes cost $o(X/L)$ by the polynomial square bound and divisor moments (or by direct counting). This proves \eqref{eq:M3}.
+
+The density and degree hypotheses of the preceding Greaves application now hold with $M_3$ in place of $M/2$ and with the same strict margins. Applying the same least-factor removal and square removal gives $\gg X/L^2$ packet weight on the asserted squarefree two-almost-prime neighbor population. For every such $n$ the short prime is unique, and there are at most two orders of the larger factors. Since the logarithmic weight is at most one, $W_3(n)\le2$. Dividing by this upper bound gives the claimed lower bound for the number of distinct integers. All factors of $n$ are polynomially large by the strip and the short prime range. This completes the proof.
+
+\section{Scope of the conclusions}
+The three results address different questions about actual fixed-shift arithmetic.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.29\linewidth}p{.33\linewidth}p{.29\linewidth}@{}}
+\toprule
+Estimate & Proved conclusion & Not implied\\
+\midrule
+Paired semiprime error & $O(J_X/(m^2h^2))$ after fixing the degrees; actual relaxed rough-pair lower bound & A positive signed minorant or a lower bound on two semiprime errors\\[3pt]
+External marks & Approximation of the whole cofactor sum with error $O(J_X/\sqrt b)$ in ordered limits & Cancellation of the externally marked signed sum\\[3pt]
+Balanced-divisor packets & Fixed-residue distribution for each sign, and actual squarefree prime-or-semiprime neighbors & Sign-specific lower bounds restricted to prime neighbors\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first result the two degrees are fixed before the limit in $X$; the exact polynomial support does not furnish an asymptotic for its shifted product. The rough-cofactor lower bound is for an enlarged population, not a replacement for the squarefree-semiprime condition. In the external-mark result $b,k,\rho,\kappa$ and the smooth profile are fixed during the $X$ limit; the comparison variance is only an upper bound on the actual prime kernel. In the packet results the distribution is at a prescribed residue for each of two signs separately, and the least-factor cutoff in the two-almost-prime conclusions is a positive constant obtained from the sieve and the small-factor removal, not an optimized numerical exponent. The sharper polynomial roughness threshold for the three-almost-prime conclusion cannot simply be carried over. None of these estimates establishes infinitely many twin primes, and none assumes a binary prime-pair asymptotic.
+
+\paragraph{Research and drafting disclosure.} This work was undertaken under human direction. OpenAI ChatGPT assisted with mathematical development, proof reconstruction, checking the stated analytic inputs, literature comparison, and drafting. The proofs given here are not represented as having undergone independent human peer review or formal verification.
+
+\begin{thebibliography}{99}
+\bibitem{BC} S. Bettin and V. Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv. Math. 328 (2018), 1234--1262. \href{https://arxiv.org/abs/1502.00769}{arXiv:1502.00769}. We use Theorem 1 and Remark 1.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Springer, 2000. Classical prime, M\"obius, and progression estimates.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications 57, AMS, 2010. Beta sieve and its fundamental lemma; upper and lower linear sieve functions.
+\bibitem{Ford} K. Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math. (2) 168 (2008), 367--433. \href{https://arxiv.org/abs/math/0401223}{arXiv:math/0401223}.
+\bibitem{FR} E. Fouvry and M. Radziwi\l\l, \emph{Level of distribution of unbalanced convolutions}, Ann. Sci. \`Ec. Norm. Sup\'er. (4) 55 (2022), 537--568. \href{https://arxiv.org/abs/1811.08672}{arXiv:1811.08672}. Definition 1 and Corollary 1.1(i).
+\bibitem{GKM} A. Granville, D. Koukoulopoulos and J. Maynard, \emph{Sieve weights and their smoothings}, Ann. Sci. \`Ec. Norm. Sup\'er. (4) 54 (2021), 1089--1177. \href{https://arxiv.org/abs/1606.06781}{arXiv:1606.06781}. Related work on the magnitude and smoothing of sieve weights.
+\bibitem{Greaves} G. Greaves, \emph{The weighted linear sieve and Selberg's $\lambda^2$-method}, Acta Arith. 47 (1986), 71--96. \href{https://doi.org/10.4064/aa-47-1-71-96}{doi:10.4064/aa-47-1-71-96}. Theorem 1, degree bound (1.4), weight bounds (1.8), and Section 5.
+\bibitem{GT} B. Green and T. Tao, \emph{Restriction theory of the Selberg sieve, with applications}, J. Th\'eor. Nombres Bordeaux 18 (2006), 147--182. \href{https://www.numdam.org/item/JTNB_2006__18_1_147_0/}{Primary article}, Theorem 6.1 and its footnote on the dyadic Chen theorem.
+\bibitem{Martin} G. Martin, \emph{Uniform bounds for the least almost-prime primitive root}, Mathematika 45 (1998), 191--207. \href{https://arxiv.org/abs/math/9807105}{arXiv:math/9807105}. Section 3 gives a formulation of the weighted-sieve lower bound; the two-factor threshold used here is taken from Greaves's original (1.4).
+\bibitem{Vaaler} J. D. Vaaler, \emph{Some extremal functions in Fourier analysis}, Bull. Amer. Math. Soc. (N.S.) 12 (1985), 183--216. Theorem 18, trigonometric majorization of the sawtooth function.
+\end{thebibliography}
+\end{document}
