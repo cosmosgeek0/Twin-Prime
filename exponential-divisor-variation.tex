@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.00in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exponential divisor variation and complete smooth-core laws},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\Om}{\Omega}
+\allowdisplaybreaks[2]
+\title{Exponential divisor variation and\\complete smooth-core laws}
+\author{\small\href{mailto:admin@cosmosgeek.org}{\nolinkurl{admin@cosmosgeek.org}}\\
+\small\href{mailto:b321014@iiit-bh.ac.in}{\nolinkurl{b321014@iiit-bh.ac.in}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a smooth truncated M\"obius divisor sum, we study absolute and signed harmonic measures of the logarithms of the prime factors of ordinary integers. The exponential-profile absolute variation, summed over complete ranks below a radial cutoff, is exactly the cycle-count law of a uniform permutation of a Poisson number of objects. Its logarithmic integral in the exponential parameter is $\zeta(k+1)$ at every positive rank $k$. A smooth half-flat taper then concentrates variation in ranks of order the logarithm of its inverse transition scale. We prove a uniform law for the rescaled ranks on the terminal interval and an explicit, logarithmically divergent transition-sector law beyond that interval. For the complete smooth part of an integer, a convolution inverse gives a signed harmonic prefix equal in the limit to the Dickman function, independently of the flat profile. Bilinear and parity-twisted versions retain their unit atoms. Finally an ordinary rough-composite folded divisor sum has a closed Dickman--Buchstab mean with a factorial small-floor error bound. All number-theoretic limits here use only classical prime distribution, not a shifted-prime correlation estimate. They do not prove infinitude of twin primes.
+\end{abstract}
+
+\section{Setup and arithmetic passage to angular measure}
+\label{sec:setup}
+All logarithms are natural. Let $Y\to\infty$ be a real parameter, $L=\log Y$, and $u_Y(m)=\log m/L$. For odd positive integers define
+\[
+ w(m)=\prod_{p\mid m}\frac{p-1}{p-2},\qquad
+ A_f(m)=\sum_{d\mid m}\mu(d) f(u_Y(d)).
+\]
+The empty product is one. We use smooth real profiles on $[0,\infty)$ admitting a compactly supported $C^\infty$ extension to $\R$. A \emph{half-flat profile} satisfies $f=1$ on $[0,1/2]$ and $f=0$ on $[1,\infty)$. When needed we additionally specify monotonicity. The harmonic measure in this paper is $w(m)/m$, not prime-counting measure, and it contains every valuation of each prime. We write $\omega(m)$ for the number of distinct prime bases and $\Om(m)$ for the number with multiplicity; $\lambda(m)=(-1)^{\Om(m)}$. In expressions involving the Buchstab function we write it as $\mathcal B$ to avoid a clash with $\omega(m)$.
+
+For $x=(x_1,\dots,x_k)\in(0,\infty)^k$ put $|x|=\sum_i x_i$ and
+\[
+ D_x f=\sum_{J\subseteq\{1,\dots,k\}}(-1)^{|J|}
+                   f\left(\sum_{j\in J}x_j\right).
+\]
+The rank-$k$ angular measure is $\dd\nu_k(x)=\frac1{k!}\prod_i\dd x_i/x_i$. Rank zero is a single atom with weight one, $|x|=0$ and $D_\varnothing f=f(0)$. Denote the sum over ranks by $\nu$. The unweighted measure is not locally finite at the small-factor faces. Throughout, an integral with $\nu$ is either cut away from these faces or is weighted by a difference whose absolute integrability is proved below. In angular integrals rank parity is $(-1)^k$.
+
+The earlier project treatment of overlap cells \cite[section ``Overlap cells in the angular reference measure'']{twosite} contains the basic Fourier--Laplace cancellation used here. We give its arithmetic justification and the needed radial version, then develop the distinct absolute-rank and complete-core laws. The only arithmetic distribution input to these laws is the ordinary prime number theorem \cite{Hadamard}; in particular we use its consequences by partial summation
+\begin{equation}\label{eq:pnt}\begin{gathered}
+ \sum_{Y^a<p\le Y^b}\frac1p\longrightarrow \log(b/a)
+ \quad(0<a<b),\\
+ \sum_{p\le z}\frac{\log p}{p}\ll\log(2z),\quad
+ \sum_{z<p\le Z}\frac1p\ll 1+\log\frac{\log Z}{\log z}\quad(2\le z\le Z).
+\end{gathered}\end{equation}
+The two upper bounds follow from $\pi(z)\ll z/\log z$ by partial summation. No quantitative remainder in the prime number theorem is needed.
+
+\begin{lemma}[All-rank weighted harmonic limit]\label{lem:transfer}
+Fix one or two smooth profiles $f,g$ as above. The sums over odd $m$ with weight $w(m)/m$ and one of the multipliers
+\[
+ A_f,\quad |A_f|,\quad A_f A_g,\quad |A_f A_g|
+\]
+converge on bounded radial windows to the corresponding angular integrals with $D_x f,D_x g$. This holds also with a rank test, a bounded symmetric continuous test of the prime-log coordinates on each fixed rank, or with $\lambda(m)$ inserted. It holds for continuity sets of these measures (including radial intervals with positive endpoints). The unit must be counted separately. The same assertions hold if all prime bases are restricted to $p\le Y$, or if a fixed finite number of distinct prime bases in compact positive logarithmic ranges are designated in the sum with ordered label convention. For the unrestricted sums the convergence also holds under fixed positive Laplace damping $e^{-s u_Y(m)}$, $s>0$. For the $Y$-smooth sums it holds under any fixed real exponential tilt. All statements take $Y\to\infty$ with the profiles and the tests fixed.
+\end{lemma}
+\begin{proof}
+First restrict the number of bases to $k\le K$, all their logarithms to $[\epsilon,M]$, and all valuations to one. The first assertion of \eqref{eq:pnt} gives the product harmonic measure on this compact box. Distinctness removes only a diagonal of vanishing mass: $\sum_{p\ge Y^\epsilon}p^{-2}=o(1)$. Here $w(p)=1+O(1/p)$ uniformly. The $k!$ counts orderings of distinct bases. Radial and smooth-base restrictions have boundary of zero limiting measure. Marked labels are removed from the symmetric factorial, or counted by the equivalent ordered injections, not counted twice. It remains to justify exhaustion, especially when tiny primes can have high valuations.
+
+Use Fourier inversion $f(v)=\int_{\R}\widehat f(t)e^{itv}\dd t$ with the normalization absorbed in $\widehat f$. For all $m$, including prime powers, the Möbius sum at a mode is exactly $\prod_{p\mid m}(1-e^{it x_p})$, $x_p=\log p/L$. Thus an absolute majorant per distinct prime is $\min(2,|t|x_p)$. For a product of two profiles use the product of the corresponding factors, bounding one factor by two. With a constant $C_0\ge1$ per base to control rank, the absolute harmonic sum after Laplace damping is bounded by the product
+\[
+ \prod_{p>2}\left(1+C_0\,\min(2,|t|x_p)\,w(p)
+                 \sum_{j\ge1}p^{-j}e^{-sjx_p}\right).
+\]
+For two modes increase $C_0$ and replace $|t|$ by $1+|t|+|t'|$. The local power sum is at most $C p^{-1}e^{-s x_p}$. Put $R=1+|t|+|t'|$ (omit $t'$ for a single mode). For $p\le Y^{1/R}$ the logarithm of the product is $O_{C_0}(1)$ using the log-weighted prime sum in \eqref{eq:pnt}; the intermediate range up to $Y$ costs $O_{C_0}(1+\log R)$, by the harmonic-interval upper bound. This bound holds also when $Y^{1/R}<3$, since then $\log\log Y\le\log R+O(1)$. Above $Y$, the exponentially damped prime harmonic sum is $O_s(1)$, by partial summation. For the smooth-base restriction one can instead use $e^{B j x_p}$ for any fixed $B\ge0$: for $Y$ sufficiently large the geometric series has ratio at most $p^{-1/2}$, and its sum is $\ll p^{-1}e^{B x_p}$. On $x_p\le1$ the new factor is bounded. In both cases the Euler majorant is polynomial in $R$, with fixed exponent depending only on the indicated constants. Fourier transforms of the profiles decrease faster than any power. Hence these bounds are integrable in the Fourier variables.
+
+To remove small bases, distinguish one base with $x_p\le\epsilon$ in the product. Its local contribution is bounded, after summing the possible powers, by a constant times $R\sum_{p\le Y^\epsilon}x_p/p\ll R(\epsilon+L^{-1})$. Multiply by the preceding product majorant for the others and integrate the modes. This bounds the mass of all terms with a small base, including any high power of that base. For repeated bases with $x_p>\epsilon$, the local sum over $j\ge2$ has inverse-square decay (under positive smooth-core tilt, at worst $O(p^{-3/2})$ for large $Y$). Its summed contribution tends to zero. For large ranks insert an arbitrary fixed $C_0>1$ and pay $C_0^{-K}$ from the enlarged product. Radial tails under positive Laplace damping are controlled by using half the damping in the majorant; for smooth-base sums use one extra positive tilt. The corresponding integral majorants for $\nu$ follow by replacing the local prime sums with integrals, for example $\int_0^\epsilon \min(2,Rx)\dd x/x\le R\epsilon$. Thus exhaustion is valid for signed and absolute weights. For the absolute value of a Fourier integral the same bounds follow by the triangle inequality; it is the pointwise absolute of the divisor sum that converges on the truncated boxes. Repeated bases disappear in these weighted limits, so $\lambda(m)$ really becomes $(-1)^k$. The number of ordered ways to designate a fixed number $r$ of tags is at most $k^r$, which is absorbed in the exponential rank majorant. Compact fixed tags contribute bounded harmonic factors and replace $f(v)$ by the iterated difference $\prod_i(1-\tau_{y_i})f(v)$, where $\tau_y f(v)=f(v+y)$; this family has uniformly controlled seminorms. This proves all stated passages, without replacing a sum over all integers by a squarefree sum before controlling its error.
+\end{proof}
+
+In particular, positive radial boundaries have zero mass in these limiting variations: on each nonzero rank this follows from absolute continuity with respect to $\prod\dd x_i/x_i$, and the rank tails just proved are small. There is no such argument for deleting the rank-zero atom.
+
+\begin{lemma}[Radial moment kernels]\label{lem:kernels}
+As measures in $u=|x|$ on the nonnegative half-line, one has
+\begin{align}
+ \int D_x f\,\dd\nu\big|_{|x|\in\dd u}
+   &=f(0)\delta_0-f'(0)\dd u,\label{eq:first}\\
+ \int (-1)^k D_x f\,\dd\nu\big|_{|x|\in\dd u}
+   &=f(0)\delta_0+f'(u)\dd u,\label{eq:twistfirst}\\
+ \int D_x f D_x g\,\dd\nu\big|_{|x|\in\dd u}
+   &=f(0)g(0)\delta_0+\left(\int_0^u f'(v)g'(v)\dd v\right)\dd u,\label{eq:second}\\
+ \int (-1)^k D_x f D_x g\,\dd\nu\big|_{|x|\in\dd u}
+   &=f(0)g(0)\delta_0-(f'*g')(u)\dd u .\label{eq:twistsecond}
+\end{align}
+The convolution in \eqref{eq:twistsecond} is on $[0,\infty)$. All four formulas are also the ordinary harmonic limits from Lemma~\ref{lem:transfer}.
+\end{lemma}
+\begin{proof}
+For the single Fourier mode the rank sum with Laplace parameter $s>0$ exponentiates to
+\[
+ \exp\left(\int_0^\infty e^{-s x}(1-e^{itx})\frac{\dd x}{x}\right)
+    =\frac{s-it}{s}.
+\]
+For two modes the result is $(s-it)(s-it')/[s(s-i(t+t'))]$. Rank alternation takes the reciprocal of each expression. These identities follow by integrating differences of exponentials (or differentiating in the frequencies and using the value at zero). The absolute bounds of Lemma~\ref{lem:transfer} justify all integrations. The first rational factor is $1-it/s$ and its inverse is $1+it/(s-it)$; Fourier inversion yields \eqref{eq:first} and \eqref{eq:twistfirst}. For the product the untwisted factor is $1-tt'/[s(s-i(t+t'))]$, and its inverse is $1+tt'/[(s-it)(s-it')]$. Inverting the Laplace factors and then the modes gives \eqref{eq:second} and \eqref{eq:twistsecond}; uniqueness of Laplace transforms for exponentially integrable measures completes the proof. In particular the even and odd signed masses of a half-flat $f$ on $(1/2,1]$ are respectively $-1/2,+1/2$, whereas on every bounded interval in $(1,\infty)$ they both vanish. These are signed harmonic measures on genuine ordinary integers, not model assignments of parity to shifted primes.
+\end{proof}
+
+\section{An exact Poissonized cycle law}
+\label{sec:cycles}
+For a positive horizon $U$ and rate $t>0$, the exponential profile $v\mapsto e^{-t(U-v)}$ has alternating difference sign on $|x|\le U$. Its absolute rank integrals, with the unit included, are
+\begin{equation}\label{eq:Pk}
+ P_k(t,U)=\int_{|x|\le U}e^{-t(U-|x|)}
+                \prod_{i=1}^k(1-e^{-tx_i})\dd\nu_k(x),\qquad
+ P_0(t,U)=e^{-tU}.
+\end{equation}
+These are finite even without a lower bound on the coordinates, because every difference vanishes linearly on its small face.
+
+\begin{theorem}[Poissonized permutation ranks]\label{thm:cycle}
+The $P_k(t,U)$ are a probability distribution. For $0\le z\le1$ (and, by the same power series, for all complex $z$),
+\begin{equation}\label{eq:pgf}
+ \sum_{k\ge0}P_k(t,U)z^k=e^{-tU}
+        \sum_{n\ge0}\frac{(tU)^n}{n!}\frac{(z)_n}{n!},
+\end{equation}
+where $(z)_n=z(z+1)\cdots(z+n-1)$ and $(z)_0=1$. Thus it is the rank law of the cycle count of a uniform permutation of $N$ objects, with $N\sim\mathrm{Poisson}(tU)$ and the empty permutation having zero cycles. For every integer $k\ge1$ and every $U>0$,
+\begin{equation}\label{eq:zeta}
+ \int_0^\infty P_k(t,U)\frac{\dd t}{t}=\zeta(k+1).
+\end{equation}
+The assertion \eqref{eq:zeta} does not extend to $k=0$.
+\end{theorem}
+\begin{proof}
+Tonelli, first in $U$, gives
+\[
+ \Lap_U P_k(s)=\frac{1}{s+t}\frac1{k!}
+        \left(\int_0^\infty e^{-sx}(1-e^{-tx})\frac{\dd x}{x}\right)^k
+ =\frac{\log(1+t/s)^k}{(s+t)k!}.
+\]
+Consequently the Laplace transform of the generating function is $s^{-z}(s+t)^{z-1}$ for real $z\in[0,1]$. The transform of the right side of \eqref{eq:pgf} is identical by the binomial series in $t/(s+t)$. Both sides are continuous in $U>0$: rescale each fixed-rank domain to $|x|\le1$, and on a compact horizon bound the terms by $(tU)^k/k!$ using the differences at zero. The same bound gives locally uniform absolute convergence for complex $z$ on the left; the right side is entire in $z$ by the factorial denominators. This proves equality pointwise, including $z=1$, which gives total mass one. The classical cycle-count generating function is $(z)_n/n!$ (see Feller \cite[p.~815]{Feller}, or insert the $n$th element either as a singleton cycle or at one of $n-1$ cycle positions). Equivalently, conditional on $N=n$, the rank is the sum of independent Bernoulli variables of probabilities $1/i$, $1\le i\le n$. This permutation identity is classical; the application to \eqref{eq:Pk} is the point here.
+
+For $k\ge1$, the integral on the left of \eqref{eq:zeta} is independent of $U$ by scaling all $x_i$ by $U$. Its Laplace transform in $U$ is, by Tonelli,
+\[
+ \int_0^\infty\frac{\log(1+t/s)^k}{(s+t)k!}\frac{\dd t}{t}
+ =\frac1s\int_0^\infty\frac{a^k}{k!(e^a-1)}\dd a
+ =\frac{\zeta(k+1)}s.
+\]
+The substitution is $a=\log(1+t/s)$, and the last equality follows from the positive geometric series for $(e^a-1)^{-1}$. This proves the finite constant at every horizon. At rank zero the integral diverges at $t=0$. As a direct check independent of the generating function, integrating \eqref{eq:Pk} at rank one first in $t$ gives $\int_0^U\log(U/(U-x))\dd x/x=\zeta(2)$.
+\end{proof}
+
+\section{Smooth terminal tapers and variation outside the terminal interval}
+\label{sec:taper}
+The exact cycle law controls smoothing at the two ends of a taper, with a norm estimate uniform over all ranks.
+
+\begin{lemma}[Uniform bump estimate]\label{lem:bump}
+Let $B(v)=b(R(U-v))$ for $v\le U$, where $R,U>0$ and $b$ on $[0,\infty)$ has a compact $C^4$ extension to $\R$ in a fixed compact interval. Then
+\[
+ \sum_{k\ge0}\int_{|x|\le U}|D_x B|\dd\nu_k(x)
+ \ll \|b\|_{C^4},
+\]
+with constant depending only on the fixed extension interval, not on $R,U$.
+\end{lemma}
+\begin{proof}
+Factor $b(z)=e^{-z}\cdot(e^z b(z))$ and Fourier-expand the compact extension of the second factor. For a mode of complex rate $R(1+i\xi)$, the absolute difference is bounded by
+\[
+ e^{-R(U-|x|)}\prod_i\big[(1-e^{-Rx_i})+
+                    e^{-Rx_i}\min(2,|\xi|Rx_i)\big].
+\]
+Open the product into baseline and excess labels. Once the excess labels of total mass $v$ have been chosen, the remaining baseline integral, summed over all ranks, is $\sum_k P_k(R,U-v)=1$. The factorial of the labels splits exactly into the two factorials. Dropping the horizon condition on the excess labels thus bounds the whole integral by
+\[
+ \exp\left(\int_0^\infty e^{-z}\min(2,|\xi|z)\frac{\dd z}{z}\right)
+ \ll(1+|\xi|)^2.
+\]
+For $|\xi|\ge1$ split at $1/|\xi|$ and at $1$ to obtain the last inequality; for smaller $|\xi|$ use the linear bound. The Fourier transform of $e^zb(z)$ is $O(\|b\|_{C^4}(1+|\xi|)^{-4})$, which is integrable against this polynomial. This argument avoids any factor exponential in a growing rank cutoff.
+\end{proof}
+
+Fix smooth nondecreasing cutoff functions $\chi$ and $\theta$ taking values in $[0,1]$, with $\chi=0$ below $1/2$ and $\chi=1$ above $7/10$, and $\theta=0$ below $1$, $\theta=1$ above $2$. For $T>2$ write $H=\log T$, $\eta=1/(4T)$ and set
+\begin{align}
+ F_T(v)&=1-\frac1H\int_1^T e^{-t(1-v)}\frac{\dd t}{t},\label{eq:F}\\
+ f_T(v)&=\left(1-\frac{\chi(v)}H\int_1^T e^{-t(1-v)}\frac{\dd t}{t}\right)
+                      \theta((1-v)/\eta) \quad(0\le v\le1),\label{eq:f}
+\end{align}
+extended by zero for $v\ge1$. This is a smooth nonincreasing half-flat profile, with $0\le f_T\le1$. All estimates below are for $T$ sufficiently large with the two cutoffs fixed.
+
+\begin{theorem}[Terminal mass and rank law]\label{thm:terminal}
+On $D=\{1/2<|x|\le1\}$, with $\sigma_k=(-1)^{k+1}$,
+\begin{align}
+ \int_D |D_x f_T|\dd\nu &=1+O(H^{-1}),\label{eq:mass}\\
+ \int_D\big||D_x f_T|-\sigma_k D_x f_T\big|\dd\nu &=O(H^{-1}),\label{eq:sign}\\
+ \int_D |D_x f_T|^2\dd\nu &=O(H^{-1}).\label{eq:energy}
+\end{align}
+For every integer $r\ge1$, the mass of ranks $1\le k\le r$ in \eqref{eq:mass} is at most $(r+C)/H$ for one constant $C$ independent of $r,T$. The normalized positive measure $|D_x f_T|\dd\nu$ on $D$, pushed to $(k/H,(-1)^k)$, converges weakly as $T\to\infty$ to uniform measure on $[0,1]$ with each of the two parity labels having half the mass. In ordinary integers the assertions mean first the harmonic limit $Y\to\infty$ at fixed $T$, then $T\to\infty$, with rank $\Om(m)$ and measure $w(m)|A_{f_T}(m)|/m$. No joint-limit assertion is made.
+\end{theorem}
+\begin{proof}
+The low modification $f_T-F_T$ on $0\le v\le 7/10$ is $O(1/H)$ in every fixed $C^j$ norm on $[0,7/10]$, since the exponential decays away from 1. Extend it smoothly below zero with the same bound. The high modification is, in the variable $z=(1-v)/\eta$,
+\[
+ \big(\theta(z)-1\big)\frac1H\int_1^T (1-e^{-t\eta z})\frac{\dd t}{t}.
+\]
+For $z\in[0,2]$ it has all fixed derivative bounds $O(\eta T/H)=O(1/H)$; a bounded smooth extension for negative $z$ follows from the same expression multiplied by a fixed cutoff. The supports of the two modifications are disjoint. Apply Lemma~\ref{lem:bump} with horizon 1, scales 1 and $\eta^{-1}$, respectively. Their total absolute difference integrals on $|x|\le1$ are $O(1/H)$ including every rank.
+
+For a nonempty rank the constant term in $F_T$ cancels and the exponential mixture has sign $\sigma_k$. Its rank-$k$ mass on $D$ is exactly
+\[
+ \frac1H\int_1^T\big(P_k(t,1)-e^{-t/2}P_k(t,1/2)\big)\frac{\dd t}{t}.
+\]
+The lost mixture mass on the smaller horizon is $O(1/H)$ by Theorem~\ref{thm:cycle}; the unit also costs only $H^{-1}\int_1^T e^{-t}\dd t/t=O(1/H)$ when comparing with the probability mixture on all ranks. Thus the nonunit mass on $D$ is $1+O(1/H)$, and the wrong sign is $O(1/H)$ after both modifications. By \eqref{eq:zeta}, the first $r$ ranks cost at most $H^{-1}\sum_{k=1}^r\zeta(k+1)+O(H^{-1})\le(r+C)/H$, using $\sum_{k\ge1}(\zeta(k+1)-1)=\sum_{n\ge2}1/(n(n-1))=1$.
+
+For the square, Lemma~\ref{lem:kernels} gives $\int_{1/2}^1(1-v)|f'_T(v)|^2\dd v$. If $z=1-v$, then $F'_T(v)=-(e^{-z}-e^{-Tz})/(Hz)$, so $|F'_T|\le\min(T,1/z)/H$. Splitting the integral at $1/T$ bounds the square by $O(1/H)$. The low correction has derivative $O(1/H)$; the high one has derivative $O(T/H)$ on a set of width $O(1/T)$ next to 1, and therefore also costs $O(H^{-2})$ in the weighted square. This proves \eqref{eq:energy}.
+
+The absolute rank measure differs in total variation by $O(1/H)$ from the following probability mixture: choose $z=\log t$ uniformly on $[0,H]$, then $N\sim\mathrm{Poisson}(e^z)$, then the Bernoulli cycle count $K$ of Theorem~\ref{thm:cycle}. Conditional on $N=n$, its mean is $\log(n+1)+O(1)$ and its variance is $O(1+\log(n+1))$. Uniformly for $t\ge1$, $\E(\log(N+1)-\log t)^2=O(1)$: on $t/2\le N+1\le2t$ the logarithm is bounded, on the upper tail use $\log^2((N+1)/t)\ll((N+1)/t)^2$, and on the lower tail use $\Prob(N<t/2)\le e^{-ct}$ by the Poisson exponential moment, together with $\log^2 t$. Jensen's inequality also bounds $\E\log(N+1)\le\log(t+1)$. It follows that $\E(K-z)^2\ll1+H$ after mixing. Hence $K/H-z/H\to0$ in probability. Except when $N<2$, the Bernoulli variable of index 2 is a fair bit independent of the others. Removing that bit changes $K/H$ by at most $1/H$ and makes parity conditionally balanced when it is restored. The exceptional probability in the mixture is $O(1/H)$ since $\int_1^\infty e^{-t}(1+t)\dd t/t<\infty$. This proves the claimed joint weak limit. The arithmetic version follows from Lemma~\ref{lem:transfer} at fixed $T$. In particular the comparison in total variation here is between angular \emph{rank distributions}, not between discrete integer and continuous radial measures.
+\end{proof}
+
+\begin{corollary}[Fixed designated bases]
+Fix $r\ge1$ distinct positive angular coordinates $y_i$ in a compact set with $\sum_i y_i<1$ and with positive distance from the faces $y_i=0$ and $\sum_i y_i=1$. Take the remaining symmetric angular measure over all ranks and restrict the total, including the tags, to $(1/2,1]$. The tagged terminal absolute mass tends to one, its wrong-sign variation is $O(1/H)$ (using the parity of the \emph{total} rank), and its total rank divided by $H$ has the same uniform and parity limit as Theorem~\ref{thm:terminal}. The estimates are uniform in the compact tag panel. Integrating ordered distinct designated primes introduces the product harmonic factor $\prod_i\dd y_i/y_i$; unordered tags require the corresponding factorial. These are again ordered-limit ordinary harmonic statements.
+\end{corollary}
+\begin{proof}
+Put $a=\sum_i y_i$, $U=1-a$. For the analytic exponential mixture the tags contribute the factor $\prod_i(1-e^{-ty_i})$ and the remaining absolute rank integrals are $P_k(t,U)$. The tag factor differs from 1 by at most $\sum_i e^{-ty_i}$; its logarithmic $t$ integral over $[1,T]$ costs $O(1/H)$ uniformly in the panel. Removing the part whose total is at most $1/2$ costs at most $H^{-1}\int_1^T e^{-t/2}\dd t/t$ if $a\le1/2$, and nothing if $a>1/2$. In particular the residual unit is kept whenever it belongs to the prescribed total interval. The low and high profile corrections are finite sums of translated bumps $B(v+\sum_{i\in J}y_i)$. On the residual horizon their rescaled arguments are shifted by the nonnegative quantity $R(a-\sum_{i\in J}y_i)$; a nonzero bump on the nonnegative half-line still has a uniformly bounded compact extension in the same norm, and if the shift is larger than the support the bump is zero there. Lemma~\ref{lem:bump} therefore bounds their total cost by $O_r(1/H)$. This proves the mass and sign statements. For the rank law use the same Poisson mixture as before, now with mean $tU$: $\log(tU)=\log t+O(1)$ uniformly on the compact panel. The finitely many tags change the rescaled rank by $O(r/H)$; the fair Bernoulli bit still gives parity balance. Lemma~\ref{lem:transfer} justifies the ordinary harmonic version at fixed $T$ with the stated ordered-tag convention.
+\end{proof}
+
+\begin{corollary}[Shrinking overshoot]\label{cor:collar}
+For each fixed $C>0$, the full ordinary angular variation on $1<|x|\le1+C/T$ is $O_C(1/H)$.
+\end{corollary}
+\begin{proof}
+For horizon $U=1+h$, $0\le h\le C/T$, the unclipped analytic mixture \eqref{eq:F} has exponential variation on $1<|x|\le U$ at most $H^{-1}\int_1^T(e^{th}-1)\dd t/t=O_C(1/H)$, by subtracting the total integrals at the two horizons. The constant part contributes nothing at positive rank. The modification from the analytic continuation to the zero extension is a bump in the variable $T(U-v)$ on $0\le T(U-v)\le C+1$, with $C^4$ bounds $O_C(1/H)$ from \eqref{eq:F}; the low modification has the same bound as before. Lemma~\ref{lem:bump} proves the assertion for the actual smooth profile.
+\end{proof}
+
+The shrinking collar cannot be replaced by a fixed neighborhood. For example, on any fixed interval $1<u_1<u_2<2$, rank one has $D_x f_T=1$ for $u>1$. Rank two with both shares below 1 tends pointwise to $-1$; its density after integrating the first share is $\log(1/(u-1))/u$ (the factor $1/2!$ is included). Lemma~\ref{lem:kernels} says that the signed mass on this interval vanishes separately on each parity. Thus both the positive odd mass and the negative even mass, as well as their opposite-sign counterparts in the respective parities, have positive lower bounds in the limiting variation. We next obtain the stronger logarithmic law in a sector approaching the endpoint.
+
+\section{Dickman--Buchstab convolution kernels}
+\label{sec:kernels}
+We collect the classical delay kernels and their precise normalization for subsequent radial calculations. Let $\alpha(\dd x)=\ind_{[1,\infty)}(x)\dd x/x$. The locally finite measures
+\begin{equation}\label{eq:pm}
+ H_+=\sum_{j\ge0}\frac{\alpha^{*j}}{j!},\qquad
+ H_-=\sum_{j\ge0}\frac{(-1)^j\alpha^{*j}}{j!}
+\end{equation}
+include $\alpha^{*0}=\delta_0$. For $s>0$, put $E_1(s)=\int_1^\infty e^{-sx}\dd x/x$. Then
+\begin{equation}\label{eq:inverses}
+ \Lap H_\pm(s)=e^{\pm E_1(s)},\qquad H_+*H_-=\delta_0.
+\end{equation}
+The kernels are $H_+=\delta_0+\mathcal B(u)\dd u$ and $H_-=\delta_0+\rho'(u)\dd u$, where $\mathcal B$ is the Buchstab function (zero below 1, $1/u$ on $1\le u\le2$), and $\rho$ is the Dickman function ($\rho=1$ on $[0,1]$, zero on the negative half-line, and $u\rho'(u)=-\rho(u-1)$ on $u>1$). These functions are classical \cite{Buchstab,deBruijn}. We include the short proofs needed for the signed convolution use and for estimates independent of numerical tables.
+
+Indeed the convolution series \eqref{eq:pm} have only finitely many nonunit terms on a bounded radial interval. Multiplication by the radial variable in each convolution differentiates its Laplace transform and gives
+\[
+ uH_\pm=\pm H_\pm *\big(\ind_{[1,\infty)}\dd u\big).
+\]
+For the positive density this is $u\mathcal B(u)=1+\int_0^{u-1}\mathcal B(v)\dd v$ for $u\ge1$. For the negative-sign series its prefix $R(u)=H_-([0,u])$ obeys $uR'(u)=-R(u-1)$ for $u>1$, with $R=1$ initially. Uniqueness by successive unit intervals identifies $R=\rho$. In particular $\rho'$ denotes the ordinary density away from the atom at zero. The delay equation gives $u\rho(u)=\int_{u-1}^u\rho(v)\dd v$ for $u\ge1$ (differentiate both sides and compare at 1). It follows that $\rho>0$, by contradiction at its first zero, and then that it is decreasing. Thus $\rho(u)\le\rho(u-1)/u$ and
+\begin{equation}\label{eq:fact}
+ \rho(u)\le1/\lfloor u\rfloor!,\qquad \rho'(u)\longrightarrow0.
+\end{equation}
+
+For the positive kernel, $0\le\mathcal B\le1$ follows by its initial values and the delay recurrence. On $[m,m+1]$, $m\ge2$ an integer, one has
+\[
+ u\mathcal B(u)=m\mathcal B(m)+\int_m^u\mathcal B(v-1)\dd v.
+\]
+If $[l,M]$ is the range enclosure on $[m-1,\infty)$, all values on $[m,m+1]$ belong to the smaller interval with endpoints $(1-a)\mathcal B(m)+al$ and $(1-a)\mathcal B(m)+aM$, $a=1/(m+1)$: the actual mixing coefficient $(u-m)/u$ is at most $a$. All subsequent intervals remain within that smaller enclosure by induction using the same recurrence. Thus the diameter of the tail at $m$ is at most the previous tail diameter divided by $m+1$, giving
+\begin{equation}\label{eq:buchbound}
+ \sup_{u\ge m}|\mathcal B(u)-g|\le 2/(m+1)!\quad(m=1,2,\ldots),\qquad g=e^{-\gamma}.
+\end{equation}
+For the limit constant, the diameter bounds give a limit $g$; then $s\Lap H_+(s)\to g$ as $s\downarrow0$, while $E_1(s)=-\log s-\gamma+o(1)$ by integration by parts in the exponential integral and $\int_0^\infty e^{-v}\log v\dd v=-\gamma$. Likewise $\Lap\rho(s)=s^{-1}\Lap H_-(s)$ yields $\int_0^\infty\rho(u)\dd u=e^\gamma$. This derives all kernel facts used below, without an assumed uniform asymptotic for smooth or rough integers.
+
+\section{A quantitative transition-sector law}
+\label{sec:transition}
+Here we apply the preceding kernels to the smooth taper \eqref{eq:f}. The precise transition-sector theorem identifies which ranks and signs account for the failure of the fixed-neighborhood extension after Corollary~\ref{cor:collar}. Fix constants
+\[
+ 0<s_1<s_2\le b<1/5,\qquad A\ge3,\qquad 0<\beta_0<\beta_1<1.
+\]
+For large $T$, let $h=T^{-\beta}$, $\beta\in[\beta_0,\beta_1]$. In the sector $\mathcal S_T$ there is one giant coordinate $x_B=1+h-s$ and all remaining coordinates have sum $s\in[s_1,s_2]$ and each is at least $Ah$. The total is $1+h$. This is a genuine open angular region apart from null boundary faces. Every coordinate is below 1, the giant is unique, and every proper subset has sum at most $1-(A-1)h$.
+
+\begin{theorem}[Transition overshoot and logarithmic rank]\label{thm:transition}
+For either parity $\varepsilon\in\{-1,1\}$ and every bounded continuous $\Phi$ on $[\beta_0,\beta_1]\times[0,\infty)$,
+\begin{multline}\label{eq:transition}
+ \lim_{T\to\infty}\frac1H\int_{\mathcal S_T}\ind_{(-1)^k=\varepsilon}
+        |D_x f_T|\,\Phi(\beta,k/H)\dd\nu(x)\\
+ =\frac{g}{2A}\log\frac{1-s_1}{1-s_2}
+    \int_{\beta_0}^{\beta_1}(1-\beta)\Phi(\beta,\beta)\dd\beta .
+\end{multline}
+The unweighted counting measure on this sector has the same limit with the factor $1-\beta$ omitted. In \eqref{eq:transition}, replacing $|D_x f_T|$ by $\sigma_k D_x f_T$ does not change the limit. More quantitatively,
+\begin{equation}\label{eq:L1}
+ \int_{\mathcal S_T}|\sigma_k D_x f_T-(1-\beta)|\dd\nu=O(1).
+\end{equation}
+These are also limits on the complete ordinary $Y$-smooth integers in the sector, in harmonic units, with $Y\to\infty$ first and then $T\to\infty$. In particular on every fixed interval $1<u\le1+h_0$, $h_0>0$, the \emph{unrestricted} ordinary measure has all four parity/sign variation masses $\gg_{h_0}\log T$. This last assertion is about the unrestricted measure, not only its smooth-core restriction.
+\end{theorem}
+\begin{proof}
+The terminal smoothing does not affect any proper subset on this sector for large $T$, since $h\gg T^{-1}$. It sets the full-set value to zero. With $\sigma_k=(-1)^{k+1}$, clipping only this value in \eqref{eq:F} gives exactly
+\begin{equation}\label{eq:clip}
+ \frac1H\int_1^T \left[1-e^{th}\left(1-\prod_i(1-e^{-t x_i})\right)\right]\frac{\dd t}{t}.
+\end{equation}
+Here the sign comes from subtracting $(-1)^k F_T(1+h)$ from the complete analytic difference. The omitted low modification has total absolute variation $O(1/H)$ even up to a fixed horizon $1+h_0$, by Lemma~\ref{lem:bump} at scale 1. The horizon is bounded and the low modification stays a fixed distance below 1.
+
+Write $D(h)=b/(Ah)$. At fixed $h$, the unconstrained residual measure of all finite multisets in $[Ah,b]$, with factorial weights, is exactly
+\[
+ \exp\left(\int_{Ah}^b\frac{\dd x}{x}\right)=D(h).
+\]
+The giant contributes $\dd h/(1+h-s)$, whose denominator is bounded above and below in this sector. In the residual integral first discard the sum constraint when estimating nonnegative errors. For $t\ge1/h$, use $1-\prod_i(1-e^{-tx_i})\le\sum_i e^{-t x_i}$. Distinguishing one small coordinate in the factorial sum bounds its aggregate by $D(h)\int_{Ah}^b e^{-tx}\dd x/x\ll D(h)e^{-Aht}$ (since $Aht\ge A$). The giant term has the same upper bound up to a fixed constant on the actual sector. After multiplication by $e^{th}$, the logarithmic integral from $1/h$ to $T$ of this error is $O(D(h))$. Hence on this range the integrand in \eqref{eq:clip} can be replaced by 1 with that integrated error.
+
+For $1\le t<1/h$, the term $1-e^{th}$ has logarithmic integral $O(1)$ per tuple. For the remaining positive product, drop the giant factor and again discard the sum constraint. Its integral over residual multisets is
+\[
+ \exp\left(\int_{Ah}^b(1-e^{-tx})\frac{\dd x}{x}\right)
+ =D(h)\exp\left(-\int_{Ah}^b e^{-tx}\frac{\dd x}{x}\right)
+ \ll_{A,b}D(h)\min(1,Aht).
+\]
+For the last inequality integrate at least through $\min(b,1/t)$ when $Aht<1$, using $e^{-v}\ge1-v$ on $[0,1]$; truncating at $b$ loses at most a constant in the exponent since $t\ge1$. The logarithmic integral of the displayed minimum up to $1/h$ is bounded for fixed $A$. Thus on the lower range the integrand can be replaced by zero at aggregate logarithmic cost $O(D(h))$. The remaining constant integral is $H^{-1}\log(Th)=1-\beta$. Finally $H^{-1}\int_{T^{-\beta_1}}^{T^{-\beta_0}}D(h)\dd h=O(1)$, proving \eqref{eq:L1} including the low modification.
+
+For the count, the residual coordinates have floor $Ah$, so their total-mass density with either prescribed parity is
+\[
+ \frac{1}{2Ah}\left[\mathcal B(s/(Ah))\ \pm\ \rho'(s/(Ah))\right]
+\]
+by rescaling \eqref{eq:pm}; the sign reverses when the giant is included. The possible unit is outside $[s_1,s_2]$. There is no additional factorial for choosing the unique giant: its $k$ possible locations cancel the corresponding factor in $k!$. By \eqref{eq:fact}--\eqref{eq:buchbound}, uniformly on this sector the density in $h$ for each full-rank parity is
+\[
+ (1+o(1))\frac{g}{2Ah}\int_{s_1}^{s_2}\frac{\dd s}{1-s}.
+\]
+In the unrestricted residual multiset law on $[Ah,b]$, the normalized number of coordinates is Poisson of mean $\log(b/(Ah))=\beta H+O(1)$ by its factorial series. The constraint $s\in[s_1,s_2]$ and either parity has probability bounded below uniformly, by the just-established density relative to $D(h)$. The giant denominator is bounded, so Chebyshev's inequality gives $k/H-\beta\to0$ in conditional probability uniformly in $\beta$. Changing variables $\dd h/h=-H\dd\beta$ proves the count limit. Using \eqref{eq:L1} and the inequality $\big||a|-c\big|\le|a-c|$ for $c\ge0$ proves \eqref{eq:transition} and its signed variant. At each fixed $T$, the sector has a strictly positive floor and ordinary angular boundaries of measure zero; all arithmetic versions follow from Lemma~\ref{lem:transfer}, or directly from its fixed-rank argument. This does not require uniformity as the floor approaches zero with $T$.
+
+Since $1-\beta$ is bounded below, \eqref{eq:transition} supplies correct-sign variation of order $H$ on each parity, entirely inside $1<u\le1+h_0$ for sufficiently large $T$. The two signed parity totals on this unrestricted interval vanish by Lemma~\ref{lem:kernels}; consequently the other sign on each parity must have equal variation there. This proves the final assertion without an artificial parity model or a transfer to shifted primes.
+\end{proof}
+
+\section{The signed law of a complete smooth core}
+\label{sec:core}
+The preceding theorem describes one sector of the complete smooth part. We now evaluate its entire signed radial measure. Let $\mathcal C_Y$ denote odd positive integers all of whose prime bases are at most $Y$. Any odd $m$ has a unique decomposition $m=ab$, $a\in\mathcal C_Y$, $P^-(b)>Y$ (the unit is permitted on either side), with all valuations assigned to their own factor. For a half-flat profile, $A_f(m)=A_f(a)$ exactly, since any divisor containing a prime of $b$ is outside the profile. Also $w(m)=w(a)w(b)$ and $\lambda(m)=\lambda(a)\lambda(b)$. This factorization, not a conditioning on a small-factor count, is essential.
+
+\begin{theorem}[Complete-core radial inversion]\label{thm:core}
+Fix any half-flat smooth profile $f$. For every real $B>0$,
+\begin{equation}\label{eq:prefix}
+ \lim_{Y\to\infty}\sum_{\substack{a\in\mathcal C_Y\\a\le Y^B}}
+                \frac{w(a)}a A_f(a)=\rho(B).
+\end{equation}
+The limiting signed radial measure on the core alone is $H_-=\delta_0+\rho'(u)\dd u$. Its full signed mass, including the unit, tends to zero, and its first logarithmic moment tends to $-e^\gamma$. The $\lambda$-twisted core measure is
+\begin{equation}\label{eq:coretwist}
+       (\delta_0+f'(u)\dd u)*H_+ .
+\end{equation}
+For two half-flat smooth profiles $f,g_1$ the ordinary and twisted core product measures are respectively
+\begin{align}
+ \left(\delta_0+\left(\int_0^u f'(v)g_1'(v)\dd v\right)\dd u\right)*H_-,\label{eq:coreprod}\\
+ \big(\delta_0-(f'*g_1')(u)\dd u\big)*H_+ .\label{eq:coretwprod}
+\end{align}
+These are limiting signed measures on $u=\log_Y a$; positive radial endpoints are continuity points for the cumulative integrals. The unit appears in all four formulas.
+\end{theorem}
+\begin{proof}
+For each $s>0$ the full ordinary Laplace transform of the signed $A_f$ measure is exactly the product of the core transform and the rough transform, by the disjoint factorization above. The sums are absolutely convergent at finite $Y$, for example by $|A_f|\le C_f2^{\omega}$ and the damping. The rough transform without divisor weights is the product of the local sums for $p>Y$. Its logarithm tends to $\int_1^\infty e^{-sx}\dd x/x=E_1(s)$ by \eqref{eq:pnt}, with the tail above a fixed upper log cutoff controlled by Laplace damping. The $p$-power terms beyond the first and $w(p)-1$ cost $O(\sum_{p>Y}p^{-2})$. With $\lambda$ the local first term changes sign and the limit is $-E_1(s)$. Thus the rough factors are precisely the transforms of $H_+$ and $H_-$, including their units.
+
+The full transform on the left tends to 1 by \eqref{eq:first}, because $f(0)=1,f'(0)=0$. Therefore the core transform tends to $e^{-E_1(s)}$. The smooth-base part of Lemma~\ref{lem:transfer} gives an all-rank limiting measure, with uniformly bounded positive exponential moments of its absolute variation for each fixed tilt. This justifies identification by Laplace uniqueness, sharp cutoffs at $B>0$, and passage to total mass and first moment. There is no assertion of total variation convergence of the atomic finite-$Y$ measures to the continuous limiting measure. Using \eqref{eq:inverses} identifies the limit as $H_-$ and proves \eqref{eq:prefix}. Since $\rho(\infty)=0$, the total mass is zero; integration by parts and the integral of $\rho$ give $\int_0^\infty u\rho'(u)\dd u=-e^\gamma$. The atom at zero contributes no first moment. The same transform division for the twisted first and both bilinear kernels of Lemma~\ref{lem:kernels} gives \eqref{eq:coretwist}--\eqref{eq:coretwprod}. Sharp boundary passage is valid for each weighted product by the positive majorants in Lemma~\ref{lem:transfer}.
+\end{proof}
+
+For example, on $1<u<3/2$ the ordinary core density is $-1/u$ and the twisted density is $1/u$. The latter follows because $f'$ is supported in $[1/2,1]$, so its convolution with the nonunit rough kernel cannot enter below $3/2$. The signed even and odd core masses on $(1,B]$, $1<B\le3/2$, are therefore $0$ and $-\log B$, respectively. These combine with the terminal masses $-1/2,+1/2$ of Lemma~\ref{lem:kernels} after deleting the unit. On $1<u<3/2$ the ordinary core square density is
+\[
+       \int_0^1|f'(v)|^2\dd v-1/u,
+\]
+while the twisted square density is $1/u-(f'*f')(u)$. The ordinary density is nonnegative, as it must be: the integral is at least 2 by Cauchy--Schwarz on the half-unit transition. These formulas check the unit and sign conventions in \eqref{eq:coreprod}--\eqref{eq:coretwprod}. In particular at $B=2$ the total signed mass strictly beyond $Y$ through $Y^2$ is $-\log2$ for every permitted profile, regardless of how much absolute variation it incurs.
+
+\section{The ordinary all-rank folded mean}
+\label{sec:fold}
+Here $X\to\infty$ is the dyadic integer scale (not the preceding $Y$). Fix $0<b<1$ and $0<c<1$. On squarefree composite $n\in(X,2X]$ with $P^-(n)>X^b$ put
+\[
+ B_c(n)=-\sum_{d\mid n,\ d\le X^c}\mu(d),
+\]
+and put $B_c=0$ on primes. This is the sharp numerical divisor cutoff, not a cutoff in a cofactor of a different integer. A useful exact identity in this setting, for $n=\ell r$ squarefree and $\ell=P^-(n)$, is
+\[
+ \sum_{d\mid n,\ d\le W}\mu(d)=\sum_{d\mid r,\ W/\ell<d\le W}\mu(d).
+\]
+It follows by pairing $d$ and $\ell d$, with the indicated strict lower endpoint. This is the least-prime shell identity of the notebook; its use in a physical switched sieve needs separate estimates not assumed here.
+
+\begin{theorem}[Folded mean]\label{thm:fold}
+For every fixed $b,c$ as above,
+\begin{multline}\label{eq:fold}
+ \lim_{X\to\infty}\frac{\log X}{X}
+     \sum_{\substack{X<n\le2X\\ n\ {\rm squarefree},\ P^-(n)>X^b}}B_c(n)
+ = H_b(c)\\
+ :=1-\frac{\mathcal B(1/b)}b
+    +\frac1b\int_b^c\frac{\rho(v/b-1)\mathcal B((1-v)/b)}{v}\dd v .
+\end{multline}
+The integral is zero for $c\le b$, and $\mathcal B$ is extended by zero below 1. This is an ordinary-integer mean, also obtained by replacing $\log X$ with $\log n$ within the summation. For $b<c<1-b$,
+\begin{equation}\label{eq:smallb}
+ |H_b(c)-1|\le\frac{g\rho(c/b)+2\sup_{t\ge(1-c)/b}|\mathcal B(t)-g|}{b} .
+\end{equation}
+In particular for $c$ in a fixed compact subinterval of $(0,1)$ the right side goes to zero faster than any fixed power of $b$ as $b\downarrow0$, after the ordinary integer limit in \eqref{eq:fold}. No uniform estimate in a shrinking floor at finite $X$ is asserted.
+\end{theorem}
+\begin{proof}
+We first justify the ordinary dyadic angular normalization. For a fixed number $k$ of distinct primes all exceeding $X^b$, eliminate the last logarithm on the sum-one simplex, writing $v_k=1-\sum_{i<k}v_i$. The limiting rank-$k$ count in units $X/\log X$ has density
+\begin{equation}\label{eq:fixedsum}
+       \frac1{k!}\frac{\dd v_1\cdots\dd v_{k-1}}{v_1\cdots v_k},
+       \qquad v_i>b,\quad \sum_i v_i=1.
+\end{equation}
+For $k=1$ this is the prime count of mass one. For $k\ge2$, fix the first $k-1$ primes with product $M$. On a compact interior angular box the last prime lies in $(X/M,2X/M]$, whose count is $(1+o(1))X/(M\,v_k\log X)$, uniformly since $v_k$ is bounded below. Summing the others uses the prime harmonic limit in \eqref{eq:pnt}. The actual sum of the logarithms lies in $[1,1+\log2/\log X]$, so a fixed interior angular test has the indicated limit. Boundary collars are removed by the same prime upper bound when $X/M$ is within a bounded factor of the required floor, and harmonic interval upper bounds for the remaining primes; the density is bounded on the floor-truncated simplex. Every subset cutoff $\sum_{i\in J}v_i=c$ for nonempty proper $J$ is a null hyperplane. The empty and full sets cause no ambiguity because $0<c<1$. There are at most $\lfloor 1/b\rfloor+1$ factors for all sufficiently large $X$, and a rank forced onto an equality face when $kb=1$ has zero limiting count. Repeated bases contribute $O(X\sum_{p>X^b}p^{-2})=o(X/\log X)$; their weights would in any event be bounded at this fixed floor. Dividing by $k!$ removes orderings. These facts prove \eqref{eq:fixedsum} for the needed discontinuous angular tests as well. The replacement of $\log X$ by $\log n$ costs $O(1/\log X)$ in relative scale, since the absolute score is bounded by the fixed rank cap and the rough count is $O_b(X/\log X)$.
+
+For the raw score $-\sum\mu(d)$, distinguish the selected primes of $d$ from the complementary primes of $n/d$. If the two ranks are $j,l$, the binomial number of selections in \eqref{eq:fixedsum} leaves the factorial $1/(j!l!)$. Their radial measures are the scaled kernels of \eqref{eq:pm}, with floor $b$ instead of 1:
+\[
+ H_{+,b}=\delta_0+\frac{\mathcal B(v/b)}b\dd v,\qquad
+ H_{-,b}=\delta_0+\frac{\rho'(v/b)}b\dd v.
+\]
+Selected primes have negative signs and complementary primes positive signs. At total 1, no unit complementary part can occur under the selected cutoff $v\le c<1$. The selected unit contributes $-\mathcal B(1/b)/b$. The remaining signed term is the negative convolution of the two nonunit densities, restricted to selected mass $v\le c$. Substituting $\rho'(v/b)=-b\rho(v/b-1)/v$ gives the positive integral in \eqref{eq:fold}. For a genuine prime the raw score was $-1$; deleting the prime score adds exactly 1 in these units. This explains both the units in the integrand and the external constant.
+
+For \eqref{eq:smallb}, write $\mathcal B=g+(\mathcal B-g)$ in the integral and use the delay equation to obtain
+\[
+ \int_b^c\rho(v/b-1)\frac{\dd v}{v}=1-\rho(c/b).
+\]
+The main $g$ contribution to $H_b(c)-1$ is $-g\rho(c/b)/b$. Both remaining error terms are bounded by $b^{-1}\sup_{t\ge(1-c)/b}|\mathcal B(t)-g|$, because the integral of the positive Dickman kernel is at most one. This proves \eqref{eq:smallb}. Equations \eqref{eq:fact} and \eqref{eq:buchbound} give its stated small-floor decay. As elementary checks, for $1/2\le b<1$ the composite population has zero limiting count and \eqref{eq:fold} is zero; for $1/3<b<1/2$ and $c\le b$ the only composite rank has mass $\log((1-b)/b)$, so the answer is its negative, as the formula gives from $\mathcal B(u)=(1+\log(u-1))/u$ on $2<u<3$. For the same floor at $c=1/2$, exactly one of the two semiprime factors lies below the cutoff except in a vanishing collar; the integral cancels that negative term. These checks also distinguish the raw and prime-deleted scores.
+\end{proof}
+
+\section{Scope and relationship to the earlier work}
+The selected results reconstruct the mathematical bodies of the Twin Prime research notebook \cite{archive}: consolidated record lines 40244--40291 (JL, LI--LIII), 40293--40302 and 40328--40337 (LIV--LV and LIX), 40990--40996 (JM), the shell pairing in 41041--41054 (JN), and 41087--41098 (JO). The later reference at 46718 reiterates the complete-core law with the full arithmetic weight $w(a)$, not a bare count. The recovered proofs above retain it. No numerical certificate from the record is used to prove a theorem here.
+
+The classical Dickman and Buchstab functions, their convolution relation, and the cycle-count representation themselves are not claimed as new. The related project paper on two-site fractional moments already uses the radial Fourier--Laplace overlap kernel; Lemma~\ref{lem:kernels} is included as a necessary dependency, not a second priority claim. The narrow-cutoff work \cite{truncated} treats divergent signed variations with fixed rank deletions and specific physical distribution inputs, and a different signed generating function with a subpower floor. The precise Poissonized cycle law for the absolute exponential differences, its $\zeta(k+1)$ integral, the terminal and transition rank limits, and the complete smooth-core convolution and ordinary all-rank fold laws here are different statements. The coordinator's comparison with the separate near-square half-divisor paper confirms that its joint and tapered aperture estimates, singular orders and worst-case absolute bounds do not include these laws. That paper is not reproduced here. Nor are artificial parity comparison configurations republished.
+
+\textbf{Limitations.} Every harmonic or angular limit of the ordinary integers above is obtained by the prime number theorem at a fixed profile, with the later taper or floor limit taken only afterward. In particular a nonnegative, unknown multiplier selecting integers adjacent to primes can radically change the signed and absolute distributions. No transfer of \eqref{eq:transition}, \eqref{eq:prefix} or \eqref{eq:fold} to such a multiplier has been proved here. The conditional Chen disjunctions of JL, the genuine-core giant-marker comparisons of JM, the one-soft-factor switched upper of JN, and the physical signed prime-axis sieve bounds of JO require separate averaged distribution estimates and numerical error certification. They are excluded. The later JP moving-profile claims are not consequences of the ordered limits of this paper. The signed middle prime-axis inequality remains unresolved; no prime residual or twin-prime lower bound follows from the ordinary fold formula. This is a reconstruction and internal audit of archived work, not an independent specialist referee report or a literature-priority determination.
+
+\paragraph{Human direction and AI assistance.}
+The research direction, problem selection, archival custody, and extraction decisions were human-directed. The original project used OpenAI ChatGPT and Codex for mathematical exploration and internal checks; OpenAI ChatGPT assisted in reconstructing, checking, and drafting this manuscript. The mathematical arguments have been rederived from the archived proofs with their stated limitations. This assistance does not constitute independent peer review. Contact is through the two email addresses above.
+
+\begin{thebibliography}{9}
+\bibitem{Hadamard} J. Hadamard, Sur la distribution des z\'eros de la fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques, \emph{Bull. Soc. Math. France} 24 (1896), 199--220. \href{https://doi.org/10.24033/bsmf.545}{doi:10.24033/bsmf.545}.
+\bibitem{Buchstab} A. Buchstab, Asymptotische Absch\"atzung einer allgemeinen zahlentheoretischen Funktion, \emph{Mat. Sbornik} N.S. 2(44) (1937), 1239--1246. \href{https://www.mathnet.ru/eng/sm5649}{Math-Net.Ru sm5649}.
+\bibitem{deBruijn} N. G. de Bruijn, On the number of positive integers $\le x$ and free of prime factors $>y$, \emph{Nederl. Akad. Wetensch. Proc. Ser. A} 54 (1951), 50--60, also \emph{Indag. Math.} 13 (1951), 50--60. The Dickman delay definition is in (1.2).
+\bibitem{Feller} W. Feller, The fundamental limit theorems in probability, \emph{Bull. Amer. Math. Soc.} 51 (1945), 800--832, p.~815. \href{https://doi.org/10.1090/S0002-9904-1945-08448-1}{doi:10.1090/S0002-9904-1945-08448-1}.
+\bibitem{archive} Twin Prime research project, archived notebook, sections 308JL--JO, with 308JP and later corrections, \href{https://github.com/cosmosgeek0/Twin-Prime/tree/main/history}{research history} (consolidated 47,198-line source).
+\bibitem{twosite} Twin Prime research project, \emph{Two-site fractional moments} (manuscript), \href{https://github.com/cosmosgeek0/Twin-Prime/blob/main/two-site-fractional-moments.tex}{two-site-fractional-moments.tex}, section on overlap cells.
+\bibitem{truncated} Twin Prime research project, \emph{Truncated divisor weights} (manuscript), \href{https://github.com/cosmosgeek0/Twin-Prime/blob/main/truncated-divisor-weights.tex}{truncated-divisor-weights.tex}, sections on narrow cutoffs, signed generating functions and marked moments.
+\end{thebibliography}
+\end{document}

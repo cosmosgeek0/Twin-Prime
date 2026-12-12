@@ -1,5 +1,9 @@
 # Twin Prime
 
+**Exponential divisor variation and complete smooth parts.** The paper derives rank laws and convolution identities involving the Dickman and Buchstab functions. The limiting averages concern ordinary integers. Transfer to shifted primes requires separate estimates. [Read the PDF (15 pages)](exponential-divisor-variation.pdf) · [LaTeX](exponential-divisor-variation.tex).
+
+**Reciprocal phases, shifted prime covariances and quadratic symbols.** The paper studies correlations on actual prime factorizations. It separates the range of cancellation for selected columns from the upper-sieve comparison used for a large prime. [Read the PDF (21 pages)](prime-character-covariances.pdf) · [LaTeX](prime-character-covariances.tex).
+
 **Short divisors and the limits of prime-complement tests.** The integer argument rules out a family of linear separating tests using arbitrary numerical coefficients. A separate continuous construction quantifies the cancellation cost of matching short-subset observations. [Read the PDF (7 pages)](short-divisor-separation.pdf) · [LaTeX](short-divisor-separation.tex).
 
 **Parity obstructions for partial factor tests, rank moments and signed divisor data.** The paper separates what partial divisor data can determine from what genuinely paired information can detect. Its integer constructions include a weight supported on primes with no surviving twin pair and small changes in arithmetic progression sums. This concerns weighted sequences. [Read the PDF (18 pages)](parity-information-obstructions.pdf) · [LaTeX](parity-information-obstructions.tex).

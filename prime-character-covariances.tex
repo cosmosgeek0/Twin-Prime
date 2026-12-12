@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\ph}{\varphi}
+\newcommand{\Liou}{\lambda}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Reciprocal phases, shifted prime covariances,\texorpdfstring{\\}{ }and quadratic signs of neighboring factorizations}
+\author{\texttt{admin@cosmosgeek.org} \and \texttt{b321014@iiit-bh.ac.in}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give three sets of unconditional estimates concerning arithmetic correlations at a fixed additive shift. First, an arbitrary-weight modulus average for reciprocal phases retains the principal Ramanujan term and all induced characters; a separate reciprocal bilinear estimate evaluates a concrete signed convolution block. Exact complete moments explain why a stronger trace-function estimate cannot be transferred merely from the form of its phase. Second, centered prime progression rows at moduli $q\asymp X/(\log X)^B$ have a shifted covariance whose secondary term is the prime-pair singular series. Unequal fixed dilations are asymptotically orthogonal at this scale. The nonzero-shift covariance may be restricted, with arbitrary logarithmic precision, to character pairs with large individual and relative conductors. A harmonic inversion of other-gap correlations gives another representation of the gap-two discrepancy. Third, for actual prime factorizations of $N$ and selected prime divisors of $N+2$, every nonconstant column test of the quadratic-symbol matrix has a power-saving mean below the square-root product boundary. With a genuine giant prime on the right, an upper-sieve comparison and a separate lower count imply decorrelation of the mean of its entire column. These estimates use classical large sieves, prime distribution, and explicitly stated sieve inputs. They neither evaluate the gap-two discrepancy nor prove a twin-prime lower bound.
+\end{abstract}
+\section{Setting and scope}
+Put $L=\log X$, let $p,q$ denote primes when so specified, and put $\e_q(t)=\exp(2\pi it/q)$. Bars on residue variables denote multiplicative inverses; bars on complex numbers denote conjugation. Write $J_X=\int_X^{2X}dt/\log t$ and
+\[
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\qquad
+ \sg(h)=\prod_p\frac{1-\nu_p(h)/p}{(1-1/p)^2}\quad(h\ne0),
+\]
+where $\nu_p(h)=1$ for $p\mid h$ and $2$ otherwise. Thus $\sg(2)=2C_2$ and $\sg(h)=0$ for odd $h$. All constants in fixed-parameter assertions may depend on the displayed fixed parameters. In particular no rank or shape cutoff is allowed to grow with $X$ unless expressly stated. We use $X^{o(1)}$ for losses bounded by $O_\ep(X^\ep)$ for every $\ep>0$ with other parameters fixed. 
+
+The three subjects of this paper share a distinction: estimates of an averaged or projected correlation need not bound the complete correlation. An inverse-phase mean is not a pointwise inverse-phase theorem. A progression covariance may have a secondary term of size $XQ$ even though its diagonal energy has size $XQ\log X$. A quadratic-symbol matrix may have independent proper columns without an independently equidistributed final column. We make each of these distinctions at the level of exact sums.
+
+We use the classical multiplicative large sieve in the form
+\begin{equation}\label{LS}
+ \sum_{d\le D}\frac d{\ph(d)}\sum_{\chi\bmod d}^{*}
+ \left|\sum_{n\in I}a_n\chi(n)\right|^2
+ \ll (|I|+D^2)\sum_{n\in I}|a_n|^2,
+\end{equation}
+where the star denotes primitive characters and $I$ is an integer interval (one may replace its length by length plus one). We also use the prime number theorem, Siegel--Walfisz for fixed powers of logarithmic moduli, and the classical Möbius estimates
+\begin{equation}\label{mob}
+ \sum_{n\le y}\mu(n)\ll y\exp(-c\sqrt{\log y}),\qquad
+ \sup_{\alpha\in\R}\left|\sum_{n\le y}\mu(n)\exp(2\pi i n\alpha)\right|
+ \ll_A y(\log y)^{-A}.
+\end{equation}
+These are standard inputs; see \cite{MV,Davenport}. Partial summation supplies their interval and harmonic forms. We use the usual fixed-power divisor bounds, in particular $\sum_{n\le y}\tau(n)^j\ll_j y(\log(2y))^{C_j}$ and $\tau(n)^j\ll_{j,\ep} n^\ep$. These follow from the divisor convolution majorant by a fixed higher divisor function. Harmonic versions follow by partial summation. In applications of a sieve the level refers to the support bound for squarefree divisor weights, not to an exponent of distribution of primes.
+
+Related work includes Bourgain--Garaev's reciprocal estimates \cite{BG}, classical large-modulus variance and divisor switching \cite{Vaughan}, and the quadratic large sieve of Heath-Brown \cite{HB}. The complete-moment example below is about a rank-one reciprocal kernel, not about sheaves satisfying the additional hypotheses in \cite{FKMS}. For comparison, Leung~\cite{Leung} studies moments in progressions to a large fixed modulus under prime-tuple input; the switching proof below instead averages moduli, keeps the fixed nonzero-shift pair count unevaluated, and computes its secondary correction unconditionally. The matrix tests here concern factorizations of two different integers at a prescribed shift; reciprocity matrices for factors of a single discriminant also occur, for example, in \cite{FK}. No priority assertion for the classical tools or the general mechanisms is made.
+
+\section{A modulus average for reciprocal phases}
+\begin{theorem}\label{t:inverse}
+Let $R\ge2$, let $\alpha$ be a common complex sequence supported in an integer interval of length $P\ge1$, and let $w_q\ge0$ for $R<q\le2R$. Define
+\[
+ S_\alpha(q,c)=\sum_{(n,q)=1}\alpha_n\e_q(c\bar n),\qquad
+ P_\alpha(q)=\frac{\mu(q)}{\ph(q)}\sum_{(n,q)=1}\alpha_n.
+\]
+Then
+\begin{equation}\label{eq:inverse}
+ \sum_{R<q\le2R}w_q\max_{(c,q)=1}|S_\alpha(q,c)-P_\alpha(q)|
+ \ll (R+\sqrt P\log(2R))\norm{w}_2\norm{\alpha}_2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the units modulo $q$, expand the inverse phase in multiplicative characters. The coefficient of the principal character is exactly $\mu(q)/\ph(q)$ by the Ramanujan sum at a unit. Every other coefficient is a Gauss sum divided by $\ph(q)$, of magnitude independent of the unit $c$. If the character has primitive conductor $d$ and $q=dv$, its Gauss sum vanishes unless $(d,v)=1$ and $v$ is squarefree, in which case its magnitude is $\sqrt d$. To see this, use the Chinese remainder theorem over prime powers. At a prime dividing the conductor, any extra power of the prime in the modulus gives zero by summing the nontrivial additive character along lifts of a fixed lower residue. At a prime not dividing the conductor the local sum is principal, hence equals a Ramanujan sum, zero at a power exceeding the first. At the exact primitive conductor the Gauss sum has modulus $\sqrt d$ by additive orthogonality. These arguments also apply at the prime two.
+
+For a fixed $v$, define $\alpha^{(v)}_n=\alpha_n\one_{(n,v)=1}$ and
+\[
+ A_d^{(v)}=\frac1{\ph(d)}\sum_{\chi\bmod d}^{*}
+       \left|\sum_n\alpha^{(v)}_n\chi(n)\right|^2.
+\]
+By Cauchy--Schwarz in the character variable, the nonprincipal contribution with this $v$ and $d>1$ is at most
+\[
+ \frac{\sqrt d}{\ph(v)}(A_d^{(v)})^{1/2}.
+\]
+In particular the sequence entering the primitive large sieve is independent of $d$. Sum with the weights $w_{dv}$, using Cauchy--Schwarz in $d$ and \eqref{LS}. The result is at most
+\[
+ \norm w_2\norm\alpha_2\sum_{v\le2R}\frac{\sqrt{P+(2R/v)^2}}{\ph(v)}.
+\]
+The elementary bounds $\sum_{v\le y}\ph(v)^{-1}\ll\log(2y)$ and $\sum_{v\ge1}(v\ph(v))^{-1}<\infty$ prove \eqref{eq:inverse}. For example, use $v/\ph(v)=\sum_{e\mid v}\mu(e)^2/\ph(e)$ and the convergent corresponding Euler products. All inequalities are uniform in $c$ before the maximum is taken.
+\end{proof}
+As a genuine prime example, take $\alpha_n=(\log n)\one_{P<n\le2P,\ n\ {\rm prime}}$, $R=\sqrt P$, and $w_q=1$. The prime number theorem gives $\norm\alpha_2\ll\sqrt{P\log P}$. The mean over this modulus interval, divided by the number of moduli, is $O(P^{3/4}(\log P)^{3/2})$ for the centered inverse sum. This does not give the corresponding bound for each modulus. The common-sequence hypothesis in Theorem~\ref{t:inverse} is essential to its proof.
+
+\subsection{Exact complete moments of a reciprocal kernel}
+\begin{proposition}\label{p:moment}
+Let $q$ be an odd prime, $h\in\F_q^*$, $c\ge1$, $K(x)=\e_q(h/x)$ for $x\ne0$, and $K(0)=0$. For a tuple $\mathbf v=(v_1,\dots,v_{2l})$, set
+\[
+ F_{\mathbf v}(r)=\sum_{j\le l}(r+v_j)^{-c}
+          -\sum_{j>l}(r+v_j)^{-c}
+\]
+on the set of nonpoles. Let $T$ be the number of these inputs and $Z$ the number on which $F_{\mathbf v}=0$. Put
+\[
+ \Psi(r,s)=\prod_{j\le l}K(s(r+v_j)^c)
+             \prod_{j>l}\overline{K(s(r+v_j)^c)}.
+\]
+If $D\subset\F_q^*$ and $1\in D$, the two complete moments satisfy
+\begin{align*}
+ \sum_{\substack{r\in\F_q\\s\in\F_q^*}}\Psi(r,s)&=qZ-T,\\
+ \sum_{r\in\F_q}\sum_{\substack{s_1,s_2\in\F_q^*\\s_1/s_2\notin D}}
+ \Psi(r,s_1)\overline{\Psi(r,s_2)}&=(q-1-|D|)(qZ-T).
+\end{align*}
+\end{proposition}
+\begin{proof}
+At a pole all products vanish, even if repeated labels have opposite signs. Elsewhere $\Psi(r,s)=\e_q(hF_{\mathbf v}(r)/s)$. The sum over $s\ne0$ is $q-1$ if $F=0$ and $-1$ otherwise. In the second formula fix an allowed ratio $u=s_1/s_2$; the coefficient multiplying $1/s_2$ is $h(u^{-1}-1)F$, with $u\ne1$. The same orthogonality applies independently for each of the $q-1-|D|$ ratios.
+\end{proof}
+For $q>l$, an identically zero rational function above is exactly the multiset coincidence of the two $l$-tuples (compare the principal coefficient at every pole). Otherwise its numerator after clearing denominators has degree $O(cl)$, so $Z=O(cl)$. For tuples in a set of $V$ distinct residues, the multiset coincidences number $O_l(V^l)$. Hence the first absolute moment over such tuples is $O_{c,l}(qV^{2l}+q^2V^l)$, and the corresponding second one has the additional factor $q-1-|D|$. For four distinct poles and $c=1,l=2$, there is a more precise formula. Write the labels $a,b,c_0,d_0$, put $S=a+b,T_0=c_0+d_0,P_0=ab,Q_0=c_0d_0$, and suppose $S\ne T_0$. The numerator is
+\[
+ (T_0-S)r^2+2(Q_0-P_0)r+SQ_0-T_0P_0.
+\]
+Its discriminant is $4(a-c_0)(a-d_0)(b-c_0)(b-d_0)$; no pole is a root. Thus the first sum is $q\chi_q((a-c_0)(a-d_0)(b-c_0)(b-d_0))+4$, where $\chi_q$ is the quadratic character.
+
+There is a concrete reason not to use a mixed trace moment for a different class of kernels here. For $D=\{1\}$, let $G_{r,s_1,s_2}(v)=K(s_1(r+v)^c)\overline{K(s_2(r+v)^c)}$. In the square of the second complete moment summed over $\mathbf v\in\F_q^{2l}$, expansion gives the nonnegative expression
+\[
+ \sum_{a',b'}\left|\sum_{v\in\F_q}G_{a'}(v)\overline{G_{b'}(v)}\right|^{2l},
+\]
+where $a',b'$ range over the allowed triples $(r,s_1,s_2)$. Choose the same $r$, and inverse scale pairs $(t+\Delta,t)$ and $(u+\Delta,u)$ with $\Delta\ne0$, $t,u\notin\{0,-\Delta\}$ and $t\ne u$. The two functions coincide identically. There are exactly $q(q-1)(q-2)(q-3)$ such ordered pairs of triples. Their contribution is
+\[
+ q(q-1)(q-2)(q-3)(q-1)^{2l}\gg_l q^{2l+4}.
+\]
+For $l\ge3$ this is larger than the putative bound $O(q^{2l+3}+q^{l+6})$. It rules out that extension to the present kernel, not any theorem with hypotheses excluding it. In particular, the gallant-sheaf hypothesis in the mixed-moment statement of \cite[Prop.~5.3]{FKMS} cannot be replaced simply by the presence of a rational reciprocal phase.
+
+\subsection{A signed arithmetic reciprocal block}
+We now give a separate concrete application with a genuine prime modulus and a signed convolution. It uses Bourgain--Garaev's two-variable estimate, not the false extension just discussed. In the form needed here, their Theorem 9 \cite{BG} bounds the reciprocal bilinear sum on intervals of lengths $A,B$ in $\F_p^*$, with coefficient moduli at most one and $k\ne0$, by
+\begin{equation}\label{BG}
+ p^{1/8+o(1)} A^{3/4}B^{3/4}
+ (1+A^3/p)^{1/16}(1+B^3/p)^{1/16}.
+\end{equation}
+We only use it for $A,B\asymp p^{10/21}$; all endpoints are strictly inside the admissible interval length range, and a fixed arbitrarily small power loss is harmless.
+\begin{theorem}\label{t:block}
+Let $A=B=X^{1/4}$, $S=X^{1/2}$, $P=X^{21/40}$, $D=X^{1/1000}$, let $w\in C_c^\infty((1,2))$, and let $|\lambda_d|\le1$. Then, with $a\sim A$ denoting $A<a\le2A$ and similarly for the other variables,
+\begin{align}\label{block}
+ V={}&\sum_{p\sim P\ {\rm prime}}\log p
+ \sum_{\substack{d\le D\\d\ {\rm odd}}}\lambda_d
+ \sum_{\substack{a\sim A,b\sim B\\a,b\ {\rm odd}}}\mu(a)\Lambda(b)
+ \sum_{u\ {\rm odd}}w(u/S)\one_{pd\mid abu+2}
+ \ll_{w,H} XL^{-H}
+\end{align}
+for every fixed $H>0$. The nonzero-frequency portion is $O_{w,\ep}(X^{3981/4000+\ep})$ for each $\ep>0$.
+\end{theorem}
+\begin{proof}
+Because $pd$ is odd, any solution has $(ab,2pd)=1$. Poisson summation on the single residue class $u=(pd-2)\overline{ab}\bmod 2pd$ gives the factor $S/(2pd)$ and frequencies with Fourier factor $\widehat w(hS/(2pd))$. The phase is, up to sign convention,
+\[
+ \e_p(-h\overline{dab})\,\e_{2d}(h(pd-2)\overline{pab}).
+\]
+Here $p>D$ and CRT is valid even when $d$ has repeated prime powers. The second factor is a modulus-one function on the unit group modulo $2d$ of $ab$. Its normalized multiplicative Fourier coefficients have squared sum one, so their absolute sum is at most $\sqrt{\ph(2d)}\le\sqrt d$. Each character twist factors into the two coefficient rows, with their coprimality restrictions to $2d$. For $p\nmid h$ the first phase is nontrivial, and \eqref{BG}, after normalizing the $\Lambda$ row by $O(L)$, bounds the bilinear sum by $O_\ep(X^\ep(AB)^{15/16})$. We used $A^3,B^3>p$ and both intervals have length less than $p$. The factor
+\[
+ \frac{S}{2pd}\sum_{h\in\Z}|\widehat w(hS/(2pd))|\ll_w1
+\]
+is bounded uniformly because $pd/S\gg1$. Summing $\log p$ over the primes and $\sqrt d$ over $d$ gives
+\[
+ X^\ep P D^{3/2}(AB)^{15/16}
+ = X^{3981/4000+\ep}
+\]
+(after allowing a smaller preliminary $\ep$ to absorb $L$). When $h$ is a nonzero multiple of $p$, the Fourier argument is at least $S/(2d)$ in modulus; rapid Fourier decay and the trivial bilinear estimate give an arbitrarily small power error. These terms are not treated by \eqref{BG}.
+
+For $h=0$, the exact expression is
+\[
+ \frac{S\widehat w(0)}2\sum_{p\sim P}\frac{\log p}{p}
+ \sum_{d\le D,\,d\ {\rm odd}}\frac{\lambda_d}{d}
+ \sum_{\substack{a\sim A\\(a,2d)=1}}\mu(a)
+ \sum_{\substack{b\sim B\\(b,2d)=1}}\Lambda(b),
+\]
+since $a,b<p$. For $Q_0=2d$ use the identity $\mu(n)\one_{(n,Q_0)=1}=(\mu*h_{Q_0})(n)$, where $h_{Q_0}$ is the indicator of integers all of whose prime divisors divide $Q_0$. Split the convolution at $\sqrt A$. Formula \eqref{mob} bounds the short part by $A\exp(-c'\sqrt{\log A})\prod_{p\mid Q_0}(1-p^{-1})^{-1}$. The long part is at most $O(A^{3/4}\prod_{p\mid Q_0}(1-p^{-1/2})^{-1})$. The latter Euler product is $O(Q_0)$, and the former is polylogarithmic uniformly. The $b$ sum is $O(B)$ by the prime number theorem. Since $D A^{-1/4}$ is power-small, the zero frequency is $O_H(XL^{-H})$. This completes the bound, including powers in the $\Lambda$ row and all permissible common factors of the outer coefficients.
+\end{proof}
+Theorem~\ref{t:block} is a scoped convolution estimate; it neither replaces the genuine prime indicator by a divisor surrogate nor covers every factor-size configuration of a prime-pair correlation.
+
+\section{Shifted covariances near the full modulus scale}
+Let $Q=X/L^B$ with fixed $B>0$ and put
+\[
+ \vartheta_X(a;q)=\sum_{\substack{X<p\le2X\\p\equiv a\bmod q}}\log p,
+ \qquad D_q(a)=\vartheta_X(a;q)-\frac X{\ph(q)}\one_{(a,q)=1}.
+\]
+For an integer $h$, define the genuine prime correlation with both endpoints in the dyad by
+\[
+ T(h;X)=\sum_{\substack{X<p,p+h\le2X\\p,\,p+h\ {\rm prime}}}
+                 (\log p)\log(p+h).
+\]
+All these sums count ordinary primes. Fix a positive integer $W$ and let $u,v$ be positive divisors of $W$. Define
+\[
+ C_W(u,v;h)=\sum_{\substack{Q<q\le2Q\\(q,W)=1}}
+       \sum_{a\bmod q}D_q(ua)D_q(v(a+h)).
+\]
+\begin{theorem}\label{t:cov}
+For fixed $B,W,u,v,h$ with $h\ne0$,
+\begin{align}
+ C_W(u,u;h)&=\frac{\ph(W)}{W}Q\{T(uh;X)-X\sg(uh)\}+o(XQ),\label{equal}\\
+ C_W(u,v;h)&=o(XQ)\qquad (u\ne v).\label{unequal}
+\end{align}
+Equation \eqref{unequal} also holds for $h=0$. In particular
+\[
+ \frac{C_1(1,1;2)}{XQ}=\frac{T(2;X)}X-2C_2+o(1).
+\]
+\end{theorem}
+\begin{proof}
+We give the divisor switching and its secondary term explicitly. For any $h$, write
+\[
+ R_h(d)=\#\{a\bmod d:(a(a+h),d)=1\},\qquad
+ g_h(d)=\frac{dR_h(d)}{\ph(d)^2}.
+\]
+This is multiplicative and has constant value on positive powers of each prime; its value at a prime is $p/(p-1)$ if $p\mid h$ (also if $h=0$), and $p(p-2)/(p-1)^2$ otherwise.
+
+\emph{Centering.} Since $2Q<X$ eventually, $D_q$ vanishes on nonunits. Each mixed term after expanding $C_W$ equals
+\begin{equation}\label{mixed}
+ X^2\sum_{\substack{q\sim Q\\(q,W)=1}}\frac{g_h(q)}q+O_A(X^2L^{-A}),
+\end{equation}
+for every fixed $A$. For instance, in the term with the true prime at $ua$, the complementary unit test becomes $(p+uh,q)=1$. Open it with $\sum_{d\mid(q,p+uh)}\mu(d)$; if $(d,h)>1$ the corresponding reduced class is empty. For $d\le L^C$ use Siegel--Walfisz, with any prescribed logarithmic saving. Summing the resulting errors is harmless since
+\[
+ \sum_{\substack{q\sim Q\\d\mid q}}\ph(q)^{-1}
+ \ll \ph(d)^{-1}\ll L^{C_0}/d
+\]
+for an absolute $C_0$, using $\ph(dv)\ge\ph(d)\ph(v)$. For $d>L^C$ the literal progression count weighted by $\log p$ is at most $O((X/d+1)L)$, and its principal at most $X/\ph(d)$. Thus the tail in \eqref{mixed}, including the factor $X$, is $O_A(X^2L^{-A})$ on choosing $C$ sufficiently large. The other mixed term has the same proof with $p-vh$. The deterministic double-centering term is exactly the main in \eqref{mixed}. The net subtraction is therefore one copy of that main.
+
+Write $g_h=1*c_h$, where $c_h$ is multiplicative and supported on squarefree numbers, with $c_h(p)=g_h(p)-1$. The elementary harmonic summation over $q\sim Q$, with the finite coprimality restriction, gives
+\begin{align}\label{Cw}
+ \sum_{\substack{q\sim Q\\(q,W)=1}}g_h(q)/q
+ &=A_W(h)\log 2+O_{W,h,\ep}(Q^{-1+\ep}),\\
+ A_W(h)&=\prod_{p\nmid W}(1+c_h(p)/p)\prod_{p\mid W}(1-1/p).\notag
+\end{align}
+Indeed inclusion-exclusion for the finite restriction and expansion over $d\mid q$ reduce the inner sum to a harmonic interval of ratio two with error $O_W(d/Q)$; $\sum_d |c_h(d)|d^{-\ep}<\infty$ even when $h=0$. The omitted tail in the main is bounded by the same $O(Q^{-1+\ep})$. This error times $X^2$ is $o(XQ)$.
+
+\emph{Switching.} Write $u=g s,v=g t$ with $(s,t)=1$, and $b=gsth$. The congruence in the true--true term is
+\[
+ s p'-t p-b=kq.
+\]
+If $k=0$ and $u=v$, it contributes $T(uh;X)$ for each allowed modulus. If $s\ne t$, no such pair exists: a prime divisor of $st$ would divide one of the two genuine giant primes. The same observation implies $(kq,st)=1$ for any pair with $k\ne0$. The nonzero $k$ satisfy $|k|\ll_W L^B$.
+
+Let $H(w)$ be the area density of $s y-t x-b=w$ in the square $X<x,y\le2X$. It includes the Jacobian $1/s$ when integrating in $y$. Thus $H\ge0$, $\int H=X^2$, $H$ is continuous piecewise linear with $O_W(1)$ breaks, bounded slopes, and support of length $O_W(X)$ inside $[-O_{W,h}(X),O_{W,h}(X)]$. For $k>0$ the switched strip is $kQ<w\le2kQ$; for negative $k$ use the reflected strip. Enforce $(q,W)=1$ by $\sum_{d\mid W,\,d\mid q}\mu(d)$ (only squarefree $d$ contribute). In the strip the modulus is now $|k|d$. All these moduli are polylogarithmic. Define $g_0(j)=0$ if $(j,st)>1$ and $g_0(j)=g_b(j)$ otherwise, using the convention $g_b=g_{h=0}$ when $b=0$.
+
+The primitive residue density of the equation in two prime variables is $g_0(|k|d)/(|k|d)$. To justify its use on the strip, fix $p$ and evaluate the permitted residue classes for $p'$ over the clipped interval by Siegel--Walfisz. The number of classes is at most a fixed power of $L$. For the subsequent $p$ sum in its own permitted reduced classes, the clipped interval length is a piecewise linear function with total variation $O_W(X)$. Partial summation and Siegel--Walfisz give aggregate error $O_{A,W,h,B}(X^2L^{-A})$, choosing the saving to absorb all polylogarithmic moduli and strip counts. The change $w=kr$ then gives the complete nonzero-$k$ principal as
+\begin{equation}\label{switched}
+ \sum_{d\mid W}\frac{\mu(d)}d\int_Q^{2Q}\sum_{k\ge1}
+           g_0(dk)\{H(kr)+H(-kr)\}\,dr.
+\end{equation}
+In particular no averaging hypothesis about prime pairs is used on the $k=0$ term.
+
+\emph{Secondary term for $h\ne0$.} Write $g_0=1*c$, with squarefree-supported $c$ given by $c(p)=-1$ at $p\mid st$ and $g_b(p)-1$ otherwise. Apart from finitely many primes, $c(p)=-1/(p-1)^2$, so $\sum |c(j)|j^{1-\ep}<\infty$ for any $\ep>0$. For each squarefree $d\mid W$ with $g_0(d)\ne0$, put
+\[
+ A_d=g_0(d)\prod_{p\nmid d}(1+c(p)/p),\qquad
+ S_d=g_0(d)\prod_{p\nmid d}(1+c(p)).
+\]
+If $g_0(d)=0$ both constants are zero. Direct convolution with $1$ proves
+\begin{equation}\label{riesz}
+ \sum_{1\le k\le Y}g_0(dk)(Y-k)
+ =\tfrac12 A_dY^2-\tfrac12 S_dY+O_{\ep,W,h}(1+Y^\ep).
+\end{equation}
+In fact for $e\le Y$, $\sum_{m\le Y/e}(Y-em)=Y^2/(2e)-Y/2+O(e)$. Summing this against $c(e)$ restricted to $(e,d)=1$ and multiplying by $g_0(d)$ gives the formula; the errors from $e>Y$ obey the same bound by the absolute weighted sum just proved.
+
+For $w\ge0$, $H(w)+H(-w)$ is a finite linear combination of ramps $(b_j-w)_+$ with bounded coefficients and $0\le b_j\ll_W X$. This follows by taking slope jumps, since the function is continuous piecewise linear and eventually zero. Its integral on the positive half-line is $X^2$, and its value at zero is $2H(0)$. Apply \eqref{riesz} to each ramp at $w=kr$. The sum over $k$ in \eqref{switched} equals
+\[
+ A_dX^2/r-S_dH(0)+O_{W,h,\ep}\bigl(r(1+(X/r)^\ep)\bigr).
+\]
+Integrating the error over $r\sim Q$ gives $o(XQ)$ for $0<\ep<1$. At unequal slopes some prime of $st$ remains outside $d$ whenever $g_0(d)\ne0$, so $S_d=0$. At equal slopes $s=t=1$, $S_d=\sg(uh)$ for every $d\mid W$ (including zero factors when $uh$ is odd), and $H(0)=X-|uh|$ for large $X$. Its contribution in \eqref{switched} is therefore
+\[
+ -\frac{\ph(W)}W\sg(uh)XQ+o(XQ).
+\]
+The leading coefficient is $\sum_{d\mid W}\mu(d)A_d/d=A_W(h)$: at $p\mid W$ outside $st$ the local factor is $(1+c(p)/p)-(1+c(p))/p=1-1/p$; at $p\mid st$ it is already $1-1/p$. At primes outside $W$, $g_b(p)=g_h(p)$. This cancels \eqref{Cw} exactly at the leading scale. Finally the number of allowed $q$ is $\ph(W)Q/W+O_W(1)$; the error on the equal-slope diagonal is $O(XL^2)=o(XQ)$. These calculations prove \eqref{equal}--\eqref{unequal} for $h\ne0$.
+
+\emph{Zero shift, unequal slopes.} Here $st>1$. For $d\mid W$ with $g_0(d)\ne0$, the Dirichlet series of $g_0(dk)$ is
+\begin{align*}
+ \mathcal D_d(w)={}&g_0(d)\zeta(w)\zeta(w+1)
+ \prod_{p\mid st}(1-p^{-w})(1-p^{-w-1})\prod_{p\mid d}(1-p^{-w-1})\\
+ &\cdot\prod_{p\nmid std}(1+p^{-w}/(p-1))(1-p^{-w-1}).
+\end{align*}
+The last product is normally convergent on $\Re w>-1/2$. The only pole crossed in shifting the first Riesz Perron integral $\mathcal D_d(w)Y^{w+1}/(w(w+1))$ from $\Re w>1$ to $\Re w=-1/10$ is at one and the possible simple integrand pole at zero. In fact $\mathcal D_d$ is regular at zero, because $st>1$. The classical zeta convexity and functional-equation bounds make the integral absolutely convergent on the shifted line, with error $O_W(1+Y^{9/10})$: on this line the two zeta factors grow together at most as $(1+|\Im w|)^{13/20+\ep}$. The horizontal integrals tend to zero, using the same bounds on the intervening strip. Equivalently, the first Riesz Perron formula follows by integrating the absolutely convergent Dirichlet series against the elementary ramp kernel. Thus \eqref{riesz} is replaced by $A_dY^2/2+\mathcal D_d(0)Y+O_W(1+Y^{9/10})$, with $A_d$ the residue at one. If $st$ has at least two distinct prime divisors then $\mathcal D_d(0)=0$. If it has exactly one, one of $s,t$ is one and the other is at least two; the dilated dyads have disjoint interiors, so $H(0)=0$. In either event the linear term contributes zero in \eqref{switched}. The leading local comparison with \eqref{Cw} is unchanged. Integration of the error gives $O_W(Q^2(1+(X/Q)^{9/10}))=o(XQ)$. This proves the remaining case.
+\end{proof}
+The equal-dilation zero-shift variance is independent of the dilation by permutation of the residue classes. Its classical leading behavior is a larger scale than \eqref{equal}; see the large-modulus variance literature \cite{Vaughan}. Theorem~\ref{t:cov} gives the shifted discrepancy at the secondary scale, not its sign. Even a positive semidefinite covariance constraint permits a nonzero negative shifted coefficient of this size: a nonnegative trigonometric density $L-2\sg(2)\cos(4\pi t)$ has precisely such coefficients at shifts $\pm2$. This is a numerical Fourier model, not a replacement for the prime rows.
+
+\subsection{Localization to high primitive data}
+Let $h\ne0$ be fixed, and take $W=u=v=1$. Characters are extended by zero on nonunits. Write
+\begin{align*}
+ E_q(\chi)&=\sum_{X<p\le2X}(\log p)\chi(p)-X\one_{\chi=\chi_0},\\
+ K_q(\chi,\psi)&=\frac1{\ph(q)}\sum_{a\bmod q}\overline{\chi(a)}\psi(a+h).
+\end{align*}
+By Fourier inversion the covariance is exactly
+\begin{equation}\label{charcov}
+ \sum_{q\sim Q}\frac1{\ph(q)}\sum_{\chi,\psi\bmod q}
+       E_q(\chi)\overline{E_q(\psi)}K_q(\chi,\psi).
+\end{equation}
+\begin{theorem}\label{t:cond}
+For each $A>0$ there is a constant $C=C(A,B,h)$ such that restricting \eqref{charcov} to
+\[
+ \cond(\chi),\ \cond(\psi),\ \cond(\chi\overline\psi)>q/L^C
+\]
+changes it by $O_{A,B,h}(XQ/L^A)$.
+\end{theorem}
+\begin{proof}
+In the multiplicative Fourier basis $K_q$ is translation by $h$ compressed to functions supported on the units, so it is a contraction. (Taking a transpose or conjugate does not change any norm used below.) For $f\mid q$ the mask $\cond(\chi\bar\psi)\mid f$ pinches the matrix into coset blocks of the character subgroup lifted from modulus $f$. This pinching is also a contraction. For a relative conductor cutoff $Y$, the mask $\cond(\chi\bar\psi)\le Y$ is the sum of these masks with coefficients
+\[
+ a_f=\sum_{\substack{f\mid d\mid q\\d\le Y}}\mu(d/f).
+\]
+Only $f\le Y$ enter and $\sum|a_f|\le\tau(q)^2$. Individual conductor restrictions are coordinate projections.
+
+Parseval and the trivial length of a progression give the per-modulus bound
+\begin{equation}\label{energy}
+ \mathcal E_q=\ph(q)^{-1}\sum_\chi|E_q(\chi)|^2
+ =\sum_a |D_q(a)|^2\ll X L^{B+C_0},
+\end{equation}
+with absolute $C_0$. Indeed $\vartheta_X(a;q)\ll L(1+X/q)$ and $\sum_a\vartheta_X(a;q)\ll X$, while $X^2/\ph(q)\ll XL^{B+C_0}$. Discard $q$ with $\tau(q)>L^J$ or whose part $q_h$ supported on primes dividing $h$ exceeds $L^J$. By fixed divisor moments, $\sum$ of the discarded energies even with an extra factor $\tau(q)^4$ is $O_A(XQ/L^A)$, on choosing $J$ large enough. For the second restriction, the count of such $q$ is bounded by
+\[
+ Q\sum_{d>L^J,\ p\mid d\Rightarrow p\mid h}d^{-1}
+      +O_h((\log X)^{\omega(|h|)})\ll_h Q L^{-J/2}+L^{O_h(1)}.
+\]
+The weighted version follows by Cauchy--Schwarz and the divisor moments. For $|h|=1$ this restriction is empty. We work on the remaining moduli, with all these auxiliary factors bounded by fixed powers of $L$.
+
+If a character is induced from primitive conductor $d$, its prime sum equals the primitive sum since all primes in the dyad exceed $q$. The principal subtraction is the same at conductor one. Also $\sum_{q\sim Q,d\mid q}1/\ph(q)\ll L^{C_0}/d$. Consequently the energy of the individual conductors $d\le2Q/L^{C_1}$, even with a fixed additional polylogarithmic weight on the good moduli, can be made $O_M(XQ/L^M)$ for any fixed $M$. To prove this, for $d\le L^R$ use Siegel--Walfisz with sufficiently large saving. On a dyad $D<d\le2D$ above $L^R$, use \eqref{LS} on the log-prime sequence, whose squared norm is $O(XL)$. After the factor $1/d$ the bound is
+\[
+ \ll XL(X/D+D).
+\]
+Choose $R$ and $C_1$ sufficiently large relative to the required saving, $B$, and the polynomial losses. Summing dyads proves the assertion. Cauchy--Schwarz with \eqref{energy} and the pinched norm bound removes pairs with a low individual conductor, including when a relative conductor mask is present.
+
+It remains to bound low relative conductors on high individual data. In the physical unit space, a coset block of the subgroup from $f$ consists of functions $\chi_*(a)u(a\bmod f)$. Its compressed translation is multiplication by the unit-lift average
+\[
+ \frac1{\#\{a\in(\Z/q)^*:a\equiv x\bmod f\}}
+ \sum_{\substack{a\in(\Z/q)^*\\a\equiv x\bmod f}}
+     \chi_*((a+h)/a)
+\]
+followed by $u(x+h)$; nonunit arguments contribute zero. The norm is at most the maximum modulus of these averages, because the unit classes modulo $f$ have equal lift sizes and the partial translation is a contraction. The average factors by CRT.
+
+At $p\nmid h$, write $p^a\Vert q$, $p^e\Vert f$, and let $p^b$ be the local conductor of $\chi_*$. If $e\ge1$, and both $x$ and $x+h$ are units, $a'\mapsto 1+h/a'$ maps the lifts of $x$ bijectively onto the lifts of a fixed unit modulo $p^e$. The local average is zero if $b>e$, and has modulus at most one otherwise. If $x+h$ is nonunit the average is zero. If $e=0$, the map on unit lifts ranges over all unit residues except those congruent to one modulo $p$, with the nonunit image excluded. The normalized sum is zero for $b\ge2$, has modulus $1/(p-1)$ for $b=1$, and is at most one for $b=0$. These follow by subtraction of the full-unit character sum and the sum over lifts of one. At $p\mid h$ we use just the bound one.
+
+A nonzero block containing a character of conductor $d>q/L^{C_1}$ therefore has its good conductor part at primes dividing $f$ bounded by $f$; away from $f$ its good conductor is squarefree, with the penalty $1/(p-1)$ per such prime. Twisting within the coset cannot change a conductor exponent greater than $e$. Including $q_h\le L^J$ and the harmless ratio $q/\ph(q)$, its norm is bounded by
+\[
+ O(L^{J+C_0} f/d)\ll L^{J+C_0+C_1} f/q.
+\]
+Thus on the individually high subspace, the entire relative-conductor mask $Y=q/L^{C_2}$ has norm at most $L^{2J+J+C_0+C_1-C_2}$, up to a constant. Choose $C_2$ sufficiently large, then apply \eqref{energy}. This removes the low relative part. Taking $C=C_2\ge C_1$ gives the common threshold in the statement: the pairs thereby reintroduced between the two individual thresholds have negligible energy by the earlier individual-conductor argument, also within a pinched mask. All savings can be chosen in the indicated order. This proves the theorem.
+\end{proof}
+The restriction is to three large conductors, not just two. Theorem~\ref{t:cond} leaves their joint bilinear form unevaluated. It is consistent with a shifted covariance of either sign at the $XQ$ scale.
+
+\section{Harmonic inversion of true gap correlations}
+For $f(n)=(\log n)\one_{X<n\le2X,\ n\ {\rm prime}}$, put $R(j)=\sum_n f(n)f(n+j)$. We record a further arithmetic localization, independent of the large-modulus switching above. Its one additional input is Koukoulopoulos' unconditional short-progression theorem \cite[Theorem 1.1 and (1.2)]{Kouk}: for fixed $\eta>0$, common interval length $w$, and $D^2\le w/X^{1/6+\eta}$, the integral over a dyad of length comparable to $X$ of the sum, for $q\le D$, of the maximal primitive-residue error for prime logarithmic counts in $(y,y+w]$ is $\ll_A Xw/L^A$. The theorem is used only at polynomial $w\le X^{1-\eta'}$ with positive lower exponent exceeding $1/6+\eta$, and fixed slack in the modulus bound. The cited theorem is stated for the logarithmically weighted ordinary primes, so no proper-prime-power removal is needed. Finite changes in the enclosing dyads affect only constants.
+\begin{theorem}\label{t:harmonic}
+Fix either
+\[
+ U=\exp(L^a),\quad 0<a<1,\quad V=X^v,\quad 1/6<v<1,
+\]
+or $U=X^u,V=X^v$ with $0<u<v-1/6$ and $u+v<1$. For every fixed $A>0$,
+\begin{equation}\label{harmonic}
+ \sum_{r\le U,\ s\le V}\frac{\mu(r)}{rs}R(2rs)
+ =R(2)-2C_2 X+O_A(X/L^A).
+\end{equation}
+The parameters $a,u,v$ are fixed, as appropriate to the case.
+\end{theorem}
+\begin{proof}
+Set $H=UV$. The complete triangular sum $rs\le H$ is exactly $R(2)$, since the coefficient of $R(2j)/j$ is $\sum_{r\mid j}\mu(r)$. Remove $r>U$ by the Fourier formula for $R(j)$ in terms of $|\sum_n f(n)\exp(2\pi i n\alpha)|^2$. On each dyad in $r>U$ the incomplete harmonic sum $\sum\mu(r)\exp(2\pi i\,2sr\alpha)/r$ is uniformly $O_M((\log U)^{-M})$ by \eqref{mob}. This includes the partial endpoints $r\le H/s$. Summing the $r$ dyads and the harmonic $s$ weights and using Parseval, $\sum |f|^2\ll XL$, shows that the total removed is $O_M(XL^3(\log U)^{-M})=O_A(XL^{-A})$ with suitable $M$.
+
+The remaining triangular flank $r\le U,s>V,rs\le H$ is
+\begin{equation}\label{flank}
+ \sum_{n} f(n)\sum_{r\le U}\mu(r)
+ \sum_{\substack{2rV<h\le2H\\2r\mid h}}\frac2h f(n+h).
+\end{equation}
+In the inner sum extend the prime logarithmic count beyond $2X$ to $2X+2H$. The difference comes from $n$ within $2H+O(1)$ of the upper dyad boundary, and is $O(HL^4)$ by the literal harmonic weights and $|f|\ll L$. The same boundary cost is harmless for the principal integral. Since $H\le X^{1-c}$ for some fixed $c>0$, it is smaller than $XL^{-A}$.
+
+To evaluate the extended sum, partition $h$ into $O(L)$ dyads $W_0<h\le2W_0$. Active moduli have $2r\ll\min(U,W_0/V)$; therefore their squared maximum divided by $W_0$ is $O(U/V)\le X^{-1/6-\eta}$ with fixed positive slack. Each dyad is partitioned into integer cells of lengths $w\asymp W_0 L^{-C}$, for a large fixed $C$. A short final cell may be avoided by choosing all lengths equal up to one. The same short-progression input applies to each common cell length, with smaller fixed slack. For a cell starting at integer offset $j$, the prime AP start is $y=n+j$ and the residue class is $n\bmod 2r$, primitive since $n$ is a prime exceeding $2r$. For integer cell length, the error as a function of the real start $y$ is constant on each interval $[m,m+1)$, with the integral principal unchanged. The sum over all integer starts bounds the prime-restricted sum of absolute errors, at a further cost $O(L)$ for the source weight. The cited integral estimate gives $O_A(Xw L^{-A})$ after choosing its logarithmic precision to absorb this factor. Multiplying by $O(1/W_0)$ for the harmonic weight and summing cells and dyads gives $O_A(X L^{-A})$.
+
+Cells crossing an endpoint $2rV$ or $2H$ are bounded by the full nonnegative prime count, plus the preceding error; there are only boundedly many such cells per $r$ per dyad. Their principal harmonic weight is $O(L^{-C}/\ph(2r))$. Likewise freezing $2/h$ on each complete cell has relative error $O(L^{-C})$; the total absolute principal after summation over $r$ is $O(XL^2)$. These errors are all arbitrarily log-small by the choice of $C$. This explains why the theorem can be applied at common lengths rather than at varying lower endpoints. After integration of $2/h$ and the prime number theorem for the source sum, \eqref{flank} is
+\begin{equation}\label{flankmain}
+ 2X\sum_{r\le U}\frac{\mu(r)}{\ph(2r)}\log(U/r)+O_A(X/L^A).
+\end{equation}
+Its Dirichlet series is
+\[
+ \sum_r\frac{\mu(r)}{\ph(2r)}r^{-t}
+ =(1-2^{-1-t})\prod_{p>2}(1-p^{-t}/(p-1))
+ =\frac{G(t)}{\zeta(1+t)}.
+\]
+The factor $G$ has an absolutely convergent Dirichlet series for $\Re t>-1/2$ and $G(0)=C_2$; this follows by taking out $(1-p^{-1-t})$ at the odd primes. By \eqref{mob}, the harmonic M\"obius sum and its first logarithmic moment converge with arbitrary logarithmic precision to $0$ and $-1$, respectively, as also follows from $1/\zeta(1+t)=t+O(t^2)$ at zero. Convolving with the absolutely convergent $G$ (split its variable at $\sqrt U$ and bound the remaining weighted tail by its absolute convergence) gives the sum in \eqref{flankmain} as $C_2+O_M((\log U)^{-M})$. Removing the flank from the exact triangle proves \eqref{harmonic}.
+\end{proof}
+For $2\le j\le\min(U,V)$, the coefficient of $R(2j)$ in \eqref{harmonic} is exactly zero. The proper terms outside that region supply the nonzero signed main $-2C_2 X$. The $r=s=1$ term remains the unknown target; this is not an average-shift proof of its positivity.
+
+\section{Quadratic-symbol matrices on proper prime products}
+We turn to a different projection on actual neighboring factorizations. The elementary character expansions are over the full moduli; the primitive conductors enter only after grouping. Along with \eqref{LS} we use Heath-Brown's quadratic large sieve \cite[Theorem 1]{HB}:
+\begin{equation}\label{QLS}
+ \sum_{\substack{q\le H\\q\text{ odd squarefree}}}
+ \left|\sum_{\substack{n\le Z\\n\text{ odd squarefree}}}b_n(n/q)\right|^2
+ \ll_\ep (HZ)^\ep(H+Z)\sum_n |b_n|^2.
+\end{equation}
+The notation $(n/q)$ denotes a Jacobi symbol, with value zero at nonunits. Restriction of $q$ to primes is allowed by positivity. A restriction of $n$ to squarefree values is essential to this input; we will handle repetitions separately.
+
+\begin{theorem}[Proper-column cancellation]\label{t:matrix}
+Fix integers $k\ge2,m\ge1$ and positive $\delta,\ep$. Take $k$ genuine distinct odd primes $p_i\ge X^\delta$, in prescribed macroscopic exponent boxes, with $N=\prod_i p_i\in(X,2X]$. Take ordered distinct odd primes $q_j\ge X^\delta$ dividing $N+2$, with $Q_0=\prod_j q_j$. Allow independent complex weights $|\alpha_i(p_i)|\le1$ and arbitrary joint coefficients $b(t,\mathbf q)$ bounded by $\tau(t)^C$, where $C$ is fixed and
+\[
+ t\text{ is odd squarefree},\quad (t,Q_0)=1,\quad
+ tQ_0\le X^{1/2-\ep},\quad t\mid N+2.
+\]
+For a fixed binary matrix $e=(e_{ij})$, if at least one column is not constant, the sum over these rows of
+\begin{equation}\label{spin}
+ b(t,\mathbf q)\prod_i\alpha_i(p_i)\prod_{i,j}(p_i/q_j)^{e_{ij}}
+\end{equation}
+is $O(X^{1-c})$ for some $c>0$ depending on the fixed data. Fixed angular boxes, slot orderings and fixed residue class restrictions on the prime labels, including modulo eight, are permitted.
+
+Consequently any compatible prescribed pattern on the selected columns has uncolored weight times $2^{-(k-1)m}$, with an additive $O(X^{1-c})$ error. Compatibility means that the product in column $j$ is $(-2/q_j)$; the assertion is relative to the actual uncolored weight, not a claim of an independently evaluated main term for that weight.
+\end{theorem}
+\begin{proof}
+The actual distinctness restriction on left primes can first be omitted at a power cost: if $p^2\mid N$ for some $p\ge X^\delta$, there are $O(X^{1-\delta}+\sqrt X)$ such integers in the dyad. The number of their left factorizations and allowed right tags, including the weights of $t$, is $X^{o(1)}$ by the divisor bounds. Thus removing this restriction only enlarges the error. We first work on rectangular left boxes with lengths $P_i$ in dyadic scales, $\prod_i P_i\asymp X$. The endpoint and shape restrictions will be restored below.
+
+Expand the congruence $N\equiv-2\pmod{tQ_0}$ by multiplicative characters. All moduli are odd and squarefree. Factor $t=cf$ with the nonprincipal character components on primes of $c$ and principal components on $f$. Fix $f$; its cost is at most $\tau(f)^C/\ph(f)$, summable to a fixed power of $L$. At a selected prime $q_j$, call the principal and the quadratic character exceptional and all other characters generic. Fix the set of exceptional slots, the exceptional primes and their character choices; their harmonic cost is $\prod_{j\text{ exceptional}}(q_j-1)^{-1}$, summed over polynomial prime bands at a polylogarithmic cost. All unit restrictions involving these fixed moduli can now be put into the separate left rows. So can their fixed character twists.
+
+Group the remaining primitive conductor as
+\[
+ A=c\prod_{j\text{ generic}}q_j.
+\]
+For a given $A$, the number of reconstructions of $c$ and the ordered generic slots is at most $\tau(A)^m$. Their coefficients, including $b(t,\mathbf q)$, are bounded by $X^{o(1)}$. The character weight is $1/\ph(A)$ times the fixed harmonic factors. On a dyad $V<A\le2V$ each left polynomial is twisted by the primitive character modulo $A$ and by a quadratic character at some of the generic primes. At every generic prime, multiplication by a quadratic character still gives a nonprincipal local component. Thus for each reconstruction every twisted character is primitive modulo $A$, and twisting is injective. We may enlarge its positive moment sum to all primitive characters. Importantly, the left sequence after the fixed masks and fixed twists is independent of $A$ and of the generic primes. This is why arbitrary joint coefficients on the right, but not arbitrary joint coefficients on the left, can be absorbed at this point.
+
+\emph{Conductor above a small power.} Suppose $V\ge X^\nu$ with a small fixed $\nu>0$ to be chosen. At an exponent point $a_i>0$ with $\sum a_i=1$, choose
+\[
+ h_i=\lceil1/a_i\rceil-1.
+\]
+All are positive integers with $a_i h_i<1$ and $1<\sum_i 1/h_i\le2$: the last inequality follows from $1/h_i\le2a_i$. The polynomial in the $i$th slot has $2h_i$th moment, over primitive characters at $A\sim V$, at most
+\[
+ X^{o(1)}(V^2+P_i^{h_i})P_i^{h_i}.
+\]
+Indeed its $h_i$th power is a polynomial of length $O(P_i^{h_i})$ with fixed-divisor bounded coefficients, so \eqref{LS} applies. The enlarged collection of moduli, reconstructions and characters has size $O(V^2X^{o(1)})$. Apply H\"older with exponents $2h_i$ and the constant function to fill the missing exponent, and include $1/\ph(A)\ll X^{o(1)}/V$. If $v_0=\log V/\log X$, the resulting exponent relative to $X$ is
+\begin{equation}\label{F}
+ F(v_0)=-\tfrac12+v_0+
+ \sum_i\frac{(a_i h_i-2v_0)_+}{2h_i}.
+\end{equation}
+It is convex, equals zero at $0$ and $1/2$, has strictly negative right derivative at zero (since $\sum 1/h_i>1$), and strictly positive left derivative at $1/2$ (since all $a_i h_i<1$). Hence it is strictly negative at every interior point: attaining its endpoint chord at an interior point would force it to be affine on the interval. The bound is uniform on $[\nu,1/2-\ep]$ at this exponent point. The same integers $h_i$ work in a neighborhood, with strict inequalities and a slightly smaller saving, by continuity. Compactness of the allowed left exponent simplex gives a finite covering. The actual dyadic exponents have sum $1+O(1/L)$; this perturbation affects only the $X^{o(1)}$ factor. This proves a uniform power saving in this conductor range, including all generic-column configurations.
+
+\emph{Small conductor.} Take $\nu<\delta$. If $A<X^\nu$ every selected prime is exceptional. Sum over $c=A$ and its primitive characters at the crude cost $O(X^{2\nu})$. Fix a nonconstant column and write $q$ for its selected prime. After the possible quadratic flip from the exceptional character, this column still has a nonempty proper subset of twisted left slots. Let $D_1$ be the product of those slots and $E_1$ the product of the others. Both products have lengths $Z_1,Z_2\gg X^\delta$ and $Z_1Z_2\asymp X$. Fix $f,c$ and all the other exceptional primes and choices; their harmonic factors and masks remain as before. The left coefficients now group into independent sequences on $D_1,E_1$, of divisor-bounded size. The remaining quadratic symbol is $(D_1/q)$. The joint coefficient is bounded absolutely, as is the unit-modulus character factor at $-2$.
+
+We may omit $(q,E_1)=1$ at cost $O(X^{1-\delta+o(1)})$ before the $X^{2\nu}$ small-conductor summation: for each $E_1$, $\sum_{q\mid E_1,\,q\ge X^\delta}(q-1)^{-1}\ll X^{-\delta+o(1)}$. The condition $(q,D_1)=1$ is already enforced by the symbol. For the application of \eqref{QLS}, delete repeated prime factors within $D_1$. If there is more than one slot, $Z_1\gg X^{2\delta}$ and the number of values with a repeated large prime is $O(Z_1/X^\delta+\sqrt{Z_1})$; the coefficient and harmonic losses are $X^{o(1)}$. If there is only one slot its values are already prime. This deletion, too, costs $O(X^{1-\delta+o(1)})$ before the small-conductor sum. Write the remaining coefficient as $d_n$ on odd squarefree $n$ of length $O(Z_1)$, with $\sum |d_n|^2\ll Z_1 X^{o(1)}$. On $q\sim H$ the quadratic large sieve and Cauchy--Schwarz give
+\begin{align*}
+ \sum_{q\sim H\ {\rm prime}}\frac1{q-1}\left|\sum_n d_n(n/q)\right|
+ &\ll X^{o(1)}\sqrt{(H+Z_1)Z_1/H}\\
+ &\ll X^{o(1)} Z_1(H^{-1/2}+Z_1^{-1/2}).
+\end{align*}
+The remaining $E_1$ amplitude is $O(Z_2X^{o(1)})$. Both lengths in the saving are polynomial since $q\ge X^\delta$. Taking $\nu$ sufficiently small relative to $\delta$ covers the small-conductor cost, all discarded repeats and coprimality exceptions. This also covers $A=1$. The use of the real-character large sieve here is crucial; the ordinary large sieve alone does not give a uniform saving as $v_0\to0$ in \eqref{F}.
+
+\emph{Endpoints.} One may impose the product cutoff and ordering without a relative prime-number theorem in short intervals. Subdivide each left dyadic interval into boxes of relative width $X^{-\xi}$, for a small fixed $\xi>0$. Boxes intersecting the product boundary have $N$ in intervals of length $O(X^{1-\xi})$, so their actual mass is $O(X^{1-\xi+o(1)})$ by the divisor bounds. For two left slots whose boxes straddle the same-prime ordering boundary, the primes differ by $O(P_iX^{-\xi})$ at comparable scales; counting all integer pairs and multiplying by the product of the remaining lengths gives the same type of power saving (choose $\xi<\delta/2$). The same argument with the corresponding multiplicative width handles fixed exponent-box boundaries, or fixed linear shape walls with a nonzero coefficient in one left variable. The retained boxes lie wholly in the required region. Each rectangular estimate above still uses its original dyadic length bound, so its saving is unchanged. Their number is $O(X^{k\xi}L^k)$; choose $\xi$ after the two conductor savings so that this cost is absorbed. Right-label restrictions are part of the joint coefficient, not left-slot restrictions. Fixed left congruence classes are separate row masks throughout. This justifies the stated sharp constraints.
+
+Finally a constant column has spin exactly $(-2/q_j)$ raised to its column bit, by the true congruence. Expanding the indicator of a prescribed column pattern into its $2^k$ Fourier monomials leaves only the two constant monomials in that column at the uncolored main scale. In a compatible pattern they add, and in an incompatible pattern the indicator is identically zero. Applying this to every column yields the factor $2^{-(k-1)m}$. The finite number of nonconstant monomials costs only a constant. This proves the theorem.
+\end{proof}
+
+\subsection{An uncolored distribution input for the final-column comparison}
+For clarity we give the needed ordinary convolution distribution estimate. It concerns a product of genuine prime slots, not a conjectural prime-pair sequence.
+\begin{lemma}\label{lem:BV}
+Fix $k\ge2,\delta,\ep>0$ and prime slots in fixed angular boxes in $N\sim X$, all above $X^\delta$. Give each slot an indicator of its interval and optionally of a fixed reduced residue class modulo eight. Let $a(N)$ count the resulting ordered prime products, with the dyadic cutoff. Put $A_0=\sum_N a(N)$. For odd squarefree moduli $q\le X^{1/2-\ep}$ and any fixed $J,H>0$,
+\[
+ \sum_q\tau(q)^J\max_{(b,q)=1}
+ \left|\sum_{N\equiv b\bmod q}a(N)-\frac{A_0}{\ph(q)}\right|
+ \ll_{J,H} XL^{-H}.
+\]
+The same holds with the ordering or distinctness of the slots specified.
+\end{lemma}
+\begin{proof}
+On rectangular dyadic boxes group one or more slots into each of two products of lengths $A_1,B_1\gg X^\delta$, with $A_1B_1\asymp X$. The grouped coefficients are bounded by a fixed constant depending on $k$ (each integer has at most $k!$ representations as a product of the specified prime slots). Their squared norms are $O_k(A_1),O_k(B_1)$. Expand in characters and write $q=cf$ with squarefree primitive conductor $c$ and the remaining principal components on $f$. For fixed $f$, unit masks enter the independent rows. Sum the factor $1/\ph(f)$ harmonically. On a conductor dyad $F<c\le2F$, the primitive large sieve and Cauchy--Schwarz bound the sum of $\ph(c)^{-1}|A_1(\chi)B_1(\chi)|$ (where the arguments denote the two Dirichlet polynomials) by
+\[
+ \ll_k \frac{\sqrt{A_1B_1(A_1+4F^2)(B_1+4F^2)}}{F}
+ \ll_k X\left(\frac F{\sqrt X}+\frac1{\sqrt{A_1}}+
+                 \frac1{\sqrt{B_1}}+\frac1F\right).
+\]
+For $L^R<F\ll X^{1/2-\ep}$ this gives arbitrary logarithmic precision on choosing $R$ large. For nonprincipal primitive conductors $c\le L^R$, apply Siegel--Walfisz in one polynomial prime slot. A nonprincipal odd-conductor character remains nonprincipal on inserting a reduced residue restriction modulo eight, by CRT. The unit mask at $f$ omits at most $O(L)$ primes in that slot, with power-small cost. Sum the other slots trivially, and sum the low conductors with arbitrary logarithmic precision. The same estimates hold for any interval endpoints of the slots.
+
+To include the sharp product cutoff, use a relative $L^{-K}$ grid in the left dyads and keep interior boxes. Boundary boxes have product in an interval of length $O(XL^{-K})$, and the original coefficient is bounded by $k!$. The sum of maximum progression counts there is $O_k(XL^{-K}\log X+X^{1/2})$ by elementary interval counting. Ordering boundaries can be handled by the same grid and the two-nearby-factor count, with divisor-bound weights; more explicitly one may instead keep only disjoint exponent interiors for the comparison below and pass to the boundary by upper boxes. At an ordering boundary between comparable prime dyads, for each fixed smaller factor and all other factors, the remaining variable is restricted to an interval of relative length $O(L^{-K})$. For moduli coprime to the fixed factors the number in a given class is $O(P_i L^{-K}/q+1)$, which is adequate for moduli $q\ll P_i L^{-K/2}$. For larger moduli it is simpler to use the rectangle argument on the full boundary boxes: its principal summed with $1/\ph(q)$ is $O(XL^{-K}\log X)$ by the uncolored integer count in those boxes, and its total discrepancy is arbitrarily log-small by the rectangle estimate. The finitely many powers of $L$ in the grid count are absorbed by the chosen precision. Repeats can be excluded using the same upper boxes along equality walls. This proves the unweighted estimate with the exact slot restrictions.
+
+The principal character originally includes $(N,q)=1$. Removing it costs at most a fixed power of $L$ times $X^{1-\delta}$, since for each left product $N$ its prime divisors exceed $X^\delta$ and $\sum_{q\le X^{1/2},\,p\mid q}1/\ph(q)\ll L^{C_0}/p$. Finally the maximum error is $O_k(X/\ph(q))$ by trivial interval counts. Cauchy--Schwarz between the unweighted discrepancy and the trivial bound, together with $\sum_{q\le Y}\tau(q)^{2J}/\ph(q)\ll L^{C_J}$, inserts the desired divisor power. This proves the lemma.
+\end{proof}
+
+\begin{corollary}[Positive rough-neighbor sign populations]\label{cor:population}
+Fix nonempty open interior left shape boxes as in Theorem~\ref{t:matrix}, and disjoint right prime exponent intervals of positive width above $\delta$, with product exponents at most $1/2-2\ep$. Assume that the left boxes meet the simplex in positive $(k-1)$-dimensional measure. For any sufficiently small fixed $\beta>0$, each compatible specified pattern on the selected right columns occurs with weight $\gg X/L^2$ in this tagged population with $P^-(N+2)>X^\beta$ and $N,N+2$ squarefree. Compatibility can be imposed by fixing reduced classes of the $q_j$ modulo eight. No assertion of a prime complementary cofactor is made.
+\end{corollary}
+\begin{proof}
+Restrict to smaller interior exponent boxes if necessary, so that the product constraints have strict margins. The ordinary prime number theorem and harmonic prime summation give $\sum_N a(N)\gg X/L$ and $\sum_{\mathbf q}1/\ph(Q_0)\gg1$, also with any fixed reduced mod-eight residue classes on the prime slots. For the quotient $(N+2)/Q_0$, use the lower dimension-one sieve with level $D=X^\ep$, through $z=X^\beta$, omitting primes of $2Q_0$. Its local density at other primes is $1/(p-1)$ and its lower coefficient is positive when the fixed ratio $\ep/\beta$ is sufficiently large. The classical sieve product has order $1/L$; the omission of the fixed number of polynomial-size prime factors changes it by $1+o(1)$. The total opened modulus is at most $X^{1/2-\ep}$. Lemma~\ref{lem:BV} bounds all errors, including the divisor-bounded multiplicities of the tags. Apply the exact finite Fourier expansion of Theorem~\ref{t:matrix} to the lower sieve sum itself: its main acquires the factor $2^{-(k-1)m}$, and all nonconstant monomials cost a power saving. The signed lower weight is bounded pointwise by the survival indicator, so this is indeed a lower bound for the actual sign population, not a lower bound for its absolute coefficients. Choose $\beta<\delta$; the omitted primes of $Q_0$ and all left labels exceed the sifting limit. Any repeated prime of $N+2$ on the surviving rows exceeds $z$, hence the squarefree removal costs at most $X^{o(1)}(X^{1-\beta}+\sqrt X)$. This preserves the asserted lower order. Tag multiplicity at fixed $\beta$ is bounded. Thus one can also count distinct integers at this order, with constants depending on the fixed data.
+\end{proof}
+
+\section{The final giant-prime column}
+Here the complementary prime is not covered by the product bound in Theorem~\ref{t:matrix}. We use positivity and the upper linear sieve, not an extension of that theorem beyond half. Fix $0<a<1/10$, and fixed open intervals of positive length
+\[
+ I\Subset(a/4,a/3),\qquad \mathcal H\Subset(1-a,1-0.9a).
+\]
+Let $\beta>0$ be small and fixed first. Consider odd $N\in(X,2X]$ such that $M=N+2$ and both $N,M$ are squarefree and have all prime factors greater than $X^\beta$. Retain a distinguished genuine prime $p\mid N$ with $\log p/L\in I$, counting each such choice separately, and a genuine prime $h\mid M$ with $\log h/L\in\mathcal H$. The latter is unique for large $X$. Let $k=\omega(N)$ and $l=\omega(M)$, and order the prime labels on each side, writing $N=\prod_i p_i$, $M=h\prod_{j<l}q_j$, and $q_l=h$. In the assertions below the actual probability measure is counting measure on this sector including the distinguished mark, normalized by its total mass. Both ranks are at least two and are bounded at fixed $\beta$. Write $\ell=\log(1/\beta)$.
+
+\begin{theorem}\label{t:giant}
+The total mass of this sector is of order $X/(\beta^2 L^2)$ in the limits $X\to\infty$ followed by $\beta\downarrow0$. In the same ordered limits,
+\begin{equation}\label{giant}
+ \limsup_{\beta\downarrow0}\ell\limsup_{X\to\infty}
+       \E_{\rm act}\left|\frac1k\sum_{i=1}^k(p_i/h)\right|^2
+ \le C_a:=\frac{2(1-a)}{1/2-a}.
+\end{equation}
+For each $0<x<1$, put $I_0(x)=((1+x)\log(1+x)+(1-x)\log(1-x))/2$. Then the upper limiting probability that the absolute mean in \eqref{giant} exceeds $x$ is
+\[
+ \ll_{a,I,\mathcal H,x}(1+\ell)^C\,\beta^{1-\exp(-I_0(x))}
+\]
+for all sufficiently small fixed $\beta$; $C$ may be taken absolute. Also the squared mean of all $kl$ entries $(p_i/q_j)$ tends to zero in the ordered limits. No full-matrix equidistribution is asserted.
+\end{theorem}
+\begin{proof}
+We give the reference measure and the comparison carefully, because the final column is a genuinely large-prime column. On the two sorted exponent simplexes $\sum_i x_i=\sum_j y_j=1$ with $x_i,y_j>\beta$, use the product of the ordinary densities
+\begin{equation}\label{shape}
+ \frac{dx_1\cdots dx_{k-1}}{\prod_{i=1}^k x_i}\,
+ \frac{dy_1\cdots dy_{l-1}}{\prod_{j=1}^l y_j}.
+\end{equation}
+The omitted coordinate is determined by the sum. There is no factorial on sorted simplexes. Keep the restrictions and multiplicity from $I,\mathcal H$. Give independent uniform odd residue classes modulo eight to all left labels and all right labels except $h$; its residue is then forced by $M=N+2$. For any fixed residues let the column products of the sign matrix be $(-2/q_j)$, and the row products be $(2/p_i)$ converted by quadratic reciprocity using the specified residue classes. This is precisely the constraint on the actual matrix. The products of the two sets of constraints agree: this follows from quadratic reciprocity and the supplementary laws applied to the odd numbers $N$ and $M=N+2$. More explicitly the row product multiplied by the reciprocity factor $(-1)^{((N-1)/2)((M-1)/2)}$ is $(2/N)$, and the column product is $(-2/M)$. The reciprocity exponent is even since the two odd numbers differ by two, and $(2/N)=(-2/M)$ by checking the four residues of $N$ modulo eight. Thus a compatible matrix exists. In binary coordinates it is uniform on an affine subspace of dimension $(k-1)(l-1)$. Give that uniform distribution to the matrix at each shape and residue tuple. Denote the resulting finite positive measure by $\nu_\beta$.
+
+Any prescribed proper subset of $s<l$ columns with the correct column products has $2^{(k-1)(l-s-1)}$ completions to the full matrix. To prove this choose the entries in the first $k-1$ rows of all but one remaining column freely, and solve the row and column constraints in the omitted row and column. Therefore under $\nu_\beta$ every individual column is uniform on its prescribed product hyperplane, and every strict subset is uniform on the product of its respective column hyperplanes. In particular the first $l-1$ columns determine the final column when the residues and row products are known. This determination is exact for actual integers also: $(M/p_i)=(2/p_i)$, and quadratic reciprocity gives the row total using the known residues.
+
+Normalize the actual measure $\mu_{X,\beta}$ instead by $2C_2X/L^2$ (so at this point it is not a probability measure). We claim that every subsequential limiting measure at fixed $\beta$ is dominated by $C_a\nu_\beta$. The comparison is an upper inequality. To prove it, fix ranks, compact angular boxes, residue tuple and a single compatible full sign matrix. Write $t_0=\log_X Q_0$, $Q_0=\prod_{j<l}q_j$, so $t_0\le a+o(1)$. On a box with upper endpoint $t_+$, choose sieve level $D=X^{1/2-t_+-\ep}$. Sift $(N+2)/Q_0$ by odd primes not dividing $Q_0$ through $z=D^{1/(2+\eta)}$, with fixed $\eta>0$ small. A genuine $h$ lies above $z$. The upper linear sieve provides a nonnegative upper weight for the survival indicator, a divisor sum over squarefree $d\le D$, with coefficients of modulus at most one (a fixed divisor-power bound would suffice). The standard dimension-one upper function satisfies $F(s)=2\e^{\gamma}/s$ for $1\le s\le3$; we use $s=2+\eta$ and take $\eta$ small, where $\gamma$ is Euler's constant. These are the classical linear sieve statements \cite{Iwaniec,FI}. They are applied below to a sequence for which the error hypotheses are supplied by Lemma~\ref{lem:BV}.
+
+On actual fully factored pairs the residue of $h$ and its column are already determined. After dropping its primality, impose only the conditions on the first $l-1$ columns; this enlarges the nonnegative sum. No inverse or quadratic symbol at a composite auxiliary $h$ is introduced. The primes $q_j$ remain actual distinct prime labels. The additional divisor is coprime to $Q_0$ because those primes were omitted from the sieve. The total modulus $dQ_0\le X^{1/2-\ep}$ is exactly in Theorem~\ref{t:matrix}. Its Fourier projection gives the factor $2^{-(k-1)(l-1)}$ on the uncolored upper estimate, with a power-small error. The joint sieve coefficient may depend on $Q_0$ and its factor labels. Lemma~\ref{lem:BV}, with sufficiently large divisor power, now evaluates the uncolored progression errors on summing all $d,Q_0$ (the number of reconstructions of the selected labels from a modulus is at most a fixed divisor power). The remaining principal density relative to the left sequence is $1/\ph(Q_0)$ times the sieve at odd primes $r\nmid Q_0$ with local factor $1/(r-1)$ for the forbidden class. The density hypothesis of the linear sieve follows from Mertens' product formula, uniformly with these omissions: all selected prime factors are at least $X^\beta$, so the omitted local product differs from one by $O_\beta(X^{-\beta})$. The standard dimension-one product is
+\[
+ \prod_{2<r\le z}(1-1/(r-1))\sim\frac{2C_2\e^{-\gamma}}{\log z}.
+\]
+The upper principal for fixed $Q_0$ is consequently bounded by
+\[
+ (1+o(1))\frac{4C_2}{\ph(Q_0)\log D}\sum_N a(N),
+\]
+where the $o(1)$ can equivalently be replaced by an arbitrarily small fixed sieve tolerance before passing to the limits. This formula includes the $F(2+\eta)$ factor and $\log z=\log D/(2+\eta)$. The squarefree conditions on $N,M$ need not be imposed on the auxiliary upper rows. Genuine repeated factors were already removable at power cost; no repeated factors are added to the target population.
+
+For comparison with \eqref{shape}, the ordinary left counts are obtained by fixing all but the largest prime in a compact box, using the prime number theorem for that largest prime, and summing the remaining labels with harmonic Mertens estimates. This gives the left angular density in units $X/L$. The right proper labels contribute harmonic weights $1/\ph(Q_0)$, asymptotically the product of $1/q_j$, with the prime harmonic density $dy_j/y_j$. A genuine final prime in the ordinary reference would have density $1/((1-t_0)L)$; on a small box this denominator can be bounded by either endpoint. Residue restrictions on the left give $4^{-k}$ and on the proper right labels $4^{-(l-1)}$, by prime distribution in the four odd classes; the final residue has already been forced. These are exactly the residue factors defining $\nu_\beta$. Thus in the stated normalized units the upper factor, relative to this reference on a sufficiently small box, is at most
+\[
+ \frac{2(1-t_0)}{1/2-t_0-\ep},
+\]
+with the appropriate endpoint supremum as the box has nonzero width. The compatible sign pattern carries exactly the reference factor $2^{-(k-1)(l-1)}$. Refine fixed angular boxes after $X\to\infty$, then let $\ep,\eta$ and the sieve tolerance decrease to zero. Since $t_0\le a$, the factor is at most $C_a$. This proves the claimed domination. To justify passage from boxes, at fixed $\beta$ the ranks and label sets are finite and all coordinates lie in a compact simplex bounded away from zero. The ordinary densities there are bounded; walls and equal-coordinate planes have zero Lebesgue measure. Cover them by boxes of arbitrarily small reference measure and use the same upper comparison. Hence no mass is lost there. Positive bounded tests on the limiting data can be compared by ordinary finite-measure approximation. In particular all the finite-rank sign and rank tests used below are legitimate. This proof does not assert that the reference gives the exact actual count in a box.
+
+We next verify that the whole actual mass is comparable to the reference mass, with ratio tending to one as $\beta\downarrow0$. This is a separate lower count, not an inference from the upper comparison. Enumerate the distinguished primes $p,h$ in the indicated intervals. They are distinct and exceed $z_0=X^\beta$. For each such pair, the base arithmetic progression of odd $N$ with $p\mid N$ and $h\mid N+2$ has length $X/(2ph)+O(1)$. At every odd prime $r\le z_0$ forbid the two distinct roots $N=0,-2\bmod r$. CRT gives the multiplicative density $2/r$ with remainder $O(2^{\omega(d)})$ on squarefree products $d$ of these primes. Use the upper and lower coefficient forms of the dimension-two fundamental lemma of the sieve at level $D_0=X^{a/12}$, with sifting ratio $(a/12)/\beta$. The fundamental lemma gives the product main within a relative error tending to zero as that ratio tends to infinity. Its hypotheses hold by Mertens, the local roots just counted, and the standard bounded sieve coefficients \cite{FordNotes,FI}. The summed floor cost over $p,h,d$ is
+\[
+ \ll X^{a/3+1-0.9a+a/12}L^{O(1)}=o(X/L^A)
+\]
+for any fixed $A$. Repeated prime powers of either endpoint after roughness are removed at $O_\beta(X^{1-\beta}+\sqrt X)$, times the bounded mark multiplicity, so squarefreeness costs a power. The giant $h$ is unique and the left mark multiplicity is bounded by $4/a$. Since
+\[
+ \prod_{2<r\le z_0}(1-2/r)\sim\frac{4C_2\e^{-2\gamma}}{\beta^2 L^2},
+\]
+prime harmonic summation on the marked intervals shows that in the nested limits the normalized actual total is
+\begin{equation}\label{total}
+ (1+o_{\beta\downarrow0}(1))\,
+ \frac{\e^{-2\gamma}}{\beta^2}
+       \left(\int_I\frac{dx}{x}\right)
+       \left(\int_{\mathcal H}\frac{dy}{y}\right).
+\end{equation}
+Here and below a relative error tending to zero as $\beta\downarrow0$ means a bound on the upper and lower limits after $X\to\infty$; it is not a vanishing fundamental-lemma error at fixed $\beta$.
+
+The mass of $\nu_\beta$ has the same asymptotic. For each one-site marked count, use the ordinary dimension-one fundamental lemma for the cofactor of the marked prime, with level $X^{a/12}$ and floor count as above. The cofactor has length at least $X^{0.9a+o(1)}$ for the giant mark, and is even longer for the other mark. The ordinary density on all primes is $1/r$, and the cofactor survival product is $\e^{-\gamma}/(\beta L)$. Squarefree errors and possible repeated marked factors are power-small. The two one-site counts, in units $X/L$, thus have masses $(1+o_{\beta\downarrow0}(1))\e^{-\gamma}\beta^{-1}$ times their respective harmonic marked integrals. Their fixed-$\beta$ angular integrals are exactly the one-site marginal masses of \eqref{shape} by prime-number and harmonic summation on boxes. For clarity this elementary passage can be obtained by first partitioning all but the largest prime exponent into fixed small boxes, summing the largest prime in its product-determined dyadic interval, and then taking a Riemann limit. Boundary boxes cost at most their slightly enlarged harmonic integrals by the ordinary prime upper bound; all variables exceed $X^\beta$, so the reference densities are bounded on the fixed-rank simplexes. Since only finitely many ranks are possible, this gives the full one-site mass with the indicated mark multiplicity. Multiplying the two ordinary masses proves \eqref{total} for $\nu_\beta$. Residues and signs have conditional total mass one. In particular the ratio of the actual and reference total masses tends to one in the ordered limits.
+
+We finish by a rank calculation under the reference law. In an unrestricted one-site sorted simplex of rank $j$ the largest coordinate is at least $1/j$; bounding its reciprocal by $j$ and dropping the simplex condition on the other coordinates gives the upper bound
+\[
+ j\,\ell^{j-1}/(j-1)!
+\]
+for its angular mass. The allowed left mark costs at most $4/a$, the right mark at most one. For $0<c<1$, the rank mass below $c\ell$ divided by the one-site total of order $1/\beta$ is at most a fixed polynomial in $\ell$ times $\beta^{1-c+c\log c}$. Indeed multiply the rank series by $c^j$ and divide by $c^{c\ell}$; the resulting sum is bounded by a polynomial times $\exp(c\ell)$. The exponent is positive. It follows that for the normalized reference left marginal
+\[
+ \limsup_{\beta\downarrow0}\ell\E_\nu[1/k]\le1,
+\]
+first separating $k<c\ell$ and then sending $c\uparrow1$. The fixed ranks below three have probability exponentially small in $\ell$ up to polynomial factors; the same holds for $l$.
+
+For $k,l\ge3$ the uniform compatible matrix has unbiased entries and zero cross-moments between any two distinct entries. In binary coordinates a nonzero monomial has nonzero expectation only if its coefficient vector belongs to the span of the row and column constraint vectors. Such vectors are cuts of the complete bipartite graph of rows and columns, and no nonempty cut has size below $\min(k,l)$: if a cut separates at least one but not all rows, each column is incident to at least one cut edge, and otherwise a nontrivial cut contains a full row-to-column incidence of size at least $k$. Thus weights one and two are impossible. This gives second moment $1/k$ for the final-column mean, and $1/(kl)$ for the full-matrix mean. The ranks below three are negligible, even after multiplication by $\ell$. Domination by $C_a\nu_\beta$ and the total ratio just proved give \eqref{giant} and the full-matrix assertion.
+
+Finally, on a single column the reference distribution is that of $k$ independent symmetric signs conditioned on their product, whose conditioning probability is $1/2$. The Chernoff bound for the absolute mean exceeding $x$ is at most $4\exp(-k I_0(x))$; it follows by minimizing $(\cosh t)^k\exp(-tkx)$ at $\tanh t=x$ and including the conditioning and the two tails. Sum this bound with the rank-mass upper series: for $z=\exp(-I_0(x))$ the numerator is bounded by a polynomial in $\ell$ times $\exp(z\ell)$, while the left total is of order $\exp(\ell)$. Applying the same domination proves the quantitative probability bound. All arguments are at fixed $\beta$ before the last limit, as required by Theorem~\ref{t:matrix} and Lemma~\ref{lem:BV}.
+\end{proof}
+
+\section{Boundaries of the estimates}
+The reciprocal-phase estimates use a common sequence or two independent coefficient rows. In particular a pointwise lower bound for a factorization norm is not a bound for the specific signed arithmetic pairing. The complete prime-supported correlation at shift two is not estimated by the isolated signed block of Theorem~\ref{t:block}.
+
+The covariance identity retains the actual $T(2;X)$ term. The character restriction in Theorem~\ref{t:cond} proves a localization of its possible discrepancy, not cancellation in that high-conductor part. The harmonic inversion likewise has a signed main from the other gaps, while the true gap-two term survives unchanged.
+
+The quadratic-sign result has an algebraic limitation even before arithmetic estimates are attempted. In the compatible uniform matrix model any strict subset of columns has the product law just proved, regardless of the number or parity of the unobserved columns. Thus proper-column cancellation does not determine the parity of the complete factor count. Nor can the upper cap in Theorem~\ref{t:giant} be replaced by equality by the argument given here. The cap suffices for the column mean because its reference variance is small. If arbitrary joint coefficients on the full right factorization were allowed, they could recover $N=M-2$ and absorb a selected nonconstant spin, so no uniform cancellation of that class follows. No such coefficient is used in the proofs.
+
+The results are scoped to fixed shape data and fixed positive margins from the indicated product boundaries; no uniformity in growing ranks or simultaneous shrinking roughness is asserted. The final column law is an ordered-limit statement on a specified marked sector. All lower counts in this paper count rough or fully factored composite populations, not simultaneous prime units. None of the results establishes or refutes the infinitude of twin primes.
+
+\paragraph{Research and drafting disclosure.} The research objective, selection and direction were supplied by humans. OpenAI ChatGPT was used for mathematical development, reconstruction, checking and drafting of the arguments. The present proofs are internally checked reconstructions; independent external proof review and any priority determination remain outstanding. The two addresses in the byline are the sole contacts.
+
+\begin{thebibliography}{99}
+\bibitem{BG} J. Bourgain and M. Z. Garaev, Sumsets of reciprocals in prime fields and multilinear Kloosterman sums, \emph{Izvestiya: Mathematics} 78 (2014), 656--707. \href{https://doi.org/10.1070/IM2014v078n04ABEH002703}{doi:10.1070/IM2014v078n04ABEH002703}; Theorem 9.
+\bibitem{Davenport} H. Davenport, On some infinite series involving arithmetical functions (II), \emph{Quarterly Journal of Mathematics} os-8 (1937), 313--320. \href{https://doi.org/10.1093/qmath/os-8.1.313}{doi:10.1093/qmath/os-8.1.313}.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications 57, 2010. Standard upper/lower sieve and fundamental-lemma inputs.
+\bibitem{FordNotes} K. Ford, \emph{Sieve methods}, lecture notes (2023), \url{https://ford126.web.illinois.edu/sieve2023.pdf}, in particular the coefficient form of the fundamental lemma.
+\bibitem{FK} E. Fouvry and J. Kl\"uners, On the 4-rank of class groups of quadratic number fields, \emph{Inventiones Mathematicae} 167 (2007), 455--513.
+\bibitem{FKMS} E. Fouvry, E. Kowalski, P. Michel and W. Sawin, Bilinear forms with trace functions, \href{https://arxiv.org/abs/2511.09459v3}{arXiv:2511.09459v3}, in particular Proposition 5.3 and the separate discussion of rank-one examples in Section 9.11. The cited version is used for scope comparison only.
+\bibitem{HB} D. R. Heath-Brown, A mean value estimate for real character sums, \emph{Acta Arithmetica} 72 (1995), 235--275. \href{https://doi.org/10.4064/aa-72-3-235-275}{doi:10.4064/aa-72-3-235-275}; Theorem 1.
+\bibitem{Iwaniec} H. Iwaniec, A new form of the error term in the linear sieve, \emph{Acta Arithmetica} 37 (1980), 307--320.
+\bibitem{Kouk} D. Koukoulopoulos, Primes in short arithmetic progressions, \href{https://arxiv.org/abs/1405.6592}{arXiv:1405.6592}, Theorem 1.1 and unconditional specialization following (1.2).
+\bibitem{Leung} S.-K. Leung, Moments of primes in progressions to a large modulus, \emph{Forum Mathematicum}, \href{https://doi.org/10.1515/forum-2024-0292}{doi:10.1515/forum-2024-0292}. Related moment setting, not an input.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007.
+\bibitem{Vaughan} R. C. Vaughan, On a variance associated with the distribution of primes in arithmetic progressions, \emph{Proceedings of the London Mathematical Society} 82 (2001), 533--553. Classical large-modulus variance context.
+\end{thebibliography}
+\end{document}
