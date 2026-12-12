@@ -1,0 +1,525 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\mathcal O_X}
+\newcommand{\prm}{\mathcal P_X}
+\newcommand{\ang}{\mathcal R}
+\newcommand{\K}{\mathfrak S_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\om}{\omega}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\lcm}{lcm}
+\title[Fourth-order increments of M\"obius apertures]{Fourth-order increments of M\"obius divisor apertures: parity, prime-factor concentration and complementary identities}
+\author{\texttt{admin@cosmosgeek.org} \and \texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For squarefree integers $n>1$ we study the piecewise linear field
+$A_c(n)=\sum_{d\mid n}\mu(d)(c-\log d/\log n)_+$ and its increment across an aperture of width $h$. In the harmonic prime-factor simplex law, and for ordinary integers with the corresponding counting normalization, its fourth moment for $0<c\le1/2$ and $0<h<c/2$ is exactly $3c^2h/4-3ch^2/2+11h^3/8$. In particular its leading term is linear, not cubic, in $h$. We compute mixed and parity-twisted fourth moments, justify the passage to sharp apertures using a finite four-dimensional Fourier arrangement, and transfer positive fourth-moment bounds to the genuine shifted-prime source $n+2$ prime. Under fourth-increment weighting, the factor count concentrates at $6\log(1/h)$ and the counts in specified logarithmic prime-size bands have corresponding proportions. Both signs of the increment occur on genuine composite neighbors at the order-$h$ fourth-moment scale for fixed subhalf apertures. In the shorter range $c<1/8$ the genuine shifted-prime fourth moment itself is evaluated. Finally, two pointwise nonnegative four-divisor sums have difference exactly $h^4\ind_{n\text{ prime}}$. Neither positivity of these sums nor the signed excursion bounds estimate their difference on the shifted-prime source. All small-width distribution statements use the limit in the integer scale first. No assertion of infinitely many twin primes is made.
+\end{abstract}
+\section{Setting and results}
+For a real number $t$ put $t_+=\max(t,0)$. Let $n>1$ be squarefree, $x_p=\log p/\log n$, and $x_d=\sum_{p\mid d}x_p$. Define, for $0<h<c<1$,
+\begin{equation}\label{eq:field}
+ A_c=\sum_{d\mid n}\mu(d)(c-x_d)_+,\qquad
+ D_{c,h}=A_c-A_{c-h},\qquad f_c(x)=\min(h,(c-x)_+).
+\end{equation}
+We allow the field at any real aperture, so it vanishes for $c\le0$. For $n$ composite and squarefree, $A_c=0$ for $c\ge1$; for $n$ prime it equals $\min(c,1)$ for $c\ge0$.
+Write $L=\log X$, and define the positive (not probability) functionals
+\begin{equation}\label{eq:measures}
+ \ord(F)=\frac L X\sum_{\substack{X<n\le2X\\\mu^2(n)=1}}F(n),\qquad
+ \prm(F)=\frac{L^2}{X}\sum_{\substack{X<n\le2X\\\mu^2(n)=1\\n+2\text{ prime}}}F(n).
+\end{equation}
+Our singular constant is $\K=2\prod_{p>2}(1-(p-1)^{-2})$; it is not incorporated in the definition of $\prm$.
+
+For a finite vector $x=(x_1,\ldots,x_j)$ with positive entries summing to one, use the same field with $x_d$ replaced by $x_S=\sum_{i\in S}x_i$ and $\mu(d)$ by $(-1)^{|S|}$. Write $\rho_j$ for the symmetric measure on this simplex defined by
+\begin{equation}\label{eq:rho}
+ \int F\dd\rho_j=\frac1{j!}\int_{x_i>0}F(x)\,\delta(1-\textstyle\sum x_i)\prod_{i=1}^j\frac{\dd x_i}{x_i}.
+\end{equation}
+Here the delta means elimination of one variable with unit Jacobian; $\rho_1$ is the unit atom at $1$. Equivalently, integrate over increasing coordinates without the factorial. We write $\ang(F)=\sum_{j\ge1}\int F\dd\rho_j$ when absolutely convergent, and $\mu=(-1)^j$ on that space. Although its total mass is infinite, the fourth moments below are finite.
+
+\begin{theorem}[Corrected fourth moment]\label{thm:main}
+For $0<c\le1/2$, $0<h<c/2$, put
+\[
+ F(c,h)=\frac34c^2h-\frac32ch^2+\frac{11}8h^3.
+\]
+Then $\ord(D_{c,h}^4)\to\ang(D_{c,h}^4)=F(c,h)$. If $c<1/8$ then also $\prm(D_{c,h}^4)\to\K F(c,h)$. On every compact aperture interval in $(0,1)$,
+\begin{equation}\label{eq:upper}
+ \limsup_{X\to\infty}\prm(D_{c,h}^4)\ll h
+\end{equation}
+for sufficiently small $h$, with an interval-dependent constant. The same bound holds for $\ord$. For every fixed $0<c<1/2$ there are constants $C_c>c_c>0$ such that for each sign $\sigma=\pm1$ and sufficiently small $h>0$,
+\begin{equation}\label{eq:signlower}
+ c_c h\le\liminf_X\prm((\sigma D_{c,h})_+^4)\le
+ \limsup_X\prm((\sigma D_{c,h})_+^4)\le C_c h.
+\end{equation}
+The lower bound can be restricted to composite $n$.
+\end{theorem}
+\begin{theorem}[Midpoint parity]\label{thm:parity}
+For $0<h<1/12$, with $D=D_{1/2,h}$ and $J=A_{1/2+h}-A_{1/2-h}$,
+\begin{align*}
+ \ang(\mu D^4)&=h/8-3h^2/8+h^3/8,\\
+ \ang(J^4)&=h/2-3h^2+10h^3,\qquad \ang(\mu J^4)=-\ang(J^4).
+\end{align*}
+These are also the limits of the corresponding ordinary functionals. In particular the even-rank and odd-rank portions of $\ord(D^4)$ have leading coefficients $5/32$ and $1/32$, respectively, times $h$. These coefficients are not asserted for $\prm$.
+\end{theorem}
+\begin{theorem}[Rank and logarithmic prime-size concentration]\label{thm:rank}
+Fix $0<c<1/2$, let $H=\log(1/h)$, and put
+\[
+ B_{u,v}(n)=\#\{p\mid n:h^v\le x_p\le h^u\},\qquad 0<u<v<1.
+\]
+For either functional $T_X=\ord$ or $\prm$ and every fixed $\eta>0$, one has
+\begin{align*}
+ \lim_{h\downarrow0}\limsup_{X\to\infty}
+ \frac{T_X(D_{c,h}^4\ind_{|\om(n)/H-6|>\eta})}{h}&=0,\\
+ \lim_{h\downarrow0}\limsup_{X\to\infty}
+ \frac{T_X(D_{c,h}^4\ind_{|B_{u,v}(n)/H-6(v-u)|>\eta})}{h}&=0.
+\end{align*}
+The statements hold jointly for any fixed finite collection of bands. For the shifted-prime functional they also hold with $D^4$ replaced by either signed positive-part fourth power. Thus after dividing by the corresponding total fourth mass these are concentration-in-probability assertions. No concentration of parity follows.
+\end{theorem}
+\begin{theorem}[Positive complementary sums]\label{thm:complement}
+Set $C=1-c+h$ (the width in $f_C$ is still $h$). For every squarefree $n>1$ the two sums
+\begin{align}
+ U_{c,h}(n)&=\sum_{d_1,\ldots,d_4\mid n}(1-x_{\lcm(d_1,\ldots,d_4)})
+       \prod_{i=1}^4\mu(d_i)f_c(x_{d_i}),\label{eq:U}\\
+ G_{C,h}(n)&=\sum_{e_1,\ldots,e_4\mid n}x_{\gcd(e_1,\ldots,e_4)}
+       \prod_{i=1}^4\mu(e_i)f_C(x_{e_i})\label{eq:G}
+\end{align}
+are nonnegative and satisfy $U_{c,h}-G_{C,h}=h^4\ind_{n\text{ prime}}$.
+In particular their difference under $\prm$ is exactly $h^4$ times the normalized twin-prime count on the dyad, without a prime-power correction.
+\end{theorem}
+The proofs below distinguish independent-prime models, ordinary squarefree integers, and genuine shifted primes. In particular, the constant $3/4$ in the equal-aperture fourth moment is classical (Goldston--Y\i ld\i r\i m \cite{GY}); the off-diagonal mixed calculation and the small-width leading term cannot be inferred from that constant alone. The higher-moment arrangement in Granville--Koukoulopoulos--Maynard \cite{GKM} motivates using signed Euler factors rather than a product of absolute values. We use their sharp-prefix estimate, not a uniform differentiated-aperture consequence of a single-aperture asymptotic. All proofs of the aperture increment and its transfer are given here. In particular, a cubic-in-$h$ fourth-increment bound is incompatible with Theorem~\ref{thm:main}.
+
+\section{Complete subset cancellations}
+For a finite collection $S$ of positive logarithmic sizes define its field $F_a(S)=\sum_{T\subset S}(-1)^{|T|}(a-x_T)_+$. With an additional collection $E$ of labels disjoint from $S$, the exact identity
+\begin{equation}\label{eq:complete}
+ F_a(S\cup E)=\sum_{T\subset E}(-1)^{|T|}F_{a-x_T}(S)
+\end{equation}
+holds for all $a$, and also for differences of apertures. No restriction to a partial subset sum is permissible in this identity. For nonempty $E$, a constant term cancels. For $|E|\ge2$, any affine function of $x_T$ cancels. In the singleton case $\sum_{T\subset E}(-1)^{|T|}(a-x_T)=x_E$. In integer form the last two statements are $\sum_{d\mid b}\mu(d)=0$ and $\sum_{d\mid b}\mu(d)(a-x_d)=\Lambda(b)/\log n$ for squarefree $b>1$. These are the complete terminal-packet cancellations used in this paper. Incomplete packets may have either sign and do not enjoy these bounds.
+
+If $S$ has total $y$ and at least two labels, then by complementing subsets and using the two cancellations,
+\begin{equation}\label{eq:reflect}
+ F_a(S)=(-1)^{|S|}F_{y-a}(S).
+\end{equation}
+For a singleton, the affine correction must be kept. For a squarefree $n=pm$ with $p$ its largest prime, $m>1$, let $\Lambda_D(m)=\sum_{d\mid m}\mu(d)\log(D/d)_+$. Complementing divisors in the shifted arm gives
+\begin{equation}\label{eq:largest}
+ \Lambda_D(n)=\Lambda_D(m)-\mu(m)\Lambda_{n/D}(m)-\Lambda(m).
+\end{equation}
+Indeed, with $D'=D/p$, $\sum_{d\mid m}\mu(d)\log(D'/d)=\Lambda(m)$; replace negative parts by complementary divisors to get $\Lambda_{D'}(m)=\Lambda(m)+\mu(m)\Lambda_{m/D'}(m)$, using $\mu(m)\Lambda(m)=-\Lambda(m)$ when $m$ is prime in the equivalent complement formula. More explicitly,
+\[
+ \Lambda_{D'}(m)=\mu(m)\sum_{e\mid m}\mu(e)\{\log(e/(m/D'))\}_+
+ =\mu(m)\Lambda_{m/D'}(m)-\mu(m)\Lambda(m),
+\]
+which is the stated equality since $-\mu(m)\Lambda(m)=\Lambda(m)$. In a difference of two apertures the final $\Lambda(m)$ term in \eqref{eq:largest} cancels exactly, including when $m$ is prime. No absolute bound on the sum of individual terms of an incomplete packet is inferred from \eqref{eq:complete} or \eqref{eq:largest}.
+
+\section{A signed four-frequency estimate}\label{sec:fourier}
+We give the integrability and quantitative tilt estimates that will permit passage from smooth to sharp apertures and control all ranks. Take independent Bernoulli variables $I_p$ with mean $1/p$ for primes $p\le e^L$, and assign them sizes $t_p=\log p/L$. Let $S$ be the selected set, $K=|S|$, and $F_a=F_a(S)$. For $a$ in a bounded real interval, $F_a$ can be evaluated with a common compactly supported extension of $u_+$, smooth except at zero, applied to $a-t_T$. Its Fourier transform is bounded by $C(1+|t|)^{-2}$, since the second distributional derivative is a finite measure. The extension can be chosen to agree with the positive part up to the largest aperture in question. For a width $h$ the Fourier coefficient of the increment gains $\min(2,h|t|)$. These statements remain valid for negative effective apertures.
+
+\begin{lemma}[Tilted bounds]\label{lem:haar}
+Let $3/5<b<7/6$. Uniformly in bounded apertures,
+\begin{equation}\label{eq:tilt}
+ L\E b^K|F_a|^4\ll_b1,\qquad
+ \limsup_{L\to\infty}L\E b^K|F_a-F_{a-h}|^4\ll_{b,\eps} h^{7-6b-\eps}.
+\end{equation}
+The supremum over $a$ in the bounded interval may be taken before the limsup. For finitely many disjoint bands $0<u_i<v_i<1$, let $K_i$ count selected $t_p\in[h^{v_i},h^{u_i}]$ and $3/5<b_i<7/6$. Then
+\begin{equation}\label{eq:band}
+ \limsup_{L\to\infty}L\E\prod_i b_i^{K_i}|F_a-F_{a-h}|^4
+ \ll_{\boldsymbol b,\eps} h^{1-6\sum_i(v_i-u_i)(b_i-1)-\eps}.
+\end{equation}
+For overlapping bands one can use their common refinement with all resulting weights in the stated range. We will only need one band at a time.
+\end{lemma}
+\begin{proof}
+For four real frequencies $\boldsymbol t$, write $t_I=\sum_{i\in I}t_i$. The signed joint Euler factor for the subset evaluations, with weight $b$ per selected prime, is exactly
+\begin{equation}\label{eq:euler}
+ \prod_{p\le e^L}\left(1-\frac1p+\frac b p\prod_{i=1}^4(1-e^{it_it_p})\right).
+\end{equation}
+The absolute value is taken only after forming this signed expectation. For $|T|\le4L^B$ the prime number theorem with its classical exponential remainder and partial summation give
+\begin{equation}\label{eq:cos}
+ \sum_{p\le e^L}\frac{\cos(T\log p/L)}p
+ =\log L-\log(1+\min(|T|,L))+O_B(1+\log\log(4+|T|)).
+\end{equation}
+Here and below the estimates for bounded $L$ can be absorbed in the constant. To see the uniformity, discard $\log p\le U=\max(2,\log^4(4+|T|))$ at cost $O(1+\log U)$, and compare the remaining sum with $\int_U^L\cos(Ty/L)\dd y/y$. The derivative in partial summation costs at most $1+|T|$ times a polynomial in $U$ times $e^{-c_0\sqrt U}$; this is bounded. Split the integral at $L/(1+|T|)$ and integrate the oscillatory tail by parts. The same proof over any subinterval replaces the main term by the length in the $\log y$ coordinate below that splitting point, with the same error. Equivalently, in the coordinate $\log(1/t_p)$ the interval contributes its length above $\log(1+|T|)$, clipped at $\log L$, up to the indicated error.
+
+Expanding the product inside each local factor of \eqref{eq:euler} and applying $\log|1+w|\le\Re w+O(|w|^2)$ for large primes, the finitely many small primes and the convergent quadratic error cost a constant. The alternating sum over all subsets is zero. Thus \eqref{eq:euler} in absolute value is bounded by
+\begin{equation}\label{eq:eulerupper}
+ C L^{-1}(1+\log(4+\max_i|t_i|))^{C'}
+ \prod_{I\ne\varnothing}(1+\min(|t_I|,L))^{b(-1)^{|I|+1}}.
+\end{equation}
+For step weights, use the subinterval version of \eqref{eq:cos}; the exponent in the last product is integrated over the corresponding logarithmic frequency levels with the weight of that band. The empty-subset term is included in this cancellation, even for $b\ne1$.
+
+We record the required finite arrangement explicitly. For each nonempty $I\subset[4]$ put $v_I=\ind_I\in\R^4$. For a proper subspace $U$ spanned by some of these fifteen vectors define $d=4-\dim U$, $N_m=\#\{I: |I|=m,\ v_I\notin U\}$, $T=N_1-N_2+N_3-N_4$, and $E_b=d-2N_1+bT$. Table~\ref{tab:flats} contains every possibility with its multiplicity. It follows from the finite rank procedure below; the entries involve no numerical integration.
+\begin{table}[ht]
+\centering
+\caption{All proper spans of the fifteen Boolean normals.}\label{tab:flats}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$d$&$N_1$&$T$&count&$d$&$N_1$&$T$&count\\\midrule
+1&1&0&4&2&2&0&6\\
+1&2&0&6&2&3&0&16\\
+1&3&0&12&2&4&$-1$&6\\
+1&4&$-2$&4&2&4&1&12\\
+1&4&2&12&2&4&3&12\\
+1&4&4&4&2&4&4&3\\
+1&4&6&3&3&3&0&4\\
+&&&&3&4&0&4\\
+&&&&3&4&2&7\\
+&&&&4&4&1&1\\\bottomrule
+\end{tabular}
+\end{table}
+For reproducibility, enumerate subsets $B$ of the normals of sizes $0,1,2,3$, retaining only $\rank B=|B|$. Form the fifteen-bit mask $M_B$ with bit $I$ equal to one exactly when $\rank(B\cup\{v_I\})=|B|$. Deduplicate these masks. For each mask, count its unset bits by cardinality, and tabulate $(4-|B|,N_1,N_1-N_2+N_3-N_4)$. Ranks may be computed by testing the nonzero minors of order at most four. This enumerates each span once (a span contains a basis from the given normals). The table gives 116 masks. In particular throughout $3/5<b<7/6$,
+\begin{equation}\label{eq:flatineq}
+ E_b<0,\qquad E_b+N_1-4\le6b-7,\qquad d-2N_1\le-d.
+\end{equation}
+The first two inequalities can be checked at the two rational endpoints by substituting each row; the strict inequality in the open interval follows since no row has zero at both endpoints. For the zero-dimensional complement, put $d=N_m=E_b=0$, and the second inequality continues to hold.
+
+For clarity, the counting of frequency sectors is as follows. Set $n_I=\lfloor\log_2(1+|t_I|)\rfloor$, $n=\max_I n_I$. There are at most $(1+n)^{15}$ arrays. On each sector a greedy independent basis taken in order of increasing $n_I$ bounds the volume by $C2^{\sum_{I\in\mathrm{basis}}n_I}$, since the determinant of its coordinate map is a nonzero integer. At level $s\in\{1,\ldots,n\}$ let $U_s=\operatorname{span}\{v_I:n_I<s\}$. The volume exponent at that level is $4-\dim U_s$. The Fourier weights $\prod_i(1+|t_i|)^{-2}$ contribute $-2N_1$ at the level, and the Euler factors contribute $bT$ up to $\log_2 L$ (thereafter zero). In these counts one can replace $n_I\ge s$ by $v_I\notin U_s$ with a total bounded error in the exponent: a vector inside the span is a linear combination of at most four low vectors with bounded rational coefficients, so $n_I\le s+C_0$. Each erroneous classification thus occurs on at most $C_0+1$ levels for that mask. A full span can occur only in the last $O(1)$ levels. By \eqref{eq:flatineq}, all sectors have a summable exponential margin, even after multiplication by a polynomial in $n$. The region $\max|t_i|>L^B$ costs $O(L^{C_b-B})$ by the trivial local bound $1+C_b/p$ and integrability of the other Fourier weights; choose $B$ large. This proves the first bound of \eqref{eq:tilt} and uniform integrability of the normalized four-frequency integral.
+
+For the increment let $H_2=\log_2(1/h)$. Its four factors contribute, before level $H_2$, $N_1-4$; above that level their exponent is zero. If all frequencies are smaller than $1/h$, pad the levels up to $H_2$ with $N_1=0$. The bounded classification error remains bounded. For fixed $h$ and large $L$ the first $H_2$ levels are uncapped. Their contribution by \eqref{eq:flatineq} is at most $(6b-7)H_2+O(1)$; later levels give a strictly negative margin. Summing the polynomial sector factors costs at most $h^{-\eps}$ for any $\eps>0$. This proves the second bound. If weights are band-dependent, a band $[h^{v_i},h^{u_i}]$ changes the exponent on levels between $u_iH_2$ and $v_iH_2$ from $E_1$ to $E_{b_i}$, by the interval version of \eqref{eq:cos}. Use the second inequality of \eqref{eq:flatineq} separately on those levels and weight one on all other levels. This gives \eqref{eq:band}, with bounded rounding errors. All bounds used only absolute Fourier amplitudes of the scalar ramps and increments, so they are uniform in the effective aperture.
+\end{proof}
+
+Two useful details about this lemma will be used below. First, the cutoff can be $p\le X^C$ and the scale $\log X$ for any fixed $C>0$: rescale the aperture and frequency variable. The powers of $h$ are unaffected and constants may depend on $C$. Second, if the probabilities $1/p$ are changed by $O(p^{-2})$, the same Fourier majorants hold, because the logarithmic error in the large-prime local factor is summable. At fixed frequencies the limiting normalized product changes only by the product of the no-inclusion factors, divided by its original value; the residual local factors have perturbations tending to zero for each fixed prime and bounded by a summable sequence. Finitely many modified small primes must have positive no-inclusion probability (zero inclusion is allowed).
+
+\section{Transfer, absolute tightness and the genuine-prime upper comparison}\label{sec:transfer}
+We first establish the upper estimates needed to justify the exact angular inversions. Their proof avoids any assumption about the distribution of prime-factor ranks of shifted primes.
+
+\begin{lemma}[Transfer of positive cofactor fourth bounds]\label{lem:transfer}
+For either $T_X=\ord$ or $\prm$, the limsup of the frozen cofactor fourth moment, with a weight $b^{\omega(n)}$ or $\prod b_i^{B_{u_i,v_i}(n)}$ as in Lemma~\ref{lem:haar}, is bounded by a constant times the corresponding right hand side of \eqref{eq:tilt} or \eqref{eq:band} (with the factor $L$ already included there). For a single aperture one has a uniform fourth bound with a fixed $1<b<7/6$. These bounds apply to the original aperture fields on any specified rank or band event for the purpose of removing that event, with an unweighted fourth error $o_X(1)$ at fixed $h$.
+\end{lemma}
+\begin{proof}
+Write $n=pm$ as in \eqref{eq:largest}. Freeze the two cutoffs $n^a,n^{1-a}$ at $X^a,X^{1-a}$ and divide by $L$. An increment uses only four such cofactor terms, since the residual $\Lambda(m)$ cancels. The prime case $m=1$ contributes at most a constant times $h^4$ to an increment, by the prime number theorem or the two-form upper sieve. The single-aperture residual $\Lambda(m)$ is confined to prime $m$ and thus rank two. We describe the uniform bounds on the frozen cofactor fields.
+
+Group the largest prime into bands $\sqrt w<p\le w$, $w=(2X)^{2^{-k}}$, $u=\log(2X)/\log w=2^k$, retaining nonempty bands. The squarefree $m$ has all its primes at most $w$ and satisfies $X/w<m\le2X/\sqrt w$. In a given $m$-row the available $p$-interval lies in $(X/m,2X/m]$, and $\log(2X/m)\asymp\log(2w)$. The prime number theorem upper bound and the elementary dimension-two upper sieve respectively give, for $e=1,2$,
+\begin{equation}\label{eq:rootcount}
+ \#\{p\text{ in the row, with the required primality}\}
+ \ll \frac{X}{m\log(2w)^e}\,H_0(m),\qquad
+ H_0(m)=\prod_{q\mid m}(1+C_0/q),
+\end{equation}
+where $e=1$ refers to ordinary $n$, $e=2$ to $mp+2$ also prime. Constants are absolute. For the latter sieve the local forbidden counts for the forms $p,mp+2$ are two at odd $q\nmid m$ and one at odd $q\mid m$; at two there is one class or an obstruction. Thus its singular correction is bounded by a fixed constant times $H_0(m)$. The bound is uniform for growing $m$. For example, use the Selberg upper sieve at divisor cutoff $R=(X/m)^{1/10}$. Its denominator is $\sum_{d\le R}\mu^2(d)\prod_{q\mid d}\nu(q)/(q-\nu(q))$, with obstructed primes treated separately. It is at least half the Euler product over $q\le R^{\eps_0}$ for a small absolute $\eps_0$: in the product measure with inclusion probability $\nu(q)/q$, the expected logarithm of the selected product is $O(\eps_0\log R)$, so Markov's inequality removes at most half above $R$. That product is $\gg\log^2 R/H_0(m)$. CRT counting errors in the Selberg square are $R^{2+o(1)}$, using the usual divisor-bounded Selberg coefficients for $\nu(q)\le2$. This is negligible compared to the asserted upper bound. Bounded $X/m$ is covered by enlarging the constant. This proves \eqref{eq:rootcount} with the standard elementary Selberg upper-sieve calculation.
+
+Insert the Rankin majorant, on $m>X/w$,
+\[
+ 1\le \exp(-C_1(u-1)+O(1))\,m^{C_1/\log w},
+\]
+where $C_1$ is a fixed positive constant. After extending the squarefree harmonic $m$-sum to all products of primes at most $w$, its product weight is $h_q=(1+C_0/q)q^{-1+C_1/\log w}$. The normalization $Z=\prod_{q\le w}(1+h_q)$ is $O_{C_1}(\log(2w))$. Indeed $\sum_{q\le w}(q^{C_1/\log w}-1)/q=O_{C_1}(1)$ by partial summation, and the remaining correction is summable.
+
+The resulting probability measure has independent inclusion probabilities $\pi_q=h_q/(1+h_q)$. Compare with $1/q$. Where $\pi_q<1/q$, the pointwise ratio of the two Bernoulli probabilities is bounded above by $1+O_{C_1}(q^{-2})$ on both outcomes; their product costs a constant. Where $\pi_q\ge1/q$, realize the new set by independent addition with probability $\alpha_q=(\pi_q-1/q)/(1-1/q)$. Then $\sum\alpha_q=O_{C_1}(1)$ and the number of proposed additions has every fixed exponential moment bounded uniformly in $w$. Conditional on an addition set $E$, remove those coordinates from the original Bernoulli set (conditioning on their absence costs at most $\prod_{q\in E}(1-1/q)^{-1}\le2^{|E|}$). Use \eqref{eq:complete} on the full addition set. By H\"older, the fourth power of its signed sum is at most $2^{3|E|}$ times the sum of the individual fourth powers. All effective cutoffs are reduced, so Lemma~\ref{lem:haar} applies uniformly. The positive rank and band tilts change by at most a fixed exponential factor in $|E|$, for both $b>1$ and $b<1$. The largest prime contributes at most one additional tilt factor.
+
+To apply the lemma at the common scale $L$ with all primes through $3X$, condition the original set on absence of primes in $(w,3X]$. By Mertens this costs $O(1+u)$. Importantly this conditioning is used on a nonnegative fourth power with its tilt, not by treating the signed divisor field as monotone. The conditioning on $E$ and the complete expansion can thus be paid by the bounded exponential moments just noted. For a uniform normalized Bernoulli bound $L\E[\text{tilt}\,|F|^4]\ll B$, the total row contribution after multiplication by $L^e/X$ is bounded by
+\[
+ C B\,\sum_k e^{-C_1(u-1)}(1+u)(L/\log(2w))^{e-1}\ll B .
+\]
+This applies also to the band exponents: replacing $\log n$ by $L$ in a band definition only enlarges or shrinks its ends by $1+O(1/L)$, so use a fixed arbitrarily small enlargement of the $u_i,v_i$ (or a shrinking for a lower-tail tilt) before the limit. For $b_i<1$ use the corresponding smaller band to obtain an upper bound. Let the enlargement tend to zero, retaining the arbitrary $\eps$ in \eqref{eq:band}. Dominated summation over the largest-prime bands follows from the unincremented tilted bound, uniformly in fixed $h$; equivalently one can first retain finitely many bands, take their limsups and then use the exponentially small tail in $u$ with the same uniform bound for the frozen field. For each fixed $h$, the tail estimates of the Fourier proof are uniform in all effective apertures and the displayed exponential factors. Thus the increment bounds hold with constants independent of $h$ after the prescribed order of limits.
+
+It remains to justify freezing. For $G_D(m)=\sum_{d\mid m,d\le D}\mu(d)$, the difference of raw ramps across endpoints differing by a fixed factor is the integral of $G_v(m)\dd v/v$. In the independent model
+\begin{equation}\label{eq:prefix}
+ \E|G_v|^4\ll (\log(2v))^2\quad(v\ge1)
+\end{equation}
+by Theorem 1.3, formula (1.14), of \cite{GKM} at $k=2,A=0$. The independent expectation here is precisely the lcm-reciprocal divisor moment in that theorem; primes beyond $v$ are irrelevant. We use neither its finite averaging-length assertion nor a moving-aperture differentiation of an asymptotic. Apply Jensen to the bounded logarithmic interval and the preceding transfer (with no rank tilt) to $G_v/L$. Addition of $E$ again expands into complete shifted prefixes, and $v$ after shifting is at most a fixed power of $X$ (a cutoff below one gives zero). Thus the normalized fourth error is $O(1/L)$, also when the integration endpoint is selected by $p$. The multiplicative change from $1/L$ to $1/\log n$ is $1+O(1/L)$. On any event, Minkowski's inequality bounds the change in its unweighted fourth norm by the global freezing error. The tilted estimates are used on the frozen field before this removal of the event; we do not assert a uniform moving-cutoff tilted error. Finally for single apertures, the extra rank-two residual in \eqref{eq:largest} is bounded using \eqref{eq:rootcount} and the bounded prime harmonic sum of $(\log m/L)^4/m$. It has zero contribution to sufficiently high ranks. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Absolute angular tightness]\label{lem:tight}
+For fixed aperture vectors in a compact interval, all fourth products of fields and increments are absolutely tight in rank and at the faces $\min x_i=0$, for both functionals in \eqref{eq:measures}. The corresponding ordinary fourth products (also with the parity factor $\mu$) converge to the harmonic simplex integrals. The angular fourth moments are continuous in the apertures, uniformly on compact intervals.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:transfer}, with any fixed $b>1$ in its permitted range, removes ranks $>J$ at cost $O(b^{-J})$ in normalized limsup for each single fourth, and hence for products by H\"older. For a fixed rank $j\ge2$, a least prime of logarithmic size $t$ gives $|A_a|\le2^{j-1}t$ by the one-label form of \eqref{eq:complete}, uniformly in $a$; increments cost at most twice this bound. Keep this smallest prime $q$ fixed and choose the largest prime last. The latter is at least $X^{1/j}$, so \eqref{eq:rootcount} applies with $\log(2w)\gg_j L$. The remaining $j-2$ primes may be summed reciprocally over $q\le p\le2X$. For fixed $j$ the factor $H_0(m)$ is bounded in terms of $j$. The normalized least-face fourth sum is consequently at most a constant times
+\[
+ \sum_{q\le X^\delta}\frac{(\log q/L)^4}{q}
+       (1+\log(L/\log q))^{j-2}.
+\]
+Partial summation with the prime number theorem bounds its limsup by a constant times $\int_0^{2\delta} t^3(1+|\log t|)^{j-2}\dd t$, tending to zero. Rank one is an isolated atom. The same calculation bounds the angular face integral, or it follows by positive compact approximation. The estimates are uniform in the aperture vector in a compact interval.
+
+On a fixed-rank interior, the ordinary prime factor count has limit \eqref{eq:rho}. To verify the normalization, order the primes, fix all but the largest, and sum that prime in the interval imposed by $X<n\le2X$ and the shape restrictions. The prime number theorem gives $X/(mL x_j)$ for the full dyad, with the corresponding integral for partial intervals. Summation of the other prime reciprocals gives $\dd x_i/x_i$. Boundary collars can be removed by inner and outer rectangular approximations and the same upper estimate, and equal primes have negligible mass on an interior with all $x_i\ge\delta>0$. This gives the ordered simplex formula (including unit mass at rank one). Since $\log n=L+O(1)$, using $\log n$ in the coordinates does not alter this compact limit. Combining the rank and face estimates proves the claimed convergence. The angular fourth integrals over compact interiors are continuous, and the uniform truncation bounds extend continuity to the full moment. The parity factor is constant on each rank and bounded by one in absolute value, so the same proof applies to it.
+\end{proof}
+
+\begin{lemma}[Uniform cap on genuine shifted-prime angular measures]\label{lem:cap}
+There is an absolute $C_*>0$ such that for every fixed rank $j\ge1$ and nonnegative continuous test $F$ supported in a compact simplex interior,
+\begin{equation}\label{eq:cap}
+ \limsup_X\prm(F\ind_{\omega(n)=j})\le C_*\int F\dd\rho_j.
+\end{equation}
+The constant does not depend on $j$ or the interior cutoff. Errors in the proof may depend on both. This comparison extends to positive fourth powers and their restrictions by piecewise smooth angular sets using Lemma~\ref{lem:tight}.
+\end{lemma}
+\begin{proof}
+Rank one follows from the two-form upper sieve. For $j\ge2$, first impose product boxes on the genuine prime labels, each label of polynomial size, in a fixed-rank interior. Use Bombieri--Friedlander--Iwaniec \cite[Theorem 0(b), (1.5)]{BFI} on the convolution of one prime row and the product of the other $j-1$ prime rows, supported on dyadic intervals. The two lengths are between fixed positive powers of $X$ and complementary powers bounded away from one. Subdivide the other product interval into dyadic intervals if needed. The prime row satisfies their Siegel--Walfisz assumption (A2): distribution in logarithmically bounded moduli is Siegel--Walfisz, and for larger moduli the required bound follows from trivial counts; deleting primes dividing the extra integer in (A2) costs at most its number of distinct prime factors, absorbed by its divisor-bound factor. More explicitly, for any required logarithmic saving use the large-modulus trivial bound only beyond a sufficiently large log power, and use $\tau(d)^B$ to cover the deletion cost. The product row has fixed divisor bounds, so the two norms have product $\ll X^{1/2}L^{O_j(1)}$. The theorem gives an absolute summed progression error $O_{A,j}(X/L^A)$ through $D=X^{0.49}$, with a maximum over reduced residue classes. It applies at the endpoints of the physical product dyad. Splitting the genuine product boxes dyadically costs at most log powers (depending on the fixed rank), absorbed by the saving. Thus no prime distribution beyond the square-root level is being used.
+
+Apply a dimension-one upper linear sieve at $z=X^{0.245}$, level $D$, to $n+2$ on that sequence, excluding the prime two (all labels are odd for large $X$). The main progression density for odd $d$ is $1/\varphi(d)$ on the coprime part of the sequence. Restoring its full count in the principal term costs $o(X/L^A)$ for any fixed $A$: for each product, any bad prime factor is $\ge X^\delta$, and $\sum_{d\le D,p\mid d}1/\varphi(d)\ll L^{O(1)}/p$. This is valid with the upper-sieve coefficients, bounded by one. The standard dimension-one upper function at $s=\log D/\log z=2$ is finite; the density product $\prod_{2<p\le z}(1-1/(p-1))\sim e^{-\gamma}\K/\log z$. Hence the sifted count is bounded by an absolute constant divided by $L$ times the original product count, plus $O_A(X/L^A)$. All genuine primes $n+2$ in the dyad are counted by this upper sieve. Approximating continuous tests by rectangular upper sums on the fixed-rank interior, and using the ordinary compact limit, gives \eqref{eq:cap}. Distinctness of prime labels and the rank factorial are retained in these approximations (equal-label collars have zero angular measure). The constant from the sieve is independent of the number and sizes of the prime slots. Finally the rank and face removal in Lemma~\ref{lem:tight} justifies using the cap on absolute fourth products, after applying it on each compact interior. In particular it does not assert equality of any genuine-prime shape law.
+\end{proof}
+
+\section{The four-variable Euler--Laplace kernel}\label{sec:kernel}
+Let $z_i$ have positive real parts, $z_I=\sum_{i\in I}z_i$, and use $s$ dual to the total prime size. Define
+\begin{equation}\label{eq:Q}
+ Q_+(s,z)=\frac{\prod_{|I|\text{ odd}}(s+z_I)}{\prod_{|I|\text{ even}}(s+z_I)},\qquad Q_-=Q_+^{-1}.
+\end{equation}
+Both products are over subsets of $[4]$, including the empty set in the denominator of $Q_+$. For $y>0$ and $\boldsymbol a=(a_1,\ldots,a_4)>0$ put
+\[
+ C_\pm(y;\boldsymbol a)=y^3\ang\left(\chi_\pm\prod_{i=1}^4 A_{a_i/y}\right),\qquad
+ \chi_+=1,\quad\chi_-=\mu.
+\]
+These are continuous functions of $y>0$ and the apertures, by Lemma~\ref{lem:tight}.
+
+\begin{proposition}[Angular transform]\label{prop:kernel}
+Their simultaneous Laplace transforms in $y$ and $a_1,\ldots,a_4$ are
+\begin{equation}\label{eq:fulltrans}
+ (Q_\pm(s,z)-1)\prod_{i=1}^4z_i^{-2}.
+\end{equation}
+On the region $2y\ge\sum_i a_i$, $C_+(y;\boldsymbol a)$ is independent of $y$. It is the inverse transform, in the four apertures, of
+\begin{equation}\label{eq:R4}
+ R_4(z)=\frac{\prod_{|I|\text{ odd}}z_I}{\prod_{\substack{|I|\text{ even}\\I\ne\varnothing}}z_I}\prod_{i=1}^4z_i^{-2}.
+\end{equation}
+The same four-variable inverse gives the limit of $L\E\prod_i F_{a_i}$ in the independent-prime model with prime cap exceeding all four apertures.
+\end{proposition}
+\begin{proof}
+The Laplace transform in a single aperture of the field on labels $t_1,\ldots,t_j$ is $z^{-2}\prod_l(1-e^{-zt_l})$. Under the change $t_l=y x_l$, the measure $\prod_l\dd t_l/t_l$ is $\dd y/y$ times the simplex measure without the rank factorial. Its fourth-ramp product scales by $y^4$, giving the factor $y^3$ in $C_\pm$. Integrate in the total and sum the exponential series over $j\ge1$. By Frullani's identity,
+\[
+ \int_0^\infty e^{-s t}\prod_{i=1}^4(1-e^{-z_it})\frac{\dd t}{t}=\log Q_+(s,z).
+\]
+Thus the series of the rank contributions is $\exp(\pm\log Q_+)-1$. The interchanges in the aperture integrations are justified by H\"older and Lemma~\ref{lem:tight}: the absolute fourth-product integral on total $y$ is $O(y^3)$ uniformly in all normalized apertures (apertures above one saturate the prime atom and kill composites). Exponential damping then gives an integrable majorant. The transformed exponential series itself converges absolutely, since each local product vanishes to fourth order at zero and is damped at infinity. The subtracted one in \eqref{eq:fulltrans} is a contact term at $y=0$ and has no effect at positive $y$.
+
+To see the inactive region for $C_+$, first invert the denominator of \eqref{eq:Q} together with the four $z_i^{-2}$. For every nonempty even cell $I$ introduce $v_I\ge0$; the empty-cell denominator imposes $\sum v_I\le y$. The resulting integral is
+\[
+ \int_{\substack{v_I\ge0\\\sum v_I\le y}}
+       \prod_{i=1}^4\left(a_i-\sum_{I\ni i}v_I\right)_+\prod_I\dd v_I .
+\]
+On its nonzero integrand $2\sum v_I\le\sum_i a_i$. Hence for $2y>\sum_i a_i$ the constraint is inactive. The eight numerator factors act by $\partial_y+\sum_{i\in I}\partial_{a_i}$. In this open region $\partial_y$ vanishes, leaving precisely the inverse of \eqref{eq:R4}. Continuity extends the assertion to equality.
+
+For the independent model, first take primes through $X^C$ with $C$ fixed, $L=\log X$. The Euler factor in \eqref{eq:euler}, at fixed frequencies and $b=1$, after multiplication by $L$, converges to
+\[
+ \frac{e^{-\gamma}}C\exp\left(\int_0^C\prod_i(1-e^{it_i x})\frac{\dd x}{x}\right).
+\]
+This follows by factoring out the no-inclusion factors, applying Mertens and the prime number theorem, and using the vanishing at zero of the fourfold product to remove the summable local corrections. Lemma~\ref{lem:haar} supplies an integrable dominating frequency envelope, with tails tending to zero uniformly after normalization, also for varying bounded apertures. Hence the limit exists and is continuous. Increasing $C$ past all apertures changes none of the underlying fields. To identify the transform in the apertures, integrate with $e^{-z_i a_i}$ at a fixed $C$. The same local calculation with real parts positive replaces $it_i$ by $-z_i$. The integrals converge absolutely. A bound uniform over $C\ge1$ for the normalized absolute fourth-product integrals at a fixed vector of apertures is polynomial in $1+\max a_i$: if this maximum exceeds $C$, rescale to cap one, and use a compact ramp extension with Fourier amplitude $O((1+\max a_i/C)^2)(1+|t|)^{-2}$ in the proof of Lemma~\ref{lem:haar}; if it is smaller than $C$, ignore primes above the maximum and rescale to that cutoff (or to one). H\"older gives the mixed bound. This justifies taking $C\to\infty$ in the aperture Laplace transforms. Finally
+\[
+ \int_0^C\prod_i(1-e^{-z_i x})\frac{\dd x}{x}
+ =\log C+\gamma+\log\frac{\prod_{|I|\text{ odd}}z_I}{\prod_{\substack{|I|\text{ even}\\I\ne\varnothing}}z_I}+o(1),
+\]
+by expanding into $1-e^{-z_Ix}$ and using the elementary exponential-integral asymptotic. The $e^{-\gamma}/C$ normalization cancels the first two terms. Uniqueness of the Laplace transform of the continuous polynomial-growth moment identifies the limit as \eqref{eq:R4}. This also establishes the stated continuity at all chamber boundaries, independently of the formal residue computations.
+\end{proof}
+
+\section{Mixed-aperture inversion and midpoint parity}\label{sec:inverse}
+We give all mixed coefficients needed for the corrected increment; a reproducible rational inversion rule is provided in Appendix~\ref{app:residue}. For four apertures chosen from $c,c-h$, let $k$ count those equal to $c-h$. In the inactive region at total one, the inverse of \eqref{eq:R4} for $0<h<c/2$ is as follows. All entries are coefficients of the monomials in the headings, with the indicated binomial multiplicity not yet applied.
+\begin{table}[ht]
+\centering
+\caption{Ordinary mixed fourth coefficients.}\label{tab:ordinary}
+\begin{tabular}{crrrr}
+\toprule
+$k$&$c^3$&$c^2h$&$ch^2$&$h^3$\\\midrule
+0&$3/4$&0&0&0\\
+1&$3/4$&$-3/4$&0&0\\
+2&$3/4$&$-5/4$&$1/4$&$1/4$\\
+3&$3/4$&$-15/8$&$21/16$&$-5/32$\\
+4&$3/4$&$-9/4$&$9/4$&$-3/4$\\\bottomrule
+\end{tabular}
+\end{table}
+Since $2\ge4c$ for $c\le1/2$, Proposition~\ref{prop:kernel} applies to all five rows, including the boundary at $c=1/2,k=0$. Taking $\sum_{k=0}^4(-1)^k\binom4k$ times the rows gives
+\begin{equation}\label{eq:F}
+ \ang(D_{c,h}^4)=\tfrac34c^2h-\tfrac32ch^2+\tfrac{11}8h^3.
+\end{equation}
+The same calculation gives the independent-prime fourth limit at every positive $c$. In particular this is a genuine positive fourth moment, not the absolute value of a signed expanded divisor sum. Lemma~\ref{lem:tight} transfers \eqref{eq:F} to ordinary integers. Lemma~\ref{lem:cap} now yields the $O(h)$ upper bound for genuine shifted primes up to the midpoint. For apertures above it, reflection \eqref{eq:reflect} and the prime atom give the same bound (if the increment crosses the midpoint, split it there and use $|a+b|^4\le8(|a|^4+|b|^4)$). This proves \eqref{eq:upper} uniformly on compact subintervals of $(0,1)$.
+
+For the parity moment use the full five-variable inverse \eqref{eq:fulltrans} with the minus sign, retaining the total coordinate $y=2c$. The coefficients of $C_-(2c;c,\ldots,c-h)$ for $0<h<c/6$ are in Table~\ref{tab:parity}. In particular at $c=1/2$ the total equals one and no further factor of $y$ occurs.
+\begin{table}[ht]
+\centering
+\caption{Parity-twisted mixed coefficients at total $y=2c$.}\label{tab:parity}
+\begin{tabular}{crrrr}
+\toprule
+$k$&$c^3$&$c^2h$&$ch^2$&$h^3$\\\midrule
+0&$-1/4$&0&0&0\\
+1&$-1/4$&$1/4$&0&0\\
+2&$-1/4$&$3/4$&$-3/4$&$1/4$\\
+3&$-1/4$&$9/8$&$-27/16$&$27/32$\\
+4&$-1/4$&$3/2$&$-3$&2\\\bottomrule
+\end{tabular}
+\end{table}
+The same binomial difference of these rows equals $c^2h/2-3ch^2/4+h^3/8$. At $c=1/2$ this is the first formula of Theorem~\ref{thm:parity}. Pointwise on squarefree composites, \eqref{eq:reflect} gives $J=0$ for even rank and $J=2D$ for odd rank. On primes $J=2h=2D$. Thus $J^4=8(1-\mu)D^4$ exactly, and $\mu J^4=-J^4$. Substitution of the ordinary and parity coefficients proves the remaining assertions, including the even and odd leading masses. The leading term $3h/16$ at $c=1/2$ rules out a fourth-increment bound of order $h^3$ in the ordered limit. No estimate of the parity-twisted genuine shifted-prime moment has been used.
+
+\section{Exact arithmetic evaluation in the short-lcm range}\label{sec:short}
+We now prove the genuine-prime equality in Theorem~\ref{thm:main}, retaining all shared prime factors. This range is narrower than the range of the positive upper comparison.
+
+Fix $c<1/8$. In the expansion of $D_{c,h}^4$, the four divisors are squarefree and their lcm $\ell$ is at most $(2X)^{4c}$ whenever the summand is nonzero. Grouping by $\ell$ costs at most $15^{\omega(\ell)}$, since each prime in the lcm has a nonempty membership mask in $[4]$. Freeze the denominator $\log n$ on subintervals of length at most $X/L^B$, using a representative point in each. The four factors are bounded Lipschitz functions of their logarithmic arguments, so the total error is at most $O(L^{-B-1})$ times the absolute $\tau(n)^4$ row. Any prescribed inverse-logarithmic precision is achieved by choosing $B$ large, using the elementary divisor moment bound $\sum_{n\le2X}\tau(n)^k\ll_k XL^{O_k(1)}$. This same bound follows directly from the majorization of fixed divisor powers by higher divisor functions.
+
+Open the squarefree gate with $\sum_{k^2\mid n}\mu(k)$. Terms with $k>L^{B'}$ are negligible at any requested logarithmic precision, by Cauchy--Schwarz, the divisor moment bound, and the estimate $O(X/L^{B'}+\sqrt X)$ for the number of integers with such a square divisor. Their multiplicity is bounded by $\tau(n)$. For fixed retained $k$, the prime progression modulus is exactly $[\ell,k^2]$ in residue $2$ for $n+2$. Even moduli make no contribution. The odd moduli remain below $X^{1/2-\epsilon}$ for some fixed $\epsilon>0$. At fixed $k$, the number of squarefree $\ell$ giving any one modulus is at most $2^{\omega(k)}$. Consequently the absolute classical Bombieri--Vinogradov estimate with divisor-power weights applies, absorbing both the lcm mask multiplicity and the logarithmically many subintervals and $k$ values. To recall the weighted extension, split at a large logarithmic threshold on the weight; beyond it use Cauchy--Schwarz with the elementary progression bound $O(X/\varphi(q))$ (up to logs) and high divisor moments. On the low-weight part use a larger logarithmic saving in the unweighted theorem. This yields an error $o(X/L^2)$. We use the prime-count version of that theorem, obtained from its von Mangoldt version by partial summation.
+
+The progression main term can be represented by independent exponents at the odd primes $p\le2X$, with probabilities
+\[
+ \Pr(e_p\ge a)=\frac1{\varphi(p^a)}\quad(a\ge1),\qquad e_2=0.
+\]
+This gives exactly the main progression density for every odd modulus in the expansion, including common prime bases of $k$ and $\ell$. Complete the squarefree gate in this finite model. Its tail is negligible by the same argument: the event of a squarefree $k>L^{B'}$ with $k^2$ dividing the model product has probability at most $\sum_{k>L^{B'}}1/(k\varphi(k))\ll L^{-B'/2}$. Fixed divisor-power moments of the model product are bounded by a fixed power of $L$, by the local geometric series. Thus the completion is valid even though the model is not restricted in its total product size.
+
+After the squarefree gate, its mass is
+\[
+ H_X=\prod_{2<p\le2X}\left(1-\frac1{p(p-1)}\right),
+\]
+and the inclusion probabilities are independent with
+\[
+ g'_p=\frac{1/(p-1)-1/(p(p-1))}{1-1/(p(p-1))}=1/p+O(p^{-2})\quad(p>2),\qquad g'_2=0.
+\]
+Before dividing by the gate mass, the no-inclusion factor at $p>2$ is $1-1/(p-1)$, and at two it is one. Its total ratio to the ordinary Haar no-inclusion product tends to
+\[
+ 2\prod_{p>2}\frac{1-1/(p-1)}{1-1/p}=\K.
+\]
+The modified Euler factor and frequency majorant of Section~\ref{sec:fourier} now apply. In the limit of the normalized sharp four-ramp product the residual local perturbation tends to one, while the no-inclusion ratio gives exactly $\K$. This is justified by uniform frequency integrability and summable local errors, not by changing the probabilities after taking a signed lcm sum. The representative $\log n$ on each subinterval is $L+O(1)$; the same uniform frequency convergence applies to this $1+O(1/L)$ change of scale. Proposition~\ref{prop:kernel} and Table~\ref{tab:ordinary} give the normalized model increment fourth limit $\K F(c,h)$. Multiplication by the prime-count main term for the dyad, asymptotic to $X/L$, proves
+\[
+ \lim_X\prm(D_{c,h}^4)=\K F(c,h).
+\]
+This proves the short-lcm equality. The signed lcm expansion cannot be extended by simply dropping terms with large lcm, even if an ordinary model places most of its leading coefficient at smaller lcm.
+
+\section{Both signs on genuine composite neighbors}\label{sec:sign}
+We give a subhalf-aperture version of the sign construction using only distribution through the square-root level. Its proof explicitly removes interfering residual subsets, so it is not necessary to take every residual prime larger than $X^c$.
+
+Fix $0<c<1/2$. Choose $\tau>0$ so small that $c+5\tau<1/2$ and $\tau<(1-c)/10$. We will keep the total tagged prime product close to exponent $c$. Choose two finite sets of distinct exterior prime slots, of opposite cardinality parity, with positive centers less than $\tau/2$ summing to $c$. This is possible by choosing sufficiently many slots of each parity and perturbing their centers while preserving the sum. Keep each slot in a fixed narrow positive interval disjoint from the others in its set, allowing the last slot to vary with the total. The two types can be separated by their cardinalities; within each type, all slot sizes have a fixed positive minimum. Choose $r_0>0$ very small, after these intervals and $\tau$, and take a donor collection of genuine primes with total logarithmic mass $r\in[r_0,2r_0]$ and normalized internal vector $x$ on its simplex. All its primes have logarithmic size at most $2r_0$, much smaller than any exterior slot. Write the exterior total as
+\begin{equation}\label{eq:tagtotal}
+ y=c-rk,\qquad k\in[k_0,k_1]=[0.16,0.18].
+\end{equation}
+At this total the exterior intervals have a transversal of fixed positive size: choose all but the last size in slightly smaller intervals around their centers and solve for the last. The choice of $r_0$ can ensure the last remains inside its interval. In particular the harmonic Jacobian for the outer labels at fixed $r,k$ is bounded above and below by constants, times $r\dd k$. These constants do not depend on donor rank or $h$.
+
+Let $Q$ be the product of the donor and exterior primes. Its total exponent is $q=r+y=c+(1-k)r$. Require the residual $R=n/Q$ to have all its prime factors greater than $X^\tau$. The donor, exterior and residual sizes are separated, so the tagging has no repeated representation, when donor primes are ordered. We work first at fixed $h$, finitely many donor ranks and compact interiors in each donor simplex. All chosen primes are then polynomially large; all errors below may depend on those cutoffs. We take $h<r_0 k_0/2$ and $r_0$ small enough that every exterior slot has size $>4r_0$.
+
+\begin{lemma}[Rough residual lower count]\label{lem:rough}
+For each type of exterior slots and any nonnegative continuous weight $W$ on a compact tagged region as above, the genuine squarefree products $n=QR$ with $n+2$ prime and $R$ $X^\tau$-rough satisfy
+\begin{equation}\label{eq:roughlower}
+ \liminf_X\prm(W)\ge c_1\int W\,\frac{\dd r}{r}\,\dd\rho_j(x)\prod_{i\text{ exterior}}\frac{\dd a_i}{a_i},
+\end{equation}
+where the integral includes the tagged region, $j$ is the donor rank, and $c_1>0$ is independent of $j,h,r_0$ for the chosen sufficiently small $r_0$. Here $\dd\rho_j(x)$ denotes its ordered form if the donor primes are ordered.
+\end{lemma}
+\begin{proof}
+Use the genuine primes $P=QR+2\in(X+2,2X+2]$ with $P\equiv2\pmod Q$. For each odd prime $p$ the extra condition $p\mid R$ has conditional principal density $g_Q(p)=\varphi(Q)/\varphi(Qp)$, namely $1/(p-1)$ off $Q$ and $1/p$ on $Q$. At two the residual is automatically odd. The density is multiplicative on squarefree sieve labels; its dimension-one bounds are uniform in $Q$, since the exceptional correction to $1/(p-1)$ can only reduce it. The density product over $p<X^\tau$ is $\gg1/(\tau L)$ uniformly. The lower linear sieve (the classical lower function in \cite{Iwaniec}) at level $X^{3\tau}$ has parameter $s=3$, with strictly positive $f(3)$. Its signed coefficients can be chosen independently of $Q$, bounded by one, with a uniform positive principal lower after a sufficiently small fixed sieve-quality loss. The full modulus after opening $d\mid R$ is $Qd$, including any shared prime bases; the progression density is $1/\varphi(Qd)$, as required. With $r_0$ sufficiently small its exponent is less than $c+5\tau<1/2$. Group by the numerical modulus and use classical absolute Bombieri--Vinogradov, with fixed divisor multiplicities for the tagged products and $d$. Approximate the bounded nonnegative weight by finite inside rectangular sums, or use its direct bounded coefficient on $Q$ in the absolute modulus error. For fixed compact tags this gives total error $O_A(X/L^A)$, not a pointwise good-modulus assertion for all $Q$. The main lower is a constant times $(X/L^2)\sum_Q W(Q)/Q$, because $1/\varphi(Q)\ge1/Q$. All selected prime slots are distinct up to negligible boundary collars; repeated primes in the residual cost $O(X^{1-\tau+o(1)})$ by the elementary square-divisor estimate (fixed tag multiplicity), so the squarefree gate loses $o(X/L^2)$. The harmonic prime number theorem on the compact tagged region gives the displayed integral. Under the change of donor fractions $t_i=r x_i$, its Jacobian is $\dd r/r$ times the ordered simplex measure. The coefficient of the sieve main lower is independent of the number of tags, since its local density comparison was uniform; only the errors and compact approximation depend on that number. This proves the lemma.
+\end{proof}
+
+For the sign lower bound, set $t=h/r$ and let the donor increment be $Z=A_k(x)-A_{k-t}(x)$. A subset of exterior and residual labels can contribute after summing the complete donor fiber only if its logarithmic total belongs to
+\begin{equation}\label{eq:interfere}
+ [c-h-r,c].
+\end{equation}
+Outside this interval $f_c$ is identically $h$ or zero across that full fiber, so \eqref{eq:complete} cancels it. If no residual label is used, the only contributing exterior subset is the full exterior set: omitting a slot drops the total by more than $r+h$. On that subset the signed score is exactly $(-1)^m r Z$, where $m$ is the number of exterior primes. If all residual labels are used, their total alone is $1-q>c$ for sufficiently small $r_0$, since $c<1/2$. Thus only a nonempty proper subset of the residual can interfere.
+
+We claim that the normalized fourth weight $W=r^4|Z|^4$ on the bad region where such a subset satisfies \eqref{eq:interfere} is at most
+\begin{equation}\label{eq:bad}
+ C_2 r_0\int W\,\frac{\dd r}{r}\,\dd\rho_j(x)\prod_{i\text{ exterior}}\frac{\dd a_i}{a_i}
+\end{equation}
+in limsup, summed over any finite family of compact donor regions, with $C_2$ independent of donor rank, $h$ and $r_0$. To see this, apply the genuine-prime angular cap of Lemma~\ref{lem:cap} on the full rank. Its constant is independent of the full rank. The residual labels have logarithmic sizes at least $\tau$, total $1-q$, and number at most $1/\tau$. For a given nonempty proper subset, integrate out a coordinate outside the subset using the total constraint. A coordinate inside the subset is then restricted to an interval of length at most $r+h$, by \eqref{eq:interfere}. All reciprocals of residual coordinates are bounded by $1/\tau$. The remaining integrations have bounded domain, so this costs $O_\tau(r+h)$, uniformly in the prescribed donor and exterior sizes. Sum over the finitely many possible residual ranks, their subsets and the exterior subsets. Working with ordered variables or dividing by the residual rank factorial gives the same upper bound. The donor and exterior integrations are untouched. For this argument the full prime-factor vector lies in a compact interior at fixed donor truncation; boundary sets in the residual coordinate have zero measure by the two-coordinate argument. Arbitrarily thin rectangular collars therefore justify the restriction in \eqref{eq:cap}. The use of $\log n$ rather than $L$ in the true sizes produces only vanishing collars at fixed $h$. This proves \eqref{eq:bad}.
+
+Choose $r_0$ still smaller so that $C_2r_0<c_1/2$. Combining \eqref{eq:roughlower} and \eqref{eq:bad} leaves a positive lower for the good region on which $D_{c,h}=(-1)^m rZ$ exactly in true logarithmic coordinates. More formally, choose the compact tagged domains and weights in those coordinates; their $L$-normalized approximations have the same main integrals, and fixed-rank continuity bounds allow the limiting fourth norm to be used. This avoids a moving-boundary assertion at finite $X$.
+
+For either desired sign $\sigma$, use one exterior parity on the donor subdomain where $\sigma Z>0$ and the opposite parity on the complementary sign subdomain. The weights $(\pm Z)_+^4$ are continuous. Their sum is $|Z|^4$, so the resulting lower, after summing the two separate lower bounds, is at least a constant times
+\[
+ \int_{r_0}^{2r_0}\frac{\dd r}{r}\int_{k_0}^{k_1} r\dd k\,r^4
+       \sum_{j\ge1}\int |A_k(x)-A_{k-h/r}(x)|^4\dd\rho_j(x).
+\]
+The exterior harmonic factors are bounded above and below on the chosen transversals. There is no overlap between the two types because their exterior cardinalities differ and the donor and residual ranges are separated. The infinite donor sum is obtained by increasing the finite compact truncations after $X\to\infty$, using nonnegativity and the constants independent of donor rank. For $h/r<k_0/2$, formula \eqref{eq:F} makes this integral $\gg_c h$ for sufficiently small $h$. All constructed integers have genuine prime tags and a residual of positive total; they are composite. This proves \eqref{eq:signlower}. The proof does not condition on the parity of the residual. In particular it does not force a population of any specified total parity. The restriction $c<1/2$ is deliberate: the argument prices the full tagged lower-sieve modulus by ordinary Bombieri--Vinogradov, and uses $1-q>c$ to exclude the full-residual subset. We assert no sign-specific lower at or beyond the midpoint from this proof.
+
+\section{Concentration, least-prime faces, and limitations}\label{sec:rank}
+We now prove Theorem~\ref{thm:rank}. The rank and band tilted bounds in Lemmas~\ref{lem:haar} and \ref{lem:transfer} apply to the frozen cofactor fields and hence give the corresponding unweighted event bounds for the original increment. The exact prime atom, whose mass is $O(h^4)$, can be kept in all such arguments. For example for a rank event $\omega(n)\ge rH$, choose $b>1$, multiply the positive tilted bound by $b^{-rH}$, and pay the unweighted freezing error by Minkowski at fixed $h$. This gives
+\begin{equation}\label{eq:rate}
+ \limsup_X T_X(D_{c,h}^4\ind_{\omega(n)\ge rH})
+ \ll_{b,\eps}h^{7-6b+r\log b-\eps}+O(h^4\ind_{1\ge rH}).
+\end{equation}
+For $b<1$ the same bound holds for $\omega(n)\le rH$. If $r=6+\eta$, take $b>1$ sufficiently close to one: the derivative of the exponent at one is $r-6>0$, and its value there is one. Thus choose $\eps$ to make the resulting exponent strictly larger than one. If $0<r=6-\eta$, take $b<1$ close to one with the analogous gain. A nonpositive lower-tail threshold needs no estimate. Division by $h$ and then $h\downarrow0$ proves the first conclusion. For example in the interior $18/5<r<7$ the optimizing $b=r/6$ yields the upper exponent $1+6-r+r\log(r/6)-\eps$ on the appropriate one-sided event. This is an upper bound, not a matching large-deviation asymptotic.
+
+For a band of length $v-u$ on the $\log(1/x_p)/H$ scale, use \eqref{eq:band} with its one weight $b$. At a threshold $B_{u,v}/H=r$, the exponent is $1-6(v-u)(b-1)+r\log b-\eps$. Its derivative at one is $r-6(v-u)$, giving the required upper or lower tail by choosing the appropriate side of one. A finite union bound proves the joint statement. Nonnegative signed fourth parts are bounded by the full fourth, and Section~\ref{sec:sign} gives an order-$h$ denominator for either sign. Formula \eqref{eq:F} gives the ordinary denominator. This completes the concentration proof in the ordered limit. It does not apply to a sequence $h=h(X)\to0$ at a prescribed speed, nor establish a parity law: an integer-valued count near $6H$ may have either parity.
+
+A complementary fixed-aperture estimate follows from the same increment formula. For a compact aperture interval $I\subset(0,1)$ and sufficiently small $\delta>0$,
+\begin{equation}\label{eq:least}
+ \limsup_X T_X\bigl(|A_c|^4\ind_{\min_{p\mid n}x_p\le\delta}\bigr)\ll_I\delta\qquad(c\in I),
+\end{equation}
+and thus ranks at least $J$ cost $O_I(1/J)$ for this single-aperture fourth. We include the proof to distinguish the least-event estimate from an unproved multiplicity estimate at the midpoint.
+
+In the ordinary angular law, first take $c<(1-\delta)/2$ and $\delta<c/2$. Open one label of size $t\le\delta$ and sum the complete finite difference across that label. For a residual total $1-t$, the fourth equals the residual fourth of the increment at apertures $c,c-t$. The density at total $1-t$ is $1/(1-t)$ times the simplex law after rescaling; its fourth scales by $(1-t)^4$. The resulting marked integral is bounded by
+\[
+ \int_0^\delta \frac{\dd t}{t}(1-t)^3 F(c/(1-t),t/(1-t))
+ =\int_0^\delta F(c,t)\frac{\dd t}{t}=O_I(\delta).
+\]
+The factorial is exact: the choice of one label replaces $1/j!$ by $1/(j-1)!$. This bounds the least-event by the nonnegative sum over marked labels. No interchange of nonuniform finite-$X$ errors is involved; the integrals are ordinary nonnegative angular integrals. At the midpoint or within $\delta$ of it, move the aperture down by $\delta$ (or $2\delta$), bound the difference globally by \eqref{eq:F}, and use $|u+v|^4\le8(|u|^4+|v|^4)$. This avoids asserting that the marked multiplicity integral itself has the same bound at the midpoint. Above the midpoint apply reflection on composite shapes, with the prime atom absent from the least-event. Lemma~\ref{lem:tight} transfers this bound to ordinary integers; Lemma~\ref{lem:cap} does so for genuine shifted primes. In these transfers fix $\delta$ before taking the limit, then remove rank and face truncations. Finally rank $J$ implies a smallest coordinate at most $1/J$, giving the last assertion. Estimate \eqref{eq:least} is not a claim of convergence of all moments of the number of small labels.
+
+\section{Exact positive complementary identities}\label{sec:comp}
+We prove Theorem~\ref{thm:complement} without any distribution theorem. For each $p\mid n$, put
+\[
+ M_p=\sum_{\substack{d\mid n\\p\nmid d}}\mu(d)f_c(x_d),\qquad
+ C_p=\sum_{\substack{e\mid n\\p\mid e}}\mu(e)f_C(x_e).
+\]
+The missing-lcm factor in \eqref{eq:U} is the sum of $x_p$ over labels missing from all four divisors. Similarly the gcd factor in \eqref{eq:G} is the sum over labels contained in all four divisors. Opening those factors gives exactly
+\begin{equation}\label{eq:nonneg}
+ U_{c,h}=\sum_{p\mid n}x_p M_p^4,\qquad G_{C,h}=\sum_{p\mid n}x_p C_p^4.
+\end{equation}
+Both are nonnegative on each integer. This uses one common omitted or contained label, not four independently selected labels.
+
+Since $C=1-c+h$, the elementary ramp relation is $f_c(1-x)=h-f_C(x)$ for every $0\le x\le1$. Complement the divisor in $M_p$ using $e=n/d$ and $\mu(d)=\mu(n)\mu(e)$. Then
+\[
+ M_p=\mu(n)\left(h\sum_{\substack{e\mid n\\p\mid e}}\mu(e)-C_p\right).
+\]
+For squarefree composite $n$, the complete sum over $e$ containing $p$ is $-\sum_{e'\mid n/p}\mu(e')=0$. Hence $M_p^4=C_p^4$ for every $p$. For prime $n$, $x_p=1$, $M_p=f_c(0)=h$ and $C_p=-f_C(1)=0$ since $C<1$. Equation \eqref{eq:nonneg} proves the pointwise identity. In particular,
+\begin{equation}\label{eq:twins}
+ \prm(U_{c,h})-\prm(G_{C,h})
+ =h^4\frac{L^2}{X}\#\{X<n\le2X:n,n+2\text{ prime}\}.
+\end{equation}
+This is an exact positive comparison, but the two individual positive expectations need not be small. To deduce a positive twin-prime lower one must bound their \emph{difference} away from zero in the displayed normalization; the fourth-increment bounds and sign constructions do not supply that inequality.
+
+The same complete-packet principle works if a fixed nonempty set of labels, rather than a single label, is required to be missing or contained. The constant correction vanishes unless all labels are required. We have stated only the fourfold weighted missing/contained identity needed for \eqref{eq:twins}; generic coupon and covering identities are not separate distribution theorems. In particular, dropping a part of the complement fiber would invalidate the zero constant sum and could produce a spurious prime term on composites.
+
+\section{Scope of the results}
+The fourfold aperture law is sensitive to moving increments, even when the equal-aperture moment is known. The leading ordinary midpoint mass is split in the ratio $5:1$ between even and odd rank, whereas the symmetric midpoint increment vanishes on even ranks. The genuine shifted-prime sign lower bounds instead use composite populations with an uncontrolled residual parity. The rank and size-band concentration estimates apply to fourth-power weighting; they are not unweighted laws for the factorization of $p-2$. For fixed $c<1/8$ the entire fourth expansion is within the short-lcm range of a genuine prime progression calculation. Outside that range neither the angular cap nor a calculation on only small lcms yields the whole physical moment. In particular, the positive ordinary moment, the genuine signed excursions, and the exact positive difference \eqref{eq:twins} do not establish a lower bound for rank one in the genuine-prime source.
+
+All limiting fourth calculations here use fixed $h>0$ before $X\to\infty$, and then $h\downarrow0$ where stated. We do not claim the false cubic increment law, any results depending on that law, or estimates obtained by differentiating a nonuniform limiting formula. Stronger factorable-modulus sign ranges, numerical extremal shape bounds, and quantitative incomplete-packet sieve budgets are not used. No priority claim is made for the finite Fourier or sieve ingredients. The arguments here isolate their precise fourth-aperture consequences.
+
+\appendix
+\section{A rational inversion procedure for the mixed tables}\label{app:residue}
+We detail the finite algebra behind Tables~\ref{tab:ordinary} and \ref{tab:parity}. The procedure is included to make the coefficients checkable without numerical contour integration or a black-box symbolic residue evaluation. Use the rational functions \eqref{eq:R4} and $Q_-(s,z)\prod z_i^{-2}$ respectively; omit the rank-zero term in the second case, since $y>0$. The variable order is $z_1,z_2,z_3,z_4$ (then $s$ for the parity table). Use contours with real parts $1,17,17^2,17^3$ (then $17^4$). All original Laplace variables have positive real parts.
+
+A term at any stage is a scalar times $\prod_f (f\cdot z)^{e_f}$, where $f$ is a nonzero rational vector and $e_f$ is an integer, times an exponential with the current aperture vector $a$. First normalize each $f$ by dividing by its first nonzero coordinate, multiplying the scalar by that coordinate to the power $e_f$. Merge equal normalized forms by adding their exponents, removing zero exponents. For a factor with negative exponent $-m$ and first coordinate nonzero, its first coordinate is now one and its pole in the first variable is $z_1=p\cdot z'$, with $p=-f'$. For each other factor $g$ define $v_g=g'+g_1p$. None is zero after merging. The residue has the following exact expansion, indexed by all nonnegative integers $j_g$ with $J=\sum j_g\le m-1$:
+\begin{equation}\label{eq:residue}
+ \frac{a_1^{m-1-J}}{(m-1-J)!}\prod_{g\ne f}\binom{e_g}{j_g}g_1^{j_g}(v_g\cdot z')^{e_g-j_g}.
+\end{equation}
+The exponential aperture for the next stage is $a'=a_{\rm rest}+a_1 p$. Formula \eqref{eq:residue} is simply the coefficient of $v^{m-1}$ in the Taylor series of $e^{a_1v}\prod_{g\ne f}(v_g\cdot z'+g_1v)^{e_g}$. The generalized binomial is defined by $\binom e0=1$ and $\binom e{j+1}=\binom ej(e-j)/(j+1)$, also for negative $e$.
+
+For positive current aperture $a_1$, include a pole exactly when its real part $p\cdot\Re z'$ is less than the current contour; for negative $a_1$, include exactly the poles on the right, with an extra minus sign. This is the usual one-variable inverse Laplace formula for a rational function. A polynomial part in the current variable gives a distribution supported on $a_1=0$, and can be omitted on open aperture chambers. Subsequent inversions preserve the relevant affine support wall, since the remaining coordinate transformations are triangular. To evaluate on a wall, perturb the original apertures by $\xi,\xi^2,\ldots$ with $\xi>0$ infinitesimal. Every transformed aperture has a nonzero coefficient of at least one original coordinate, so its sign is determined by the constant part or the first nonzero perturbation coefficient. The generic point avoids the support walls. The actual inverse functions in this paper are continuous at positive $y$ by Lemma~\ref{lem:tight} and Proposition~\ref{prop:kernel}; hence the perturbation limit gives their actual values. This avoids any assumption that every intermediate rational term is strictly proper or that a wall delta is an ordinary function.
+
+Here is a compact pseudocode version, specifying all finite loops used to obtain the two tables. The inputs are the factor list and the apertures as affine expressions in $c,h$ and the infinitesimals. Homogeneity permits setting $c=1$ and restoring degree three afterward.
+\begin{quote}\small\ttfamily
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=\kill
+Invert(factors, scalar, apertures, contours, interval):\\
+\> normalize and merge all factors, update scalar\\
+\> if no variables remain: return scalar on interval\\
+\> split interval at the interior zero of the affine\\
+\> first aperture, if there is one\\
+\> for each subinterval:\\
+\>\> determine sign, using infinitesimals for zero constant part\\
+\>\> for every pole factor of negative exponent -m:\\
+\>\>\> compute p and compare its real part with contour\\
+\>\>\> retain left or right poles according to sign\\
+\>\>\> for all nonnegative j with sum at most m-1:\\
+\>\>\>\> form the scalar and factors of (\ref{eq:residue})\\
+\>\>\>\> recurse with the shifted remaining apertures\\
+\>\>\>\> and remaining contours, include right-pole minus\\
+\> add the returned polynomials on each common subinterval\\
+\end{tabbing}
+\end{quote}
+At each residue scalar, a power of the aperture can be evaluated with its infinitesimal set to zero, since its exponent is nonnegative and no inverse aperture powers appear; retain the infinitesimals for the sign tests in subsequent recursive calls. Use exact rational arithmetic throughout. For the first table take, for each nonempty subset $I\subset[4]$, the Boolean form $z_I$ with exponent $(-1)^{|I|+1}-2\ind_{|I|=1}$. Use $k$ apertures $1-h$ and the other $4-k$ equal to one, interval $0<h<1/2$. For the second table take every subset including the empty one, form $s+z_I$ with exponent $(-1)^{|I|}$, and additionally the four forms $z_i$ of exponent $-2$. The apertures are the same four followed by $2$, interval $0<h<1/6$. At each pole the comparison with the remaining contour is rational; the retained branches have no equality with the contour. The recursion yields, in ascending powers of $h$, the following two arrays (shown also in the main text with the homogeneous powers of $c$ restored):
+\[
+ \frac1{32}\begin{pmatrix}
+ 24&0&0&0\\24&-24&0&0\\24&-40&8&8\\24&-60&42&-5\\24&-72&72&-24
+ \end{pmatrix},\qquad
+ \frac1{32}\begin{pmatrix}
+ -8&0&0&0\\-8&8&0&0\\-8&24&-24&8\\-8&36&-54&27\\-8&48&-96&64
+ \end{pmatrix}.
+\]
+The procedure requires no choice of residue ordering beyond the stated variable order; proportional factors must be merged at every restriction, not just initially. On the stated intervals the returned polynomials agree on all subintervals from the affine sign tests. For example, the binomial combination of the first integer array gives $(0,24,-48,44)$ and of the second gives $(0,16,-24,4)$. This supplies a short exact check of the two increment formulas, including their linear coefficients. The same recurrence can evaluate other mixed apertures, but no claims about additional chambers are required here.
+
+\section*{Research provenance and assistance}
+This study was selected and directed by a human contributor from a larger mathematical investigation. OpenAI ChatGPT assisted in mathematical exploration, extraction of the surviving arguments, proof reconstruction, independent rational checks, and preparation and editing of this manuscript. The manuscript reports only the stated results and their limitations; no independent peer review, formal verification, or resolution of the twin-prime conjecture is claimed. Contact addresses are given in the byline.
+
+\begin{thebibliography}{9}
+\bibitem{BFI} E. Bombieri, J. B. Friedlander and H. Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math. \textbf{156} (1986), 203--251. In particular (1.4), (1.5) and Theorem 0(b). \href{https://doi.org/10.1007/BF02399204}{doi:10.1007/BF02399204}.
+\bibitem{GY} D. A. Goldston and C. Y. Y\i ld\i r\i m, \emph{Higher correlations of divisor sums related to primes III: small gaps between primes}, Proc. London Math. Soc. (3) \textbf{95} (2007), 653--686. For the classical fourth-moment constant see also their \emph{Higher correlations of divisor sums related to primes I: triple correlations}, Integers \textbf{3} (2003), A5, and \href{https://arxiv.org/abs/math/0209102}{arXiv:math/0209102}, Theorem 1.1.
+\bibitem{GKM} A. Granville, D. Koukoulopoulos and J. Maynard, \emph{Sieve weights and their smoothings}, Ann. Sci. \`Ec. Norm. Sup\'er. (4) \textbf{54} (2021), 1089--1177. \href{https://arxiv.org/abs/1606.06781}{arXiv:1606.06781v4}, Theorem 1.3, (1.14).
+\bibitem{Iwaniec} H. Iwaniec, \emph{A new form of the error term in the linear sieve}, Acta Arith. \textbf{37} (1980), 307--320. \href{https://doi.org/10.4064/aa-37-1-307-320}{doi:10.4064/aa-37-1-307-320}.
+\end{thebibliography}
+\end{document}

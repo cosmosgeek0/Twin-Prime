@@ -1,5 +1,7 @@
 # Twin Prime
 
+**Fourth-order increments of Möbius divisor apertures.** The paper reconstructs the corrected leading term, evaluates a fourth moment in the short range and separates two nonnegative sums whose difference detects primes. The difference on the full shifted-prime population remains unestimated. [Read the PDF (19 pages)](signed-fourth-apertures.pdf) · [LaTeX](signed-fourth-apertures.tex).
+
 **Exponential divisor variation and complete smooth parts.** The paper derives rank laws and convolution identities involving the Dickman and Buchstab functions. The limiting averages concern ordinary integers. Transfer to shifted primes requires separate estimates. [Read the PDF (15 pages)](exponential-divisor-variation.pdf) · [LaTeX](exponential-divisor-variation.tex).
 
 **Reciprocal phases, shifted prime covariances and quadratic symbols.** The paper studies correlations on actual prime factorizations. It separates the range of cancellation for selected columns from the upper-sieve comparison used for a large prime. [Read the PDF (21 pages)](prime-character-covariances.pdf) · [LaTeX](prime-character-covariances.tex).
