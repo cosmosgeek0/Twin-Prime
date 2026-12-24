@@ -859,3 +859,622 @@ def check_frequency_sampling():
         n+=1
     print("kernel and sieve checks",tests,n)
 check_frequency_sampling()
+
+def matched_rows():
+    from fractions import Fraction as F
+    from math import gcd,isqrt,prod
+    import numpy as np
+    c=F(125000,22489);s=F('.99995');a=F('.38');b=F('.12')
+    assert 1/c==F(1,8)-b*b+4*a*a*b
+    assert s*a+F(2,10**6)<F('.379984') and s/2+F(4,10**6)<F('.49998')
+    assert s*b+F(2,10**6)<b
+    assert c+(1/s**2-1)*(c+2*b*(2*a*c)**2)<F('5.5593')
+    assert F('.75')*prod(1-F(2,p*p) for p in [3,5,7,11,13,17])<F('.497')
+    assert F('1.19')**2>F('5.58')/4 and F('5.8')**2>6*F('5.56')
+    assert F('5.56')/(F('5.56')+F('2.4')**2)<F('.492')
+    for m in (17,91,173,257):
+        v=[(j*j%17)-8 for j in range(m)]
+        for Q in (1,3,7,13,19):
+            lhs=sum(sum(v[b0::q])**2 for q in range(Q+1,2*Q+1) for b0 in range(q))
+            switched=sum(v[n]*sum(v[n+k*(Q+1):n+2*k*Q+1:k]) for n in range(m) for k in range(1,(m-1)//Q+1))
+            assert lhs==Q*sum(x*x for x in v)+2*switched
+    print("20 switched quadratic sums, constants checked")
+    def logs(x):
+        w=F(x-1,x+1)
+        lo=2*sum(w**(2*j+1)/(2*j+1) for j in range(22))
+        return lo,lo+2*w**45/(45*(1-w*w))
+    ll,lh=logs(F(2))
+    P=2**25
+    prime=np.ones(P+1,dtype=bool)
+    prime[:2]=False
+    for i in range(2,isqrt(P)+1):
+        if prime[i]:prime[i*i::i]=False
+    scale=10**20
+    lo=hi=2*scale
+    for prime0 in np.flatnonzero(prime[:2**22+1])[1:]:
+        p=int(prime0);d=(p-1)**2
+        lo=lo*(d-1)//d
+        hi=(hi*(d-1)+d-1)//d
+    slo=F(lo,scale)*(1-F(1,2**22-1));shi=F(hi,scale)
+    D=10**7
+    def floor0(z):return z.numerator//z.denominator
+    def tail(x,y):
+        x=max(F(0),x);y=max(F(0),y)
+        if x>=a or y>=a:return F(0)
+        def pos(v):return max(F(0),v)
+        return c*((pos(F(1,2)-x-y)**2-pos(b-x)**2-pos(b-y)**2)/2+2*a*(pos(b-x)*(a-y)+pos(b-y)*(a-x)))
+    assert tail(F(0),F(0))==1
+    for k in [22,23,24]:
+        Q=floor0(2**k/(16*(k*ll)**2))
+        X=2**k; N=Q*(3*Q+1)//2
+        assert Q==floor0(X/(16*(k*ll)**2))==floor0(X/(16*(k*lh)**2))
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        thlo=isqrt(floor0(Hlo*F(144,25)*D**2));thhi=isqrt(floor0(Hhi*F(144,25)*D**2))+1
+        # 2**24 raised to .38 is below 560.
+        M=560
+        mu=[1]*(M+1)
+        for i in range(2,M+1):
+            if prime[i]:
+                for j in range(i,M+1,i):mu[j]*=-1
+                for j in range(i*i,M+1,i*i):mu[j]=0
+        ds={}
+        for d in range(1,M+1,2):
+            if mu[d]==0:continue
+            p=d.bit_length()-1
+            l,h=logs(F(d,2**p))
+            ds[d]=((p+l/lh)/k,(p+h/ll)/k)
+        starts=np.arange(X+(5-X)%6,2*X-1,6,dtype=np.int64)
+        length=len(starts)
+        u=np.zeros((2,length),dtype=np.int64)
+        g=np.zeros_like(u);g2=np.zeros_like(u)
+        terms=0
+        for d,(dx,Dx) in ds.items():
+            if dx>=a:continue
+            for e,(ey,Ey) in ds.items():
+                if dx+ey>=F(1,2):break
+                if gcd(d,e)>1:continue
+                lower=tail((Dx-F(1,10**6))/s,(Ey-F(1,10**6))/s)
+                upper=tail((dx-F(2,10**6))/s,(ey-F(2,10**6))/s)
+                assert 0<=lower<=upper<=1
+                if upper==0:continue
+                w=mu[d]*mu[e]
+                vals=sorted([w*lower*D,w*upper*D])
+                coeff=np.array([floor0(vals[0]),-floor0(-vals[1])],dtype=np.int64)[:,None]
+                terms+=1
+                root=d*((-2*pow(d,-1,e))%e)
+                div=gcd(6,d*e)
+                if (root-int(starts[0]))%div==0:
+                    step=d*e//div
+                    start=((root-int(starts[0]))//div*pow(6//div,-1,step))%step
+                    u[:,start::step]+=coeff
+                if e==1:
+                    for off,arr in [(0,g),(2,g2)]:
+                        z=int(starts[0])+off
+                        div=gcd(6,d)
+                        if z%div:continue
+                        step=d//div
+                        start=(-z//div*pow(6//div,-1,step))%step
+                        arr[:,start::step]+=coeff
+        assert 6*length*(D+1)*terms<2**63
+        # Direct subset sum on the first starts, using an interior point.
+        for ii,n0 in enumerate(starts[:48]):
+            n=int(n0);d0=0
+            for d in ds:
+                if n%d: continue
+                for e in ds:
+                    if (n+2)%e:continue
+                    dx,Dx=ds[d];ey,Ey=ds[e]
+                    # A single interior choice in the enclosure.
+                    z1=tail(((dx+Dx)/2-F(3,2*10**6))/s,((ey+Ey)/2-F(3,2*10**6))/s)
+                    d0+=mu[d]*mu[e]*z1
+            assert int(u[0,ii])<=d0*D<=int(u[1,ii])
+        for d in range(1,M+1):
+            factors=[z for z in range(2,d+1) if prime[z] and d%z==0]
+            assert mu[d]==(0 if any(d%(z*z)==0 for z in factors) else (-1)**len(factors))
+        left=prime[starts];right=prime[starts+2]
+        # Sum v by its definition with separate one-site primalities.
+        v=u-g[::-1]*right-g2[::-1]*left
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        comp=u*(~left&~right)
+        Q=floor0(X/(k*ll)**3)
+        assert Q==floor0(X/(k*lh)**3)
+        N=Q*(3*Q+1)//2
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        counts=[0]*10
+        rough=np.ones(2*Q+1,dtype=bool)
+        for pp in np.flatnonzero(prime[:X//Q+1]):rough[pp::pp]=False
+        lb=-floor0(-err[1]-D*Hhi);ub=floor0(err[0]+D*Hlo)
+        el,eh=[int(v[j].sum()) for j in (0,1)]
+        def rows(q):
+            end=length-length%q
+            sums=comp[:,:end].reshape(2,-1,q).sum(axis=1)
+            sums[:,:length%q]+=comp[:,end:]
+            return sums
+        cap=isqrt(floor0(Hlo**3))
+        assert cap==isqrt(floor0(Hhi**3))
+        low=[None]+[rows(q) for q in range(1,cap+1)]
+        zlo=floor0(Hlo*N*D/Q);zhi=-floor0(-Hhi*N*D/Q)
+        stats=np.zeros((4,5),dtype=np.int64)
+        allq={}
+        maxlow=[0]+[int(abs(x).max()) for x in low[1:]]
+        for q in range(Q+1,2*Q+1):
+            z=rows(q)
+            lim=int(abs(z).max())*q+max(abs(eh),abs(el))
+            assert lim<2**63
+            raw=z*q
+            raw[0]-=eh;raw[1]-=el
+            a1=int(np.count_nonzero(raw[0]>=zhi));a2=int(np.count_nonzero(raw[1]>=zlo))
+            cf={}
+            for d in range(2,cap+1):
+                if q%d:continue
+                for i in range(1,d+1):
+                    if d%i==0:cf[i]=cf.get(i,0)+i*mu[d//i]
+            assert lim+sum(abs(a)*maxlow[i] for i,a in cf.items())<2**63
+            vals=raw.copy()
+            for i,u0 in cf.items():
+                if u0:
+                    wt=u0*(low[i] if u0<0 else low[i][::-1])
+                    vals.reshape(2,-1,i)[:]-=wt[:,None,:]
+            b1=int(np.count_nonzero(vals[0]>=zhi));b2=int(np.count_nonzero(vals[1]>=zlo))
+            level=np.array([q,a1,a2,b1,b2],dtype=np.int64)
+            allq[q]=level
+            stats[0]+=level
+            if rough[q]:stats[1]+=level
+        for q in allq:
+            if rough[q] and q-2>Q and q+2<=2*Q and (q-2)*Q>X and not rough[q-2] and not rough[q+2]:
+                stats[2]+=allq[q]
+                for zq in (q-2,q+2):
+                    stats[3]+=allq[zq]
+        assert stats[0,0]==N
+        assert (stats[0,3]*Hlo>=6*N)==(k>22)
+        assert (stats[0,4]*Hhi>=6*N)==(k>22)
+        if k>22:assert stats[1,3]*Hlo>=6*int(stats[1,0])
+        assert F(6)*F('.982')**2>F(28,27)*F('5.578')
+        assert cap=={22:49,23:52,24:56}[k]
+        expected={
+        22:[[2096277,1135787,1136545,921459,924782]]+[[0]*5]*3,
+        23:[[6428385,3558491,3560993,2864605,2876528],[45131,20106,20133,20106,20133],[24552,10842,10856,10842,10856],[49104,29127,29145,22107,22178]],
+        24:[[19919926,11161625,11171334,8854513,8902207],[1815784,805260,806829,805260,806829],[1283692,569310,570416,569310,570416],[2567384,1516458,1517363,1148737,1154766]]}
+        assert stats.tolist()==expected[k]
+        print("filter",k,Q,cap,stats.tolist(),flush=True)
+        del v,g,g2,u,comp,left,right,starts
+matched_rows()
+
+def check_constant_removal(wide):
+    from fractions import Fraction as F
+    from math import gcd,isqrt,prod
+    import numpy as np
+    if wide:
+        s=F('.99995');a=F('.42');b=F('.08');h0=F('.68');W=F('.57')
+        area=W**2/2-(W-a)**2
+        c=1/(area+2*h0*a*b);d0=F('3.65')
+        M0=c*(a+h0*(a+b))
+        E=c*c*(area+4*h0*a*b+2*h0*h0*b*(a+b))
+        assert s*a+F(2,10**6)<a and s*W+F(4,10**6)<W and s*b+F(2,10**6)<b
+        assert E/s**2-4*d0*b*M0+2*d0*d0*b<F('5.137')
+        assert 1-2*(1-b*d0)**2<0 and F(28,27)*F('5.137')<F('5.328')<6*F('.943')**2
+        assert a+W<F(1) and 7*W/2<2 and 3*(a+W)<3
+    else:
+        c=F(125000,22489);s=F('.99995');a=F('.38');b=F('.12');h0=2*a;W=F(1,2)
+    def logs(x):
+        w=F(x-1,x+1)
+        lo=2*sum(w**(2*j+1)/(2*j+1) for j in range(22))
+        return lo,lo+2*w**45/(45*(1-w*w))
+    ll,lh=logs(F(2))
+    P=2**25
+    prime=np.ones(P+1,dtype=bool)
+    prime[:2]=False
+    for i in range(2,isqrt(P)+1):
+        if prime[i]:prime[i*i::i]=False
+    scale=10**20
+    lo=hi=2*scale
+    for prime0 in np.flatnonzero(prime[:2**22+1])[1:]:
+        p=int(prime0);d=(p-1)**2
+        lo=lo*(d-1)//d
+        hi=(hi*(d-1)+d-1)//d
+    slo=F(lo,scale)*(1-F(1,2**22-1));shi=F(hi,scale)
+    D=10**7
+    def floor0(z):return z.numerator//z.denominator
+    def tail(x,y):
+        x=max(F(0),x);y=max(F(0),y)
+        if x>=a or y>=a:return F(0)
+        def pos(v):return max(F(0),v)
+        return c*((pos(W-x-y)**2-pos(W-a-x)**2-pos(W-a-y)**2)/2+h0*(pos(b-x)*(a-y)+pos(b-y)*(a-x)))
+    assert tail(F(0),F(0))==1
+    for k in [22,23,24]:
+        Q=floor0(2**k/(16*(k*ll)**2))
+        X=2**k; N=Q*(3*Q+1)//2
+        assert Q==floor0(X/(16*(k*ll)**2))==floor0(X/(16*(k*lh)**2))
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        thlo=isqrt(floor0(Hlo*F(144,25)*D**2));thhi=isqrt(floor0(Hhi*F(144,25)*D**2))+1
+        # 2**24 raised to .42 is below 1100.
+        M=1100
+        mu=[1]*(M+1)
+        for i in range(2,M+1):
+            if prime[i]:
+                for j in range(i,M+1,i):mu[j]*=-1
+                for j in range(i*i,M+1,i*i):mu[j]=0
+        ds={}
+        for d in range(1,M+1,2):
+            if mu[d]==0:continue
+            p=d.bit_length()-1
+            l,h=logs(F(d,2**p))
+            ds[d]=((p+l/lh)/k,(p+h/ll)/k)
+        starts=np.arange(X+(5-X)%6,2*X-1,6,dtype=np.int64)
+        length=len(starts)
+        u=np.zeros((2,length),dtype=np.int64)
+        g=np.zeros_like(u);g2=np.zeros_like(u)
+        terms=0
+        for d,(dx,Dx) in ds.items():
+            if dx>=a:continue
+            for e,(ey,Ey) in ds.items():
+                if dx+ey>=W:break
+                if gcd(d,e)>1:continue
+                lower=tail((Dx-F(1,10**6))/s,(Ey-F(1,10**6))/s)
+                upper=tail((dx-F(2,10**6))/s,(ey-F(2,10**6))/s)
+                assert 0<=lower<=upper<=1
+                if upper==0:continue
+                w=mu[d]*mu[e]
+                vals=sorted([w*lower*D,w*upper*D])
+                coeff=np.array([floor0(vals[0]),-floor0(-vals[1])],dtype=np.int64)[:,None]
+                terms+=1
+                root=d*((-2*pow(d,-1,e))%e)
+                div=gcd(6,d*e)
+                if (root-int(starts[0]))%div==0:
+                    step=d*e//div
+                    start=((root-int(starts[0]))//div*pow(6//div,-1,step))%step
+                    u[:,start::step]+=coeff
+                if e==1:
+                    for off,arr in [(0,g),(2,g2)]:
+                        z=int(starts[0])+off
+                        div=gcd(6,d)
+                        if z%div:continue
+                        step=d//div
+                        start=(-z//div*pow(6//div,-1,step))%step
+                        arr[:,start::step]+=coeff
+        assert 6*length*(D+1)*terms<2**63
+        # Direct subset sum on the first starts, using an interior point.
+        for ii,n0 in enumerate(starts[:48]):
+            n=int(n0);d0=0
+            for d in ds:
+                if n%d: continue
+                for e in ds:
+                    if (n+2)%e:continue
+                    dx,Dx=ds[d];ey,Ey=ds[e]
+                    # A single interior choice in the enclosure.
+                    z1=tail(((dx+Dx)/2-F(3,2*10**6))/s,((ey+Ey)/2-F(3,2*10**6))/s)
+                    d0+=mu[d]*mu[e]*z1
+            assert int(u[0,ii])<=d0*D<=int(u[1,ii])
+        for d in range(1,M+1):
+            factors=[z for z in range(2,d+1) if prime[z] and d%z==0]
+            assert mu[d]==(0 if any(d%(z*z)==0 for z in factors) else (-1)**len(factors))
+        left=prime[starts];right=prime[starts+2]
+        # Sum v by its definition with separate one-site primalities.
+        v=u-g[::-1]*right-g2[::-1]*left
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        comp=u*(~left&~right)
+        Q=floor0(X/(k*ll)**3)
+        assert Q==floor0(X/(k*lh)**3)
+        N=Q*(3*Q+1)//2
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        counts=[0]*10
+        rough=np.ones(2*Q+1,dtype=bool)
+        for pp in np.flatnonzero(prime[:X//Q+1]):rough[pp::pp]=False
+        lb=-floor0(-err[1]-D*Hhi);ub=floor0(err[0]+D*Hlo)
+        el,eh=[int(v[j].sum()) for j in (0,1)]
+        def rows(q):
+            end=length-length%q
+            sums=comp[:,:end].reshape(2,-1,q).sum(axis=1)
+            sums[:,:length%q]+=comp[:,end:]
+            return sums
+        cap=isqrt(floor0(Hlo**3))
+        assert cap==isqrt(floor0(Hhi**3))
+        low=[None]+[rows(q) for q in range(1,cap+1)]
+        zlo=floor0(Hlo*N*D/Q);zhi=-floor0(-Hhi*N*D/Q)
+        stats=np.zeros((4,5),dtype=np.int64)
+        allq={}
+        maxlow=[0]+[int(abs(x).max()) for x in low[1:]]
+        sumtw=int((left&right).sum())
+        sums=[0]*6
+        ssum=[int(comp[j].sum()) for j in [0,1]]
+        assert ssum[1]>=0
+        masks=np.zeros((2,20001),dtype=np.int64)
+        for q in range(Q+1,2*Q+1):
+            z=rows(q)
+            lim=int(abs(z).max())*q+max(abs(eh),abs(el))
+            assert lim<2**63
+            raw=z*q
+            raw[0]-=eh;raw[1]-=el
+            a1=int(np.count_nonzero(raw[0]>=zhi));a2=int(np.count_nonzero(raw[1]>=zlo))
+            cf={}
+            for d in range(2,cap+1):
+                if q%d:continue
+                for i in range(1,d+1):
+                    if d%i==0:cf[i]=cf.get(i,0)+i*mu[d//i]
+            assert lim+sum(abs(a)*maxlow[i] for i,a in cf.items())<2**63
+            vals=raw.copy()
+            for i,u0 in cf.items():
+                if u0:
+                    wt=u0*(low[i] if u0<0 else low[i][::-1])
+                    vals.reshape(2,-1,i)[:]-=wt[:,None,:]
+            b1=int(np.count_nonzero(vals[0]>=zhi));b2=int(np.count_nonzero(vals[1]>=zlo))
+            # Calculate the remainder without using v or the observed twin count.
+            cf[1]=cf.get(1,0)+1
+            assert q*int(abs(z).max())+sum(abs(a)*maxlow[i] for i,a in cf.items())<2**63
+            R=q*z
+            for i,u0 in cf.items():
+                if u0:R.reshape(2,-1,i)[:]-=u0*(low[i] if u0<0 else low[i][::-1])[:,None,:]
+            assert q*int(abs(R).max()) < 2**63 and R[0].sum()<=0<=R[1].sum()
+            lt=int(np.count_nonzero(R[0]>=zhi));ut=int(np.count_nonzero(R[1]>=zlo))
+            sums[0]+=lt;sums[1]+=ut
+            if rough[q]:sums[2]+=lt;sums[3]+=ut
+            assert np.all(vals[1]-R[0]>=sumtw*D) and np.all(vals[0]-R[1]<=sumtw*D)
+            for i,den in [(0,zhi),(1,zlo)]:
+                # Use only nonnegative levels here.
+                assert int(abs(R[i]).max())*10000<2**63
+                masks[i]+=np.bincount(np.clip((10000*R[i])//den,0,20000),minlength=20001)
+            level=np.array([q,a1,a2,b1,b2],dtype=np.int64)
+            allq[q]=level
+            stats[0]+=level
+            if rough[q]:stats[1]+=level
+        for q in allq:
+            if rough[q] and q-2>Q and q+2<=2*Q and (q-2)*Q>X and not rough[q-2] and not rough[q+2]:
+                stats[2]+=allq[q]
+                for zq in (q-2,q+2):
+                    stats[3]+=allq[zq]
+        assert stats[0,0]==N
+        lims=[]
+        cutofflo=-floor0(-6*N/Hhi)
+        cutoffhi=-floor0(-6*N/Hlo)
+        for i,rnk in [(0,cutoffhi),(1,cutofflo)]:
+            j=20000-int(np.searchsorted(np.cumsum(masks[i,::-1]),rnk))
+            assert 0<j<20000
+            lims.append((j,F(j+i,10000)))
+        if wide:
+            assert (tuple(stats[0,3:]),tuple(stats[1,3:]),tuple(sums[:2]),tuple(j for j,r in lims))=={
+                22:((905668,909527),(0,0),(5106,5122),(392,400)),
+                23:((2817406,2831389),(19737,19772),(14880,14955),(529,538)),
+                24:((8703177,8755572),(792468,794243),(44140,44540),(650,661))}[k]
+        else:
+            assert (tuple(sums[:2]),tuple(j for j,r in lims))=={
+                22:((11257,11283),(438,446)),
+                23:((30212,30336),(592,601)),
+                24:((84016,84457),(727,739))}[k]
+        assert int(stats[0,4 if k==22 else 3])<cutofflo if k==22 else int(stats[0,3])>=cutoffhi
+        if k!=22:assert int(stats[1,3])*Hlo>=6*int(stats[1,0])
+        print('no-mean',k,sums,cutofflo,cutoffhi,lims, [float(t[1]) for t in lims],flush=True)
+        del v,g,g2,u,comp,left,right,starts,masks,R
+check_constant_removal(False)
+check_constant_removal(True)
+
+def cross_tests():
+    import numpy as np
+    from math import isqrt
+    from fractions import Fraction as F
+    bound=2**63
+    def run(X,Q,U,V,span=None):
+        M=2*X+1
+        p=np.ones(M,dtype=bool);p[:2]=0
+        for i in range(2,isqrt(M-1)+1):
+            if p[i]:p[i*i::i]=0
+        mu=[1]*(V+1)
+        for i in range(2,V+1):
+            if p[i]:
+                for j in range(i,V+1,i):mu[j]*=-1
+                for j in range(i*i,V+1,i*i):mu[j]=0
+        def G(y):
+            z=np.zeros(M,dtype=np.int16)
+            for i in range(1,y+1):
+                if mu[i]:z[i::i]+=mu[i]
+            return z
+        I=slice(X+(5-X)%6,X+(span or X)-1,6);J=slice(I.start+2,I.stop+2,6)
+        f=G(U);g=G(V)
+        a,b,c,d=[w[s].astype('int64') for w in [f,g] for s in [I,J]]
+        l,r=p[I].astype('int64'),p[J].astype('int64')
+        del p,f,g
+        s=(a-l)*(b-r);t=(c-l)*(d-r);s1=(c-a)*(b-r)
+        v=a*b-l*b-a*r;w=c*d-l*d-c*r
+        A=a*c;B=b*d;D=(c-a)*c
+        e0=int((A*B-l*B-A*r).sum());e1=int((D*(B-r)).sum())
+        diag=Q*(3*Q-1)//2
+        def uv(x,y):
+            if len(x)==0:return 0
+            assert len(x)*int(abs(x).max())*int(abs(y).max())<bound
+            return int(x@y)
+        def two(x,y):
+            n=len(x);total=-Q*int(x.sum())*int(y.sum())
+            for q in range(Q+1,2*Q+1):
+                def fold(z):
+                    e=n-n%q
+                    f=z[:e].reshape(-1,q).sum(axis=0)
+                    f[:n%q]+=z[e:]
+                    return f
+                total+=q*uv(fold(x),fold(y))
+            return total
+        def off(x,y):return two(x,y)-diag*uv(x,y)
+        b0=diag*e0+off(v,w);b1=diag*e1+off(s1,w)
+        left=two(s,t);slope=two(s1,t)
+        h0=diag*e0+off(s,w)+off(v,t)-off(v,w)
+        h1=diag*e1+off(s1,t)
+        # Only now use the true paired indicators as an independent check.
+        z=l*r;T=int(z.sum());true=two(z,z)
+        assert uv(s,t)==T+e0 and uv(s1,t)==e1
+        assert left-b0==true+off(v+w,z)
+        assert slope-b1==off(s1,z)
+        # Compare with the direct twin variance.
+        assert left-h0==true and slope==h1
+        if h1:assert left-F(h0,h1)*slope==true
+        if (Q+1)*(Q+2)>T:assert (true>0)==(T>0)
+        if not b1:return T,0,0,0
+        scale=-F(b0,b1);answer=left+scale*slope
+        assert answer==true+off(v+w,z)+scale*off(s1,z)
+        if T==0:assert answer==0
+        return T,b1,scale,answer
+    for k in [12,15,18,20,21,22]:
+        X=2**k
+        q={12:7,15:29,18:134,20:393,21:648,22:1182}[k]
+        U=max(i for i in range(1,100) if i**10<=X);V=max(i for i in range(1,100) if i**5<=X)
+        T,b1,scale,y=run(X,q,U,V)
+        assert b1>0 and (y>0)==(k!=12) and T=={12:70,15:355,18:2071,20:6965,21:12495,22:22643}[k]
+        print('actual',k,U,V,q,T,b1,float(scale),float(y/(q*(3*q-1)//2)),flush=True)
+    from collections import Counter
+    cnt=Counter()
+    for X in range(400,1300):
+        T,b1,scale,y=run(X,4,3,7,64)
+        cnt[(T>0,b1!=0,(y>0)-(y<0))]+=1
+    print(cnt)
+    assert cnt=={(True,True,1):262,(True,False,0):207,(True,True,0):206,(False,False,0):156,(True,True,-1):48,(False,True,0):21}
+cross_tests()
+
+def primitive_checks():
+    import numpy as np
+    from math import isqrt
+    from fractions import Fraction as F
+    bound=2**63
+    def run(X,Q,U,V,span=None):
+        M=2*X+1
+        p=np.ones(M,dtype=bool);p[:2]=0
+        for i in range(2,isqrt(M-1)+1):
+            if p[i]:p[i*i::i]=0
+        mu=[1]*(V+1)
+        for i in range(2,V+1):
+            if p[i]:
+                for j in range(i,V+1,i):mu[j]*=-1
+                for j in range(i*i,V+1,i*i):mu[j]=0
+        def G(y):
+            z=np.zeros(M,dtype=np.int16)
+            for i in range(1,y+1):
+                if mu[i]:z[i::i]+=mu[i]
+            return z
+        I=slice(X+(5-X)%6,X+(span or X)-1,6);J=slice(I.start+2,I.stop+2,6)
+        f=G(U);g=G(V)
+        a,b,c,d=[w[s].astype('int64') for w in [f,g] for s in [I,J]]
+        l,r=p[I].astype('int64'),p[J].astype('int64')
+        del p,f,g
+        s=(a-l)*(b-r);t=(c-l)*(d-r);s1=(c-a)*(b-r)
+        v=a*b-l*b-a*r;w=c*d-l*d-c*r
+        A=a*c;B=b*d;D=(c-a)*c
+        e0=int((A*B-l*B-A*r).sum());e1=int((D*(B-r)).sum())
+        Dmax=2*Q
+        mu=[1]*(Dmax+1);phi=list(range(Dmax+1))
+        for i in range(2,Dmax+1):
+            if phi[i]==i:
+                for j in range(i,Dmax+1,i):
+                    phi[j]-=phi[j]//i
+                    mu[j]*=-1
+                for j in range(i*i,Dmax+1,i*i):mu[j]=0
+        diag=sum(phi[Q+1:])
+        weights=[]
+        for j in range(1,Dmax+1):
+            v0=sum(mu[Q//j+1:Dmax//j+1])*j
+            if v0:weights.append((j,v0))
+        assert sum(x for _,x in weights)==diag
+        def uv(x,y):
+            if len(x)==0:return 0
+            assert len(x)*int(abs(x).max())*int(abs(y).max())<bound
+            return int(x@y)
+        def two(x,y):
+            n=len(x);total=0
+            for q,W in weights:
+                def fold(a):
+                    e=n-n%q
+                    f=a[:e].reshape(-1,q).sum(axis=0)
+                    f[:n%q]+=a[e:]
+                    return f
+                total+=W*uv(fold(x),fold(y))
+            return total
+        def off(x,y):return two(x,y)-diag*uv(x,y)
+        b0=diag*e0+off(v,w);b1=diag*e1+off(s1,w)
+        left=two(s,t);slope=two(s1,t)
+        h0=diag*e0+off(s,w)+off(v,t)-off(v,w)
+        h1=diag*e1+off(s1,t)
+        # Only now use the true paired indicators as an independent check.
+        z=l*r;T=int(z.sum());true=two(z,z)
+        assert uv(s,t)==T+e0 and uv(s1,t)==e1
+        assert left-b0==true+off(v+w,z)
+        assert slope-b1==off(s1,z)
+        # Compare with the direct twin variance.
+        assert left-h0==true and slope==h1
+        if h1:assert left-F(h0,h1)*slope==true
+        if diag>=len(z):assert (true>0)==(T>0)
+        if not b1:return T,0,0,0,diag,true
+        scale=-F(b0,b1);answer=left+scale*slope
+        assert answer==true+off(v+w,z)+scale*off(s1,z)
+        if T==0:assert answer==0
+        return T,b1,scale,answer,diag,true
+    for k in [12,15,18,20,21,22]:
+        X=2**k
+        q={12:7,15:29,18:134,20:393,21:648,22:1182}[k]
+        U=max(i for i in range(1,100) if i**10<=X);V=max(i for i in range(1,100) if i**5<=X)
+        T,b1,scale,y,diag,true=run(X,q,U,V)
+        assert (diag,true,(y>0)-(y<0))=={12:(46,3340,1),15:(758,259656,-1),18:(16366,28462270,1),20:(140748,798795494,1),21:(382842,3879813098,1),22:(1274412,23526427674,1)}[k]
+        print('actual',k,U,V,q,T,b1,float(scale),diag,true,float(F(true,diag*T)),float(y/diag),flush=True)
+    from collections import Counter
+    cnt=Counter()
+    for X in range(400,1300):
+        T,b1,scale,y,diag,true=run(X,6,3,7,64)
+        cnt[(T>0,b1!=0,(y>0)-(y<0))]+=1
+    print(cnt)
+    assert cnt=={(True,True,1):258,(True,True,0):203,(True,False,0):165,(False,False,0):150,(True,True,-1):97,(False,True,0):27}
+primitive_checks()
+def kernel_sanity():
+    from fractions import Fraction as F
+    from math import gcd
+    def mu(d):
+        sign=1
+        for p in range(2,d+1):
+            if d%p==0:
+                d//=p
+                if d%p==0:return 0
+                sign*=-1
+        return sign
+    tests=0;tails=0
+    for Q in (4,17,33,76):
+        for J in (1,2,3,6,8,13):
+            for r in range(1,2*Q+1):
+                c=sum(mu(l)*((2*Q)//(r*l)-Q//(r*l)) for l in range(J+1,2*Q//r+1))
+                assert c==sum(sum(mu(l) for l in range(1,m+1) if m%l==0 and l>J) for m in range(Q//r+1,2*Q//r+1))
+                assert abs(c)*r<=10*Q and (not c or r*J<=2*Q)
+                tails+=1
+        for p in range(Q+1,2*Q+1):
+            if any(p%d==0 for d in range(2,p)):continue
+            for mask in range(128):
+                a=[(mask>>i)&1 for i in range(7)]
+                t=sum(a)
+                counts=[sum(a[b::p]) for b in range(p)]
+                val=p*sum(v*v for v in counts)-t*t
+                assert val%p==(-t*t)%p
+                assert val==sum(a[i]*a[j]*(p*int((i-j)%p==0)-1) for i in range(7) for j in range(7))
+                tests+=1
+    print("tail multiplicities and prime congruences",tails,tests)
+kernel_sanity()
+
+def test_local_spectrum():
+    from itertools import product
+    from math import gcd,prod
+    from collections import Counter
+    checks=0
+    for pp in [(5,),(7,),(11,),(5,7),(5,11),(7,11),(5,7,11)]:
+        q=prod(pp)
+        res=[i for i in range(q) if gcd((6*i+5)*(6*i+7),q)==1]
+        assert len(res)==prod(p-2 for p in pp)
+        # Independent determination of the Fourier kernel from complete residue counts.
+        mu={1:1}
+        for p in pp:mu.update({d*p:-z for d,z in list(mu.items())})
+        c=[sum(d*mu[q//d] for d in mu if k%d==0) for k in range(q)]
+        for a,b in product(res,repeat=2):
+            assert c[(a-b)%q]==prod(p*int((a-b)%p==0)-1 for p in pp)
+            checks+=1
+        one=[1]*len(res)
+        vec=[]
+        for p in pp:
+            pair=sorted(set(a%p for a in res))[:2]
+            vec.append([int(a%p==pair[0])-int(a%p==pair[1]) for a in res])
+        full=[prod(a) for a in zip(*vec)]
+        for x,bound in [(one,2**len(pp)),(full,q)]:
+            assert any(x)
+            assert [sum(c[(a-b)%q]*x[i] for i,b in enumerate(res)) for a in res]==[bound*v for v in x]
+    print('squarefree kernel entries and extremal vectors',checks,14)
+test_local_spectrum()

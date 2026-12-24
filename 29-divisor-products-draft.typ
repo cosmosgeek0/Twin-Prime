@@ -1,4 +1,4 @@
-#set document(title:"Divisor products beyond the square root and the variation at distance two", author:"Twin Prime Project", date:datetime(year:2026,month:12,day:25))
+#set document(title:"Divisor products beyond the square root and the variation at distance two", author:"Twin Prime Project", date:datetime(year:2026,month:12,day:26))
 #set page(width:595.28pt,height:775pt,margin:(x:73pt,top:67pt,bottom:68pt))
 #set text(font:"Times New Roman",size:13.2pt,lang:"en",fill:rgb("#151b26"),hyphenate:true)
 #show math.equation: set text(font:"STIX Two Math",size:13.1pt)
@@ -236,13 +236,13 @@
 
 #let eqlocal=math.op("≐")
 
-#set page(footer:context [#set text(size:9pt,fill:rgb("#465970"))
-#box(width:100%)[Twin Prime Project    ·    Working draft 29 #h(1fr) #counter(page).display() ]])
+#set page(footer: context [#set text(size:9pt,fill:rgb("#465970"))
+#box(width:100%)[Twin Prime Project    ·    Paper 29 #h(1fr) #counter(page).display()]])
 #align(center)[#text(size:20pt,weight:"bold")[Divisor products beyond the square root#linebreak()and the variation at distance two]
 #v(.6em)
-#text(size:11.6pt,fill:rgb("#465970"))[Twin Prime Project · Working draft 29 #h(6pt) · #h(6pt) 25 December 2026]]
+#text(size:11.6pt,fill:rgb("#465970"))[Twin Prime Project #h(6pt) · #h(6pt) 26 December 2026]]
 #v(.6em)
-#block(inset:(x:11pt))[#text(size:11.4pt)[*Abstract.* We construct two divisor tests on products of four and five primes just above the square root. Their shifted prime discrepancies vanish in the limit by the well-factorable distribution theorem. Their inner products with a linear midpoint sum have opposite signs. An isometry on the union of factor simplices evaluates both products, including the effect of overlapping choices. We obtain two sufficient bounds for infinitude of twin primes involving only composite inputs. One uses variation in the number of rough neighbors. The other uses a centered autocorrelation at distance two. We compare two methods of estimating the signed sum, and give an exact criterion with negative terms confined to one residue class containing at most $O_epsilon(X^(1/2+epsilon))$ possible starts.]]
+#block(inset:(x:11pt))[#text(size:11.4pt)[*Abstract.* We study divisor sums on integers two apart. Marking four or five prime factors improves a quadratic comparison at the midpoint. We then derive criteria for the infinitude of twin primes from signed composite counts and estimate the variation of these counts on short arithmetic progressions. For rational frequencies counted once each, we bound the relative error of the squared norm uniformly over coefficients supported on a sifted pair of linear forms. A corrected covariance of two composite weights has the same eventual sign as the twin count. For squarefree moduli we give a single-frequency identity and determine the sharp bounds on the associated quadratic form. The independent lower bound needed for infinitude remains open.]]
 
 = The two measurements
 
@@ -1876,8 +1876,564 @@ The counts use the enclosures of page 92, with the rounding unit of page 105. Th
 
 The two variance estimates lead to different requirements for an arithmetic lower bound. In the whole family, a count of order $N/H$ above $H$ can include a concentration in special classes at small divisors of $q$. The proof of (329) bounds the size of that concentration using the number of divisors of differences. In the restricted family (297) shows that a positive proportion in the usual twin units would be necessary to reach the specified threshold. Neither variance inequality by itself provides a lower estimate on successful rows over unbounded scales.
 #pagebreak()
-#set text(size:12.2pt)
-#set par(spacing:0.95em)
+= Removing the small denominators without discarding rows
+
+The two samples on page 106 differ in two ways. A restriction on prime factors can change the sizes of the moduli that occur, and it changes which rational frequencies can recur across rows. We normalize for length and then remove the contributions of small denominators on the full sample. We keep all the hypotheses of (248), with $H$ tending to infinity.
+
+Write $s_j$ for the single composite score supported on $6j+5 in I_5$ as on page 100. For $d>=1$ and an integer $b$ put
+#eq(346)[$ C_d(b)=sum_(j equiv b "mod" d) s_j, quad
+ P_d(b)=sum_(e divides d) mu(d/e) e C_e(b). $]
+Thus $S(q,b)=C_q(b)$. For $A_s(alpha)=sum_j s_j ee(j alpha)$, orthogonality and Möbius inversion give
+#eq(347)[$ P_d(b)=sum_(h " mod " d)^* A_s(h/d) ee(-h b/d). $]
+The star requires a reduced fraction. For $d=1$ it gives just the constant component $C_1(0)$.
+
+Set $K=floor(H^(3/2))$. We use the score
+#eq(348)[$ S_2(q,b)=S_1(q,b)-1/q sum_(d divides q, 2<=d<=K) P_d(b). $]
+This correction uses only the composite scores. As in (343), $S_1$ also uses a single global mean of (261), calculable from divisor terms and individual prime incidences. Every added component in (348) has mean zero on the $q$ rows. Thus the conditional mean of $S_2$ is still $T/q$.
+
+The exact relation to the question in (247) is important. One has
+#eq(349)[$ q S_2(q,b)=T+ sum_(d divides q, d>K) P_d(b). $]
+In particular taking $K>=q$ would simply reconstruct the unknown count on each row. Here $K$ has logarithmic size while $q$ has order $X/(H L^2)$.
+#pagebreak()
+== A common threshold for the two samples
+
+Use either of the following two conventions for $Y$ and the expectation $EE_*$.
+
+- On the full set of rows take $Y=q S_2(q,b)/Z$, with the average in (248).
+- On the restricted set (296) take $Y=q S_1(q,b)/Z$, with the average in (297).
+
+*Theorem 22.* For either convention $EE_* Y=t$ exactly, and
+#eq(350)[$ EE_* ((Y-t)^2) = (28/27+o(1)) 1/(H Z) sum_j s_j^2 + o(1/H). $]
+In particular
+#eq(351)[$ H EE_* ((Y-t)^2)<=28/27 (5.56+t)+o(1). $]
+If a fraction at least $6/H$ has $Y>=1$ on arbitrarily large dyads, then on those dyads eventually
+#eq(352)[$ T>0.018 Z. $]
+In fact if $t<=0.018$, those rows would alone require
+#eq(353)[$ 6(1-0.018)^2<=28/27 (5.56+0.018)+o(1). $]
+The left side is $5.785944$ and the constant on the right is below $5.784593$.
+
+This criterion uses the threshold $Z/q$ on the signed score. Equation (299) used the common threshold $H$. It also differs from (330) on the full sample by the subtraction in (348). The role of that subtraction is quantified in the proof.
+
+== An identity for the removed part
+
+At each $q$, the different reduced denominators give orthogonal functions of $b$ on the complete residue system. Hence
+#eq(354)[#smallfrm[$ sum_(b " mod " q) abs(S_2(q,b)-T/q)^2
+ = 1/q sum_(d divides q, d>K) sum_(h " mod " d)^* abs(A_s(h/d))^2. $]]
+The right side plus the analogous sum over $1<d<=K$ gives the same expression on the left for $S_1$. No estimate is involved in this splitting.
+#pagebreak()
+== The large denominators
+
+*Proof of Theorem 22.* First fix an interval $calI=(u Q,v Q]$ with $1<=u<v<=2$ fixed, and write $R_I$ for the number of integer moduli in the interval, with no restriction. We claim
+#eq(355)[#smallfrm[$ sum_(q in calI) 1/q sum_(d divides q, d>P_0)
+ sum_(h " mod " d)^* abs(A_s(h/d))^2
+ =R_I sum_j s_j^2+o(Q Z), $]]
+where $P_0=X/Q$. This is the unrestricted counterpart of the sampling argument of pages 95–100, with small reduced denominators removed.
+
+Use the kernels (306) with $U=X,2X$. The density replacing (307) is
+#eq(356)[#smallfrm[$ sum_(q in calI) 1/q sum_(0<=h<q, q/gcdop(q,h)>P_0)
+ K_U(alpha-h/q). $]]
+On the arcs in (305) it is $O(Q)$ by the proof of (317). Indeed the only use of the roughness of $q$ there was for an exact coincidence $m=0$. In (356) such a coincidence already has reduced denominator $r>P_0$. All other terms use the same count as in (319).
+
+Away from these arcs first keep all fractions. The Fourier expansion (314) with $d=1$ gives $R_I+O((U/Q) X/W)$ for the sum over $calI$. Choose $W=L^B$ with $B$ sufficiently large in terms of $D$, in particular $W>P_0^4 L^3$. The omitted fractions have reduced denominator at most $P_0$. Each one with denominator $r$ occurs with total weight at most $2/r$, and the kernel there is $O(X/W^2)$ by (316). Thus the total omitted density is $O(P_0 X/W^2)=o(Q)$. The full error off the arcs is $o(Q)$.
+
+Use (308) with these modified densities. The major-arc estimate on page 100 for $s_j$ is $o(Z/log L)$ and the total squared norm is $O(Z)$. This proves (355).
+#pagebreak()
+== The intermediate denominators
+
+If $K<P_0$, the additional terms with $K<d<=P_0$ are negligible in (355). Indeed the summed weight per fraction is at most $2/d$. Write $A_s$ as the sum of the Fourier polynomials of the twin indicator and the signed error $v(6j+5)$ on the same list. The latter is $O_M(X L^(-M))$ at all these fractions by (263). There are only logarithmically many to a fixed power, so its squared contribution is $o(Q Z)$ after increasing $M$.
+
+For the twin indicator apply (332) on dyadic intervals beginning at $K$. Its squared contribution is at most
+#eq(357)[$ ll Z T log^2(2K)/K = o(Q Z), $]
+since $T ll Z$, $Z/Q asymp H$ and $K=floor(H^(3/2))$. This reasoning also bounds the terms to be removed if $K>P_0$, since then the required denominators remain bounded by a fixed logarithmic power. The inequality $abs(x+y)^2<=2abs(x)^2+2abs(y)^2$ suffices when bounding the intermediate range. More precisely, for $K>P_0$ the lower endpoint in the bound is $P_0$ in place of $K$. Then
+#eq(358)[$ H log^2(2P_0)/P_0 ll_D (log L)^2/L^2=o(1). $]
+Consequently (355) holds with $K$ in place of $P_0$. More generally the proof permits any logarithmically bounded cutoff with $H log^2(2K)/K$ tending to zero.
+
+On the restricted sample, take the original kernels of (307) and restrict $q$ to $calI$. The proof of (309) applies on this fixed interval with its own number of eligible moduli in place of $R$. The geometric sum bounds are uniform in the endpoints and the upper bound on the arcs can only decrease. The zero-frequency term is now the count of eligible moduli in this interval. Thus (355) holds there with all the nonconstant frequencies, with error $o(R Z)$ and the corresponding restricted count as coefficient.
+#pagebreak()
+== Weighting by the modulus
+
+Let $calB$ be the chosen family of moduli and $M=abs(calB)$, $N_*=sum_(q in calB) q$. Use $S_i$ for the corresponding score, $i=2$ in the full family and $i=1$ for the restricted family. By (354) and the results on subintervals, for every continuous $w$ on $[1,2]$,
+#eq(359)[#smallfrm[$ sum_(q in calB) w(q/Q) sum_(b " mod " q) abs(S_i(q,b)-T/q)^2
+ = M integral_1^2 w(u) dt u sum_j s_j^2 + o(M Z). $]]
+For step functions this follows by summation, since (300) also applies to each fixed subinterval. For continuous $w$ use uniform approximation by step functions and the $O(M Z)$ bound on the unweighted sum.
+
+Take $w(u)=u^2$ and multiply by $Q^2/(N_* Z^2)$. Since $N_* simt 3M Q/2$ and $H simt 2Z/(3Q)$, the coefficient in (350) is
+#eq(360)[$ (2/3)^2 integral_1^2 u^2 dt u = 28/27. $]
+This proves (350). The remaining claims follow from (324) and (353). #fin
+
+The same proof, by polarization with the twin indicator, shows that the part of $q T(q,b)$ with reduced denominators above $K$ has negligible mean product with the corresponding part of $q S_2(q,b)$ on the scale $Z^2/H$. The pointwise product of the two input sequences is zero, so its diagonal term vanishes. This is why an excess in the normalized scores must be tested against the full error scale.
+
+For either sample, if $t$ tends to a limit strictly below one, the fraction with $Y>=1$ tends to zero by (351). The relevant issue is its rate of decay. In particular, a fixed positive fraction at this threshold on an unbounded sequence would already imply an upper limit of $t$ at least one.
+#pagebreak()
+== Finite comparison with a threshold depending on the modulus
+
+Use $Q=floor(X/L^3)$ as on page 106. This time compare the scores to $Z/q$. In the following tables the left pair of bounds counts the rows with $q S_1>=Z$, and the right pair counts those with $q S_2>=Z$. The cutoff $K$ in (348) is respectively $49,52,56$ at $X=2^j$ for $j=22,23,24$.
+
+*All moduli.*
+#align(center)[#text(size:11pt)[#table(columns:6,align:right,stroke:none,inset:(x:3pt,y:4pt),
+table.hline(),[$j$],[Rows],[$S_1$ low],[$S_1$ high],[$S_2$ low],[$S_2$ high],table.hline(),
+[22],[2,096,277],[1,135,787],[1,136,545],[921,459],[924,782],
+[23],[6,428,385],[3,558,491],[3,560,993],[2,864,605],[2,876,528],
+[24],[19,919,926],[11,161,625],[11,171,334],[8,854,513],[8,902,207],table.hline())]]
+
+*Restricted moduli in (296).*
+#align(center)[#text(size:11pt)[#table(columns:6,align:right,stroke:none,inset:(x:4pt,y:4pt),
+table.hline(),[$j$],[Rows],[$S_1$ low],[$S_1$ high],[$S_2$ low],[$S_2$ high],table.hline(),
+[23],[45,131],[20,106],[20,133],[20,106],[20,133],
+[24],[1,815,784],[805,260],[806,829],[805,260],[806,829],table.hline())]]
+There is no restricted modulus at $j=22$. In both nonempty samples $K<P_0$, so (348) leaves the restricted rows unchanged. Comparing the lower and upper counts with (344), the full sample with $S_2$ falls short of $6/H$ at $j=22$ and clears it at the next two scales. The restricted sample with $S_1$ clears it on both nonempty intervals.
+
+With the fixed threshold $H$, the same restricted sample fell short on both intervals. At the upper end of the modulus range $Z/q$ is smaller than $H$. The two comparisons are compatible. The finite observations do not establish the hypothesis of Theorem 22 at unbounded scales.
+#pagebreak()
+== Comparing nearby moduli
+
+For each retained $q$ in (296) take a triple $(q-2,q,q+2)$ if both neighbors lie in $(Q,2Q]$, both exceed $X/Q$, and neither satisfies (296). At these two scales the middle modulus is prime and the neighbors are odd composites. Count the latter with multiplicity if they occur in more than one triple. We obtain six triples at $j=23$ and 216 at $j=24$.
+#align(center)[#text(size:10.5pt)[#table(columns:7,align:right,stroke:none,inset:(x:3pt,y:4pt),
+table.hline(),[$j$],[Position],[Rows],[$S_1$ low],[$S_1$ high],[$S_2$ low],[$S_2$ high],table.hline(),
+[23],[Middle],[24,552],[10,842],[10,856],[10,842],[10,856],
+[23],[Outer],[49,104],[29,127],[29,145],[22,107],[22,178],
+[24],[Middle],[1,283,692],[569,310],[570,416],[569,310],[570,416],
+[24],[Outer],[2,567,384],[1,516,458],[1,517,363],[1,148,737],[1,154,766],table.hline())]]
+
+At $j=24$ the outer success fraction drops from between $59.06%$ and $59.11%$ to between $44.74%$ and $44.98%$. The middle fraction is between $44.34%$ and $44.44%$. Thus a large difference remains when the lengths alone are matched. Most of that difference disappears on subtracting the small-denominator components in this finite comparison.
+
+For verification, enumerate the starts in $I_5$ in increasing order and use their indices beginning at zero. This translates every residue label by the same integer, preserving reduction to each divisor. In (348) the coefficient of $C_e$ in the sum being subtracted before division by $q$ is
+#eq(361)[$ e sum_(2<=d<=K, e divides d, d divides q) mu(d/e). $]
+Accumulate each $C_e$ on the grid of page 105, use (361) with the direction of each rounding bound chosen according to its sign, and compare $q S_i$ directly to the outward bounds on $Z$. The check on $K$ uses the integer square roots of the lower and upper integer parts of $H^3$. The overlap of the progressions is retained in all counts.
+#pagebreak()
+= The contribution of the constant term
+
+For the full sample define
+#eq(362)[$ R(q,b)=1/Z sum_(d divides q,d>K) P_d(b). $]
+Here $K=floor(H^(3/2))$ as in (348), and the notation $R(q,b)$ is local to this section. This expression is computed entirely from pairs of composites. In the restricted sample use all $d>1$ in (362). In either convention the normalized score in Theorem 22 satisfies
+#eq(363)[$ Y(q,b)=t+R(q,b), quad sum_(b " mod " q) R(q,b)=0. $]
+In particular measuring the frequency with which $Y>=1$ can depend heavily on the constant term. We quantify this dependence and give a new profile for which the second moment of $R$ has an upper bound independent of $t$.
+
+Use $Q=floor(X/L^3)$ in the following finite calculations. In the full sample let $r_X$ be the $ceil(6N/H)$-th largest value of $R(q,b)$, counting multiplicity. For $H>=6$ the success condition in Theorem 22 is exactly
+#eq(364)[$ t>=1-r_X. $]
+Both sides are real numbers. No assumption on ties is needed.
+
+Here are bounds on the number of rows with $R>=1$ and on $r_X$ for the original profile (281). The first column is $log_2 X$.
+#align(center)[#text(size:11.4pt)[#table(columns:5,align:right,stroke:none,inset:(x:5pt,y:4pt),
+table.hline(),[$j$],[Rows],[Lower count],[Upper count],[$r_X$],table.hline(),
+[22],[2,096,277],[11,257],[11,283],[$[0.0438,0.0447]$],
+[23],[6,428,385],[30,212],[30,336],[$[0.0592,0.0602]$],
+[24],[19,919,926],[84,016],[84,457],[$[0.0727,0.0740]$],table.hline())]]
+At the last scale the success fraction of the full score exceeds $44%$, while the fraction for the remainder alone is below $0.43%$. The necessary value of $t$ for success on this sample is at least $0.9260$. That last number concerns this finite interval only.
+#pagebreak()
+== A larger support for the quadratic calculation
+
+In §§20–24 replace (257) by the conditions
+#eq(365)[$ 0<x,y<a, quad x+y<w, quad a=0.42, quad w=0.57 $]
+on the compact support of a smooth symmetric density of integral one. Keep the definitions (258)–(262). We first justify the use of (269) for this larger support.
+
+*Lemma 23.* For each fixed density in (365), the diagonal evaluation (269) holds under the factored-modulus estimate [7, Lemma 7 and §4].
+
+*Proof.* In the two copies of $U$ use odd divisors $d_i,e_i$ for $i=1,2$. The moduli are
+#eq(366)[$ D_1=lcm(d_1,d_2), quad D_2=lcm(e_1,e_2). $]
+They must be coprime. The main term from the odd starts is the same as on page 83. We must justify replacing the simultaneous count by its density since $D_1 D_2$ may now exceed $X$.
+
+Write $d_i=g d_i'$, $e_i=h e_i'$ with common divisors $g=gcdop(d_1,d_2)$, $h=gcdop(e_1,e_2)$. Each triple $(g,d_1',d_2')$ and $(h,e_1',e_2')$ has pairwise coprime, squarefree entries. Conversely these restrictions give the required common divisors and Möbius coefficients. They can be imposed with separated coefficients. Give each prime independently one of three colors, and require a separate color for each slot of the first triple, multiplying the coefficient on its entry $m$ by $3^(omega(m))$. Taking expectation gives exactly the coprimality indicator. Use independent colors for the second triple and keep coprimality across the two moduli in the inverse sum.
+
+Work on dyads in the six factors. Assume that $D_1$ is the larger modulus in scale, interchanging positions if necessary. Let $u,v$ be the two modulus exponents and $l$ the smaller exponent of $e_1',e_2'$. We suppress errors of size $O(1/L)$ in comparing the dyadic and actual exponents.
+#pagebreak()
+The chosen slot is on the side with smaller modulus. From (365) we have
+#eq(367)[$ u<=2a, quad u+v<=2w, quad l<=v/2. $]
+Removing the slot of exponent $l$ leaves both first divisors and just one second divisor as an upper bound on the remaining product. For example if $e_1'$ is selected then
+#eq(368)[$ (D_1 D_2)/(e_1')=D_1 e_2 <=d_1 d_2 e_2<=X^(a+w). $]
+This identity retains the entire common factor $h$ in the unselected part. Consequently the three exponents needed for [7, (33)] satisfy
+#eq(369)[$ u+v-l<=a+w=0.99<1, $]
+#eq(370)[$ u+v+3l<=7/4 (u+v)<=7w/2=1.995<2, $]
+#eq(371)[$ 3u+v+l<=3/2 (u+(u+v)) <=3(a+w)=2.97<3. $]
+Thus the small losses from dyadic supports and from a factor of two in the odd restriction are harmless.
+
+For completeness smooth the interval endpoints at width $X L^(-B)$, with $B$ fixed and sufficiently large. The cost in the original sum is bounded by Cauchy's inequality and fixed divisor moments, and that in the density by reciprocal sums of divisor powers. In the Poisson expansion separate the smooth factors by Fourier inversion as in [7, §4]. Each grouped coefficient is divisor-bounded, including the color factors, since each modulus has a bounded number of slots. The selected variable on the first side is one. Equations (369)–(371) give a power saving for the nonzero frequencies after including the Poisson prefactor. One may also count directly by rounding on boxes with $u+v<0.995$. All bounds are uniform in the colors. This proves the required density replacement. The quotient series calculation (271)–(275) is unchanged. #fin
+
+The mean estimate (263) involves just one copy of $U$, so ordinary rounding suffices there. For (270) we continue to require $a+b_0<1/2$, with $b_0$ the length exponent of the shorter test.
+#pagebreak()
+== Keeping the prime pair in the square
+
+For the coefficient sequence $s_j$ on composite pairs, use (267) on all odd starts and subtract the twin term once, since $v$ equals $-1$ there. More explicitly,
+#eq(372)[#smallfrm[$ sum_j s_j^2 <= sum_(n in I_2,n " odd") U(n)^2
+ -[P,G^2]-[G^2,P]+T. $]]
+Here the odd-start convention of §18 is in force. We improve (268) on a prime input. Let $J$ be the shorter divisor test associated with $j$ as on page 82. Pointwise,
+#eq(373)[$ G(m)^2 >= 2 G(m)J(m)-J(m)^2 + P(m)(1-j(0))^2. $]
+At a prime, $G(m)=1$ and $J(m)=j(0)$, giving equality. When the input is composite the additional term vanishes. Thus both subtractions in (372) admit a contribution from the same unknown twin count.
+
+Put $b=0.08$. For $0<b_0<b$ take the derivative of $j$ to approximate the constant $-d$ on $(0,b_0)$, with compact support in that interval. The value $j(0)$ then approaches $d b_0$. First take the upper limit in $X$ using (270) and Lemma 23, then approximate in squared norm and let $b_0$ increase to $b$. Boundedness of $t$ by the upper sieve permits this order of limits. For each fixed $d$ the resulting inequality is
+#eq(374)[#smallfrm[$ 1/Z sum_j s_j^2 <= integral integral g^2 -4d integral_0^b rho(x) dt x
+ +2b d^2 + (1-2(1-b d)^2)t+o(1). $]]
+Equivalently take the upper limit of the left side after subtracting the displayed multiple of $t$. We use
+#eq(375)[$ d=3.65, quad 1-2(1-b d)^2=-0.002528. $]
+In particular the twin contribution can be dropped for an upper bound, without any assumption on its density.
+#pagebreak()
+== A profile giving a density-independent bound
+
+On the region $Omega$ in (365) set
+#eq(376)[$ g_0(x,y)=c (1+h ind_(x<b)+h ind_(y<b)), quad h=0.68, $]
+and set $g_0$ to zero elsewhere. With $a,w,b$ as above,
+#eq(377)[$ A=w^2/2-(w-a)^2, quad 1/c=A+2h a b. $]
+Indeed $A$ is the area of $Omega$, and $a+b<w$. The first marginal on $[0,b)$ equals $m=c(a+h(a+b))$. The squared norm is
+#eq(378)[$ I=c^2(A+4h a b+2h^2 b(a+b)). $]
+Apply the smoothing (281) to this new density with the same $s=0.99995$. The shifted dilation stays inside (365), since $s a+2 dot 10^(-6)<a$ and $s w+4 dot 10^(-6)<w$. Also $s b+2 dot 10^(-6)<b$, so the smoothed marginal has mass at least $b m$ through $b$. Convexity as on page 86 gives
+#eq(379)[$ I/s^2-4d b m+2b d^2 <5.137. $]
+
+*Theorem 24.* With the profile just constructed, use the two conventions of Theorem 22. Then
+#eq(380)[$ H EE_* (R(q,b)^2) <=5.328+o(1), $]
+where the expectation is of the square. Consequently if the observed fraction with $Y>=1$ is at least $6/H$ on an unbounded sequence as in Theorem 22, then eventually there
+#eq(381)[$ T>0.057 Z. $]
+For the remainder alone the fraction with $R(q,b)>=1$ is at most $(5.328+o(1))/H$, regardless of $t$.
+
+*Proof.* The proof of (350) applies since (263) holds and the squared mass is bounded by (374)–(379). Multiply $5.137$ by $28/27$ to get less than $5.328$. If $t<=0.057$, the indicated successes require $H EE_*(R^2)>=6(0.943)^2>5.328$, a contradiction for large $X$. The last claim follows by summing squares. #fin
+#pagebreak()
+== Checking the effect of the new profile
+
+For the longer profile the following are outward counts in the full sample. The two middle columns count $Y>=1$, and the final two count $R>=1$. The parameters $Q=floor(X/L^3)$ and $K=floor(H^(3/2))$ are unchanged.
+#align(center)[#text(size:11.5pt)[#table(columns:5,align:right,stroke:none,inset:(x:5pt,y:4pt),
+table.hline(),[$j$],[$Y$ low],[$Y$ high],[$R$ low],[$R$ high],table.hline(),
+[22],[905,668],[909,527],[5,106],[5,122],
+[23],[2,817,406],[2,831,389],[14,880],[14,955],
+[24],[8,703,177],[8,755,572],[44,140],[44,540],table.hline())]]
+The corresponding intervals for the order statistic $r_X$ are
+#eq(382)[#smallfrm[$ [0.0392,0.0401], quad [0.0529,0.0539], quad [0.0650,0.0662]. $]]
+In particular the criterion on the largest interval requires $t>=0.9338$. As in the original calculation the full score misses at the first scale and succeeds on the next two. In the restricted sample, empty at the first scale, the counts for $Y>=1$ are between 19,737 and 19,772 at the second and between 792,468 and 794,243 at the third.
+
+For the finite integrals in (294) replace the triangle length $1/2$ by $w$, and the two subtracted lengths by $w-a$. In (295) replace $2a$ by $h$, keeping the strip width $b$ of (376). For the remainder compute (361) including the divisor $d=1$ and subtract the resulting sum directly from $q C_q(b)$. This calculation needs no value of $T$. Bound the descending rank with the two enclosures for $H$ and round the ordinates outwards on a grid of width $10^(-4)$. The bounds at the indicated ranks lie strictly inside the positive part of the grid.
+
+The order statistic quantifies the limitation of this test. The upper bound on its size prevents the nonconstant part from accounting for the required count. A lower bound on the full score must use information that also constrains its mean.
+#pagebreak()
+= A covariance with no constant component
+
+The constant term in (363) makes a large contribution to the finite tests. We now use two different divisor cutoffs and take a covariance within each modulus. This comparison has single-pair precision. We first give an exact finite identity. Then we show that a simpler correction suffices asymptotically. Its error is proportional to the unknown number of pairs.
+
+Let $Q$ be as in (248), so $X/Q$ is at most a fixed power of $L$. Index the starts by $i$ with $n_i=6i+5 in I_5$. For a sequence $x$ write $x(q,b)=sum_(i equiv b "mod" q) x_i$, and $x_("tot")=sum_i x_i$. Define
+#eq(383)[#smallfrm[$ calC(x,y)=sum_(Q<q<=2Q) q sum_(b "mod" q)
+ (x(q,b)-x_("tot")/q)(y(q,b)-y_("tot")/q). $]]
+Only real coefficients are needed. This is an integer when both inputs are integer sequences. Its kernel, diagonal and off-diagonal form are
+#eq(384)[$ K_(i j)=sum_(Q<q<=2Q) (q ind_(q divides i-j)-1),
+ quad D=K_(i i)=Q(3Q-1)/2, $]
+#eq(385)[$ calO(x,y)=sum_(i!=j) K_(i j) x_i y_j. $]
+In contrast to the preceding row tests, adding a constant to all the row totals at each modulus leaves (383) unchanged.
+
+Put $z_i=P(n_i)P(n_i+2)$, so $z_("tot")=T$. For $a=1/10$ and $b=1/5$ define
+#eq(386)[$ G_c(m)=sum_(d divides m,d<=X^c) mu(d) quad (c=a,b). $]
+These two sharp cutoffs are fixed before the factor lists are observed. They permit exact integer arithmetic. The formulas below also apply at finite real cutoff lengths below $X$, with the analytic conclusions using the specific exponents in (386).
+#pagebreak()
+For $n=n_i$, $m=n+2$, write
+#eq(387)[$ s_(c,i)=(G_c(n)-P(n))(G_c(m)-P(m)), $]
+#eq(388)[$ v_(c,i)=G_c(n)G_c(m)-P(n)G_c(m)-G_c(n)P(m). $]
+Thus $s_c$ is supported on pairs of composites and $s_c=v_c+z$. Use a change in just the first factor of $s_a$:
+#eq(389)[$ J=G_b-G_a, quad u_i=J(n)(G_a(m)-P(m)). $]
+Here $J$ vanishes at primes. Let brackets on this section's inputs sum over $I_5$. Define
+#eq(390)[$ A=G_a G_b, quad B=J G_b, $]
+#eq(391)[#smallfrm[$ E_0=[A,A]-[P,A]-[A,P], quad E_1=[B,A]-[B,P]. $]]
+The two diagonal identities are
+#eq(392)[$ sum_i s_(a,i)s_(b,i)=E_0+T, quad sum_i u_i s_(b,i)=E_1. $]
+In fact $(G_a-P)(G_b-P)=A-P$ since both profiles take value one on primes. Also $J(G_b-P)=B$.
+
+*Proposition 25.* Put
+#eq(393)[#smallfrm[$ B_0^* =D E_0+calO(s_a,v_b)+calO(v_a,s_b)-calO(v_a,v_b). $]]
+Then exactly
+#eq(394)[$ calC(s_a,s_b)-B_0^*=calC(z,z). $]
+If $Q>=2$ and $(Q+1)(Q+2)>T$, this difference is strictly positive if and only if the interval contains a twin pair.
+
+*Proof.* The off-diagonal difference is $calO(s_a-v_a,s_b-v_b)=calO(z,z)$. Use (392) for the diagonal. By (383) a zero on the right of (394) requires $z(q,b)$ constant in the residue for each $q$. In particular the two coprime numbers $Q+1,Q+2$ both divide $T$, which proves the assertion. #fin
+#pagebreak()
+== A correction using only separated prime positions
+
+We replace the two off-diagonal terms involving composite indicators in (393) by using just the linear prime expressions in (388). Define
+#eq(395)[$ B_0=D E_0+calO(v_a,v_b), quad B_1=D E_1+calO(u,v_b). $]
+Every term on the right of (395) expands using divisibility conditions and at most two prime indicators. When there are two, the prime positions are separated by at least four, since
+#eq(396)[$ abs(6(i-j)+h)>=4 quad (i!=j, quad h in \{-2,0,2\}). $]
+The diagonal terms in (391) use at most one prime. In particular evaluating (395) by expansion requires no adjacent pair of prime indicators.
+
+*Theorem 26.* For sufficiently large $X$,
+#eq(397)[$ B_1<0, quad lambda=-B_0/B_1 ll_M L^(-M) $]
+in absolute value for the coefficient, for every fixed $M>0$. With this choice, uniformly also when $T$ is small,
+#eq(398)[#smallfrm[$ calC(s_a+lambda u,s_b)=calC(z,z)+O_M(Q^2 T L^(-M)). $]]
+Consequently an exact sign criterion for infinitude is
+#eq(399)[$ calC(s_a+lambda u,s_b)>0 $]
+on an unbounded sequence of dyads. In fact the two covariances in (398) are both zero if $T=0$, and their ratio tends to one with arbitrary logarithmic precision along any sequence with $T>0$.
+
+The zero constant mode in (383) is essential to the interpretation of this comparison. The two sequences being correlated have composite support. The coefficient in (397) depends on information at other gaps. Proving the sign at an externally fixed coefficient, even at zero, would need to account for this change.
+
+We prove three estimates. The first controls the off-diagonal terms against arbitrary other coefficients. The second separates the two divisor cutoffs. The last bounds the variance of any nonempty set of starts from below.
+#pagebreak()
+== A uniform bound at each start
+
+For each $x$ among $v_a,v_b,u$, every fixed $C,M>0$, every $k<=L^C$ and every interval $I'$ of the index variable we have
+#eq(400)[$ sum_(i in I',i equiv r "mod" k) x_i ll_(C,M) X L^(-M). $]
+Indeed this is the calculation of (263) with rectangular divisor ranges. Passing to $n_i$ gives a single progression modulo $6k$. The ordinary term has at most $X^(2b)$ divisor pairs. For a fixed common divisor with $6k$, the free harmonic Möbius sum still extends through at least $X^(a/2)$. Its reciprocal or reciprocal-totient main term vanishes by [7, (85)]. The interval errors for the mixed prime terms are covered by Bombieri–Vinogradov since the modulus is at most $6k X^b$. The assertion for $u$ follows by expanding the difference in (389). The mixed prime term on the first side is absent there because $J$ vanishes at primes.
+
+For every fixed $i$ in the index set,
+#eq(401)[$ abs(sum_(j!=i) K_(i j) x_j) ll_M Q^2 L^(-M). $]
+In the part of (384) with $q divides i-j$, write $j=i+k q$ or $j=i-k q$ with $1<=k<=X/Q$. At each $k$ use (400) and partial summation for the factor $q<=2Q$. The cost is at most $O_A((X/Q) Q X L^(-A))$. Increase $A$ since $X/Q$ is at most a fixed logarithmic power. The term from the minus one in (384) costs $O_A(Q X L^(-A)+Q X^(o(1)))$ by (400) and the divisor bound for the single omitted input. This proves (401).
+
+In particular, summing only over the indices of actual twins gives
+#eq(402)[$ abs(calO(z,x)) ll_M Q^2 T L^(-M). $]
+With a divisor-bounded sequence in place of $z$ the factor $T$ can be replaced by $X$ by ordinary divisor moments, increasing the accuracy first.
+#pagebreak()
+== Separated cutoffs on the diagonal
+
+For odd $d$ put $w(d)=1/d$ or $1/ph(d)$. For either weight and every auxiliary integer $r<=X^2$,
+#eq(403)[#smallfrm[$ sum_(d<=X^a,e<=X^b,gcdop(d e,6r)=1)
+ mu(d)mu(e) w(lcm(d,e)) ll_M tau(6r)^C L^(-M). $]]
+To see this, on squarefree integers define $h_w$ multiplicatively by $h_w(p)=1/w(p)-1$. Then
+#eq(404)[$ w(lcm(d,e))=w(d)w(e) sum_(k divides gcdop(d,e)) h_w(k) $]
+for squarefree $d,e$ coprime to six. At a fixed common divisor $k<=X^a$ in (404), the sum on the longer side includes the harmonic sum
+#eq(405)[$ sum_(l<=X^b/k,gcdop(l,6r k)=1) mu(l) w(l). $]
+Its endpoint exceeds $X^(b-a)$ or equals it. Apply [7, (85)] with arbitrary logarithmic saving. The shorter harmonic sum costs at most a logarithmic power, and $h_w(k) w(k)^2<=w(k)$ for squarefree $k$. This proves (403) after summing the divisor losses.
+
+In $[A,A]$ and $[B,A]$ the two product lengths are at most $X^(a+b)$ on the second side and $X^(2b)$ on the first. The rounding errors cost at most $X^(a+3b+o(1))$. In the main term the two moduli must be coprime to each other and to six, and the density is one divided by six times the product of the moduli. Apply (403) with the first modulus as $r$ to the second side. The same calculation for $[P,A]$ and $[A,P]$ uses the reciprocal-totient weight and the fixed factor $1/ph(6)$. Bombieri–Vinogradov applies since $a+b<1/2$, with fixed divisor powers allowed. Therefore
+#eq(406)[$ E_0 ll_M X L^(-M), quad E_1=-[G_b^2,P]+O_M(X L^(-M)). $]
+#pagebreak()
+Here $[G_b^2,P] gg X/L$. Indeed apply the same progression estimate since $2b<1/2$. Its multiplier of the ordinary prime count divided by $ph(6)$ is the quadratic form in (403) with both cutoffs $X^b$ and $w=1/ph$. Equation (404) expresses it as a sum of squares with nonnegative coefficients. For $X^b/2<k<=X^b$ the sum remaining after fixing $k$ contains only the unit. Keeping only these terms gives the lower bound
+#eq(407)[#smallfrm[$ sum_(X^b/2<k<=X^b,gcdop(k,6)=1) mu(k)^2/k product_(p divides k)
+ (1-1/(p-1)^2) gg 1. $]]
+The product is bounded below by a positive absolute constant on this support. Squarefree integers prime to six have positive density by elementary inclusion and exclusion with square divisors. This proves the asserted lower bound. Equations (401) and (406) now imply (397).
+
+== Precision for a single pair
+
+For any zero-one sequence $z$ of total $0<T<=X$,
+#eq(408)[$ calC(z,z) gg Q^2 min(T,Q) $]
+when $Q$ is in the indicated range and $X$ is sufficiently large. For $T<=Q/2$ use $sum_b z(q,b)^2>=T$ in each term. For $T>Q/2$ the minimum at fixed $q$ is achieved by counts differing by at most one. With $theta_q$ the fractional part of $T/q$ this gives
+#eq(409)[$ q sum_b (z(q,b)-T/q)^2 >= q^2 theta_q (1-theta_q). $]
+For $Q<q<=2Q$ the derivative of $T/q$ in absolute value is at least $T/(4 Q^2)$. Thus the number of $q$ with $T/q$ within $eta$ of an integer is at most
+#eq(410)[$ (T/Q+2)(1+8 eta Q^2/T). $]
+Here $T/Q$ is at most a logarithmic power. Take $eta=1/200$. Fewer than half the moduli are excluded eventually. The remaining terms of (409) prove (408).
+#pagebreak()
+Expand (383) with the first sequence $s_a+lambda u$ and the second $s_b$. For the diagonal use (392). Off the diagonal insert $s_c=v_c+z$. The term without $z$ in this expansion, together with the diagonal correction, is $B_0+lambda B_1=0$. Consequently
+#eq(411)[#smallfrm[$ calC(s_a+lambda u,s_b)=calC(z,z)+calO(z,v_a+v_b+lambda u). $]]
+Apply (402) to obtain (398). If $T>0$, division by (408) loses at most a fixed logarithmic power because $T/Q<=X/Q$. If $T=0$ the identity is exact with both sides zero. This proves Theorem 26. #fin
+
+== Finite checks and the sign at small scales
+
+For exact integer arithmetic one can multiply (399) by $abs(B_1)$ whenever $B_1!=0$. We checked (394) and (411) by separate expansions at the following dyads. The first two columns are $log_2 X$ and $Q$. The last column gives the sign of the adjusted covariance in (399).
+#align(center)[#text(size:11.5pt)[#table(columns:5,align:right,stroke:none,inset:(x:6pt,y:4pt),
+table.hline(),[$j$],[$Q$],[$T$],[Sign of $B_1$],[Sign in (399)],table.hline(),
+[12],[7],[70],[+],[−],
+[15],[29],[355],[+],[+],
+[18],[134],[2,071],[+],[+],
+[20],[393],[6,965],[+],[+],
+[21],[648],[12,495],[+],[+],
+[22],[1,182],[22,643],[+],[+],table.hline())]]
+All six denominators $B_1$ are positive in this finite calculation, the opposite of the eventual sign in (397). The cutoffs are tiny here. For example $G_a$ has only the unit term at all six scales after removing multiples of two and three. Thus these checks concern the algebra and do not certify the asymptotic approximation at the displayed lengths.
+#pagebreak()
+As a separate check, use each interval $(X,X+64]$ for $400<=X<1300$, requiring both inputs to lie in it. Use cutoff lengths three and seven, and $Q=4$. The interval contains at most eleven starts equal to five modulo six. Hence the size condition of Proposition 25 holds. Out of these 900 intervals, 177 contain no twin pair. The difference in (394) is zero on all 177 and positive on the remaining 723.
+
+For comparison the coefficient (397) is undefined on 363 of the short intervals. Among the 516 positive-twin intervals with nonzero denominator, (399) is positive in 262, zero in 206 and negative in 48. On the 21 zero-twin intervals with nonzero denominator the adjusted covariance is zero. The short intervals test finite identities only. They are outside the dyadic asymptotic assertion.
+
+== What remains after centering
+
+The comparison on page 115 uses the constant term of the composite rows. In (399) the covariance omits that term exactly. The disjoint cutoffs are used on the same input to eliminate the large density contribution from the diagonal. For the correction in (395) the only products of two prime indicators have distinct, nonadjacent positions. The change of modulus on page 124 makes the remaining error small even relative to a single twin pair.
+
+The two vectors in (399) are different. Positivity of a squared norm applies to $calC(z,z)$, and by itself gives only a non-strict bound. Nor can one force a strict inequality by varying the coefficient independently of (397). The required arithmetic step is to show that the two particular centered composite vectors have a strictly positive inner product on unboundedly many dyads. Such a proof would not require a lower bound of order $Z$ for their common signal.
+#pagebreak()
+= Sampling each rational frequency once
+
+A reduced fraction of denominator $r$ occurs in (383) once for each multiple of $r$ in the modulus interval. We now remove the repetitions. For sequences supported in $1<=j<=X$ put
+#eq(412)[$ A_x(alpha)=sum_j x_j ee(j alpha), quad Phi_Q=sum_(Q<q<=2Q) ph(q), $]
+#eq(413)[#smallfrm[$ calP_Q(x,y)=sum_(Q<q<=2Q) sum_(h " mod " q)^*
+ A_x(h/q) overline(A_y(h/q)). $]]
+Here $ee(t)=exp(2pi i t)$. For real inputs the result is real, and for integer inputs it is an integer by Ramanujan summation. The diagonal coefficient is $Phi_Q simt 3Q^2/(2 zeta(2))$, by summing $ph(n)=n sum_(d divides n) mu(d)/d$.
+
+The next estimate uses the two forbidden residue classes of the twin problem. It needs no hypothesis on the distribution of the surviving points. For background on the large sieve for sequences supported on integers without small prime factors, see [15, §11].
+
+*Theorem 27.* Let $sqrt(X)<=Q<=X$. Suppose that $x_j$ can be nonzero only if
+#eq(414)[$ p ∤ (6j+5)(6j+7) quad (3<p<=X^(1/200), p " prime"). $]
+Then uniformly in these coefficients,
+#eq(415)[#smallfrm[$ abs(calP_Q(x,x)-Phi_Q norm(x)_2^2)
+ ll Q^2 ((log(2X/Q))/(log X))^2 norm(x)_2^2. $]]
+The asymptotic consequence holds when $log(X/Q)=o(log X)$. For example if $X/Q$ is between one and a fixed power of $L$, the relative error for a nonzero sequence is $O((log L)^2/L^2)$.
+
+In particular $x$ may be the indicator of any subset of the twin starts in §26, including a single start. On a sequence with no such starts the estimate reads zero on both sides. We give the proof because uniformity in the size of the subset is useful for the sign test.
+#pagebreak()
+== The energy near rational points
+
+Write $calM_W$ for the arcs of (305), with radius $W/X$ and denominators through $W$. For $2<=W<=X^(1/1000)$ one has
+#eq(416)[$ integral_(calM_W) abs(A_x(alpha))^2 dt alpha
+ ll ((log(2W))/L)^2 norm(x)_2^2. $]
+The proof of (320) gives this conclusion for the entire stated range. In detail, apply the square (215) to primes between $max(3,W)$ and $X^(1/200)$ with divisor cutoff $X^(1/10)$. Its diagonal on the translated frequencies (321) is
+#eq(417)[$ ll X ((log(2W))/L)^2 + X^(1/5+o(1)). $]
+For two distinct rational centers the geometric sums after expansion cost $O(W^2)$ per progression. Indeed the progression step is coprime to both denominators. The perturbation of the phase difference times that step is $O(W X^(-4/5))=o(W^(-2))$. At the same rational center the geometric sum with a nonzero difference of translations costs $O(1)$, as on page 99. Thus the off-diagonal absolute row sum in the Gram calculation is at most
+#eq(418)[$ O(W^5 X^(1/5+o(1))). $]
+It is absorbed in the first term in (417). By duality, for arbitrary coefficients on the allowed positions, the sum of squares on the translated grid costs at most the bound in (417) times $norm(x)_2^2$. Integrate the common real translation through an interval of length $1/X$ centered at zero to get (416).
+
+== A kernel for the reduced fractions
+
+For $U=X,2X$ use the Fejér kernel of (306). Define
+#eq(419)[$ B_U(alpha)=sum_(Q<q<=2Q) sum_(h " mod " q)^* K_U(alpha-h/q). $]
+The same reproducing identity as in (308) integrates $abs(A_x)^2$ against $2 B_(2X)-B_X$ to give $calP_Q(x,x)$. In contrast with (307) the terms have no factor $1/q$.
+#pagebreak()
+The reduced fractions are separated on the circle by at least $1/(4Q^2)$. Hence (316), summed on successive dyadic distances beginning at $1/X$, gives
+#eq(420)[$ B_U(alpha) ll Q^2+X ll Q^2. $]
+We need a more precise estimate away from the small rationals. Write $R=X/Q$. For $16R^2<=W<=X^(1/1000)$ we claim
+#eq(421)[$ abs(B_U(alpha)-Phi_Q) ll Q^2 R/sqrt(W)
+ quad (alpha ∉ calM_W). $]
+
+*Proof.* Let $F_m(alpha)$ be the sum of $K_U(alpha-h/m)$ over all $0<=h<m$, including zero. Inclusion and exclusion gives
+#eq(422)[$ B_U=sum_(l<=2Q) mu(l) sum_(Q/l<m<=2Q/l) F_m. $]
+Truncate the outer sum at $J=floor(sqrt(W)/R)$. By the Fourier formula
+#eq(423)[#smallfrm[$ F_m=m+2m Repart sum_(1<=k<U/m) (1-k m/U) ee(k m alpha), $]]
+the error in the constant term from truncation is $O(Q^2/J)$, using $sum_(Q/l<m<=2Q/l) m ll (Q/l)^2$ for $l<=2Q$.
+
+When $l<=J$ the nonzero frequencies have $k<=2R l<=W$. Outside $calM_W$ we have $norm(k alpha)_(RR/ZZ)>W/X$. Partial summation on $m$ gives cost $O((Q/l)X/W)$ for each $k$. In this calculation $m(1-k m/U)_+$ has total variation $O(Q/l)$ on the interval. Summing the resulting bounds over $k$ and $l$ costs
+#eq(424)[$ ll J X^2/W. $]
+It remains to control the discarded kernels. Taking absolute values on $mu(l)$ before grouping equal fractions can lose a logarithm here.
+#pagebreak()
+For a reduced fraction of denominator $r$, its multiplicity in the tail of (422), with sign, is
+#eq(425)[$ c(r)=sum_(J<l<=2Q/r) mu(l)
+ (floor((2Q)/(r l))-floor(Q/(r l))). $]
+This is zero for $r>2Q/J$. Uniformly on its support,
+#eq(426)[$ abs(c(r)) ll Q/r. $]
+Indeed the untruncated expression is $ind_(Q<r<=2Q)$ by divisor inversion. The sum up to $J$ costs $O(Q/r+J)$ since $sum_(l<=J) mu(l)/l=O(1)$. The last fact also follows directly by dividing $sum_(l<=J) mu(l) floor(J/l)=1$ by $J$. On the support $J<=2Q/r$, giving (426).
+
+For $r<=W$ each kernel costs $O(X/W^2)$ away from $calM_W$, giving total cost $O(Q X/W)$. For a dyad $V<r<=2V$ above $W$, the spacing argument of (420) and (426) bound the contribution by
+#eq(427)[$ ll Q/V (V^2+X). $]
+These bounds sum to $O(Q^2/J+Q X/W)$. Together with (424) and the constant term estimate this proves (421). #fin
+
+== Proof of Theorem 27
+
+Set $W_0=16 R^2$ and $W_1=X^(1/1000)$. If $W_0>W_1$ the right side of (415) is at least an absolute positive constant times $Q^2 norm(x)_2^2$ for sufficiently large $X$, so (420) suffices. Otherwise use (416) and (420) inside $calM_(W_0)$. In successive shells between $calM_W$ and $calM_(2W)$, double $W$ starting at $W_0$, truncating the last shell at $W_1$. By (416) and (421) the cost on each shell, divided by $Q^2 norm(x)_2^2$ for nonzero $x$, is
+#eq(428)[$ ll R/sqrt(W) ((log(4W))/L)^2. $]
+#pagebreak()
+The sum of (428) is $O((log(2R)/L)^2)$ by geometric decay. Beyond the last shell use (421) with $W_1$ and Parseval. The remaining cost in the same units is at most a constant times $R/sqrt(W_1)$. For $R<=W_1^(1/4)$ this is at most $W_1^(-1/4)$, and for larger $R$ use $R/sqrt(W_1)<=1/4$ and $log(2R) gg L$. This proves (415). #fin
+
+== An exact comparison without repeated fractions
+
+Let $calO_Q^*$ be the off-diagonal part of (413). Its coefficient at $i!=j$ is
+#eq(429)[$ K_(i j)^*=sum_(Q<q<=2Q) c_q(i-j)
+ = sum_(d divides abs(i-j)) d sum_(Q/d<l<=2Q/d) mu(l), $]
+where $c_q$ denotes the Ramanujan sum, distinct from the multiplicity in (425). Use the sequences and the scalar $E_0$ from (387)–(392). Put
+#eq(430)[#smallfrm[$ B^*=Phi_Q E_0+calO_Q^*(s_a,v_b)+calO_Q^*(v_a,s_b)-calO_Q^*(v_a,v_b). $]]
+Then exactly
+#eq(431)[$ calP_Q(s_a,s_b)-B^*=calP_Q(z,z). $]
+This is (394) with the new kernel. Its proof uses only the constant diagonal and the expansion off the diagonal.
+
+If the number of distinct reduced fractions $Phi_Q$ exceeds the difference of the largest and smallest allowed indices, then the right side is strictly positive for every nonempty set of twin starts. In fact the corresponding polynomial in $ee(alpha)$, after removing its lowest possible power, has degree at most that difference. Vanishing at all the fractions would force the zero polynomial. For $Q>=sqrt(X)$ and sufficiently large $X$ this degree condition holds, since the index difference is at most $X/6$ and $3/(2 zeta(2))>1/6$.
+#pagebreak()
+= A relative estimate for the composite covariance
+
+For this section restore the range $1<=H<=L^D$ from (248), with $D$ fixed, so $X/Q$ has logarithmic size. Write
+#eq(432)[#smallfrm[$ B_0'=Phi_Q E_0+calO_Q^*(v_a,v_b), quad
+ B_1'=Phi_Q E_1+calO_Q^*(u,v_b). $]]
+As in (395), the products of two prime indicators found by expanding these corrections involve prime positions separated by at least four. The prime values on the diagonal are used only in the single-site sums of (391).
+
+*Theorem 28.* For sufficiently large $X$, $B_1'<0$. Put $lambda'=-B_0'/B_1'$. For every fixed $M>0$, $abs(lambda') ll_M L^(-M)$ and
+#eq(433)[#smallfrm[$ calP_Q(s_a+lambda' u,s_b)
+ =calP_Q(z,z)+O_M(Q^2 T L^(-M)). $]]
+In particular,
+#eq(434)[#smallfrm[$ 1/Phi_Q calP_Q(s_a+lambda' u,s_b)
+ = T (1+O_D((log L)^2/L^2)). $]]
+The error in this last comparison vanishes if the interval has no twin pairs. For nonzero $T$ it is a relative estimate, even if $T$ stays bounded.
+
+== An average over auxiliary moduli
+
+*Proof.* We need a version of (400) on a larger range because of the divisor $d$ in (429). Put $delta=1/100$. For $x=v_a,v_b$ or $u$ and each fixed $M>0$,
+#eq(435)[#smallfrm[$ sum_(k<=X^(2delta)) max_(r " mod " k) max_(I')
+ abs(sum_(i in I',i equiv r "mod" k) x_i) ll_M X L^(-M). $]]
+The intervals $I'$ are inside the index interval for the starts. Recall that $x_i$ here is a signed divisor expression, with at most one individual prime per summand.
+#pagebreak()
+For the ordinary divisor term work in the corresponding class modulo $6k$ in the original input variable. The rounding errors cost at most $O(X^(2b+2delta))$ in total. In the main term separate $h=gcdop(d,6k)$ for the first divisor. Its free harmonic sum has upper endpoint at least $X^a/(6k)$, which exceeds $X^0.07$ eventually. The coprimality with the other divisor is imposed in the auxiliary integer of [7, (85)]. As in (264), the remaining reciprocal factors include $1/(6k)$, with the common divisors of $6k$ fixed, and the reciprocal of the free part of the other divisor. Fixed powers of their divisor functions and the choices of common divisors therefore cost only logarithmic factors in the sum over $k$.
+
+In the prime terms a nonunit prime class modulo $6k$ gives no primes. For the other classes use moduli $m=lcm(6k,e)<=6X^(2delta+b)$, where $e$ is the divisor at the opposite position. The number of pairs $k,e$ giving any such $m$ is at most $tau(m)^2$. The endpoint and residue maxima are covered by [7, (103)]. The reference term at $e=h j$, with $h=gcdop(e,6k)$, has denominator $ph(6k)ph(j)$. Admissibility depends only on $h$ once $(j,6k)=1$ is imposed. The harmonic zero and the same lower bound for the endpoint give the required saving by (85) of [7]. This proves (435).
+
+== Switching after divisor inversion
+
+We claim that, uniformly in a fixed start $i$,
+#eq(436)[$ abs(sum_(j!=i) K_(i j)^* x_j) ll_M Q^2 L^(-M). $]
+First take $d<=Q X^(-delta)$ in (429). The prime number theorem for the Möbius function gives
+#eq(437)[$ abs(d sum_(Q/d<l<=2Q/d) mu(l)) ll_A Q L^(-A) $]
+for arbitrary fixed $A$. The sum of $tau(abs(i-j)) abs(x_j)$ over $j!=i$ is $O(X L^C)$ uniformly by Cauchy's inequality and divisor moments. This part is satisfactory since $X/Q$ costs only a fixed logarithmic power.
+#pagebreak()
+For $d>Q X^(-delta)$ one has $l<=2X^delta$. With $l$ fixed write $j=i plus.minus k d$, so $1<=k<=X l/Q<=X^(2delta)$ eventually. The permitted range of $d$ is an interval, taking account of the index endpoints and both lower bounds on $d$. Partial summation for the weight $d$ and summation on $k$ bound the cost at this $l$ by
+#eq(438)[$ ll_A Q/l X L^(-A) $]
+by (435). Summing over $l$ gives (436). Although $k$ may be much larger than a logarithmic power, the use of (435) gives this estimate without multiplying by its range.
+
+As in (402), summing (436) over twin starts costs at most $O_M(Q^2 T L^(-M))$. Against divisor-bounded coefficients the factor $T$ can be replaced by $X$. In view of (406)–(407) we obtain
+#eq(439)[$ B_0' ll_M Q^2 X L^(-M), quad -B_1' gg Q^2 X/L. $]
+Now expand the left side of (433) as in (411). The exact remaining error is
+#eq(440)[$ calO_Q^*(z,v_a+v_b+lambda' u). $]
+This proves (433). Equation (415) applied to the twin indicator proves (434), since each of its supported positions satisfies (414). #fin
+
+== Consequence for small counts
+
+If $T=o((L/log L)^2)$, the nearest integer to the left side of (434) is $T$ for all sufficiently large such intervals. There is no effective lower limit on $X$ asserted here. More generally, with no growth condition on $T$ the exact sign question is
+#eq(441)[$ calP_Q(s_a+lambda' u,s_b)>0 $]
+on arbitrarily large intervals. As in (399) it suffices to show nonvanishing, since a negative sign is excluded for sufficiently large $X$. A large positive prime-pair density is unnecessary for this test.
+#pagebreak()
+== A congruence and its limitation
+
+For a prime modulus $p$ let $Z_r=sum_(i equiv r "mod" p) z_i$. The part of the right side of (431) from this single modulus is
+#eq(442)[$ p sum_(r "mod" p) Z_r^2 -T^2 equiv -T^2 "mod" p. $]
+This follows by subtracting the zero frequency from the complete sum. It would be enough to find a nonzero residue on the left side of the exact comparison at one prime, applying the same restriction to all the terms of (430) and to its diagonal. However the congruence itself does not force such a residue. Modulo $p$ it determines just the negative square of the missing total. Even varying the two cutoffs does not change (442).
+
+For composite $q$ the same issue is visible from
+#eq(443)[#smallfrm[$ sum_(h " mod " q)^* abs(A_z(h/q))^2=
+ sum_(d divides q) mu(q/d) d sum_(r " mod " d) (sum_(i equiv r "mod" d) z_i)^2. $]]
+Thus the absence of all twin pairs is consistent with every divisibility identity in this calculation. For (441) the remaining problem is the sign of an inner product of distinct composite vectors. Strict positivity of the corresponding norm would itself require a nonempty set of twin starts.
+
+== Finite comparisons
+
+The table uses the same intervals and cutoffs as page 127. The last column is the sign in (441), with $B_1'$ nonzero in all six cases. The exact comparison (431) instead gives the positive integer in the fourth column.
+#align(center)[#text(size:11pt)[#table(columns:5,align:right,stroke:none,inset:(x:6pt,y:3pt),
+table.hline(),[$j$],[$Q$],[$Phi_Q$],[$calP_Q(z,z)$],[(441)],table.hline(),
+[12],[7],[46],[3,340],[+],
+[15],[29],[758],[259,656],[−],
+[18],[134],[16,366],[28,462,270],[+],
+[20],[393],[140,748],[798,795,494],[+],
+[21],[648],[382,842],[3,879,813,098],[+],
+[22],[1,182],[1,274,412],[23,526,427,674],[+],table.hline())]]
+#pagebreak()
+For the 900 short intervals of page 128 use $Q=6$ and cutoff lengths three and seven. There are 34 reduced fractions of denominators seven through twelve. The degree condition after (431) holds on each interval. The exact difference in (431) was positive on the 723 intervals containing twins and zero on the other 177.
+
+For the simpler correction, 165 positive-twin intervals had zero denominator. Of the other 558 positive-twin intervals, 258 gave positive sign, 203 gave zero and 97 gave negative sign. Of the 177 intervals without twins, 150 had zero denominator and the remaining 27 gave zero covariance. The asymptotic sign test therefore cannot be treated as a finite identity.
+
+All the comparisons can be made using integer arithmetic. For each $d<=2Q$ multiply the inner product of the two vectors of class totals modulo $d$ by
+#eq(444)[$ d sum_(Q/d<l<=2Q/d) mu(l) $]
+and add. The calculation applies to the whole form including the diagonal. Its diagonal coefficient is checked independently by summing $ph(q)$. The exact and simplified corrections are computed before constructing the twin indicator as a check. Clearing the denominator with its sign retained gives the last column on page 137.
+
+== Scope of the estimate
+
+Equation (415) rules out loss of a large fraction of the squared norm through omission of the repeated frequencies in the stated near-linear range of moduli. Equation (436) controls the mixed contribution per possible start. In particular an estimate for the size of the twin population has not been used to justify the precision in (434). A proof of infinitude still requires an independent reason why the two composite vectors in (441) cannot remain orthogonal.
+#pagebreak()
+= One squarefree modulus
+
+The degree condition following (431) uses many fractions. For the exact comparison one can instead use the forbidden residue classes of the prime pairs. This gives a statement at every squarefree modulus in a specified range, without averaging over its size.
+
+*Theorem 29.* Let $q>1$ be squarefree, with every prime factor $p$ satisfying $3<p<=X$. Put
+#eq(445)[$ calA_q=\{r " mod " q:gcdop((6r+5)(6r+7),q)=1\}. $]
+For a complex vector $x$ supported on $calA_q$ we have
+#eq(446)[#smallfrm[$ 2^(omega(q)) sum_r abs(x_r)^2
+ <=sum_(h " mod " q)^* abs(sum_r x_r ee(h r/q))^2
+ <=q sum_r abs(x_r)^2. $]]
+Both constants are attained. In particular, if the interval contains at least one twin pair, then
+#eq(447)[$ A_z(h/q)!=0 quad "for every" h " with " gcdop(h,q)=1. $]
+Here the restriction on $p$ ensures that neither prime in any such pair equals $p$.
+
+*Proof.* For a single prime $p$ the allowed residues omit the distinct roots of the two linear forms. With no normalization in the Fourier sum, the matrix of the middle quadratic form on these $p-2$ coordinates is
+#eq(448)[$ p I_(p-2)-bold(1) bold(1)^top. $]
+The vector of ones has eigenvalue two, and its orthogonal complement has eigenvalue $p$. The Chinese remainder theorem identifies the allowed classes at $q$ with the product of the local sets. The frequency indices coprime to $q$ correspond to independently chosen nonzero local frequencies, up to multiplication by fixed units. Thus the matrix for $q$ is the tensor product of (448). Taking a tensor product of the local eigenbases proves (446), including sharpness.
+#pagebreak()
+Apply (446) to $x_r=sum_(i equiv r "mod" q) z_i$. For a nonempty set of twins these nonnegative integer counts are not all zero. Hence at least one primitive Fourier value is nonzero. The polynomial $sum_(r=0)^(q-1) x_r t^r$ has rational coefficients and all the primitive $q$th roots of unity are conjugate over the rationals. If the polynomial vanished at any one of them it would vanish at all of them by irreducibility of the cyclotomic polynomial. This proves (447). #fin
+
+== Exact comparison at a single frequency
+
+Fix a reduced fraction $alpha=h/q$ as in Theorem 29. Define
+#eq(449)[#smallfrm[$ B_alpha(x,y)=Repart (A_x(alpha) overline(A_y(alpha))),
+ quad O_alpha(x,y)=B_alpha(x,y)-sum_i x_i y_i $]]
+for real sequences. In the notation of (387)–(392) put
+#eq(450)[#smallfrm[$ D_alpha=E_0+O_alpha(s_a,v_b)+O_alpha(v_a,s_b)-O_alpha(v_a,v_b). $]]
+The same expansion as in (394) gives
+#eq(451)[$ B_alpha(s_a,s_b)-D_alpha=abs(A_z(alpha))^2. $]
+Consequently the left side is strictly positive at one fixed admissible fraction if and only if $T>0$. For instance one may always take $alpha=1/5$ for $X>=5$. The sum over all reduced numerators is at least
+#eq(452)[$ 2^(omega(q)) max(T,T^2/abs(calA_q)), $]
+by integrality and Cauchy's inequality applied to the class totals.
+
+This comparison uses the mixed off-diagonal correction (450). It does not justify applying the simpler correction (432) at a single frequency. In particular the argument excludes cancellation among existing prime pairs at a primitive root. It leaves open the possibility that all the class counts vanish. Establishing a strict inequality on the left of (451) on arbitrarily large intervals still requires information beyond the local exclusions.
+#pagebreak()
+#set text(size:11.8pt)
+#set par(spacing:0.83em)
 #heading(level:1,numbering:none)[References]
 
 \[1\] Twin Prime Project. _Centering at successive prime factors._ Paper 28, 2026. See especially pp. 42–53, 73–74, 93 and 202–212.
@@ -1908,4 +2464,6 @@ The two variance estimates lead to different requirements for an arithmetic lowe
 
 \[14\] A. J. Harper. _Simple Barban–Davenport–Halberstam type asymptotics for general sequences._ #refu("https://arxiv.org/abs/2412.19644","arXiv:2412.19644").
 
-#text(size:11pt)[*Working draft.* Prepared with OpenAI Codex. Independent review is pending. The lower bounds sought in (247) and (283) remain open.]
+\[15\] O. Ramaré. _A spectral resolution of the large sieve._ Bulletin de la Société Mathématique de France 153 (2025), no. 3. #refu("https://smf.emath.fr/system/files/filepdf/RAMARE.pdf","Section 11").
+
+#text(size:10.8pt)[*Manuscript status.* Prepared with OpenAI Codex for the Twin Prime Project. The work has not been independently peer reviewed. The sign problems in (441) and (451) remain open.]
