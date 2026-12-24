@@ -242,7 +242,7 @@
 #v(.6em)
 #text(size:11.6pt,fill:rgb("#465970"))[Twin Prime Project · Working draft 29 #h(6pt) · #h(6pt) 25 December 2026]]
 #v(.6em)
-#block(inset:(x:11pt))[#text(size:11.4pt)[*Abstract.* We construct two divisor tests on products of four and five primes just above the square root. Their shifted prime discrepancies vanish in the limit by the well-factorable distribution theorem. Their inner products with a linear midpoint sum have opposite signs. An isometry on the union of factor simplices evaluates both products, including the effect of overlapping choices. We obtain two sufficient bounds for infinitude of twin primes involving only composite inputs. One uses variation in the number of rough neighbors. The other uses a centered autocorrelation at distance two. We also enlarge the cancellation region for two Möbius divisors at shift two and classify seven boundary cases. A second completion and a shift by a divisor of the modulus remove one case and yield a further enlargement at unequal lengths.]]
+#block(inset:(x:11pt))[#text(size:11.4pt)[*Abstract.* We construct two divisor tests on products of four and five primes just above the square root. Their shifted prime discrepancies vanish in the limit by the well-factorable distribution theorem. Their inner products with a linear midpoint sum have opposite signs. An isometry on the union of factor simplices evaluates both products, including the effect of overlapping choices. We obtain two sufficient bounds for infinitude of twin primes involving only composite inputs. One uses variation in the number of rough neighbors. The other uses a centered autocorrelation at distance two. We compare two methods of estimating the signed sum, and give an exact criterion with negative terms confined to one residue class containing at most $O_epsilon(X^(1/2+epsilon))$ possible starts.]]
 
 = The two measurements
 
@@ -1200,6 +1200,198 @@ Use (192) for each equal-sign class with the logarithms divided by $L$ in the pr
 
 On the innermost strip of half-width $0.0046$, the opposite integer must now have all its prime factors above $X^0.16$. It therefore has at most six factors. Its selected divisor has exponent below $0.344$ by (140), and so has only one or two prime factors. This deduction concerns the surviving terms of the signed sum.
 #pagebreak()
+= A shorter comparison and its cost
+
+We combine the signed identity with a result already in [13]. This comparison is important for interpreting the gains in §§12–15. Those sections improve the range from [7] by different arguments. For the four-sign application alone [13, Corollary 9] already gives a strictly larger region than (165).
+
+Use $A,B$ from (120), and put
+#eq(202)[$ D_0=max(2A+5B,3A+2B). $]
+Indeed the two distances to the nearer endpoints in [13, (157)] are $1/2-A$ and $1/2-B$. Substitution gives exactly $D_0<1/2$. On $A>=B>=0$ we have
+#eq(203)[$ D_0<=D_*, $]
+since $2A+5B<=3A+4B$ and $39A+26B<=59A+24B$. For instance $(x,y)=(0.365,0.455)$ is inside (202) at level $1/2$ but outside (165) at the same level. The use of (202) below invokes the fourth moment argument of [13]. One may retain $D_*$ without that input.
+
+For $0<delta<0.001$ use the cutoff construction of (137) with $D_0$ replacing $D$. The resulting version of (139) follows from [13, (158)] by the proof on page 42. For the ordered exponents of a contributing term this gives (140) and
+#eq(204)[$ 2x+5y<3+12delta quad "or" quad 3x+2y<2+6delta. $]
+To see this, $A=1/2-x$, $B=1/2-y+2(y-1/2)_+$ by the same argument as for (141). Substitute in $D_0>1/2-2delta$.
+
+Take smooth versions of the three exclusions in (200). In each row use a function between zero and one of the opposite divisor exponent, equal to one through distance $eta$ from $1/2$ and zero from distance $eta+0.00001$. Use just the widest applicable row on each side.
+#pagebreak()
+Multiply by one minus the exclusion function on each side, taking it to be zero when no row applies. Since the exclusions still have strict slack in (190) and their two orientations cannot overlap on the support, this preserves (201) by its proof. Denote the resulting weight divided by $L^2$ by $F(n)$, extended by zero outside the equal-sign pairs in $calR_X$. Put $I_2=\{n:n,n+2 in I\}$. Thus
+#eq(205)[$ 2 sum_(n in I_2) F(n)=T_L/L^2+O_M(X L^(-M)) $]
+for every fixed $M>0$. The same discussion applies if the three exclusions are omitted.
+
+*Theorem 15.* Given $0<epsilon<1/12$, take $delta=epsilon/100$. There is a nonnegative weight $B_X(n)$ on odd starts in $I_2$, supported only on pairs of composites, such that
+#eq(206)[$ F+B_X>=0, quad sum_(n in I_2) B_X(n) ll_epsilon X/L^2. $]
+For any power of two $R$ with $2<=R<=X^(1/3-epsilon)$ and every odd residue $b$,
+#eq(207)[#smallfrm[$ R/2 sum_(n in I_2, n equiv b "mod" R) B_X(n)
+ =sum_(n in I_2) B_X(n)+ O_epsilon(X^(1-epsilon/2)). $]]
+In particular the signed weight
+#eq(208)[$ W_b(n)=F(n)+B_X(n)-R/2 ind_(n equiv b "mod" R) B_X(n) $]
+has the same comparison (205) as $F$. With the largest allowed $R$ its negative part has at most $O(X^(2/3+epsilon))$ possible starts and total mass $O_epsilon(X/L^2)$.
+
+The residue may be chosen separately on each dyad. The construction leaves the actual pairs at distance two throughout. The concentration statement concerns the modified weight, not the original sign distribution of $F$.
+#pagebreak()
+== A short product on every negative input
+
+If $F(n)<0$ at least one summand in its divisor expansion is negative. Both divisors $k,j$ exceed one because of the logarithms. One has an even positive number of prime factors and hence at least two. Take a least prime in each, called $p,q$ in input order. They are distinct odd primes and
+#eq(209)[#smallfrm[$ p divides n, quad q divides n+2, quad
+ t_p,t_q<=1/2+delta, quad t_p+t_q<=y+x/2. $]]
+The last inequality uses $x<=y$ and allows the even number of factors on either side. Equation (140) now gives
+#eq(210)[$ y+x/2<(3+10delta)/6+y/3<2/3+2delta. $]
+This step is why covering the negative part requires less than the full length of the two divisor sums. For instance at the configuration on page 43 the two selected primes can have exponents near $0.2$ and $0.25$.
+
+== A bound before detecting the two primes
+
+For $V=2^i$, $i>=0$, put
+#eq(211)[$ g_V(p)=min(2,10 V t_p), quad N_n=n(n+2). $]
+There are nonnegative coefficients $c_V ll_J V^(-J)$ for every fixed $J>0$ such that on the support of $F$
+#eq(212)[$ abs(F(n))<=sum_V c_V product_(p divides N_n) g_V(p). $]
+Indeed conditioning on the two active rows leaves a finite family of smooth profiles in $t_k,t_j$, including the factors $t_k t_j$. Extend by smooth compact cutoffs equal to one on $[0,2]^2$. Fourier inversion gives products of $1-exp(i xi t_p)$ on each side. The prime supports are disjoint, and these factors are bounded by $g_V(p)$ on the block $V<=1+max(abs(xi),abs(xi'))<2V$. Use for $c_V$ the sum over the profiles of the integrals of the absolute Fourier transforms on the block, including the inversion constant. Rapid decay absorbs the block area. This uses the grouped sum before taking its absolute value.
+#pagebreak()
+== A nonnegative divisor weight
+
+Write $rho=epsilon/10$, $D=X^rho$, $Y=X^(rho/20)$. Fix $V$ and an ordered pair $p,q$ satisfying the size restrictions of (209)–(210). We impose the divisibilities in (209) in the weight. Say an odd prime $l$ other than $p,q$ is exceptional if $g_V(l)>1$. Let $K$ be a fixed integer larger than $3/rho$. If $s$ distinct exceptional primes divide $N_n$, the product of the smallest $floor(s/K)$ is at most $N_n^(1/K)<=D$ eventually. Consequently
+#eq(213)[$ 2^s <= 2^K sum_(r divides N_n, r<=D)^* (2^K)^(omega(r)), $]
+where the star restricts to squarefree products of exceptional primes, including one. This follows from the single term just selected.
+
+Independently retain each nonexceptional odd prime through $Y$ other than $p,q$ with probability $1-g_V(l)$. Write $calP$ for the random set. The probability that $N_n$ avoids it is
+#eq(214)[$ product_(l divides N_n, l<=Y, l " eligible") g_V(l). $]
+Nonexceptional factors above $Y$ are at most one, so dropping them gives an upper bound.
+
+For a fixed realization, define
+#eq(215)[#smallfrm[$ S_(calP)(n)=(sum_(d divides N_n, d<=D, d in calD) lambda_d)^2, quad lambda_1=1, $]]
+where $calD$ consists of the squarefree products of primes of $calP$. Then $S_(calP)$ majorizes the avoidance indicator. Choose the coefficients by the following elementary version of the upper-bound sieve. Put $h(l)=2/l$, $k(l)=h(l)/(1-h(l))$ on these primes and extend multiplicatively to $calD$. With $G=sum_(d in calD,d<=D) k(d)$ we obtain
+#eq(216)[$ sum_(d,e) lambda_d lambda_e h(lcm(d,e))=1/G, quad
+ abs(lambda_d)<=3^(omega(d)). $]
+Both indices in this sum obey (215).
+#pagebreak()
+For the verification put $y_s=sum_(s divides d) lambda_d h(d)$. The quadratic form in (216) is $sum_s y_s^2/k(s)$ by expanding $1/h(gcdop(d,e))$. Take $y_s=mu(s)k(s)/G$ on the same support and invert over multiples. Then $lambda_1=sum_s mu(s)y_s=1$ and
+#eq(217)[#smallfrm[$ abs(lambda_d)<=k(d)/h(d)= product_(l divides d)(1-2/l)^(-1)<=3^(omega(d)). $]]
+This proves (216).
+
+The unrestricted sum of $k(d)$ is $product_(l in calP)(1-2/l)^(-1)$. Under the corresponding probability on $calD$, the mean of $log d$ is at most
+#eq(218)[$ sum_(l<=Y) (2log l)/l=2log Y+O(1)<(log D)/2. $]
+At least half the mass therefore remains in $G$. Taking expectation over the primes retained in (214) gives
+#eq(219)[$ EE(1/G) ll product_(l<=Y, l " eligible") (1-(2(1-g_V(l)))/l)
+ ll_epsilon V^C/L^2 $]
+for some fixed $C$. To see the second inequality compare with the full product of $1-2/l$ over odd primes through $Y$. Omitting $p,q$ costs a bounded factor. At the other primes the ratio costs at most the exponential of a constant times
+#eq(220)[$ sum_(l<=3X, l " prime") g_V(l)/l ll 1+log(2V). $]
+For (220) use the linear bound through $X^(1/(10V))$ and the bound two beyond it, with Mertens' estimates. The same bound applies when the splitting point falls below two, since then $L ll V$.
+
+Define $B_V$ on odd starts by summing over the ordered pairs $p,q$ above. Each summand is the product of the divisibility indicators, $g_V(p) g_V(q)$, the right side of (213) and $EE S_(calP)(n)$. No squarefree or rank restriction on the inputs is needed in this definition.
+#pagebreak()
+== Counting complete periods
+
+Take $B_X=sum_V c_V B_V$ on odd starts and zero elsewhere. Equations (209)–(215) imply $B_X(n)>=abs(F(n))$ whenever $F(n)<0$. The two marked primes guarantee that both inputs are composite. For $V>=L$ the factors in (211) are all two on odd primes, so the tail uses just the sum of the corresponding coefficients.
+
+After expansion at fixed $p,q,r,d,e$ the odd modulus is
+#eq(221)[$ m=p q r lcm(d,e)<=X^(2/3+2delta+3rho). $]
+The three sets of prime factors from the two marks, the exceptional product and the sieve are mutually disjoint. Exactly $2^(omega(r lcm(d,e)))$ classes occur modulo $m$. In the progression $b$ modulo $R$ each has density $1/(m R)$, by coprimality. Thus the sum of $B_V$ on that progression is
+#eq(222)[$ abs(I_2)/R calM_V+O_epsilon(X^(2/3+2delta+3rho+o(1))), $]
+where the common coefficient is
+#eq(223)[#smallfrm[$ calM_V=2^K sum_(p,q) (g_V(p)g_V(q))/(p q)
+ (sum_(r<=D)^* (2^(K+1))^(omega(r))/r) EE(1/G). $]]
+In (223) the condition $r divides N_n$ has disappeared, and the allowed primes of $r$ still exclude $p,q$. The sieve contributes (216), since a prime in $calP$ selects two residues.
+
+For the error in (222), each tuple costs $X^(o(1))$ by (217) and divisor bounds. There are at most $X^(2/3+2delta+o(1))$ pairs $p,q$ by (210), and at most $D^3$ triples $r,d,e$. This estimate holds for every realization before expectation. In particular it is uniform in $V$.
+#pagebreak()
+The inner sum in (223) is bounded by the Euler product over the exceptional primes through $D$ with factors $1+2^(K+1)/l$. Their reciprocal sum is bounded by (220). Use (219) for the sieve and (220) twice more for the marked primes. For a constant $C'$ depending only on $epsilon$ this yields
+#eq(224)[$ calM_V ll_epsilon (2V)^(C')/L^2. $]
+Use $J>C'+2$ in (212). Summing (222) first at $R=2$ proves the mass bound in (206). For general $R$ multiply (222) by $R/2$ and compare with the odd starts. The main terms agree, and the error exponent before vanishing losses is at most
+#eq(225)[$ 1-epsilon+2delta+3rho=1-0.68epsilon. $]
+This proves (207) and hence (208), including the bound for the total negative mass. #fin
+
+== The remaining inequality
+
+In particular both sides below are sums of nonnegative weights on composite pairs. With $R$ the largest power of two in Theorem 15, a sufficient inequality for infinitely many twins is
+#eq(226)[#smallfrm[$ sum_(n in I_2) (F(n)+B_X(n)) >=
+ R/2 sum_(n in I_2,n equiv b "mod" R) B_X(n)+X/L^M $]]
+for some fixed $M>2$ on arbitrarily large dyads. Either side is $O_epsilon(X/L^2)$, using the upper sieve for twins and (205)–(207). The second uses only $O(X^(2/3+epsilon))$ possible starts.
+
+Choosing $b$ after the counts have been seen is permitted. By (207) this choice can only change the second sum including its multiplier by $O_epsilon(X^(1-epsilon/2))$. Such a change is smaller than the margin in (226). The construction controls the size and support of the compensation but cannot supply the strict excess by optimizing the residue.
+#pagebreak()
+= An exact threshold for a single pair
+
+We now change the source. The aim is to keep an exact threshold while further reducing the number of possible negative terms. We use the exact subtraction of the mixed terms as in [5, p. 97]. The new ingredient is the support and size of a joint nonnegative majorant.
+
+Fix $0<epsilon<1/12$, put $a=epsilon/10$, and choose a fixed smooth function $f$ equal to one through $a/2$ on the nonnegative axis and zero from $a$ onwards. Put
+#eq(227)[$ G(n)=sum_(d divides n) mu(d) f(t_d), quad C=G-P. $]
+In this section brackets are restricted to odd starts in $I_2$, and $T$ is unchanged for large $X$. Write
+#eq(228)[$ E=[G,G]-[P,G]-[G,P]. $]
+This quantity only uses progressions of integers and single primes. The exact identity is
+#eq(229)[$ [C,C]=T+E. $]
+In particular $C$ vanishes on every prime in $I$.
+
+*Theorem 16.* There is a nonnegative weight $B$ on odd starts supported on pairs of composites with the following properties. Write $F_0(n)=C(n)C(n+2)$ on odd starts and zero elsewhere. Then
+#eq(230)[$ F_0+B>=0, quad sum_(I_2) B ll_epsilon X/L^2. $]
+For every power of two $2<=R<=X^(1/2-epsilon)$ and odd residue $b$ put
+#eq(231)[#smallfrm[$ B_b(n)=R/2 ind_(n equiv b "mod" R) B(n), quad
+ Delta_b=sum_(I_2) (B-B_b). $]]
+We have $Delta_b ll_epsilon X^(1-epsilon/2)$ in absolute value. In particular $B_b$ has total mass $O_epsilon(X/L^2)$ and at the largest such $R$ has at most $O(X^(1/2+epsilon))$ possible starts.
+#pagebreak()
+The exact comparison is
+#eq(232)[$ sum_(I_2) (F_0+B-B_b) -(E+Delta_b)=T. $]
+Both the modified weight and its negative part vanish if either argument is prime. Consider the strict inequality
+#eq(233)[$ sum_(I_2) (F_0+B-B_b)> E+Delta_b. $]
+Infinitude is equivalent to (233) holding for unboundedly many integers $X$. Indeed each sufficiently large twin pair lies inside such an interval, for example with $X$ one less than its first prime, and a fixed pair belongs to only finitely many intervals.
+
+*Proof.* For each $n$ with $F_0(n)<0$, one argument has negative $G$ and both are composite. The negative argument must have a prime factor $p<=X^a$, since otherwise the divisor sum in (227) is one. The other argument has a prime factor $q<=sqrt(2X)$. Hence, for sufficiently large $X$,
+#eq(234)[$ p q<=X^(1/2+2a). $]
+The two primes are odd and distinct. We allow either orientation.
+
+The Fourier proof of (212) applies to $G(n)G(n+2)$ with a smooth compact extension of $f$. Repeated prime factors are permitted because the Möbius divisor sum only uses distinct primes. For negative inputs this product equals $F_0$. Use the construction of (213)–(223) with $rho=a$, marking an ordered pair of prime divisors of opposite arguments with one prime at most $X^a$ and the other at most $sqrt(2X)$. Count the union of the two orientations once. No roughness restriction on the primes is needed. The factors at two are absent throughout.
+
+The lengths in (221) and the rounding error in (222) now have exponent at most
+#eq(235)[$ 1/2+2a+3a=1/2+epsilon/2. $]
+Keeping the sharper $sqrt(2X)$ in the count gives $1/2+4a+o(1)$ for that error. The main term bound (224) is unchanged.
+#pagebreak()
+Multiplying the error by $R$ therefore costs at most $X^(1-0.6epsilon+o(1))$. This proves the claims about $B$ and $Delta_b$. Equations (229) and (231) give (232) by addition. #fin
+
+== Evaluating the right side
+
+For $d$ odd let $w_d=mu(d)f(t_d)$. Let $pi(J,d,h)$ count primes in $J$ congruent to $h$ modulo $d$, and let $N(d,e)$ count the odd $n in I_2$ with $d divides n$ and $e divides n+2$. All indices in the next formulas are odd and at most $X^a$. Then
+#eq(236)[$ [G,G]=sum_(d,e) w_d w_e N(d,e), $]
+#eq(237)[#smallfrm[$ [P,G]=sum_d w_d pi(I_2,d,-2), quad
+ [G,P]=sum_d w_d pi(I_2+2,d,2). $]]
+The count $N(d,e)$ is zero for noncoprime indices, and otherwise is a single residue count modulo $2d e$. Likewise $Delta_b$ can be calculated by the expansion in (221) using the exact number of representatives per class. This description is an identity, with no claim of computational speed.
+
+For every fixed $M>0$ we have
+#eq(238)[$ E ll_(M,epsilon) X L^(-M) $]
+in absolute value. In (237) apply Bombieri–Vinogradov and the harmonic estimate [7, (85)] at weight $1/ph(d)$ and order zero. The constant part of the profile is one through $X^(a/2)$ and the harmonic main term is zero. Partial summation handles the rest. For (236) the rounding errors cost $O(X^(2a))$. In the density $1/(2d e)$ sum first over $d$ coprime to $2e$, using [7, (85)] with weight $1/d$. The divisor loss in $e$ costs only a logarithmic power after summation with $1/e$.
+
+Neither (238) nor the bound for $Delta_b$ resolves the exact sign. Replacing either by zero in (233) would lose the single-pair threshold.
+#pagebreak()
+= Exact centering at the two positions
+
+The reference in (233) can be made zero by a choice at one argument only. This avoids comparing an unknown remainder with one. Keep $a,f,G$ from (227). Let $r$ be smooth, equal to $-t$ near zero and zero from $a$ onwards, and write
+#eq(239)[$ J(n)=sum_(d divides n) mu(d) r(t_d), quad G_s=G+s J. $]
+The prime value of $J$ is zero. Use the odd-start brackets of §18 and define
+#eq(240)[$ K=[J,G]-[J,P]. $]
+
+*Theorem 17.* There is one choice of the nonnegative $B$ in Theorem 16 working simultaneously for every $abs(s)<=1$ with $F_0$ replaced on odd starts by
+#eq(241)[$ F_s(n)=(G_s(n)-P(n))(G(n+2)-P(n+2)). $]
+Extend by zero on even starts. With $B_b,Delta_b$ defined using that same $B$, take
+#eq(242)[$ s_b=-(E+Delta_b)/K. $]
+For sufficiently large $X$ the denominator is nonzero, and $s_b ll_M L^(-M)$ in absolute value for each fixed $M$, uniformly in the indicated progressions. We have exactly
+#eq(243)[$ T=sum_(n in I_2) (F_(s_b)(n)+B(n))-sum_(n in I_2) B_b(n). $]
+Each summand within the first sum is nonnegative after addition of $B$. Both sums vanish termwise unless the two arguments are composite. With the largest allowed $R$, the second sum uses at most $O(X^(1/2+epsilon))$ possible starts.
+
+*Proof.* For the uniform majorant take the sum of the absolute Fourier masses of the two profiles $f(x)f(y)$ and $r(x)f(y)$ on each block in (212). The witness (234) is unchanged, since $G_s$ is still one in the absence of a prime factor through $X^a$. This defines $B$ independently of $s$.
+#pagebreak()
+Use (236) with the first coefficient replaced by $mu(d)r(t_d)$. Against this coefficient the sum on the other side still has the flat profile. The argument for (238) gives
+#eq(244)[$ [J,G] ll_M X L^(-M). $]
+For $[J,P]$ the harmonic factor is
+#eq(245)[$ sum_(d " odd") mu(d)/ph(d) r(t_d)= SS/L+O_M(L^(-M)). $]
+Indeed near zero use the first derivative at zero of the series in [7, (83)] for $1/ph(d)$ at auxiliary integer one. Its value after differentiation is $SS$ by [7, (97)], and the derivative of $d^(-s)$ supplies the negative logarithm. The part beyond the initial linear interval contributes arbitrary logarithmic savings by partial summation with the order-zero estimate. Equivalently, the same leading term follows by subtracting two linear divisor cutoffs of different lengths with opposite constant terms.
+
+Applying Bombieri–Vinogradov as in (237) and writing $pi(I_2+2)$ for the number of primes in that interval gives
+#eq(246)[$ K=-SS pi(I_2+2)/L+O_M(X L^(-M)) simt -Z. $]
+Together with (238) and the bound for $Delta_b$ this proves the assertion about (242). Now expand the left side of (229) with the changed first profile. The result is $T+E+s K$. Adding $Delta_b$ and substituting (242) gives (243). #fin
+
+Consequently the precise sign question is
+#eq(247)[$ sum_(n in I_2) (F_(s_b)(n)+B(n)) > sum_(n in I_2) B_b(n) $]
+on arbitrarily large dyads. Either side is $O_epsilon(X/L^2)$ by (243), (230)–(231) and the upper sieve. The difference is an integer, even though the summands need not be. Neither increasing the common majorant nor optimizing the residue alone can establish the strict inequality, since the coefficient is recalibrated in each case. The benefit is a comparison with the full precision of a single pair and a sparse second sum.
+#pagebreak()
 #heading(level:1,numbering:none)[References]
 
 \[1\] Twin Prime Project. _Centering at successive prime factors._ Paper 28, 2026. See especially pp. 42–53, 73–74, 93 and 202–212.
@@ -1226,4 +1418,6 @@ On the innermost strip of half-width $0.0046$, the opposite integer must now hav
 
 \[12\] É. Fouvry. _Autour du théorème de Bombieri–Vinogradov._ Acta Mathematica 152 (1984), 219–244. #refu("https://doi.org/10.1007/BF02392198","Théorème 1").
 
-#text(size:11pt)[*Working draft.* Prepared with OpenAI Codex. Independent review is pending. The signed lower bound for (201) remains open.]
+\[13\] Twin Prime Project. _Fourth moments, divisor sums and prime factors at distance two._ Paper 16, 2026. See Corollary 9, pp. 48–49.
+
+#text(size:11pt)[*Working draft.* Prepared with OpenAI Codex. Independent review is pending. The strict inequality (247) remains open.]

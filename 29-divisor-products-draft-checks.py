@@ -455,3 +455,75 @@ def check_bands():
                 matches+=1
     print('band multiplicities and complementary divisor identities',marks,matches)
 check_bands()
+
+def check_transport():
+    from fractions import Fraction as Q
+    from itertools import combinations
+    from math import gcd, lcm,prod
+    primes=[3,5,7,11,13,17]
+    tests=0
+    for b in range(1<<len(primes)):
+        ps=[p for i,p in enumerate(primes) if b>>i&1]
+        for D in [1,7,21,57,211]:
+            divs={prod(t):t for j in range(len(ps)+1) for t in combinations(ps,j) if prod(t)<=D}
+            h={d:Q(2**len(t),d) for d,t in divs.items()}
+            k={d:prod(Q(2,p-2) for p in t) for d,t in divs.items()}
+            G=sum(k.values())
+            la={d:(-1)**len(t)*sum(k[v] for v in divs if v%d==0)/G/h[d] for d,t in divs.items()}
+            assert la[1]==1 and all(abs(la[d])<=3**len(t) for d,t in divs.items())
+            assert sum(la[d]*la[e]*h[d]*h[e]/h[gcd(d,e)] for d in divs for e in divs)==1/G
+            tests+=1
+    print("Selberg forms",tests)
+    periods=0
+    for p,q,r in [(3,5,7),(5,7,11),(11,3,1)]:
+        for d,e in [(1,1),(13,1),(13,13),(13,17)]:
+            m=p*q*r*lcm(d,e)
+            for R in [2,4,8]:
+                res=[n for n in range(m) if n%p==0 and (n+2)%q==0 and n*(n+2)%(r*lcm(d,e))==0]
+                for b in range(1,R,2):
+                    assert sum((x+j*m)%R==b for x in res for j in range(R))==len(res)==2**sum(r*lcm(d,e)%t==0 for t in primes)
+                    periods+=1
+    print("complete marked residue calculations",periods)
+    for k in range(501):
+        for j in range(k,501):
+            if 3*k+4*j>=3010:continue
+            assert 3*(k+2*j)<4000+12
+    # Finite rational profiles at small cutoffs. A common majorant independent of the parameter
+    # is used to test (242)-(243), not the asymptotic assertions.
+    def prime(n):
+        return n>=2 and all(n%i for i in range(2,1+int(n**.5)))
+    def mu(d):
+        s=1
+        for i in range(2,d+1):
+            if d%i==0:
+                s*=-1;d//=i
+                if d%i==0:return 0
+        return s
+    def run(X):
+        I=range(X+1,2*X-1,2)
+        ids=range(X+1,2*X+1,2)
+        ds=list(range(1,26,2))
+        P={n:int(prime(n)) for n in ids}
+        f={d:mu(d)*Q(max(0,min(16,25-d)),16) for d in ds}
+        r={d:-Q((d-1)*(25-d),100)*mu(d) for d in ds}
+        def form(w):
+            return {n:sum(w[d] for d in ds if n%d==0) for n in ids}
+        G,J=form(f),form(r)
+        def pair(u,v):return sum(u[n]*v[n+2] for n in I)
+        def crt(w):
+            return sum(w[d]*f[e]*sum(n%d==0 and (n+2)%e==0 for n in I) for d in ds for e in ds)
+        def mixed(w):return sum(w[d]*sum(P[n+2] for n in I if n%d==0) for d in ds)
+        E=crt(f)-mixed(f)-sum(f[d]*sum(P[n] for n in I if (n+2)%d==0) for d in ds)
+        K=crt(r)-mixed(r)
+        assert K and K==pair(J,G)-pair(J,P)
+        B={n:(abs(G[n]-P[n])+abs(J[n]))*abs(G[n+2]-P[n+2]) for n in I}
+        for R in [2,4,8,16]:
+            for b in range(1,R,2):
+                Bsub=(R//2)*sum(B[n] for n in I if n%R==b)
+                s=-(E+sum(B.values())-Bsub)/K
+                U=[(G[n]+s*J[n]-P[n])*(G[n+2]-P[n+2])+B[n] for n in I]
+                assert sum(U)-Bsub==pair(P,P)
+                if abs(s)<=1:assert min(U)>=0
+    for X in [128,256,512,1024,2048,4096]:run(X)
+    print("exact centering comparisons",90)
+check_transport()
