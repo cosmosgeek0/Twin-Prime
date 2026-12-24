@@ -1,0 +1,413 @@
+from fractions import Fraction as Q
+from math import factorial as fac,prod
+def verify_volume():
+    scale=10**16
+    total=count=0
+    step=25
+    sub=4
+    for A in range(50010,51100,109):
+        B=A+109; d=57000-B
+        for z in range(3710,d-step+1,step):
+            for y in range(z+step,d+z-step+1,step):
+                L=2*max(y+step,B-28500-y-z)
+                U=min(2*(d+y+z),A-y-z-2*step)
+                if U<=L:continue
+                count+=1
+                for i in range(sub):
+                    t=2*sub*L+(2*i+1)*(U-L)
+                    a=4*sub*(B-y-z)-t
+                    assert a>0 and t>0
+                    total+=scale*109*step**2*(U-L)*8*sub//((z+step)*(y+step)*t*a)
+    print(total,count,total/scale)
+    return Q(total,scale)
+M=verify_volume()
+def log_up(y):
+    z=(y-1)/(y+1)
+    return 2*sum(z**(2*i+1)/(2*i+1) for i in range(60))+2*z**121/((1-z*z)*121)
+a=Q(371,10000);r=Q(109,10000);b=Q(285,1000);c=a+r;d=Q(5001,10000)-b-2*c
+one=sum(log_up(x/(x-r)) for x in (b,d,c,c))
+two=6*r*Q(28,100)/a
+three=4*r*Q(28,100)/a*log_up(b/a)/3
+assert log_up(Q(25,7))<Q(32,25)
+print(float(one),float(two),float(three))
+assert one<Q('.651') and two<Q('.494') and three<Q('.224')
+assert 1+one+two+three<Q('2.37')
+print("norm gain",float(4*Q('.026')*M/Q('2.37')))
+from fractions import Fraction as Q
+from math import factorial as fac,prod
+def verify_extra(step=100):
+    scale=10**16
+    total=count=0
+
+    sub=2
+    for A in range(50010,51100,109):
+        B=A+109; d=57000-B
+        for z in range(3710,d-step+1,step):
+            for x in range(z+step,d+z-step+1,step):
+                for y in range(x+step,min(14400,d+z+x-step)+1,step):
+                    L=2*max(y+step,B-28500-y-z-x)
+                    U=min(2*(d+y+z+x),A-y-z-x-3*step)
+                    if U<=L:continue
+                    count+=1
+                    for i in range(sub):
+                        t=2*sub*L+(2*i+1)*(U-L)
+                        a=4*sub*(B-y-z-x)-t
+                        assert a>0 and t>0
+                        total+=scale*109*step**3*(U-L)*8*sub//((z+step)*(x+step)*(y+step)*t*a)
+    print(total,count,total/scale)
+    return Q(total,scale)
+
+M5=verify_extra(100)
+assert M==Q(102796050918470,10**16) and M>Q(".01027")
+assert M5==Q(58180482935261,10**16) and M5>Q(".00581")
+d=Q('.5001')-b-3*c
+e1=sum(log_up(x/(x-r)) for x in (b,d,c,c,c))
+e2=10*r*Q('.28')/a
+e3=10*r*Q('.28')/a*log_up(b/a)/3
+e4=5*r*Q('.28')/a*log_up(b/a)**2/12
+print("five losses",*[float(t) for t in (e1,e2,e3,e4)])
+assert all(x<Q(y) for x,y in zip((e1,e2,e3,e4),['.979','.823','.560','.143']))
+assert log_up(b/a)<Q("2.05")
+gap=sum((4*x-N*x*x/Q('.026'))*m for x,N,m in
+        [(Q('.022'),Q('2.37'),Q('.01027')),(Q('.015'),Q('3.51'),Q('.00581'))])
+assert gap>Q('.0006227')
+assert gap-Q(8,10**8)*1000>Q('.00054')
+u=Q('.026')/Q('.489')-Q('.026')/Q('.4999')
+assert u<Q('.035')**2 and 1/Q('.052')**2<370
+assert 2*Q('2.05')**3/6<Q('2.88') and 2*Q('2.05')**4/24<Q('1.48')
+assert 45+370*(1+750*Q('.035'))*(Q('.022')*Q('2.88')+Q('.015')*Q('1.48'))<1000
+def expup(t):
+    return sum(t**j/fac(j) for j in range(40))+2*t**40/fac(40)
+assert log_up(Q(2))<Q('.7') and Q('1.414214')**2>2
+assert (Q('1.414214')*Q('1.7')+Q('8.4')*Q('1.414214')/2)/2<Q('4.18')
+x=(Q('1.5')-Q('1.414214'))*Q('.69')
+assert 2*sum(Q(1,3**(2*j+1)*(2*j+1)) for j in range(4))>Q('.69')
+assert 2*Q('.31')*expup(Q('4.18'))/(x-x*x/2)<750
+assert Q(7,24)/Q('3.1')<Q('.31')**2
+print("gain",float(gap))
+
+def partition_tests():
+    from itertools import combinations
+    from random import Random
+    rng=Random(251229)
+    hits={4:0,5:0}
+    boxes=0
+    # Unit is one hundred-thousandth. Sample proper ordered lists in the region.
+    for j in (4,5):
+        while hits[j]<1000:
+            x=sorted(rng.sample(range(3711,21501),j-1),reverse=True)
+            y=rng.randint(50011,51099)-sum(x)
+            if y<=3710 or y in x:continue
+            x=sorted(x+[y],reverse=True)
+            if any(sum(x[:k])+2*t>=57000 for k,t in enumerate(x)):continue
+            T=sum(x)
+            assert T>50000 and T-min(x)+2600<50000
+            sums=[(0,1)]
+            for t in x:sums.extend([(a+t,-b) for a,b in sums])
+            assert sum(2*b for a,b in sums if a<50000)==2*(-1)**(j+1)
+            assert all(t>2600 for t in x)
+            if hits[j]<20:
+                p=[0]
+                for t in x+[2600]:p.extend([a+t for a in p])
+                q=sorted(p)
+                # Split capacity first bin in [m,m+1), rounded downward at the left.
+                assert q[0]==0 and q[-1]<57100
+                assert max(b-a for a,b in zip(q,q[1:]))<=57100-q[-1]
+                boxes+=1
+            hits[j]+=1
+    print("marked derivatives, partitions",hits,boxes)
+partition_tests()
+def test_centered():
+    from fractions import Fraction as F
+    from math import gcd,lcm,factorial
+    from itertools import combinations
+    z=F('.0041')
+    k=z+F('.511')
+    assert (3+33*k)/20==F('.999915')<1 and 15*k/8==F('.9658125')<1
+    gain=sum((4*b-c*b*b)*z*m for b,c,m in [(F('.844'),F('2.37'),F('.01027')),(F('.570'),F('3.51'),F('.00581'))])
+    assert gain>F('.0000982131')
+    print('centered gain',float(gain))
+    def R(x,t):
+        z=[(0,1)]
+        for v in x:z.extend([(u+v,-s) for u,s in z])
+        return sum(s*max(0,t-u) for u,s in z)
+    assert R([125]*8,537)==-1205
+    count=0
+    for j in range(1,9):
+        for t in combinations(range(1,13),j-1):
+            x=[v-u for u,v in zip((0,)+t,t+(13,))]
+            for h in (1,4,6,7,9,12):
+                assert R(x,h)-(-1)**j*R(x,13-h)==13*int(j==1)
+                count+=1
+    eps=F(1,10**12)
+    assert F(20000,factorial(3999))<eps*F(1,160000)**10
+    assert 20*F(1,10**9)+8*F(1,10**9)+3*eps*11<4*F(1,10**8)
+    print('reflection',count)
+    def mob(n):
+        s=1
+        for p in range(2,n+1):
+            if n%p==0:
+                n//=p
+                if n%p==0:return 0
+                s=-s
+        return s
+    # Identity (74) holds for any profile. Choose an integral linear ramp in d.
+    for T in range(2,42):
+        lhs=sum(F(mob(d)*mob(e)*(T-d)*(T-e),lcm(d,e)) for d in range(1,T+1) for e in range(1,T+1))
+        rhs=0
+        for k in range(1,T+1):
+            phi=sum(gcd(i,k)==1 for i in range(1,k+1))
+            v=sum(F(mob(t)*(T-k*t),t) for t in range(1,T//k+1) if gcd(k,t)==1)
+            v2=sum(F(mob(t)*(T-k*a*t),a*t) for a in range(1,T//k+1) if k**6%a==0 for t in range(1,T//(k*a)+1))
+            assert v==v2
+            rhs+=F(mob(k)**2*phi,k*k)*v*v
+        assert lhs==rhs
+    # Complete-period compatibility and both orientations.
+    for m in range(1,61):
+        for n in range(1,61):
+            L=lcm(m,n)
+            for h in [-2,2]:
+                assert sum((u+h)%n==0 for u in range(0,L,m))==int(2%gcd(m,n)==0)
+    print('40 quadratic divisor sums, 7200 full-period checks')
+    # Synthetic profiles in place of logarithms for an exact check of the centering algebra.
+    for X in [128,256,512,1024]:
+        I=range(X+1,2*X+1)
+        P={n:int(all(n%d for d in range(2,n))) for n in I}
+        def W(t):
+            return {n:sum(F(mob(d)*(t-d),t-1) for d in range(1,t) if n%d==0) for n in I}
+        B,D,G=W(11),W(3),W(7)
+        J={n:(D[n]-B[n])/5 for n in I}
+        Y={n:B[n]-P[n]+F((n%35==0),7)*D[n] for n in I}
+        E={n:G[n]-B[n] for n in I}
+        def center(T):
+            c=sum(T.values())/sum(J.values())
+            return {n:T[n]-c*J[n] for n in I}
+        A,E=center(Y),center(E)
+        def pair(U,V):return sum(U[n]*V[n+2] for n in range(X+1,2*X-1))
+        for s in [F(-1),F(-1,4),F(0),F(2,5),F(1)]:
+            H={n:A[n]+s*E[n] for n in I}
+            V={n:H[n]+P[n] for n in I}
+            assert sum(H.values())==0 and all(not P[n] or H[n]==0 for n in I)
+            assert pair(H,H)==pair(V,V)-pair(V,P)-pair(P,V)+pair(P,P)
+    print("20 finite centered expansions")
+test_centered()
+def check_model():
+    from fractions import Fraction as F
+    N=40000;D=10**17
+    def up(a,b):return -((-a)//b)
+    pts=set(range(4,40))
+    def e(sign):
+        lo=[D]*(N+1);hi=lo[:]
+        out={}
+        err=up(D,2*N**3)
+        for j in range(2,20):
+            low=[lo[-1]];high=[hi[-1]]
+            for i in range(N):
+                t=(j-1)*N+i
+                den=2*t*(t+1)
+                a=(lo[i]*(t+1)+lo[i+1]*t)//den-err
+                b=up(hi[i]*(t+1)+hi[i+1]*t,den)+err
+                low.append(max(0,low[-1]+(a if sign>0 else -b)))
+                high.append(high[-1]+(b if sign>0 else -a))
+            lo,hi=low,high
+            for u in (2*j,2*j+1):
+                if u in pts:out[u]=(F(lo[(u%2)*N//2],D),F(hi[(u%2)*N//2],D))
+        return out
+    B=e(1);Dk=e(-1)
+    assert F('10.667730176')<B[38][0]<=B[38][1]<F('10.667730200')
+    assert 0<=Dk[38][0]<=Dk[38][1]<F('.000000008')
+    print("model at 19",*[float(x) for x in B[38]],float(Dk[38][1]))
+check_model()
+def check_wedge():
+    from functools import lru_cache
+    from itertools import combinations_with_replacement as cwr
+    @lru_cache(None)
+    def partitions(n,low=1):
+        if n==0:return [()]
+        return [(p,)+q for p in range(low,n+1) for q in partitions(n-p,p)]
+    @lru_cache(None)
+    def bits(x):
+        mask=1
+        for t in x:mask|=mask<<t
+        return mask
+    def combined(x,y):
+        mask=bits(x)
+        for t in y:mask|=mask<<t
+        return mask
+    def succeeds(x,y,N):
+        u,v=sum(x),sum(y)
+        a=u+v-N
+        lo=a+1;hi=(N-a-1)//3
+        if (combined(x,y)>>lo)&((1<<(hi-lo+1))-1):
+            assert 3*u+v+hi<3*N
+            return 1
+        p,q=max(x),max(y)
+        if 100*min(p,q)<=9*N:return 0
+        r=u-p;s=v-q;R=r+s
+        return 2 if 2*a+s<2*v and 32*(R-N+max(R,a))+7*max(0,2*v-2*r-3*s)<0 else 0
+    # Exhaust all integer partitions on four grids, including lengths above fifteen.
+    expected={('1111','1111'),('1111','112'),('1111','22'),('1111','13'),('112','112'),('112','22'),('22','22')}
+    boundary=0
+    for g in [1,2,3,4]:
+        found=set()
+        for x,y in cwr(partitions(4*g),2):
+            boundary+=1
+            if not succeeds(x,y,7*g):
+                assert all(t%g==0 for t in x+y)
+                found.add(tuple(sorted(''.join(str(t//g) for t in z) for z in [x,y])))
+        assert found==expected,(found,expected)
+    print('balanced partition pairs',boundary)
+    counts=[0,0,0]; grids=0
+    for N in range(14,35):
+        for a in range(1,N//6+1):
+            if 100*a<=13*N:continue
+            for v in range(max(49*N//100+1,3*a+1),(N+a)//2+1):
+                u=N+a-v
+                if u<=4*a:continue
+                grids+=1
+                for x in partitions(u):
+                    for y in partitions(v):
+                        flag=succeeds(x,y,N)
+                        assert flag,(N,a,x,y)
+                        counts[flag]+=1
+    print('wedge grids, selections, smooth pairs',grids,counts[1:])
+    assert grids and counts[1] and counts[2]
+    # Signs in (136), the support implication (140), and the eliminated outer strip.
+    n=10000;tested=0
+    for delta in [1,4,9]:
+        for x in range(0,n//2+delta+1,10):
+            for y in range(x,n//2+delta+1,10):
+                B,A=sorted([abs(x-n//2),abs(y-n//2)])
+                D=3*A+4*B
+                if D<n//2 and 7*(A+B)>=n:
+                    u,v=n//2+A,n//2+B
+                    assert min(u-4*(A+B),v-3*(A+B))>0
+                if 7*(x+y)>=6*n+21*delta:assert D<=n//2-2*delta
+                if D>n//2-2*delta:
+                    assert D==7*n//2-3*x-4*y+8*max(0,y-n//2)
+                    assert 3*x+4*y<3*n+10*delta
+                tested+=1
+    print('support checks',tested)
+check_wedge()
+
+def check_double():
+    from math import gcd
+    from collections import Counter
+    from functools import lru_cache
+    from fractions import Fraction as F
+    @lru_cache(None)
+    def units(m):
+        return [(u,pow(u,-1,m)) for u in range(m) if gcd(u,m)==1]
+    def loc(m,t,h):
+        return Counter((t*b+h*i)%m for b,i in units(m))
+    tested=0
+    for m in [15,21,35,45,63,75,105,135,165,225,315]:
+        l=1
+        for p in [3,5,7,11]:
+            t=m;f=1
+            while t%p==0:t//=p;f*=p
+            if f>=p*p:l*=f
+        r=m//l
+        for q in [1,2,7,11]:
+            if gcd(m,q)>1:continue
+            for h in [-15,-7,-3,1,3,5,7,9,11,15]:
+                for t in [-9,-5,-3,-2,0,1,3,5,7,15]:
+                    g=gcd(r,h,t);d=r//g
+                    for delta in [-2,2]:
+                        v=delta*h*pow(q,-1,m)
+                        original=loc(m,t,v)
+                        # Exact histogram of the phase numerator after splitting by CRT.
+                        a=loc(l,t*pow(r,-1,l),v*pow(r,-1,l))
+                        b=loc(d,1,t*v*pow(l*g,-1,d)**2)
+                        z=Counter()
+                        for i,f in a.items():
+                            for j,k in b.items():z[(i*r+j*l*g)%m]+=f*k*len(units(g))
+                        assert original==z
+                        tested+=1
+    maps=0
+    for p in [3,5,7,11,13,17,19]:
+        for a in range(1,p):
+            for b in range(1,p):
+                for w in range(p):
+                    fs={(a,0),(b,0),(a,a*w%p),(b,b*w%p)}
+                    assert (len(fs)==4)==(w!=0 and a!=b)
+                    maps+=1
+    for d in (3,5,7):
+        for N in (51,60,79):
+            H=5
+            V=lambda n: (n*n+n+2)%17-8 if 1<=n<=N else 0
+            total=sum(sum(V(n+d*i) for i in range(1,H+1))**2 for n in range(1-d*H,N+1))
+            assert total==H*sum(V(n)**2 for n in range(1,N+1))+2*sum((H-h)*sum(V(n)*V(n+h*d) for n in range(1,N+1)) for h in range(1,H))
+    assert (F(2)+2+F(7,4))/2==F(23,8)
+    assert 4+F(23,8)==F(55,8)<7
+    print("phase histograms",tested,"local map tests",maps,"shifted interval identities",9)
+check_double()
+
+def check_lengths():
+    from math import gcd
+    from collections import Counter
+    from functools import lru_cache
+    from fractions import Fraction as F
+    @lru_cache(None)
+    def units(m):return [(b,pow(b,-1,m)) for b in range(m) if gcd(b,m)==1]
+    def hist(m,t,h):
+        return Counter((t*b+h*i)%m for b,i in units(m))
+    checks=0; shared=0; mixed=0
+    for m in [1,3,5,7,9,15,21,25,27,35,45,49,63,75,81,99,105,125,135,175,225,315]:
+        for t in [-35,-9,-2,0,3,5,7,11,15,27,45,75]:
+            for h in [-21,-10,-3,0,1,5,9,12,15,25,35,45,63]:
+                for c in [-2,1,2,7]:
+                    if gcd(c,m)!=1:continue
+                    g=gcd(m,t,h);M=m//g
+                    a=hist(m,t,h*c)
+                    b=hist(M,1,(t//g)*(h//g)*c)
+                    assert len(units(m))%len(units(M))==0
+                    f=len(units(m))//len(units(M))
+                    assert f<=g and a==Counter({g*k:f*v for k,v in b.items()})
+                    checks+=1;shared+=gcd(g,M)>1
+                    mixed+=min(gcd(t//g,M),gcd(h//g,M))>1
+    print('full prime powers, noncoprime reduction, mixed local units',checks,shared,mixed)
+    # All equations below are integer scaled with lengths in units 1/N.
+    N=1000;tested=0;points=0
+    for a in range(131,150):
+        for u in range((N+a+1)//2,4*a+1):
+            v=N+a-u
+            if v<=490 or 3*v>=2*(N-a) or 35*u+24*a>=24*N:continue
+            points+=1
+            assert 247*a<37*N and 2*u>=N+a and u<600
+            assert 3*u+a<2*N and 3*a<450
+            for s in range(0,a+1,5):
+                n0=2*u+s-N
+                for d in range(0,min(a,u-v+s)+1,5):
+                    for z in [0,10,60,u]:
+                        # Scale w, b1 and j by 4,4,8 respectively.
+                        w=max(0,u-4*z-4*d)
+                        b=4*(u-d)-w
+                        n1=n0-2*d
+                        j=8*n1-b-4*z
+                        assert n1>=0 and 4*n1<b
+                        assert j>=8*n0-3*u-16*d-8*z
+                        start=16*(3*u+2*s-z-3*d)
+                        if d>=50:assert start<32*N
+                        else:
+                            assert 3*w<4*(u-d)
+                            assert start-16*s<32*N
+                            assert start-j<=35*u+24*s+8*N-32*d-8*z<32*N
+                        tested+=1
+    assert points>0
+    print('unequal grids and frequency losses',points,tested)
+    hits=0;added=0
+    for x in range(3000,5002,2):
+        for y in range(x,5002,2):
+            A,B=sorted((abs(5000-x),abs(5000-y)),reverse=True)
+            old=3*A+4*B
+            new=min(13*old,max(13*(2*A+5*B),59*A+24*B))
+            if new>13*4998:
+                assert 3*x+4*y<30010
+                assert 2*x+5*y<30012 or 59*x+24*y<350074
+            if new<13*5000 and old>=5000:added+=1
+            hits+=1
+    x,y=4190,4350
+    assert 3*x+4*y<30000 and 2*x+5*y>30012 and 59*x+24*y>350074
+    print('support grid and new interior',hits,added)
+check_lengths()
