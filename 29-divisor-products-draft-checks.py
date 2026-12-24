@@ -527,3 +527,335 @@ def check_transport():
     for X in [128,256,512,1024,2048,4096]:run(X)
     print("exact centering comparisons",90)
 check_transport()
+
+def check_progressions():
+    from fractions import Fraction as F
+    from math import gcd,isqrt,prod
+    import numpy as np
+    c=F(125000,22489);s=F('.99995');a=F('.38');b=F('.12')
+    assert 1/c==F(1,8)-b*b+4*a*a*b
+    assert s*a+F(2,10**6)<F('.379984') and s/2+F(4,10**6)<F('.49998')
+    assert s*b+F(2,10**6)<b
+    assert c+(1/s**2-1)*(c+2*b*(2*a*c)**2)<F('5.5593')
+    assert F('.75')*prod(1-F(2,p*p) for p in [3,5,7,11,13,17])<F('.497')
+    assert F('1.19')**2>F('5.58')/4 and F('5.8')**2>6*F('5.56')
+    assert F('5.56')/(F('5.56')+F('2.4')**2)<F('.492')
+    for m in (17,91,173,257):
+        v=[(j*j%17)-8 for j in range(m)]
+        for Q in (1,3,7,13,19):
+            lhs=sum(sum(v[b0::q])**2 for q in range(Q+1,2*Q+1) for b0 in range(q))
+            switched=sum(v[n]*sum(v[n+k*(Q+1):n+2*k*Q+1:k]) for n in range(m) for k in range(1,(m-1)//Q+1))
+            assert lhs==Q*sum(x*x for x in v)+2*switched
+    print("20 switched quadratic sums, constants checked")
+    def logs(x):
+        w=F(x-1,x+1)
+        lo=2*sum(w**(2*j+1)/(2*j+1) for j in range(22))
+        return lo,lo+2*w**45/(45*(1-w*w))
+    ll,lh=logs(F(2))
+    P=2**22
+    prime=np.ones(P+1,dtype=bool)
+    prime[:2]=False
+    for i in range(2,isqrt(P)+1):
+        if prime[i]:prime[i*i::i]=False
+    scale=10**20
+    lo=hi=2*scale
+    for prime0 in np.flatnonzero(prime)[1:]:
+        p=int(prime0);d=(p-1)**2
+        lo=lo*(d-1)//d
+        hi=(hi*(d-1)+d-1)//d
+    slo=F(lo,scale)*(1-F(1,P-1));shi=F(hi,scale)
+    D=10**9
+    def floor0(z):return z.numerator//z.denominator
+    def tail(x,y):
+        x=max(F(0),x);y=max(F(0),y)
+        if x>=a or y>=a:return F(0)
+        def pos(v):return max(F(0),v)
+        return c*((pos(F(1,2)-x-y)**2-pos(b-x)**2-pos(b-y)**2)/2+2*a*(pos(b-x)*(a-y)+pos(b-y)*(a-x)))
+    assert tail(F(0),F(0))==1
+    for k,Q in [(12,3),(15,18),(18,105),(20,341),(21,618)]:
+        X=2**k; N=Q*(3*Q+1)//2
+        assert Q==floor0(X/(16*(k*ll)**2))==floor0(X/(16*(k*lh)**2))
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        thlo=isqrt(floor0(Hlo*F(144,25)*D**2));thhi=isqrt(floor0(Hhi*F(144,25)*D**2))+1
+        # 2**21 raised to .38 is less than 256.
+        M=256
+        mu=[1]*(M+1)
+        for i in range(2,M+1):
+            if prime[i]:
+                for j in range(i,M+1,i):mu[j]*=-1
+                for j in range(i*i,M+1,i*i):mu[j]=0
+        ds={}
+        for d in range(1,M+1,2):
+            if mu[d]==0:continue
+            p=d.bit_length()-1
+            l,h=logs(F(d,2**p))
+            ds[d]=((p+l/lh)/k,(p+h/ll)/k)
+        starts=np.arange(X+(5-X)%6,2*X-1,6,dtype=np.int64)
+        length=len(starts)
+        u=np.zeros((2,length),dtype=np.int64)
+        g=np.zeros_like(u);g2=np.zeros_like(u)
+        terms=0
+        for d,(dx,Dx) in ds.items():
+            if dx>=a:continue
+            for e,(ey,Ey) in ds.items():
+                if dx+ey>=F(1,2):break
+                if gcd(d,e)>1:continue
+                lower=tail((Dx-F(1,10**6))/s,(Ey-F(1,10**6))/s)
+                upper=tail((dx-F(2,10**6))/s,(ey-F(2,10**6))/s)
+                assert 0<=lower<=upper<=1
+                if upper==0:continue
+                w=mu[d]*mu[e]
+                vals=sorted([w*lower*D,w*upper*D])
+                coeff=np.array([floor0(vals[0]),-floor0(-vals[1])],dtype=np.int64)[:,None]
+                terms+=1
+                root=d*((-2*pow(d,-1,e))%e)
+                div=gcd(6,d*e)
+                if (root-int(starts[0]))%div==0:
+                    step=d*e//div
+                    start=((root-int(starts[0]))//div*pow(6//div,-1,step))%step
+                    u[:,start::step]+=coeff
+                if e==1:
+                    for off,arr in [(0,g),(2,g2)]:
+                        z=int(starts[0])+off
+                        div=gcd(6,d)
+                        if z%div:continue
+                        step=d//div
+                        start=(-z//div*pow(6//div,-1,step))%step
+                        arr[:,start::step]+=coeff
+        assert 6*length*(D+1)*terms<2**63
+        # Direct subset sum on the first starts, using an interior point.
+        for ii,n0 in enumerate(starts[:48]):
+            n=int(n0);d0=0
+            for d in ds:
+                if n%d: continue
+                for e in ds:
+                    if (n+2)%e:continue
+                    dx,Dx=ds[d];ey,Ey=ds[e]
+                    # A single interior choice in the enclosure.
+                    z1=tail(((dx+Dx)/2-F(3,2*10**6))/s,((ey+Ey)/2-F(3,2*10**6))/s)
+                    d0+=mu[d]*mu[e]*z1
+            assert int(u[0,ii])<=d0*D<=int(u[1,ii])
+        for d in range(1,M+1):
+            factors=[z for z in range(2,d+1) if prime[z] and d%z==0]
+            assert mu[d]==(0 if any(d%(z*z)==0 for z in factors) else (-1)**len(factors))
+        left=prime[starts];right=prime[starts+2]
+        # Sum v by its definition with separate one-site primalities.
+        v=u-g[::-1]*right-g2[::-1]*left
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        comp=u*(~left&~right)
+        total=clo=chi=rlo=rhi=0
+        for q in range(Q+1,2*Q+1):
+            # Consecutive classes differ only by a cyclic permutation.
+            sums=np.pad(comp,((0,0),(0,-length%q))).reshape(2,-1,q).sum(axis=1)
+            total+=q
+            clo+=int(np.count_nonzero(sums[0]>=-floor0(-err[1])+thhi))
+            chi+=int(np.count_nonzero(sums[1]>=floor0(err[0])+thlo))
+            rlo+=int(np.count_nonzero(sums[0]>=thhi))
+            rhi+=int(np.count_nonzero(sums[1]>=thlo))
+        assert total==N and 2*clo>N
+        twins=int((left&right).sum())
+        assert err[0]<=F(Q*(int(comp[1].sum())-D*twins),N)
+        assert err[1]>=F(Q*(int(comp[0].sum())-D*twins),N)
+        expected={12:(15,9,9,70),15:(495,269,269,355),18:(16590,9107,9110,2071),20:(174592,96274,96294,6965),21:(573195,314582,314635,12495)}
+        assert (N,clo,chi,twins)==expected[k]
+        if k==21:
+            assert F(526,100)<F(int(comp[0].sum()),D*twins)<=F(int(comp[1].sum()),D*twins)<F(527,100)
+        print(k,Q,N,rlo,rhi,clo,chi,twins,float(err[0]/D),float(err[1]/D))
+check_progressions()
+
+def check_long_rows():
+    from fractions import Fraction as F
+    from math import gcd,isqrt,prod
+    import numpy as np
+    c=F(125000,22489);s=F('.99995');a=F('.38');b=F('.12')
+    assert 1/c==F(1,8)-b*b+4*a*a*b
+    assert s*a+F(2,10**6)<F('.379984') and s/2+F(4,10**6)<F('.49998')
+    assert s*b+F(2,10**6)<b
+    assert c+(1/s**2-1)*(c+2*b*(2*a*c)**2)<F('5.5593')
+    assert F('.75')*prod(1-F(2,p*p) for p in [3,5,7,11,13,17])<F('.497')
+    assert F('1.19')**2>F('5.58')/4 and F('5.8')**2>6*F('5.56')
+    assert F('5.56')/(F('5.56')+F('2.4')**2)<F('.492')
+    for m in (17,91,173,257):
+        v=[(j*j%17)-8 for j in range(m)]
+        for Q in (1,3,7,13,19):
+            lhs=sum(sum(v[b0::q])**2 for q in range(Q+1,2*Q+1) for b0 in range(q))
+            switched=sum(v[n]*sum(v[n+k*(Q+1):n+2*k*Q+1:k]) for n in range(m) for k in range(1,(m-1)//Q+1))
+            assert lhs==Q*sum(x*x for x in v)+2*switched
+    print("20 switched quadratic sums, constants checked")
+    def logs(x):
+        w=F(x-1,x+1)
+        lo=2*sum(w**(2*j+1)/(2*j+1) for j in range(22))
+        return lo,lo+2*w**45/(45*(1-w*w))
+    ll,lh=logs(F(2))
+    P=2**25
+    prime=np.ones(P+1,dtype=bool)
+    prime[:2]=False
+    for i in range(2,isqrt(P)+1):
+        if prime[i]:prime[i*i::i]=False
+    scale=10**20
+    lo=hi=2*scale
+    for prime0 in np.flatnonzero(prime[:2**22+1])[1:]:
+        p=int(prime0);d=(p-1)**2
+        lo=lo*(d-1)//d
+        hi=(hi*(d-1)+d-1)//d
+    slo=F(lo,scale)*(1-F(1,2**22-1));shi=F(hi,scale)
+    D=10**7
+    def floor0(z):return z.numerator//z.denominator
+    def tail(x,y):
+        x=max(F(0),x);y=max(F(0),y)
+        if x>=a or y>=a:return F(0)
+        def pos(v):return max(F(0),v)
+        return c*((pos(F(1,2)-x-y)**2-pos(b-x)**2-pos(b-y)**2)/2+2*a*(pos(b-x)*(a-y)+pos(b-y)*(a-x)))
+    assert tail(F(0),F(0))==1
+    for k in [22,23,24]:
+        Q=floor0(2**k/(16*(k*ll)**2))
+        X=2**k; N=Q*(3*Q+1)//2
+        assert Q==floor0(X/(16*(k*ll)**2))==floor0(X/(16*(k*lh)**2))
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        thlo=isqrt(floor0(Hlo*F(144,25)*D**2));thhi=isqrt(floor0(Hhi*F(144,25)*D**2))+1
+        # 2**24 raised to .38 is below 560.
+        M=560
+        mu=[1]*(M+1)
+        for i in range(2,M+1):
+            if prime[i]:
+                for j in range(i,M+1,i):mu[j]*=-1
+                for j in range(i*i,M+1,i*i):mu[j]=0
+        ds={}
+        for d in range(1,M+1,2):
+            if mu[d]==0:continue
+            p=d.bit_length()-1
+            l,h=logs(F(d,2**p))
+            ds[d]=((p+l/lh)/k,(p+h/ll)/k)
+        starts=np.arange(X+(5-X)%6,2*X-1,6,dtype=np.int64)
+        length=len(starts)
+        u=np.zeros((2,length),dtype=np.int64)
+        g=np.zeros_like(u);g2=np.zeros_like(u)
+        terms=0
+        for d,(dx,Dx) in ds.items():
+            if dx>=a:continue
+            for e,(ey,Ey) in ds.items():
+                if dx+ey>=F(1,2):break
+                if gcd(d,e)>1:continue
+                lower=tail((Dx-F(1,10**6))/s,(Ey-F(1,10**6))/s)
+                upper=tail((dx-F(2,10**6))/s,(ey-F(2,10**6))/s)
+                assert 0<=lower<=upper<=1
+                if upper==0:continue
+                w=mu[d]*mu[e]
+                vals=sorted([w*lower*D,w*upper*D])
+                coeff=np.array([floor0(vals[0]),-floor0(-vals[1])],dtype=np.int64)[:,None]
+                terms+=1
+                root=d*((-2*pow(d,-1,e))%e)
+                div=gcd(6,d*e)
+                if (root-int(starts[0]))%div==0:
+                    step=d*e//div
+                    start=((root-int(starts[0]))//div*pow(6//div,-1,step))%step
+                    u[:,start::step]+=coeff
+                if e==1:
+                    for off,arr in [(0,g),(2,g2)]:
+                        z=int(starts[0])+off
+                        div=gcd(6,d)
+                        if z%div:continue
+                        step=d//div
+                        start=(-z//div*pow(6//div,-1,step))%step
+                        arr[:,start::step]+=coeff
+        assert 6*length*(D+1)*terms<2**63
+        # Direct subset sum on the first starts, using an interior point.
+        for ii,n0 in enumerate(starts[:48]):
+            n=int(n0);d0=0
+            for d in ds:
+                if n%d: continue
+                for e in ds:
+                    if (n+2)%e:continue
+                    dx,Dx=ds[d];ey,Ey=ds[e]
+                    # A single interior choice in the enclosure.
+                    z1=tail(((dx+Dx)/2-F(3,2*10**6))/s,((ey+Ey)/2-F(3,2*10**6))/s)
+                    d0+=mu[d]*mu[e]*z1
+            assert int(u[0,ii])<=d0*D<=int(u[1,ii])
+        for d in range(1,M+1):
+            factors=[z for z in range(2,d+1) if prime[z] and d%z==0]
+            assert mu[d]==(0 if any(d%(z*z)==0 for z in factors) else (-1)**len(factors))
+        left=prime[starts];right=prime[starts+2]
+        # Sum v by its definition with separate one-site primalities.
+        v=u-g[::-1]*right-g2[::-1]*left
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        comp=u*(~left&~right)
+        total=clo=chi=rlo=rhi=0
+        for q in range(Q+1,2*Q+1):
+            # Consecutive classes differ only by a cyclic permutation.
+            end=length-length%q
+            sums=comp[:,:end].reshape(2,-1,q).sum(axis=1)
+            sums[:,:length%q]+=comp[:,end:]
+            total+=q
+            clo+=int(np.count_nonzero(sums[0]>=-floor0(-err[1])+thhi))
+            chi+=int(np.count_nonzero(sums[1]>=floor0(err[0])+thlo))
+            rlo+=int(np.count_nonzero(sums[0]>=thhi))
+            rhi+=int(np.count_nonzero(sums[1]>=thlo))
+        assert total==N
+        twins=int((left&right).sum())
+        assert err[0]<=F(Q*(int(comp[1].sum())-D*twins),N)
+        assert err[1]>=F(Q*(int(comp[0].sum())-D*twins),N)
+        print(k,Q,N,rlo,rhi,clo,chi,twins,float(err[0]/D),float(err[1]/D),flush=True)
+        assert (Q,N,clo,chi,twins)=={22:(1127,1905757,1043414,1043666,22643),23:(2062,6378797,3507065,3508073,41608),24:(3789,21536676,11869606,11873576,76371)}[k]
+        Q=floor0(X/(k*ll)**3)
+        assert Q==floor0(X/(k*lh)**3)
+        N=Q*(3*Q+1)//2
+        Hlo=2*X*slo/((k*lh)**2*(3*Q+1));Hhi=2*X*shi/((k*ll)**2*(3*Q+1))
+        err=[F(int(v[j].sum())*Q,N) for j in (0,1)]
+        counts=[0]*10
+        rough=np.ones(2*Q+1,dtype=bool)
+        for pp in np.flatnonzero(prime[:X//Q+1]):rough[pp::pp]=False
+        lb=-floor0(-err[1]-D*Hhi);ub=floor0(err[0]+D*Hlo)
+        el,eh=[int(v[j].sum()) for j in (0,1)]
+        for q in range(Q+1,2*Q+1):
+            end=length-length%q
+            sums=comp[:,:end].reshape(2,-1,q).sum(axis=1)
+            sums[:,:length%q]+=comp[:,end:]
+            vals=[q,int(np.count_nonzero(sums[0]>=lb)),int(np.count_nonzero(sums[1]>=ub))]
+            low=-floor0(-F(eh,q)-D*Hhi);high=floor0(F(el,q)+D*Hlo)
+            vals.extend([int(np.count_nonzero(sums[0]>=low)),int(np.count_nonzero(sums[1]>=high))])
+            for j0,val in enumerate(vals):
+                counts[j0]+=val
+                if rough[q]:counts[5+j0]+=val
+        assert counts=={
+            22:[2096277,945255,945541,1101538,1102206,0,0,0,0,0],
+            23:[6428385,2946322,2947216,3448018,3450254,45131,22,22,7520,7538],
+            24:[19919926,9226210,9229360,10812303,10820818,1815784,482643,483088,632337,633682]}[k]
+        assert counts[0]==N and min(counts[1],counts[3])*Hlo>6*N
+        if counts[5]:assert max(counts[7],counts[9])*Hhi<6*counts[5]
+        lower={22:4468,23:4275,24:4097}[k]
+        assert F(lower,10000)<6/Hhi<=6/Hlo<F(lower+1,10000)
+        assert Q=={22:1182,23:2070,24:3644}[k]
+        assert (not counts[5])==(X>2*Q*Q)
+        assert all(prime[q] for q in range(Q+1,2*Q+1) if rough[q])
+        print('growth',k,Q,float(Hlo),float(Hhi),float(6/Hlo),counts,flush=True)
+        del v,g,g2,u,comp,left,right,starts
+check_long_rows()
+
+def check_frequency_sampling():
+    from fractions import Fraction as F
+    from math import gcd
+    from itertools import product
+    assert 6*F('.97')**2>F('5.58')
+    assert 2*F('.02')*F(3,2)==F('.06')
+    tests=0
+    for X in (9,13,24,49):
+        v=[(j**3+7*j+2)%11-5 for j in range(X)]
+        for q in range(2,X+5):
+            # Compare the Fourier coefficient in (308) to direct centering.
+            rhs=sum(sum(v[b::q])**2 for b in range(q))-F(sum(v)**2,q)
+            def moment(U):
+                return sum(v[i]*v[j]*(int((i-j)%q==0)-F(1,q))*(1-F(abs(i-j),U)) for i in range(X) for j in range(X))
+            assert 2*moment(2*X)-moment(X)==rhs
+            tests+=1
+    from math import comb
+    n=0
+    for x in product(range(9),repeat=4):
+        def block(i):return sum((-1)**j*comb(x[i],j) for j in range(2*i+3))
+        a=[block(i) for i in range(4)]
+        from math import prod
+        hi=prod(a)
+        lo=hi-sum(comb(x[i],2*i+3)*prod(a[j] for j in range(4) if i!=j) for i in range(4))
+        assert lo<=int(not any(x))<=hi
+        n+=1
+    print("kernel and sieve checks",tests,n)
+check_frequency_sampling()
