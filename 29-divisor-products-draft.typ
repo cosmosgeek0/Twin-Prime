@@ -1115,6 +1115,91 @@ These are $v<2b$ and $35u+24a<24$, so (166) applies. The argument is local at ea
 
 The pair $(0.419,0.435)$ satisfies (140) but neither inequality of (188) at $delta=10^(-4)$. At this scale its neighborhood can therefore be removed from the signed sum. The equal-size boundary and the example of negative weight on page 43 still require separate information.
 #pagebreak()
+= Averaging over a prime in the opposite integer
+
+The bound of Corollary 12 uses only the two divisor lengths. We now remove extra terms by looking at a prime anywhere in the opposite argument, including primes outside the chosen divisor. For each cofactor we sum over the prime before taking absolute values.
+
+Use $z=exp(sqrt(L))$, $t_n=(log n)/L$ as before. Put
+#eq(189)[#smallfrm[$ W(v)=max(1/66-12v/11, min(v/2,1/8-3v/4)). $]]
+Here $z$ again denotes the roughness cutoff. Let $J$ be a fixed interval in $[0,1/6)$ and suppose
+#eq(190)[$ 0<eta<inf_(v in J) W(v). $]
+Use primes $p>z$ with $t_p in J$. Let $f$ be smooth on a neighborhood of $[0,2]^2$, zero unless $abs(y-1/2)<=eta$ in its second argument. For $h=2$ or $-2$ put
+#eq(191)[#smallfrm[$ U_f(n,h)=sum_(k divides n,j divides n+h) mu(k)mu(j) f(t_k,t_j). $]]
+Fix any two signs. A star on the prime sum below requires $p m,p m+h in I$, squarefree product with all prime factors above $z$, and the two chosen Möbius signs in this order.
+
+*Theorem 13.* For any fixed $B,M>0$,
+#eq(192)[$ sum_m tau(m)^B abs(sum_(p>z,t_p in J)^* U_f(p m,h))
+ ll_(B,M,f,J,eta) X L^(-M). $]
+In particular the outer coefficient may be chosen after observing the signed inner sum for each $m$. The absolute value is taken after summing over the prime. At a single prescribed prime there is no such conclusion.
+#pagebreak()
+== The convolution estimate
+
+For an interval of prime lengths with $p asymp N$, $p>z$, use the prime indicator restricted to any subinterval as the short coefficient. For $m asymp R$ with $R N asymp X$ take any divisor-bounded long coefficient. The convolution of the two coefficients has the fixed-residue progression estimate with arbitrary logarithmic saving through
+#eq(193)[$ Q<=X^(1/2+eta+epsilon) $]
+for a sufficiently small fixed $epsilon>0$ depending on the margin in (190). The error is summed in absolute value over the moduli, with residue $-h$ and the usual coprime mean.
+
+Indeed, at $v=log N/L$ the first expression in (189) follows from [11, Proposition 8.1(i)] with upper exponent $17/33-12v/11$ before the fixed loss. The lower size hypothesis there holds since $N>=z/2$. The second expression follows from [12, Théorème 1] in the form quoted in [11, proof of Proposition 8.1(iii)]. Its two upper exponents are
+#eq(194)[$ 1/2+v/2, quad 5/8-3v/4. $]
+Use this second input only with $v$ bounded below by a positive constant, which follows whenever $v/2>eta$. The fixed positive margin permits the dyadic endpoint errors. Both results apply with zero extension within the dyads.
+
+The short coefficient satisfies the required Siegel–Walfisz condition uniformly. For logarithmic moduli use the prime number theorem in progressions and subtract endpoints. Removing the primes dividing an auxiliary integer $r$ costs at most $omega(r)$, absorbed by the allowed divisor factor. For larger moduli use counting in the progression and the elementary lower bound for the totient, taking the dividing logarithmic power large enough for the required accuracy. Powers of the ordinary divisor function on the long side are bounded by a fixed higher divisor function.
+#pagebreak()
+== Reduction to the progression estimate
+
+Choose an arbitrary real coefficient of modulus at most $tau(m)^B$ outside the inner sum, so duality gives (192). Require $m$ squarefree and rough through $z$. The condition $p$ divides $m$ can be ignored at negligible cost, since inputs with a prime square above $z$ dividing them number $O(X/z+sqrt(X))$ and fixed divisor moments absorb the weights. The source sign is then $-mu(m)$ and can be imposed on $m$ alone. In (191) split the source divisors into $k_0$ and $p k_0$ for $k_0 divides m$. The respective coefficients are $mu(k_0)$ and $-mu(k_0)$.
+
+Expand the target sign by $(1+sigma mu(p m+h))/2$ for the desired sign $sigma$. In the signed term replace $j$ by its complement as in (135). Thus with $n=p m$, the target coefficient in both terms is $mu(e)$, and the second profile argument is either $t_e$ or $t_(n+h)-t_e$. In particular
+#eq(195)[$ abs(t_e-1/2)<=eta+O(1/L). $]
+Now discard the squarefree restriction at the target, still keeping roughness. The same square count applies. Retain the explicit condition on $e$ that it have no prime factor through $z$.
+
+Expand roughness of $n+h$ by the truncation on page 41. The resulting odd divisors $r$ have all primes at most $z$ and $r<=z^(ceil(l^2))=X^(o(1))$. The even divisors cannot occur. We have a single congruence
+#eq(196)[$ m p equiv -h "mod" e r. $]
+The split of $e r$ is unique by prime support. Equations (193) and (195) imply that all these moduli are in range. In applying the estimate we must also separate the two divisor labels and the physical endpoints.
+#pagebreak()
+Split $p,m,k_0,e$ into intervals of relative width at most $L^(-D)$ within dyads, using $O(L^(4D+4))$ boxes. Keep the restrictions $k_0 divides m$ and $t_p in J$ exactly. On each box replace the smooth profile by its value at a corner. The error is $O_f(L^(-D))$ pointwise before summing divisors. Counting the original factorizations, the absolute cost is $O(X L^(C-D))$ by fixed divisor moments, with $C$ independent of $D$. Boxes straddling a physical endpoint can be omitted at a cost $O(X L^(C-D/2))$ by Cauchy's inequality and the same moments. These errors count divisors $r$ of the actual target.
+
+On retained boxes the $k_0$ sum goes into the long coefficient, uniformly bounded by a fixed divisor power. The coefficient on $e r$ has bounded modulus and is single-valued by (196). Apply (193) with logarithmic accuracy chosen after $D$. In the reference term one can undo the box replacements with the same accuracy since the new factor is
+#eq(197)[$ ind_(gcdop(m p,e r)=1)/ph(e r). $]
+Indeed the sum of reciprocal totients through a fixed power of $X$ costs $O(L)$, and counting the $m,p$ factorizations and the divisors of $m$ requires only divisor moments. Choose $D$ sufficiently large in terms of the original requested accuracy.
+
+== Vanishing of the reference
+
+Fix $m,p,k_0,r$ in the reference. The sum remaining in $e$ is, up to the external factors,
+#eq(198)[#smallfrm[$ sum_(P^-(e)>z, gcdop(e,m p)=1) mu(e)/ph(e) F(t_e), $]]
+where $P^-$ denotes the least prime and $F$ has bounded variation uniformly and support inside $(0.4,0.6)$. This support follows from (189)–(190), with $W<=1/20$.
+#pagebreak()
+For such rough $e$, replacing $1/ph(e)$ by $1/e$ costs $O(L^2/z)$ in the whole sum. Indeed the product of local correction factors differs from one by $O(L/z)$. The coprimality with $m p$ can also be removed at cost $O(L^2/z)$, by summing reciprocals of multiples of each prime above $z$ dividing $m p$.
+
+The resulting sum saves every logarithmic power by [7, (243)–(245)] and partial summation. Explicitly, the arithmetic function $mu(e)ind_(P^-(e)>z)$ is the Dirichlet convolution of $mu$ with the indicator of integers whose prime factors are all at most $z$. The reciprocal sum of the latter above $X^0.1$ is exponentially small in $sqrt(L)$ by Rankin's inequality. On the remaining terms both endpoints in the harmonic Möbius estimate have power size. Summing with the weight $1/ph(r)$ and the remaining coefficients costs only logarithmic powers besides the factor $X$. This proves (192). #fin
+
+== Removing terms without counting a pair twice
+
+For a fixed $J$ let $c_J(m)$ count its eligible prime divisors, always requiring $p>z$. For squarefree $n$,
+#eq(199)[$ sum_(p divides n, p>z, t_p in J) 1/(1+c_J(n/p))
+ =ind_(c_J(n)>0). $]
+Thus (192) applies with an indicator that at least one such prime occurs. If earlier disjoint prime bands must be empty, impose those exclusions on $m$ alone. In particular a finite union of bands can be tested in this way.
+
+Use the following nested bands and widths, each with strict slack in (190). The last column gives the guaranteed lower bound on $W$ throughout the band.
+#eq(200)[$ mat(delim:"(", 0&0.160&0.0046&1/210;
+ 0.040&0.140&0.019&0.020;
+ 0.090&0.106&0.044&0.045) $]
+Each row lists the two endpoints of $J$, then $eta$, then the lower bound. In the first row the increasing and decreasing bounds near zero intersect at $v=1/105$. The falling branch at $v=0.16$ has value $0.005$.
+#pagebreak()
+*Corollary 14.* In $H_delta^*$ of Corollary 12, omit a term indexed by $k,j$ if either of the following conditions holds for any row $(J,eta)$ of (200).
+#v(.25em)
+- The integer $n$ has an eligible prime in $J$ and $abs(t_j-1/2)<=eta$.
+- The integer $n+2$ has an eligible prime in $J$ and $abs(t_k-1/2)<=eta$.
+
+Write $H_delta^o$ for the result. For every fixed $M>0$,
+#eq(201)[$ 2 sum_(n in calR_X, mu(n)=mu(n+2)) H_delta^o(n)
+ =T_L+O_(delta,M)(X L^(-M)). $]
+
+*Proof.* For either orientation split the union by using the widest applicable strip first. Its mark band is the smallest. The next band excludes all earlier marks, which can be imposed on the remaining cofactor in (199). Equivalently use disjoint differences of the nested bands and require all preceding bands empty. The two orientations cannot overlap on a nonzero term, since both exponents would then be at least $0.456$ and $3x+4y>=3.192$, contrary to (140).
+
+Use (192) for each equal-sign class with the logarithms divided by $L$ in the profile. Sharp strip endpoints are permitted by smoothing each at width $L^(-D)$ inside the fixed slack in (190). To see the error, the number of multiples of divisors with exponents in a boundary strip is $O(X L^(1-D)+X^0.6)$ by harmonic summation. Cauchy's inequality with divisor moments then absorbs the weights, taking $D$ sufficiently large. For the smoothed estimate one may refine the mesh on page 63 to any larger fixed logarithmic power, and the total variation in (198) stays bounded. Restore $L^2$ and use (139). #fin
+
+On the innermost strip of half-width $0.0046$, the opposite integer must now have all its prime factors above $X^0.16$. It therefore has at most six factors. Its selected divisor has exponent below $0.344$ by (140), and so has only one or two prime factors. This deduction concerns the surviving terms of the signed sum.
+#pagebreak()
 #heading(level:1,numbering:none)[References]
 
 \[1\] Twin Prime Project. _Centering at successive prime factors._ Paper 28, 2026. See especially pp. 42–53, 73–74, 93 and 202–212.
@@ -1137,5 +1222,8 @@ The pair $(0.419,0.435)$ satisfies (140) but neither inequality of (188) at $del
 
 \[10\] A. J. Irving. _The divisor function in arithmetic progressions to smooth moduli._ #refu("https://arxiv.org/abs/1403.8031","arXiv:1403.8031"), §4.
 
-#heading(level:2,numbering:none)[Status of this version]
-Prepared with OpenAI Codex for the Twin Prime Project. This working draft has not been independently peer reviewed. The sign condition on page 43, with the further restrictions on page 59, remains open. The finite checks verify identities and parameter calculations. They do not establish the analytic estimates or the twin prime conjecture.
+\[11\] É. Fouvry and M. Radziwiłł. _Level of distribution of unbalanced convolutions._ #refu("https://arxiv.org/abs/1811.08672","arXiv:1811.08672"), Proposition 8.1 and its proof.
+
+\[12\] É. Fouvry. _Autour du théorème de Bombieri–Vinogradov._ Acta Mathematica 152 (1984), 219–244. #refu("https://doi.org/10.1007/BF02392198","Théorème 1").
+
+#text(size:11pt)[*Working draft.* Prepared with OpenAI Codex. Independent review is pending. The signed lower bound for (201) remains open.]

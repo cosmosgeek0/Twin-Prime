@@ -411,3 +411,47 @@ def check_lengths():
     assert 3*x+4*y<30000 and 2*x+5*y>30012 and 59*x+24*y>350074
     print('support grid and new interior',hits,added)
 check_lengths()
+
+def check_bands():
+    from fractions import Fraction as F
+    from itertools import product
+    def W(v):return max(F(1,66)-12*v/11,min(v/2,F(1,8)-3*v/4))
+    bands=[(F(0),F('.160'),F('.0046'),F(1,210)),(F('.040'),F('.140'),F('.019'),F('.020')),(F('.090'),F('.106'),F('.044'),F('.045'))]
+    for a,b,y,mn in bands:
+        assert min(W(v) for v in [a,b,F(1,105),F(1,10)] if a<=v<=b)==mn>y
+    assert 7*F('.456')>F('3.01')
+    assert (F('3.01')-4*F('.4954'))/3<F('.344')<3*F('.16')
+    # Disjoint bands indexed from the narrowest target strip to the widest.
+    marks=0
+    for counts in product(range(9),repeat=3):
+        for d in [F(0),F('.0046'),F('.009'),F('.019'),F('.023'),F('.044'),F('.050')]:
+            total=sum(F(1,counts[i]) for i in range(3) for j in range(counts[i]) if not any(counts[i+1:]) and d<=bands[i][2])
+            assert total==int(any(n and d<=bands[i][2] for i,n in enumerate(counts)))
+            marks+=1
+    def divisors(n):
+        t=n;ds=[(1,1)]
+        for j in range(2,n+1):
+            if j*j>t:break
+            if t%j==0:
+                t//=j
+                if t%j==0:return []
+                ds.extend([(m*j,-s) for m,s in ds])
+        if t>1:ds.extend([(m*t,-s) for m,s in ds])
+        return ds
+    table=[divisors(n) for n in range(5003)]
+    matches=0
+    for n in range(101,5001,2):
+        src=table[n]
+        if not src:continue
+        for h in [-2,2]:
+            tr=table[n+h]
+            if not tr:continue
+            for p,s in src:
+                if not(3<=p<=47 and len(table[p])==2):continue
+                def w(k,j):return ((k+3)*(j+7))%113
+                lhs=sum(u*v*w(k,j) for k,u in src for j,v in tr)
+                rhs=sum(u*v*(w(k,(n+h)//e)-w(k*p,(n+h)//e)) for k,u in table[n//p] for e,v in tr)
+                assert lhs*dict(tr)[n+h]==rhs
+                matches+=1
+    print('band multiplicities and complementary divisor identities',marks,matches)
+check_bands()

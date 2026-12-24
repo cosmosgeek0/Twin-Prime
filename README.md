@@ -4,11 +4,11 @@
 
 These papers study pairs of integers two apart. They were prepared with OpenAI Codex and have not been independently peer reviewed. **The signed lower bound needed to prove the twin prime conjecture remains open.**
 
-Start with [Draft 29, pp. 35–59](29-divisor-products-draft.pdf#page=35) for the latest argument. Theorem 5 studies cancellation in each of the four Möbius sign classes. Theorem 9 treats one of the seven cases from Proposition 8. Corollary 10 lists the six remaining cases for that method. The sign question on page 43 concerns a wider range of factors. Corollary 12 narrows that range further.
+Start with [Draft 29, pp. 35–65](29-divisor-products-draft.pdf#page=35) for the latest argument. Theorem 5 studies cancellation in each of the four Möbius sign classes. Theorem 9 treats one of the seven cases from Proposition 8. Corollary 10 lists the six remaining cases for that method. The sign question on page 43 concerns a wider range of factors. Corollaries 12 and 14 narrow that range further. In the narrowest strip around the square root, only terms with at most six prime factors on the opposite side remain in the signed sum.
 
 | Paper | Main question | Files |
 | --- | --- | --- |
-| 29 · Divisor products beyond the square root and the variation at distance two | How much of the signed sum can be removed using the actual shift? | [Working draft, 60 pp.](29-divisor-products-draft.pdf) · [Typst](29-divisor-products-draft.typ) · [Checks](29-divisor-products-draft-checks.py) |
+| 29 · Divisor products beyond the square root and the variation at distance two | How much of the signed sum can be removed using the actual shift? | [Working draft, 66 pp.](29-divisor-products-draft.pdf) · [Typst](29-divisor-products-draft.typ) · [Checks](29-divisor-products-draft-checks.py) |
 | 28 · Centering at successive prime factors | What variation in composite neighbor counts would be necessary if twins stopped? | [PDF, 213 pp.](28-centering-at-successive-primes.pdf) · [Typst](28-centering-at-successive-primes.typ) · [Checks](28-centering-at-successive-primes-checks.py) |
 | 27 · Rearranging prime indicators at distance two | Which measurements change when integers with the same local data are paired differently? | [PDF, 194 pp.](27-rearranging-prime-indicators.pdf) · [Typst](27-rearranging-prime-indicators.typ) · [Checks](27-rearranging-prime-indicators-checks.py) |
 | 26 · A rare factor count among composites at distance two | How can a bounded weight on composites recover a smoothed count of twin primes? | [PDF, 179 pp.](26-rare-factor-count.pdf) · [Typst](26-rare-factor-count.typ) · [Checks](26-rare-factor-count-checks.py) |
