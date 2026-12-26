@@ -1,0 +1,2199 @@
+{
+  "goal": "inf",
+  "paper": "Prime factors and correlations at distance two",
+  "status": "Working draft. All paths to the goal include unproved estimates.",
+  "start": [
+    "rankpair30",
+    "rankopen30",
+    "sparsediff30",
+    "sparsediffopen30",
+    "coexact30"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "arc30",
+      "title": "Classify positive projections",
+      "claim": "Only 2/5 and 3/5 among reduced fractions with denominator coprime to six and greater than one admit a strictly positive projection on all allowed classes. The sharp constant is (√5−1)/4.",
+      "page": 1,
+      "anchor": "Theorem 1, (1)–(5)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "A single Fourier coefficient at distance two"
+    },
+    {
+      "id": "cal30",
+      "title": "Put the correction on multiples of five",
+      "claim": "The adjustment is zero on both arguments in allowed classes. Its coefficient is determined by divisor counts and single primes in progressions, and its denominator is asymptotic to (√5+1)X/(16 log X).",
+      "page": 3,
+      "anchor": "Theorem 2, (6)–(15)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "A single Fourier coefficient at distance two"
+    },
+    {
+      "id": "classes30",
+      "title": "Separate the allowed classes from the correction",
+      "claim": "The weighted product is c(T₁+T₂)+T₄. Equation (18) evaluates the forbidden-class side of the comparison exactly. It supplies no strict gain on the other side.",
+      "page": 6,
+      "anchor": "(17)–(18)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "A single Fourier coefficient at distance two"
+    },
+    {
+      "id": "open30",
+      "title": "Prove an excess in the allowed classes",
+      "claim": "Show (16) on unbounded dyads. A single twin pair suffices. The positive projection alone does not imply that any allowed start has two primes.",
+      "page": 5,
+      "anchor": "(16)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "A single Fourier coefficient at distance two"
+    },
+    {
+      "id": "checks30",
+      "title": "Verify the semicircle and exact identities",
+      "claim": "6,186 fraction tests. Of 900 short intervals, 206 have zero denominator. All 694 other comparisons and nine dyads verified by rational arithmetic in the quadratic field.",
+      "page": 6,
+      "anchor": "§2.4 and script",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "A single Fourier coefficient at distance two"
+    },
+    {
+      "id": "label30",
+      "title": "Allow an arbitrary function of the opposite small factors",
+      "claim": "For a marked input the signed average against any divisor-bounded function of the opposite small prime list saves every logarithmic power. A prime target also works.",
+      "page": 8,
+      "anchor": "(24)–(30)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "four30",
+      "title": "Compare the four marked sign combinations",
+      "claim": "The four nonnegative weights differ by O_A(X/log^A X) for every A. The cutoff D=X^(1/log log X) moves with the dyad.",
+      "page": 7,
+      "anchor": "Theorem 3, (21)–(23)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "integral30",
+      "title": "Separate the two signs inside a short factorization",
+      "claim": "A zero ordinary integral and a Fourier integral of magnitude ∏|1−p^i| give lower bounds for both signs on the last prime interval.",
+      "page": 11,
+      "anchor": "(31)–(38)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "mass30",
+      "title": "Prescribe disjoint prime ranges and enforce the actual shift",
+      "claim": "In each allowed class every marked sign weight is at least a constant times X(log D)^(8/π−4). The proof uses a two-root lower sieve on the remaining progression.",
+      "page": 14,
+      "anchor": "(39)–(45)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "remove30",
+      "title": "Remove primes between √D and D exp(−(log log X)^4)",
+      "claim": "Only a strip near D must be retained above √D. The signed comparison is unchanged at every fixed logarithmic precision.",
+      "page": 15,
+      "anchor": "Corollary 4 and (48)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "deep30",
+      "title": "Locate large sign contributions inside the remainder",
+      "claim": "All four signs retain the same lower order on inputs with no primes between D^β and D for each fixed 0<β≤1/2. This gives no lower bound for their difference.",
+      "page": 17,
+      "anchor": "Theorem 5, (51)–(54)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "bandopen30",
+      "title": "Prove a positive difference after the removal",
+      "claim": "At some fixed J>2 establish A₄+c(A₁+A₂)≥X/log^J X on unbounded dyads. The exact single-pair alternative remains (16).",
+      "page": 16,
+      "anchor": "(48)–(49)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "bandcheck30",
+      "title": "Check the marked step and the four sign counts",
+      "claim": "10,528 step identities, 998 exponent checks and independent divisor enumeration on marked pairs at X=2²², D=512. The trial cutoff is different from the moving one.",
+      "page": 16,
+      "anchor": "Finite check and script",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Removing marked contributions in the allowed classes"
+    },
+    {
+      "id": "model30",
+      "title": "Compare the full lists with one prime flag",
+      "claim": "Divisor inversion and prime distribution give total variation O_A(L^−A) in every allowed class. The comparison includes one prime indicator in either orientation.",
+      "page": 20,
+      "anchor": "(59)–(60)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "square30",
+      "title": "Condition on the second list and its prime flag",
+      "claim": "Projection onto observed products diagonalizes the model. Including the opposite list multiplies the extra squared coefficients by 1/φ(s₂)². Clipping transfers the conditional squares.",
+      "page": 21,
+      "anchor": "(61)–(64)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "near30",
+      "title": "Count products close to D with only small primes",
+      "claim": "For observation through D^(1/u), the mean square of the prediction of G is asymptotic to K₀ρ(u) uniformly through C₀ log log X / log log log X. K₀ is finite and positive.",
+      "page": 19,
+      "anchor": "Theorem 6, (58), (64)–(72)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "roughmean30",
+      "title": "Evaluate the restricted signed mean",
+      "claim": "On inputs with no prime through y the model mean of G including the restriction is g(u) to arbitrary logarithmic precision. An alternating integral solves the Dickman equation.",
+      "page": 26,
+      "anchor": "(79)–(82)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "bias30",
+      "title": "Keep the complete correction at two cutoffs",
+      "claim": "The signed sum is Tᵣ+NS((g(u)−a)(g(v)−a)−a²) to arbitrary log precision. A strictly positive sum for g>2a need not imply twins.",
+      "page": 27,
+      "anchor": "(75), (83)–(85), (89)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "tune30",
+      "title": "Delete all primes through the calibrated cutoff",
+      "claim": "Solve g(u*)=2a with the one-prime count. The sum on composite pairs rough through D^(1/u*) equals Tᵣ to arbitrary log precision. Start with the original sum, without the earlier band exclusion.",
+      "page": 25,
+      "anchor": "Theorem 7, (76)–(77)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "abs30",
+      "title": "Compare sizes after the two deletions",
+      "claim": "Every sign weight in the new sum is at least a constant times Xℓ²/L². The entire absolute sum is O(Xℓ²u*⁴/L²), smaller than the lower bound after the first deletion.",
+      "page": 28,
+      "anchor": "(78), (86)–(87)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "testrough30",
+      "title": "Prove a gain on the rough composite pairs",
+      "claim": "Prove Z(u*)≥X/L^J for some fixed J>2 on unboundedly many dyads. A shift of cutoff alone supplies only the explicit bias in (89).",
+      "page": 29,
+      "anchor": "(88)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "increment30",
+      "title": "Identify the one cell carrying the joint discrepancy",
+      "claim": "The added conditional square from the opposite flag is negligible for G. For C it equals the square in (92) up to arbitrary log precision. Only the cell with both observed lists empty enters.",
+      "page": 30,
+      "anchor": "(90)–(95)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "testinc30",
+      "title": "Control the extra conditional square",
+      "claim": "For one allowed class along unbounded dyads and fixed δ>0 show Δ(C)≤(1−δ)NSa³/V_y. This would exclude Tᵣ=0.",
+      "page": 30,
+      "anchor": "After (95)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "checkrough30",
+      "title": "Compare the projections by exact arithmetic",
+      "claim": "72 finite local model totals and 108 integer partition identities passed. Trial parameters do not test the required sign.",
+      "page": 31,
+      "anchor": "Arithmetic checks",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Factor observations and the roughness threshold"
+    },
+    {
+      "id": "midcost30",
+      "title": "Pay for two unequal middle factors",
+      "claim": "At t,u between 1/4 and 1/2 the excess is at least 2h(tu/h−1−log(tu/h)). Pairing t with h/t proves optimality for the stated additive cost problem. The equal-factor envelope fails at .27,.39.",
+      "page": 34,
+      "anchor": "(102)–(106)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "logmom30",
+      "title": "Transfer the two logarithmic moments",
+      "claim": "On the rough prime neighbors and on p−1 the mass through the fourth root has limiting mean 1/4 and second moment 3/32. Use distribution in progressions and an upper sieve on the omitted strips.",
+      "page": 35,
+      "anchor": "(108)–(113)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "midfirst30",
+      "title": "Lower bound from the factorization cost",
+      "claim": "The moment and middle-factor bounds alone give lower limiting proportion above .55780 with a factor above √(2X).",
+      "page": 37,
+      "anchor": "(114)–(115)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "sieveco30",
+      "title": "Bound the cofactor density on fixed interior intervals",
+      "claim": "On a compact subinterval of (0,1/4), the upper limiting measure of log k/log(2X) with m=kq and prime q above √(2X) is bounded by 4 dt/(1−t).",
+      "page": 38,
+      "anchor": "(116)–(120)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "large30",
+      "title": "Count actual prime factors above the square root",
+      "claim": "The lower limiting proportion is above .55929 in each rough class next to a prime, and for unrestricted p−1. Prime inputs in the rough sample have negligible proportion, so a cofactor-one estimate is still needed.",
+      "page": 32,
+      "anchor": "Theorem 8, (97)–(98), (121)–(124)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "edgeprime30",
+      "title": "Keep enough precision as the endpoint moves",
+      "claim": "Use prime blocks with increasing Bonferroni orders through D. For Z=(2X)^(1/2−log ℓ/ℓ) the small logarithmic sum has error o(U), even though the population has order ℓU.",
+      "page": 43,
+      "anchor": "(130)–(133)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "double30",
+      "title": "Charge the second factor above Z",
+      "claim": "The cost of two large factors is O(Uδ(1+δℓ))=o(U) by an upper sieve at a fixed short factor and one of the large primes.",
+      "page": 44,
+      "anchor": "(134)–(135)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "atom30",
+      "title": "Extract the cofactor-one term",
+      "claim": "The proper cofactor excess ∑(Aₖ−1/k) equals 1−Tᵣ/U+o(1) after matching the logarithmic and reciprocal totals to additive o(1).",
+      "page": 45,
+      "anchor": "(127), (136)–(138)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "capco30",
+      "title": "Control every observed cofactor selection",
+      "claim": "The sum of (Aₖ−4/k)₊ over proper indices is o(1). The proof takes the cofactor as an arbitrary bounded coefficient, handles both principal masks and retains the full logarithmic precision.",
+      "page": 46,
+      "anchor": "(128), (139)–(141)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "deleteco30",
+      "title": "Remove short proper cofactors",
+      "claim": "If Tᵣ=0 the excess after any deletion of reciprocal mass λ is at least 1−3λ−o(1). Removing all k through D^(4/3) leaves at least .13695378−o(1).",
+      "page": 42,
+      "anchor": "Theorem 9, (129), (142)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "coopen30",
+      "title": "Bound the excess above D^(4/3)",
+      "claim": "Prove ∑(Aₖ−1/k)≤.1369 on the interval in (143) for unbounded dyads in one class and orientation. This would force positive Tᵣ/U.",
+      "page": 48,
+      "anchor": "(143)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "coexact30",
+      "title": "Keep the correction for even one pair",
+      "claim": "The difference in (145) equals the exact sum of log m/log(2X) on twin rows. Dropping the second large factor is justified at scale U only.",
+      "page": 48,
+      "anchor": "(144)–(145)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "cocheck30",
+      "title": "Check constants, unequal exponents and six integer samples",
+      "claim": "63,001 ordered exponent pairs tested. Rational bounds on all logarithmic constants. All six trial decompositions agree before normalization to within 10⁻⁶.",
+      "page": 49,
+      "anchor": "Arithmetic checks and (123)–(124)",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "The largest prime and the excess over proper cofactors"
+    },
+    {
+      "id": "mult30",
+      "title": "Sum over all multiples of a prescribed product",
+      "claim": "Before keeping just the largest prime, prescribed band products through j₀+1 factors have discrepancy o(1) in absolute sum even with weights 2^ω. The extra modulus fits below level one half.",
+      "page": 51,
+      "anchor": "(150)–(154)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "lists30",
+      "title": "Cancel all observed factor lists",
+      "claim": "The sum of absolute discrepancies on the band lists is o(1), including the unit cofactor. The factorial tail accounts for all omitted labels.",
+      "page": 50,
+      "anchor": "Theorem 10, (146)–(157)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "avoid30",
+      "title": "Retain only indices avoiding the whole band",
+      "claim": "On proper cofactors with all prime factors above D^α the signed sum is 1−Tᵣ/U+o(1), with reference of order ℓ/α and α=(log log ℓ)/4.",
+      "page": 54,
+      "anchor": "(148) and (158)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "avoidopen30",
+      "title": "Control the sum after removing all band multiples",
+      "claim": "Obtain an upper bound 1−η with fixed η>0 on the left of (148) for unbounded dyads.",
+      "page": 54,
+      "anchor": "After (158)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "markfixed30",
+      "title": "Estimate the total and one marked prime",
+      "claim": "The ordinary linear sieve gives lower 2K₀(s) on rough neighbors and upper J on half the total number of marks by level one half with the prescribed prime included.",
+      "page": 57,
+      "anchor": "(166)–(170)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "rankfixed30",
+      "title": "Keep only prime and semiprime cofactors",
+      "claim": "Clip 1−i/2 at zero. The exponents satisfy 4B+1≥v. Bound the discarded positive products, including rank three without marks in II, by four times their reference.",
+      "page": 58,
+      "anchor": "(171)–(176)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "intfixed30",
+      "title": "Enclose the two sieve bounds and the product measures",
+      "claim": "At grid width 1/40000 with outward rounding in units 10⁻¹², the two excess lower bounds exceed .470405 and .054985 respectively.",
+      "page": 62,
+      "anchor": "(177)–(180)",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "forcedfixed30",
+      "title": "Force a surplus on the selected ranks",
+      "claim": "In cases I and II the lower limit of (Tᵣ+W)/U−M exceeds .4704 and .05498 respectively. Case II retains triples having exactly one mark.",
+      "page": 56,
+      "anchor": "Theorem 11, (162)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "fixedopen30",
+      "title": "Bound the joint prime and semiprime cofactor rate",
+      "claim": "For one class and orientation obtain W/(UM)≤1.188 in I or ≤1.026 in II along unbounded dyads. This forces a positive lower bound on Tᵣ/U there.",
+      "page": 56,
+      "anchor": "(163)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "highfixed30",
+      "title": "Limit concentration on rare successful indices",
+      "claim": "With Tᵣ=o(U) in I, indices with hₖ>1.1 carry limiting lower reference weight above .0761, by the uniform upper bound over selections.",
+      "page": 63,
+      "anchor": "(165), (181)–(182)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "leastgroup30",
+      "title": "Combine both cofactor ranks at one prime",
+      "claim": "Subtract a prime quotient or two large primes from the complete rough quotient population. The selected count is exactly Fₚ−Eₚ, with a summable reference error up to the moving strip.",
+      "page": 65,
+      "anchor": "(190)–(193)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "rowdef30",
+      "title": "Locate a deficit among composite quotients",
+      "claim": "If Tᵣ=o(U), then the weighted positive square of eₚ has lower limit above .1811 and the reciprocal mass of primes with eₚ>.1g₁(uₚ) has lower limit above .031.",
+      "page": 64,
+      "anchor": "Theorem 12, (187)–(189)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "rowdefopen30",
+      "title": "Bound the deficit on composite quotients",
+      "claim": "On unbounded dyads, bound the sum of squares in (188) by .1811 or the prime reciprocal sum in (189) by .031. Retain n composite in the group Eₚ and exclude only the two-prime products in (184).",
+      "page": 64,
+      "anchor": "Reverse (188) or (189)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "rowcheck30",
+      "title": "Check cofactor grouping in both orientations",
+      "claim": "At X=2²¹ the independent factor and multiplier counts agreed in all twelve cases. The trial grouping by p also agrees for 37<p≤256 in I.",
+      "page": 67,
+      "anchor": "Arithmetic checks",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Cofactors sharing the same prime factors"
+    },
+    {
+      "id": "predecessor30",
+      "title": "Distinguish the full law from the rough shift",
+      "claim": "OpenAI, The Poisson–Dirichlet law for prime predecessors, Theorem 1.1, implies limiting proportion log 2 for unrestricted p−1. It does not give (97) for rough neighbors at distance two. The marking bands of Theorem 3.1 miss every such rough input.",
+      "page": 68,
+      "anchor": "(197) and reference [6]",
+      "role": "Scope",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "allrows30",
+      "title": "Keep every quotient above the least prime",
+      "claim": "For either shift pool all allowed classes. Rough m with prime neighbor has mass at least C>3.50955 in pair units. The twin upper bound is 3.5. The number of candidates before testing the neighbor is asymptotic to (3/8) XM/L.",
+      "page": 70,
+      "anchor": "Theorem 13, (203)–(206)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "bfirows30",
+      "title": "Check the separated sieve remainder",
+      "claim": "Use the lower and upper Iwaniec sieve with the BFI well-factorable estimate at level approaching 4/7 in the fixed residue h. No absolute progression bound above one half is assumed.",
+      "page": 71,
+      "anchor": "(207)–(208)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "ratioall30",
+      "title": "Evaluate the reference for the least prime",
+      "claim": "With v=163/25, C/M>1.31902. If T is negligible the count of successful composite rows divided by bN has lower limit at least C/M.",
+      "page": 73,
+      "anchor": "(209)–(212)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "localpair30",
+      "title": "Count two distinct close quotients",
+      "claim": "Ordered pairs in a common prime row, with triangular weights at H=⌈L²ℓ⌉, have normalized count at least z_X²−o(1).",
+      "page": 75,
+      "anchor": "Theorem 14, (213)–(219)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "paircriterion30",
+      "title": "Bound the short quotient pairs",
+      "claim": "Show P_X≤1.739 P₀ on unbounded dyads for one shift. No prime condition on the two quotients is imposed.",
+      "page": 74,
+      "anchor": "After (217)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "cellrect30",
+      "title": "Remove both types of repeated vertices",
+      "claim": "The inequality e≤d+a√d+√(ad)r^(1/4) removes the two diagonals before summing. A rectangular cover with one axis of length H and the other K=⌈L³ℓ⌉ has additive error o(X/L²).",
+      "page": 76,
+      "anchor": "(220)–(228)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "quadprime30",
+      "title": "Recover the six primes from an ordered rectangle",
+      "claim": "Four primes obey the exact multiplicative identity (229). Their shifted gcds recover both row primes and both quotients once K<y.",
+      "page": 78,
+      "anchor": "(229)–(230)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "dualrect30",
+      "title": "Compute the local fourth moment correction",
+      "claim": "The residue exclusion gives Γ=∏_{r>5}(1+(r−2)^−3). A matrix equal to one on allowed entries has Schatten 4/3 norm t Γ_Q^−1/4.",
+      "page": 80,
+      "anchor": "(233)–(237)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "lowrows30",
+      "title": "Control the diagonal after residue compression",
+      "claim": "Trim rows with a tiny residue class. The compressed fourth norm is bounded by r^(1/4)+√a+√(e/(ηa)), allowing the shorter block to have length H.",
+      "page": 81,
+      "anchor": "(238)–(240)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "macro30",
+      "title": "Average twice on longer product blocks",
+      "claim": "Separate concavity of Φ^(4/3) and the product cover retain the local correction using only fixed-modulus distribution on long intervals.",
+      "page": 82,
+      "anchor": "(241)–(248)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "correctrect30",
+      "title": "Keep all the small-prime corrections",
+      "claim": "The normalized ordered rectangle count is at least Γ z_X⁴−o(1). With T=o(𝒵) its lower limit exceeds 3.0269 Γ.",
+      "page": 79,
+      "anchor": "Theorem 15, (231)–(252)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "gapupper30",
+      "title": "Sieve all forms at fixed gaps",
+      "claim": "For fixed nonzero signed gaps a,d the rectangle count is O(X J(a)J(d)/L⁷). The analogous pair bound is O(X J(d)/L⁴). This gives matching orders and bounded moments of the gap costs.",
+      "page": 86,
+      "anchor": "(253)–(259)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "gapspread30",
+      "title": "Remove any negligible proportion of the gaps",
+      "claim": "A positive proportion of the gap pairs carry at least c X/L⁷ ordered rectangles unconditionally. The tests survive arbitrary deletions of o(HK) gap pairs or o(H) quotient gaps.",
+      "page": 88,
+      "anchor": "(260)–(261)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "rectcriterion30",
+      "title": "Bound the ordinary gap contribution",
+      "claim": "At one shift show R_X(retained)≤3.026 Γ R₀ on unbounded dyads after deleting o(HK) gap pairs. The upper sieve leaves a larger unspecified constant.",
+      "page": 88,
+      "anchor": "(262)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "cyclecheck30",
+      "title": "Check the local factors and the exact reconstruction",
+      "claim": "Verified the grid, the 4,096 binary matrices, local traces at primes 7 through 47, and 600 compressed cells. At X=2²¹ the two finite samples contained 6,005 and 5,862 rectangles in increasing order. Check coprimality before using (230) at small X.",
+      "page": 89,
+      "anchor": "(263) and finite checks",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Pairs and rectangles from all rough quotient ranks"
+    },
+    {
+      "id": "rawpair30",
+      "title": "Keep one integer quotient common to two prime rows",
+      "claim": "For p,r in (264), count weighted primes pn+h and rn+h over all n in the common interval. Subtract its length times the singular series at r−p. The orientation h is fixed throughout.",
+      "page": 90,
+      "anchor": "(264)–(267)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "ramcenter30",
+      "title": "Evaluate the two mixed terms and the local square",
+      "claim": "The complete and reduced Ramanujan means yield S_R(h(r−p)). The two mixed prime terms have extra factors p/(p−1) and r/(r−1). At R=L⁴⁰ all replacements cost o(XK/L²) in aggregate.",
+      "page": 92,
+      "anchor": "(273)–(279)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "blockgram30",
+      "title": "Remove the diagonal before averaging the origin",
+      "claim": "The diagonal of the centered block square costs O(X L). Averaging the remaining terms gives D_X up to o(XK/L²).",
+      "page": 94,
+      "anchor": "(280)–(282)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "rowgain30",
+      "title": "Pair the centered prime weights with rough quotients",
+      "claim": "Ordinary distribution at level one half with v=12 gives the gain A−τ in (283). The discarded upper prime strip needs an upper sieve on both forms.",
+      "page": 95,
+      "anchor": "(283)–(287)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "projectsmall30",
+      "title": "Subtract short divisors without changing the gain",
+      "claim": "Projection on c_d(n) for smooth d through the spare progression level has correlation o(X/L) with the centered prime term. The prime index is the largest factor of each progression modulus.",
+      "page": 97,
+      "anchor": "(288)–(294)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "normsmall30",
+      "title": "Evaluate the remaining quadratic norm",
+      "claim": "The harmonic sum of squarefree smooth inverse totients gives the Dickman integral. The norm coefficient falls from M≈5.73751 to J≈1.232685 with all integer quotients allowed in the square.",
+      "page": 99,
+      "anchor": "(295)–(300)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "gaincheck30",
+      "title": "Enclose the post-projection coefficient",
+      "claim": "Integer enclosures at 320000 steps per unit give A>0.9992715, J<1.232722 and A²/J>0.81003.",
+      "page": 101,
+      "anchor": "(303)–(305)",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "centered30",
+      "title": "A signed comparison on unrestricted quotients",
+      "claim": "L²D_X/(𝔖²XK) is at least (A−τ)₊²/J−o(1). This uses no roughness condition in the two-prime expression Dₚᵣ.",
+      "page": 91,
+      "anchor": "Theorem 16, (270), (301)–(302)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "gapsigned30",
+      "title": "Exclude the fixed gaps",
+      "claim": "The four-form sieve and a two-form reference bound give (306) for gaps through X^(1/13). Absolute summation through L² costs O(X L), removing even gap two.",
+      "page": 102,
+      "anchor": "(306)–(307)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "centeropen30",
+      "title": "Obtain the extra logarithm in the signed sum",
+      "claim": "On unbounded dyads at a fixed sign establish D′_X≤0.810 𝔖²XK/L² as in (272). The absolute estimate gives only order XK/L.",
+      "page": 91,
+      "anchor": "(271)–(272)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "adaptive30",
+      "title": "Select a real vector independently at each prime",
+      "claim": "The lower bound survives signed coefficients supported on W positions with sum one and square norm at most min(1/K,L⁴/W). It holds uniformly for K≤W≤X^(1/13), after the gap removals (312).",
+      "page": 103,
+      "anchor": "Theorem 17, (308)–(318)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "sparsegap30",
+      "title": "Use arithmetic progressions or differences of squares",
+      "claim": "An assignment can retain only gaps divisible by a chosen q≤L⁴, or difference-of-squares weights. At length X^(1/13) the surviving gaps can all be polynomial in X.",
+      "page": 106,
+      "anchor": "(319)–(320)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "chooseopen30",
+      "title": "Find a signed assignment with small aggregate",
+      "claim": "For one fixed h and unbounded X, give admissible weights in (308) with the sum in (310) after (312) at most 0.810 𝔖²X/L². Mixed prime terms have already been evaluated.",
+      "page": 103,
+      "anchor": "After (312)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "centertrial30",
+      "title": "Compare local means and finite signed assignments",
+      "claim": "Exact checks of 3200 complete means and 320 reduced means. Eight finite matrix expansions agree to 10⁻⁷. The diagonal dominates these small trials.",
+      "page": 107,
+      "anchor": "(321)",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Centered pairs with an unrestricted common quotient"
+    },
+    {
+      "id": "invariant30",
+      "title": "Identify the component preserved by every assignment",
+      "claim": "Project the center variable at each n onto constants over its full interval. The common term is (L/log Y)V* and the remainder in (332) is nonnegative up to the uniform error in (327).",
+      "page": 109,
+      "anchor": "Theorem 18, (322)–(335)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "localfull30",
+      "title": "Average the model over the prime multiplier",
+      "claim": "Siegel–Walfisz on the full interval gives the local factor f(n). Its finite version has coefficients μ(d)c_d(h)/φ(d)² on c_d(n).",
+      "page": 111,
+      "anchor": "(336)–(340)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "fullsquare30",
+      "title": "Evaluate the main term through additive o(1)",
+      "claim": "The reference in (330) is C₂* L log(s₊/s₋)/𝔖². It retains both endpoint corrections and the integral of log x on the multiplier interval.",
+      "page": 113,
+      "anchor": "(341)–(345)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "fixedmoment30",
+      "title": "Keep quotients free of primes through a fixed power",
+      "claim": "For η fixed, Vη is bounded by O(1/η) independently of X. The normalized count Fη of distinct multipliers equals Mη+Vη up to an error vanishing as X grows and then η decreases.",
+      "page": 114,
+      "anchor": "Theorem 19, (346)–(354)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "doublecut30",
+      "title": "Evaluate a harmonic sum with two prime cutoffs",
+      "claim": "The normalized smooth inverse totient sum is a probability of a product below the moving endpoint. Removing primes through z changes its distribution by O(√η) in the iterated limit.",
+      "page": 116,
+      "anchor": "(355)–(359)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "roughproj30",
+      "title": "Test the projector on the restricted set",
+      "claim": "The first moment of the score and its correlation with Gₙ tend to zero in the two limits. The small sieve and the large divisor indices fit together below the square root.",
+      "page": 117,
+      "anchor": "(360)–(364)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "fixednorm30",
+      "title": "Recover the projected norm on the rough subset",
+      "claim": "Summing two original divisor indices on a dyad preserves the rounding saving. The squared norm of Aₙ−Gₙ is J in the iterated limit.",
+      "page": 119,
+      "anchor": "(365)–(369)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "fixedsurplus30",
+      "title": "Recover the excess without the short centers",
+      "claim": "Restrict the positive part of the correlation to products with the multiplier as least prime. Only O(√η) in pair units is lost at the upper endpoint.",
+      "page": 121,
+      "anchor": "(370)–(373)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "roles30",
+      "title": "Preserve the correlation by exchanging prime factors",
+      "claim": "Insert the exponent log(X/n)/log X into the factor list of n. Every Lipschitz transfer of zero sum over eligible positions has vanishing correlation with the score. The measure for each position is the same.",
+      "page": 123,
+      "anchor": "(378)–(381)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "roleprofile30",
+      "title": "Calculate the residual at each position",
+      "claim": "Only smaller slots can enter the projected divisor. The alternating sum in (383) gives all its limiting coefficients on interior sets.",
+      "page": 125,
+      "anchor": "(382)–(383)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "rolesave30",
+      "title": "Average two or three coefficients at a common product",
+      "claim": "The three savings are integrated separately. Ranks at least four use the density after the third factor, with the total of the remaining slots fixed.",
+      "page": 126,
+      "anchor": "(384)–(392)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "rolecert30",
+      "title": "Certify the three integral lower bounds",
+      "claim": "Directed lower sums on 107,988,000 square cells and 3,502,422 cubic cells exceed .24994 together. At X=2¹⁸, the grouping checks used 41,880 eligible squarefree products.",
+      "page": 129,
+      "anchor": "(393)–(396)",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "unitgain30",
+      "title": "Pass an additive unit of variance",
+      "claim": "Under T=o(𝒵) each lower limit in (375) exceeds 1.016. The common component has this lower bound independently of the signed assignments. For Fη−Mη take X to infinity first.",
+      "page": 122,
+      "anchor": "Theorem 20, (374)–(376)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "unitopen30",
+      "title": "Control the excess over the fixed-cutoff reference",
+      "claim": "For one sign prove liminf as η→0 of liminf as X→∞ of Fη−Mη is at most one. The count uses four primes, two distinct multipliers and a rough common integer quotient. The upper sieve gives O(1/η) rather than an additive estimate.",
+      "page": 130,
+      "anchor": "(377), (397)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "The full multiplier interval and the exchange of factors"
+    },
+    {
+      "id": "tworanks30",
+      "title": "Retain only prime and semiprime common quotients",
+      "claim": "At v=35/4, mark factors through the fourth root. Requiring P⁻(n)>max(2X/n,Y^(1/4)) gives the desired two ranks and the entire multiplier interval. The factor wₙ enters once per ordered pair.",
+      "page": 131,
+      "anchor": "(398)–(408)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "marklevel30",
+      "title": "Use level 4/7 with the prescribed mark retained",
+      "claim": "The marked prime has exponent at most one quarter, so it fits in the larger capacity. Apply the two sifted counts at s=5 with their actual signs, pooling the fixed shift −2.",
+      "page": 135,
+      "anchor": "(411)–(413)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "clipped30",
+      "title": "Keep the costs of reversing the clipping",
+      "claim": "Remove the sole positive rank-four class on the lower side and restore the negative weights up to rank eight on the upper side. The two-rank first moment plus τ lies between 2.77145 and 3.70300 up to vanishing errors.",
+      "page": 134,
+      "anchor": "(410), (414)–(418)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "rankgrid30",
+      "title": "Enclose the entire correction through rank eight",
+      "claim": "Integrate all the marked slot counts on grid 1/40000. The reference is between 2.11427 and 2.114325. The lower and upper first moment coefficients are enclosed by 2.77145270646825 and 3.702996721285375.",
+      "page": 138,
+      "anchor": "(421)–(425)",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "rankpair30",
+      "title": "Bound the two-rank ordered moment",
+      "claim": "The upper limit of F is below 14.812. If T=o(𝒵), the lower limit exceeds 3.6328, or 1.7181 times the ordinary reference. No moving lower cutoff is needed.",
+      "page": 131,
+      "anchor": "Theorem 21, (402)–(403), (419)–(420)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "rankopen30",
+      "title": "Control the fixed two-rank count",
+      "claim": "Prove F≤3.632 on an unbounded sequence of dyads for h=−2. The weighted count is (401).",
+      "page": 132,
+      "anchor": "(404)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "maycap30",
+      "title": "Improve the balanced exponent with a second modulus split",
+      "claim": "Combine the level in Paper 25 with (4+5t)/12 using Maynard Proposition 8.2. With the Pascadi inputs the uniform limiting cap is 34/9 at t=8/17.",
+      "page": 142,
+      "anchor": "(426)–(427), (434)–(435)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "licap30",
+      "title": "Additional bound from the balanced bilinear estimate",
+      "claim": "Conditional on Li arXiv:2611.29075v2 Theorem 1.3 and the preceding inputs, the additional level in (428) gives cap 7/2 at 3/7.",
+      "page": 143,
+      "anchor": "(436)–(438)",
+      "role": "Conditional",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "rankcap30",
+      "title": "Upper estimates on both pair counts",
+      "claim": "With [11]–[12] the two-rank bound is 12.441, and the full limiting ratio is below 3.359. With the additional input [13] they become 12.129 and 3.333. Neither is an additive upper estimate for (377).",
+      "page": 144,
+      "anchor": "Theorem 22, (439)–(443)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "deldiff30",
+      "title": "Omit different exceptional gaps in each row",
+      "claim": "The weighted contribution of the selected gaps is bounded by (444) for arbitrary selections made after seeing the prime values. In particular all gaps through N/log X may be removed.",
+      "page": 146,
+      "anchor": "Theorem 23, (444)–(450)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "paritylow30",
+      "title": "Check the row bounds against a parity assignment",
+      "claim": "The scores 2 on prime rows and zero on semiprime rows respect the first moment margins for τ=0 and all the caps, but the modeled second moment is above 6.29.",
+      "page": 148,
+      "anchor": "(451)",
+      "role": "Obstruction",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "locfrac30",
+      "title": "Count fractions of prime denominator on a short arc",
+      "claim": "Dirichlet approximation and Brun–Titchmarsh give O(Q²ℓ/(PL)) fractions in an arc of radius 1/P at Q=P/(L²ℓ²).",
+      "page": 150,
+      "anchor": "(457)–(459)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "sparsediff30",
+      "title": "Recover the weighted sum on one class per row",
+      "claim": "The average simultaneous discrepancy in (455) is O(1/ℓ). One modulus for each dyadic multiplier range works for all residue choices. Each row then uses only O(L²ℓ²) differences.",
+      "page": 149,
+      "anchor": "Theorem 24, (452)–(462)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "sparsediffopen30",
+      "title": "Estimate the sparse four-prime sum directly",
+      "claim": "For h=−2 and the controlled moduli of page 152, prove the upper bound 3.632 in (464) on unbounded dyads. The nonzero Fourier frequencies only control the cost of the restriction.",
+      "page": 152,
+      "anchor": "(463)–(464)",
+      "role": "Open test",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "fourchecks30",
+      "title": "Test both ranks and all residue choices",
+      "claim": "At X=2²² recovered 49,707 hits and checked the ordered-pair weights. The first 64 multi-hit rows gave 3,072 finite tests of the congruence identity.",
+      "page": 148,
+      "anchor": "Finite checks pp. 148 and 152",
+      "role": "Finite check",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Rotate the fifth roots of unity.",
+      "from": "arc30",
+      "to": "cal30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The correction is supported only on the forbidden classes.",
+      "from": "cal30",
+      "to": "classes30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The exact comparison still requires a strict sign.",
+      "from": "classes30",
+      "to": "open30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test all reduced numerators through denominator 200.",
+      "from": "arc30",
+      "to": "checks30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use exact arithmetic for both signs of the denominator.",
+      "from": "cal30",
+      "to": "checks30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the fixed residue classes with a moving cutoff.",
+      "from": "classes30",
+      "to": "label30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use each opposite sign as an allowed label.",
+      "from": "label30",
+      "to": "four30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Insert the reciprocal prime weights at both positions.",
+      "from": "integral30",
+      "to": "mass30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Supply the size of each of the four terms.",
+      "from": "mass30",
+      "to": "four30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Move the upper endpoint by the prime number theorem.",
+      "from": "four30",
+      "to": "remove30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the marked union before comparing signs.",
+      "from": "remove30",
+      "to": "bandopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Split the two large slots into arbitrarily many fixed slots.",
+      "from": "mass30",
+      "to": "deep30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify that the new configurations survive.",
+      "from": "remove30",
+      "to": "deep30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify the divisor splitting.",
+      "from": "integral30",
+      "to": "bandcheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count the four signs separately.",
+      "from": "four30",
+      "to": "bandcheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use both list inversions and retain one prime flag.",
+      "from": "label30",
+      "to": "model30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Clip both variables before comparison.",
+      "from": "model30",
+      "to": "square30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Concentrate the weighted sum at the upper endpoint.",
+      "from": "square30",
+      "to": "near30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use one marginal of the model.",
+      "from": "model30",
+      "to": "roughmean30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the two-root correction below both cutoffs.",
+      "from": "roughmean30",
+      "to": "bias30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Transfer the two mixed terms separately.",
+      "from": "model30",
+      "to": "bias30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose the positive root at which the correction vanishes.",
+      "from": "bias30",
+      "to": "tune30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound absolute values after the new deletion.",
+      "from": "tune30",
+      "to": "abs30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the old lower bound with the new upper bound.",
+      "from": "deep30",
+      "to": "abs30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require a signed excess larger than the residual error.",
+      "from": "tune30",
+      "to": "testrough30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Specify a sufficient relative gain.",
+      "from": "abs30",
+      "to": "testrough30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the nested conditional means.",
+      "from": "near30",
+      "to": "increment30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the single-prime and two-list comparisons.",
+      "from": "bias30",
+      "to": "increment30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Rule out the value forced by zero pairs.",
+      "from": "increment30",
+      "to": "testinc30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify conditional moments over all local choices.",
+      "from": "square30",
+      "to": "checkrough30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check both partitions directly.",
+      "from": "increment30",
+      "to": "checkrough30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Take y=D and impose the opposite prime flag.",
+      "from": "increment30",
+      "to": "logmom30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Integrate the quadratic and the middle costs.",
+      "from": "logmom30",
+      "to": "midfirst30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Cover all possible unequal splits.",
+      "from": "midcost30",
+      "to": "midfirst30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Include the positive cost on the complementary set.",
+      "from": "midfirst30",
+      "to": "large30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the loss near cofactor exponent .104.",
+      "from": "sieveco30",
+      "to": "large30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "To distinguish cofactor one retain the finer scale U.",
+      "from": "large30",
+      "to": "edgeprime30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate multiplicity from the maximum.",
+      "from": "edgeprime30",
+      "to": "double30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the second factor before isolating the prime contribution.",
+      "from": "double30",
+      "to": "atom30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow arbitrary selected rough cofactors all the way to the moving limit.",
+      "from": "sieveco30",
+      "to": "capco30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the full excess for the proper indices.",
+      "from": "atom30",
+      "to": "deleteco30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Limit the excess available on any deleted set.",
+      "from": "capco30",
+      "to": "deleteco30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Leave only k above D^(4/3) in the signed comparison.",
+      "from": "deleteco30",
+      "to": "coopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the finite logarithms and both terms.",
+      "from": "atom30",
+      "to": "coexact30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check unequal factors and reproduce the failed costs.",
+      "from": "midcost30",
+      "to": "cocheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Enclose the lower ratio by rational bounds.",
+      "from": "large30",
+      "to": "cocheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare two integer decompositions on each orientation.",
+      "from": "coexact30",
+      "to": "cocheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Leave room for both prescribed and excluded factors.",
+      "from": "edgeprime30",
+      "to": "mult30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the largest factor to all factors before inversion.",
+      "from": "double30",
+      "to": "lists30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the signed identities after reversing divisor inversion.",
+      "from": "mult30",
+      "to": "lists30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the empty list and subtract the unit.",
+      "from": "lists30",
+      "to": "avoid30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Recover the full excess with the unit removed.",
+      "from": "atom30",
+      "to": "avoid30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the new smaller reference.",
+      "from": "avoid30",
+      "to": "avoidopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pass to a separate fixed-exponent comparison.",
+      "from": "avoid30",
+      "to": "markfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the product sieve with an arbitrary selection.",
+      "from": "capco30",
+      "to": "rankfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the signed weight before clipping.",
+      "from": "markfixed30",
+      "to": "rankfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Integrate the delayed numerators on a grid.",
+      "from": "markfixed30",
+      "to": "intfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate the marked simplex densities.",
+      "from": "rankfixed30",
+      "to": "intfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract discarded positive ranks.",
+      "from": "rankfixed30",
+      "to": "forcedfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the directed margins.",
+      "from": "intfixed30",
+      "to": "forcedfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Divide by the upper reference bound.",
+      "from": "forcedfixed30",
+      "to": "fixedopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control selected indices using the product sieve.",
+      "from": "forcedfixed30",
+      "to": "highfixed30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Group the indices by the least prime.",
+      "from": "highfixed30",
+      "to": "leastgroup30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the complete group with summable error.",
+      "from": "edgeprime30",
+      "to": "leastgroup30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Transfer the excess to a deficit on residual composites.",
+      "from": "leastgroup30",
+      "to": "rowdef30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Supply the lower bound before grouping.",
+      "from": "forcedfixed30",
+      "to": "rowdef30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require one upper estimate on a sequence of dyads.",
+      "from": "rowdef30",
+      "to": "rowdefopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify quotient exclusions and ordering.",
+      "from": "leastgroup30",
+      "to": "rowcheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare all twelve finite weighted sums.",
+      "from": "rankfixed30",
+      "to": "rowcheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Update the scope of the unrestricted p−1 comparison.",
+      "from": "large30",
+      "to": "predecessor30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the common prime but admit all rough quotient ranks.",
+      "from": "leastgroup30",
+      "to": "allrows30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the level at both sieve signs.",
+      "from": "bfirows30",
+      "to": "allrows30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the candidate mass by rank summation.",
+      "from": "allrows30",
+      "to": "ratioall30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Average over a short quotient block origin.",
+      "from": "ratioall30",
+      "to": "localpair30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the ratio to the squared lower bound.",
+      "from": "localpair30",
+      "to": "paircriterion30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep both axes short and require both positions distinct.",
+      "from": "ratioall30",
+      "to": "cellrect30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the unique least factors.",
+      "from": "cellrect30",
+      "to": "quadprime30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound repeated vertices before the fourth root.",
+      "from": "cellrect30",
+      "to": "lowrows30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test the retained entries against F.",
+      "from": "dualrect30",
+      "to": "lowrows30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use separate concavity to average residue vectors.",
+      "from": "dualrect30",
+      "to": "macro30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control small classes separately.",
+      "from": "lowrows30",
+      "to": "correctrect30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Recover Γ after averaging both origins.",
+      "from": "macro30",
+      "to": "correctrect30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use nonzero distinct differences to separate the curves.",
+      "from": "cellrect30",
+      "to": "gapupper30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Give the unconditional lower order for pairs.",
+      "from": "localpair30",
+      "to": "gapspread30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Give the unconditional lower order for rectangles.",
+      "from": "correctrect30",
+      "to": "gapspread30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the selected gap bounds by Cauchy.",
+      "from": "gapupper30",
+      "to": "gapspread30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Permit an arbitrary vanishing proportion of exceptional gaps.",
+      "from": "gapspread30",
+      "to": "rectcriterion30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Include the exact residue correction.",
+      "from": "correctrect30",
+      "to": "rectcriterion30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare finite local traces.",
+      "from": "dualrect30",
+      "to": "cyclecheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the compression inequality on sparse cells.",
+      "from": "lowrows30",
+      "to": "cyclecheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the gcd reconstruction including the finite threshold.",
+      "from": "quadprime30",
+      "to": "cyclecheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep two rows at a common integer quotient.",
+      "from": "quadprime30",
+      "to": "rawpair30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compute the reference at the actual prime gap.",
+      "from": "rawpair30",
+      "to": "ramcenter30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Expand the square before removing its repeated row.",
+      "from": "ramcenter30",
+      "to": "blockgram30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Reset the lower cutoff and return to ordinary distribution.",
+      "from": "ratioall30",
+      "to": "rowgain30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Preserve the gain at a shorter quadratic cost.",
+      "from": "rowgain30",
+      "to": "projectsmall30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use smooth harmonic weights and interval orthogonality.",
+      "from": "projectsmall30",
+      "to": "normsmall30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count the smooth terms in the projector.",
+      "from": "near30",
+      "to": "normsmall30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Enclose the integrals and the delay functions.",
+      "from": "normsmall30",
+      "to": "gaincheck30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Cauchy over all blocks.",
+      "from": "normsmall30",
+      "to": "centered30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the certified constant.",
+      "from": "gaincheck30",
+      "to": "centered30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Transfer the variance lower bound to the signed sum.",
+      "from": "blockgram30",
+      "to": "centered30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count four forms instead of eight.",
+      "from": "gapupper30",
+      "to": "gapsigned30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Discard every gap through L².",
+      "from": "gapsigned30",
+      "to": "centeropen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require an upper bound below the forced lower coefficient.",
+      "from": "centered30",
+      "to": "centeropen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace a uniform origin by arbitrary normalized row vectors.",
+      "from": "centered30",
+      "to": "adaptive30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the contributions on the omitted differences.",
+      "from": "gapsigned30",
+      "to": "adaptive30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Select the support arithmetically.",
+      "from": "adaptive30",
+      "to": "sparsegap30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the infimum over all permitted choices.",
+      "from": "adaptive30",
+      "to": "chooseopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Focus on a structured family of differences.",
+      "from": "sparsegap30",
+      "to": "chooseopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the local factors by full enumeration.",
+      "from": "ramcenter30",
+      "to": "centertrial30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Expand the signed quadratic form both ways.",
+      "from": "adaptive30",
+      "to": "centertrial30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Take a weighted mean over all possible centers.",
+      "from": "adaptive30",
+      "to": "invariant30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Average the Ramanujan sum over the other variable.",
+      "from": "ramcenter30",
+      "to": "localfull30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace the mean by a product of local densities.",
+      "from": "localfull30",
+      "to": "invariant30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the diagonal and evaluate the mixed term.",
+      "from": "invariant30",
+      "to": "fullsquare30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Restrict the variance to the rough quotient set.",
+      "from": "fullsquare30",
+      "to": "fixedmoment30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove primes below a second threshold.",
+      "from": "normsmall30",
+      "to": "doublecut30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Reserve a level for the smaller prime exclusion.",
+      "from": "projectsmall30",
+      "to": "roughproj30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the squared coefficient.",
+      "from": "doublecut30",
+      "to": "fixednorm30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control the two-index rounding errors.",
+      "from": "roughproj30",
+      "to": "fixednorm30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Cauchy on the surviving quotients.",
+      "from": "fixednorm30",
+      "to": "fixedsurplus30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain all admissible least-prime representations.",
+      "from": "rowgain30",
+      "to": "fixedsurplus30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Preserve its signed excess.",
+      "from": "fixedsurplus30",
+      "to": "roles30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a separate endpoint at each chosen subset.",
+      "from": "doublecut30",
+      "to": "roleprofile30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose mean minus individual score at each eligible position.",
+      "from": "roles30",
+      "to": "rolesave30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compute the first three positions.",
+      "from": "roleprofile30",
+      "to": "rolesave30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Enclose the three positive integrals.",
+      "from": "rolesave30",
+      "to": "rolecert30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the saving before Cauchy.",
+      "from": "rolesave30",
+      "to": "unitgain30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the directed bounds.",
+      "from": "rolecert30",
+      "to": "unitgain30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Return to the ordered four-prime count.",
+      "from": "fixedmoment30",
+      "to": "unitgain30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A bound of one would contradict the lower limit under finite twins.",
+      "from": "unitgain30",
+      "to": "unitopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a fixed selection within the same four-prime problem.",
+      "from": "unitgain30",
+      "to": "tworanks30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use full rows by imposing a strict least-factor boundary.",
+      "from": "rankfixed30",
+      "to": "tworanks30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Include the mark before distributing the remaining factors.",
+      "from": "bfirows30",
+      "to": "marklevel30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Charge the positive and negative errors separately.",
+      "from": "tworanks30",
+      "to": "clipped30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the two signs of the marked estimate.",
+      "from": "marklevel30",
+      "to": "clipped30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Extend the recursion to every possible mark count.",
+      "from": "intfixed30",
+      "to": "rankgrid30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Insert the outward enclosures.",
+      "from": "rankgrid30",
+      "to": "rankpair30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Cauchy and remove the repeated multiplier.",
+      "from": "clipped30",
+      "to": "rankpair30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the fixed sufficient comparison.",
+      "from": "rankpair30",
+      "to": "rankopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the two exponents with separate slack.",
+      "from": "maycap30",
+      "to": "licap30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Limit the larger cost to prime rows.",
+      "from": "maycap30",
+      "to": "rankcap30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use [13] only for the additional branch.",
+      "from": "licap30",
+      "to": "rankcap30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Estimate the ordered moment after selecting the larger scores.",
+      "from": "rankpair30",
+      "to": "rankcap30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test whether the upper bounds force the sign.",
+      "from": "rankcap30",
+      "to": "paritylow30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count the four forms in a fixed row.",
+      "from": "gapspread30",
+      "to": "deldiff30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "All rows have prime factors above the fourth root.",
+      "from": "tworanks30",
+      "to": "deldiff30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare gap removal with a rescaled restriction.",
+      "from": "deldiff30",
+      "to": "sparsediff30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Parseval to the finite prime coefficients.",
+      "from": "locfrac30",
+      "to": "sparsediff30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the required margin above 3.632.",
+      "from": "rankpair30",
+      "to": "sparsediffopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose moduli controlling the nonzero frequencies.",
+      "from": "sparsediff30",
+      "to": "sparsediffopen30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Enumerate the finite rows in both directions.",
+      "from": "tworanks30",
+      "to": "fourchecks30"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test orthogonality and the exact diagonal.",
+      "from": "sparsediff30",
+      "to": "fourchecks30"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "arc30",
+        "cal30",
+        "classes30",
+        "open30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "label30",
+        "four30",
+        "remove30",
+        "bandopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "model30",
+        "roughmean30",
+        "bias30",
+        "tune30",
+        "testrough30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "near30",
+        "increment30",
+        "testinc30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "edgeprime30",
+        "double30",
+        "atom30",
+        "capco30",
+        "deleteco30",
+        "coopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "lists30",
+        "avoid30",
+        "avoidopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "markfixed30",
+        "rankfixed30",
+        "forcedfixed30",
+        "fixedopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "forcedfixed30",
+        "leastgroup30",
+        "rowdef30",
+        "rowdefopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "bfirows30",
+        "allrows30",
+        "ratioall30",
+        "localpair30",
+        "paircriterion30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "bfirows30",
+        "allrows30",
+        "ratioall30",
+        "cellrect30",
+        "correctrect30",
+        "gapupper30",
+        "gapspread30",
+        "rectcriterion30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "ramcenter30",
+        "projectsmall30",
+        "normsmall30",
+        "centered30",
+        "gapsigned30",
+        "centeropen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "centered30",
+        "adaptive30",
+        "chooseopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "fixedmoment30",
+        "roughproj30",
+        "fixednorm30",
+        "fixedsurplus30",
+        "rolesave30",
+        "unitgain30",
+        "unitopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "tworanks30",
+        "marklevel30",
+        "clipped30",
+        "rankgrid30",
+        "rankpair30",
+        "rankopen30"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "rankpair30",
+        "sparsediff30",
+        "sparsediffopen30"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "source": "30-prime-factors-draft.typ"
+}

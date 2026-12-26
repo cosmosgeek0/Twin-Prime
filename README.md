@@ -4,6 +4,21 @@
 
 These papers study pairs of integers two apart. They were prepared with OpenAI Codex and have not been independently peer reviewed. **The signed lower bound needed to prove the twin prime conjecture remains open.**
 
+## Where to resume
+
+[Paper 30, pp. 131–152](30-prime-factors-draft.pdf#page=131) studies the primes $p$ and $r$ for which $pn-2$ and $rn-2$ are both prime. The common quotient $n$ is prime or a product of two distinct primes. The goal is to prove that $\pi_2(X)$ tends to infinity. A density formula is unnecessary.
+
+1. Start with (398)–(406). The four-prime count $F$ uses **ordered, distinct pairs** and the weight $w_n$ appears once. If twin primes are finite, the manuscript derives $\liminf F>3.6328$. Showing $F\le 3.632$ along an unbounded sequence would suffice.
+2. Check the size of the gap in (420) and (431). The upper bounds are 14.812 with the inputs of Theorem 21, 12.441 with the additional estimates in [11]–[12], and 12.129 conditional on the further preprint input [13]. The parity example on [page 148](30-prime-factors-draft.pdf#page=148) shows why the individual row bounds leave room for the excess.
+3. For the sparse version, see [pages 149–152](30-prime-factors-draft.pdf#page=149). Equation (462) controls the cost of restricting differences to one residue class. Its zero frequency retains the unknown second moment. The upper estimate in (464) is open.
+4. For an exact test capable of detecting a single pair, see [equation (145)](30-prime-factors-draft.pdf#page=48). Keep the correction for the second large factor.
+
+The [research map](30-research-map.json) lists the claims, dependencies and open tests for Paper 30. Each implication requires all its inputs, including the open ones. The map is an index for checking the arguments.
+
+Run `python3 -B 30-prime-factors-draft-checks.py` with Python 3.12 and NumPy. These finite checks verify identities and numerical enclosures. They do not verify the analytic estimates. The [source](30-prime-factors-draft.typ) uses Times New Roman and STIX Two Math.
+
+## Earlier work
+
 [Paper 29, pp. 121–140](29-divisor-products-draft.pdf#page=121) compares two centered sums on composite pairs. Theorem 28 estimates the relative error after counting each reduced frequency once. [Theorem 29 and equation (451)](29-divisor-products-draft.pdf#page=139) show that a nonempty set of twin pairs cannot cancel at a primitive frequency with the stated squarefree denominator. What remains is to prove a strict excess independently of the assumption that a pair exists.
 
 [Pages 78–120](29-divisor-products-draft.pdf#page=78) study short arithmetic progressions. The [matched samples](29-divisor-products-draft.pdf#page=114) show the effect of removing small denominators. [Page 115](29-divisor-products-draft.pdf#page=115) separates the contribution of the twin count from the remaining variation. The exact and asymptotic covariance tests behave differently on short intervals, as documented on pages 127–128 and 137–138. The checks require Python 3 and NumPy.
@@ -14,6 +29,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 30 · Prime factors and correlations at distance two | How often can two prime multipliers succeed at the same quotient? | [Working paper, 153 pp.](30-prime-factors-draft.pdf) · [Typst](30-prime-factors-draft.typ) · [Checks](30-prime-factors-draft-checks.py) · [Map](30-research-map.json) |
 | 29 · Divisor products beyond the square root and the variation at distance two | What can the covariance of divisor sums tell us about pairs at distance two? | [Working paper, 141 pp.](29-divisor-products-draft.pdf) · [Typst](29-divisor-products-draft.typ) · [Checks](29-divisor-products-draft-checks.py) |
 | 28 · Centering at successive prime factors | What variation in composite neighbor counts would be necessary if twins stopped? | [PDF, 213 pp.](28-centering-at-successive-primes.pdf) · [Typst](28-centering-at-successive-primes.typ) · [Checks](28-centering-at-successive-primes-checks.py) |
 | 27 · Rearranging prime indicators at distance two | Which measurements change when integers with the same local data are paired differently? | [PDF, 194 pp.](27-rearranging-prime-indicators.pdf) · [Typst](27-rearranging-prime-indicators.typ) · [Checks](27-rearranging-prime-indicators-checks.py) |
