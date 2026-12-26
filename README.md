@@ -6,7 +6,11 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Where to resume
 
-[Paper 31, One difference per quotient in a four-prime correlation](31-prime-gaps.pdf) is the latest working draft. It studies two prime multipliers $p,r$ for which $np-2$ and $nr-2$ are prime. Write $d=r-p$. The translated primes differ by $nd$. The two pairs at distance two are $d-1,d+1$ and $nd/2-1,nd/2+1$.
+[Paper 32, A signed formula on squarefree composites for a four-prime moment](32-signed-composites.pdf) gives a second way to compute the moment in Paper 31, up to an error that tends to zero. In [equation (24)](32-signed-composites.pdf#page=8), both translates are squarefree products of at least three primes, each prime factor at most $2\sqrt X\exp((\log X)^{1/3})$. The multiplier remains prime. The signed sum is taken before squaring. The unresolved target is equation (25). Check the squarefree expansion on pages 3–5 and the mean square on page 7. [Typst](32-signed-composites.typ) · [Finite checks](32-signed-composites-checks.py) · [Research map](32-research-map.json).
+
+## The original count and common differences
+
+[Paper 31, One difference per quotient in a four-prime correlation](31-prime-gaps.pdf) introduces the single-difference test. It studies two prime multipliers $p,r$ for which $np-2$ and $nr-2$ are prime. Write $d=r-p$. The translated primes differ by $nd$. The two pairs at distance two are $d-1,d+1$ and $nd/2-1,nd/2+1$.
 
 1. **Start with [pages 1–7](31-prime-gaps.pdf#page=1).** The target is infinitude. Equation (32) leaves only one possible signed difference per quotient. Its normalized count at most $3.632$ on a positive proportion of the auxiliary primes along arbitrarily large dyads would suffice. The residue is fixed at two across all rows.
 2. **Check the current upper estimate on [pages 53–59](31-prime-gaps.pdf#page=53).** Theorem 10 gives $\limsup(F+3.5\tau)<12.996$ for the original ordered count. It uses the classical bilinear estimates and the separated sieve of Paper 30. The lower test under a shortage of twins is $\liminf F>3.6328$. The upper estimate concerns $F$, not a pointwise cap on (32).
@@ -40,6 +44,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 32 · A signed formula on squarefree composites for a four-prime moment | Can the paired score be estimated using only composite translates? | [Working paper, 9 pp.](32-signed-composites.pdf) · [Typst](32-signed-composites.typ) · [Checks](32-signed-composites-checks.py) · [Map](32-research-map.json) |
 | 31 · One difference per quotient in a four-prime correlation | Which differences can support many pairs of prime translates at once? | [Working paper, 67 pp.](31-prime-gaps.pdf) · [Typst](31-prime-gaps.typ) · [Checks](31-prime-gaps-checks.py) · [Map](31-research-map.json) |
 | 30 · Prime factors and correlations at distance two | How often can two prime multipliers succeed at the same quotient? | [Working paper, 153 pp.](30-prime-factors-draft.pdf) · [Typst](30-prime-factors-draft.typ) · [Checks](30-prime-factors-draft-checks.py) · [Map](30-research-map.json) |
 | 29 · Divisor products beyond the square root and the variation at distance two | What can the covariance of divisor sums tell us about pairs at distance two? | [Working paper, 141 pp.](29-divisor-products-draft.pdf) · [Typst](29-divisor-products-draft.typ) · [Checks](29-divisor-products-draft-checks.py) |

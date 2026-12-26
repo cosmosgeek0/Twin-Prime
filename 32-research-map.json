@@ -1,0 +1,151 @@
+{
+  "goal": "inf",
+  "paper": "A signed formula on squarefree composites for a four-prime moment",
+  "status": "Working paper. Equation (25) is an open sufficient estimate.",
+  "source": "32-signed-composites.typ",
+  "checks": "32-signed-composites-checks.py",
+  "predecessor": "31-research-map.json",
+  "start": [
+    "comp32",
+    "compopen32"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "rankpair30",
+      "title": "Bound the two-rank ordered moment",
+      "claim": "The upper limit of F is below 14.812. If T=o(𝒵), the lower limit exceeds 3.6328, or 1.7181 times the ordinary reference. No moving lower cutoff is needed.",
+      "page": 131,
+      "anchor": "Theorem 21, (402)–(403), (419)–(420)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "single31",
+      "title": "Bound the prime count at that one admissible difference",
+      "claim": "For c=2 bound the sum (32) by 3.632 on a positive proportion of the moduli on arbitrarily large dyads. An exceptional modulus alone is insufficient.",
+      "page": 7,
+      "anchor": "(31)–(32)",
+      "role": "Open test",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "proj32",
+      "title": "Average a squarefree divisor sum",
+      "claim": "The combined level is below the square root by every fixed logarithmic power. The coefficient on the quotient may be selected by sign.",
+      "page": 3,
+      "anchor": "(9)–(16)",
+      "role": "Manuscript",
+      "source": "32",
+      "branch": "Signed composite translates"
+    },
+    {
+      "id": "support32",
+      "title": "Delete larger factors and balanced semiprimes",
+      "claim": "The divisor sum vanishes on composites with largest factor above 2X/R. The balanced rank-two exceptions cost O(L^(-2/3)) after normalization.",
+      "page": 6,
+      "anchor": "(17)–(19)",
+      "role": "Manuscript",
+      "source": "32",
+      "branch": "Signed composite translates"
+    },
+    {
+      "id": "ms32",
+      "title": "Recover the row scores in mean square",
+      "claim": "Interpolate the fourth moment against the signed error in (9), then use the two-form bound on balanced semiprime rows.",
+      "page": 7,
+      "anchor": "(20)–(22)",
+      "role": "Manuscript",
+      "source": "32",
+      "branch": "Signed composite translates"
+    },
+    {
+      "id": "comp32",
+      "title": "Recover the four-prime count",
+      "claim": "The signed composite-only ordered moment equals F with error O(L^(-2/3)). Retain negative terms before forming the pairs.",
+      "page": 8,
+      "anchor": "(23)–(24)",
+      "role": "Manuscript",
+      "source": "32",
+      "branch": "Signed composite translates"
+    },
+    {
+      "id": "compopen32",
+      "title": "Upper bound the signed composite correlation",
+      "claim": "Show liminf of the signed ordered correlation in (24) is at most 3.632. The sign information is still needed.",
+      "page": 8,
+      "anchor": "(25)",
+      "role": "Open test",
+      "source": "32",
+      "branch": "Signed composite translates"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Replace the prime translate by a signed divisor sum.",
+      "from": "rankpair30",
+      "to": "proj32"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate ranks using the squarefree restriction.",
+      "from": "proj32",
+      "to": "support32"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use arbitrary row signs.",
+      "from": "proj32",
+      "to": "ms32"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the exceptional inputs.",
+      "from": "support32",
+      "to": "ms32"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the diagonal in the square.",
+      "from": "ms32",
+      "to": "comp32"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the lower threshold for F.",
+      "from": "comp32",
+      "to": "compopen32"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a second expression for the shared moment.",
+      "from": "single31",
+      "to": "comp32"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "rankpair30",
+        "proj32",
+        "support32",
+        "ms32",
+        "comp32",
+        "compopen32"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}
