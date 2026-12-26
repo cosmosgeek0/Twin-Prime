@@ -1,0 +1,536 @@
+{
+  "goal": "inf",
+  "paper": "One difference per quotient in a four-prime correlation",
+  "status": "Research draft. Each path to infinitude still requires an open estimate.",
+  "source": "31-prime-gaps.typ",
+  "checks": "31-prime-gaps-checks.py",
+  "predecessor": "30-research-map.json",
+  "start": [
+    "single31",
+    "pricebfi31",
+    "both31",
+    "ranks31",
+    "common31",
+    "rankend31"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "rankpair30",
+      "title": "Bound the two-rank ordered moment",
+      "claim": "The upper limit of F is below 14.812. If T=o(𝒵), the lower limit exceeds 3.6328, or 1.7181 times the ordinary reference. No moving lower cutoff is needed.",
+      "page": 131,
+      "anchor": "Theorem 21, (402)–(403), (419)–(420)",
+      "role": "Manuscript",
+      "source": "30",
+      "branch": "Two ranks and sparse differences"
+    },
+    {
+      "id": "moment31",
+      "title": "Expand a centered square before applying the large sieve",
+      "claim": "For each Fourier frequency the complete fourth moment costs O(1/J²). The square has denominators at most 16H². The dual large sieve and a grid for the frequency give (19).",
+      "page": 4,
+      "anchor": "(17)–(24)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "transfer31",
+      "title": "Keep one translated difference in each quotient row",
+      "claim": "Uniformly in every nonzero class at almost all primes q in (2H,4H], the selected statistic agrees with F(3q) with a power saving. Only d=6j with |j|<q/2 and 6nj≡c can enter.",
+      "page": 3,
+      "anchor": "Theorem 1, (13)–(16)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "single31",
+      "title": "Bound the prime count at that one admissible difference",
+      "claim": "For c=2 bound the sum (32) by 3.632 on a positive proportion of the moduli on arbitrarily large dyads. An exceptional modulus alone is insufficient.",
+      "page": 7,
+      "anchor": "(31)–(32)",
+      "role": "Open test",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "lift31",
+      "title": "Lift low-denominator rational frequencies",
+      "claim": "Multiplication by primes outside the denominator range gives a gain of two logarithms in (42). The row coefficient enters only through its support and size.",
+      "page": 10,
+      "anchor": "(42)–(45)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "sift31",
+      "title": "Require two rough integers around the midpoint",
+      "claim": "The single-gap test survives sieving |nd/2±1| through X^(1/2500). With all rough quotient ranks, ≫X/log⁶X ordered prime pairs exist for every nonzero residue at almost all moduli.",
+      "page": 8,
+      "anchor": "Theorems 2–3, (33)–(54)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "pairprice31",
+      "title": "Upper bound with two prescribed factors",
+      "claim": "Adding one sixth for each pair of marked primes with scaled sum through 3.3 saves more than 0.0851949 on the upper first moment including twins. The four-prime upper bound is reduced to 14.472.",
+      "page": 15,
+      "anchor": "(55)–(66)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "tests31",
+      "title": "Test the congruence and directed costs",
+      "claim": "At X=2²¹ the selected differences match the full congruence counts across 687,572 row and residue choices. Integer sums verify the saving in (64).",
+      "page": 7,
+      "anchor": "(14), (64) and verification script",
+      "role": "Finite check",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "class31",
+      "title": "Impose a progression before taking the fourth moment",
+      "claim": "A grid shorter by s and a second moment of order 1/s give a summed mean error below X^(-0.0002) for s up to X^0.099.",
+      "page": 19,
+      "anchor": "Theorem 4, (67)–(74)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "vector31",
+      "title": "Sieve both neighbors in the same row",
+      "claim": "Separate linear sieves give a positive lower bound after excluding prime factors through X^(1/54) on both sides of nd/2.",
+      "page": 22,
+      "anchor": "Theorem 5, (75)–(84)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "chenblock31",
+      "title": "Force the difference to be one more than a Chen prime",
+      "claim": "On a dense block of prime hits, a positive trigonometric approximation to their autocorrelation pairs with the weighted Chen theorem.",
+      "page": 26,
+      "anchor": "Lemma 7, (88)–(97)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "chensingle31",
+      "title": "Transfer the Chen condition to a single possible gap",
+      "claim": "For almost all q and every nonzero c, obtain at least a constant times X/log^6 X distinct pairs with d−1 prime and Ω(d+1) at most two on (38).",
+      "page": 26,
+      "anchor": "Theorem 6, (85)–(87)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "charges31",
+      "title": "Price medium prime factors with a linear weight",
+      "claim": "At a=.06h, b=.97h and level exponent .998h the lower coefficient exceeds .004 after the charge. Multiplicities at charged primes are removed separately.",
+      "page": 33,
+      "anchor": "(102)–(113), (134)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "centering31",
+      "title": "Make the exclusion mean independent of the difference",
+      "claim": "Insert mutually exclusive random signs at primes dividing nu and average the multilinear lower weight. The centered functions vanish at n=0 and have zero mean over n.",
+      "page": 37,
+      "anchor": "(114)–(117)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "fourier31",
+      "title": "Control the signed polynomial before selection",
+      "claim": "Use the fourth moment of the Fourier error with a Selberg square in n. A uniform bound over dense multiplier cells permits row selection before the modulus.",
+      "page": 40,
+      "anchor": "(118)–(133)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "largescale31",
+      "title": "Supply enough unconditional hits near exponent one sixth",
+      "claim": "With .166 < log_X p ≤ .1661 and sieve level exponent .33385, Bombieri–Vinogradov supplies hits with P⁻(n)>X^.1669. Set h=.1659.",
+      "page": 46,
+      "anchor": "(136)–(139)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "both31",
+      "title": "Limit both ranks while retaining the Chen condition",
+      "claim": "At H=floor(X^.1659), obtain order X/log^8 X distinct translated prime pairs per nonzero class for almost all q. The two neighbors of nd/2 have at most ten factors each and sixteen in total.",
+      "page": 32,
+      "anchor": "Theorem 8, (98)–(101)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "manyd31",
+      "title": "Count the distinct differences supporting many pairs",
+      "claim": "At least a constant times H/log²X differences have at least a constant times X/(q log^6 X) representations each. Five exclusions in n give the matching upper order.",
+      "page": 48,
+      "anchor": "Theorem 9, (140)–(151)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "semionly31",
+      "title": "Separate prime and semiprime upper endpoints",
+      "claim": "Under finite twins the lower count persists with d+1 a product of two distinct primes. A little-oh upper estimate for the restricted count in (152) would suffice. It may be stronger than necessary.",
+      "page": 51,
+      "anchor": "(152)",
+      "role": "Open test",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "example31",
+      "title": "Check both endpoint ranks at q=193",
+      "claim": "The selected differences 12 and 84 occur at X=922360163421 with prime multipliers, prime translates and c=2. The upper endpoints are 13 and 85.",
+      "page": 52,
+      "anchor": "(153)–(156)",
+      "role": "Finite check",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "bilinear31",
+      "title": "Allow selection after observing the row scores",
+      "claim": "The original BFI bilinear estimates and their corrigendum yield the cap max(7/2,12/(3+2t),2/(1−t)). In the low range actual smaller modulus factors require a separate ordinary distribution step.",
+      "page": 53,
+      "anchor": "(158)–(166)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "pricebfi31",
+      "title": "Combine the negative mark coefficient before sifting",
+      "claim": "With k=3.5 and a paired mark cost K/3 for sums through 3.1 the discarded part has a fixed sign. The estimates give limsup(F+3.5τ)<12.996.",
+      "page": 59,
+      "anchor": "Theorem 10, (167)–(178)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "ranks31",
+      "title": "Retain just prime and semiprime quotients",
+      "claim": "At h=.1659 use p in (X^.16591,X^.16592] with least quotient prime >X^.166821. The lower coefficient exceeds 1.76683 and the cost of ranks three and four is below 1.76662. These are rows in (38), not necessarily (3).",
+      "page": 60,
+      "anchor": "Theorem 11, (179)–(184)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "common31",
+      "title": "Choose many differences before the auxiliary modulus",
+      "claim": "A sign depending on q and d in (133) gives total variation control, so up to X^.00001 good modulus and residue choices share order H/log²X differences.",
+      "page": 63,
+      "anchor": "Theorem 12, (185)–(187)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "rectangle31",
+      "title": "Force a growing common array of prime translates",
+      "claim": "For retained differences many dyads support at least X^.03 quotients with a common list of floor(.15 log X/log log X) disjoint pairs of multipliers.",
+      "page": 65,
+      "anchor": "(188)–(192)",
+      "role": "Manuscript",
+      "source": "31",
+      "branch": "One difference per quotient"
+    },
+    {
+      "id": "rankend31",
+      "title": "Exclude abundant rectangles with a semiprime upper endpoint",
+      "claim": "If twins are finite the common differences are eventually l₁l₂−1 with l₁l₂−2 prime after discarding squares. Find a strict bound that rules out this joint configuration.",
+      "page": 66,
+      "anchor": "(193)",
+      "role": "Open test",
+      "source": "31",
+      "branch": "One difference per quotient"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Use Fourier inversion and duality.",
+      "from": "moment31",
+      "to": "transfer31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Carry the conditional lower bound through the short window.",
+      "from": "rankpair30",
+      "to": "transfer31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require an upper bound at fixed class two.",
+      "from": "transfer31",
+      "to": "single31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Permit a Fourier shift on each row.",
+      "from": "transfer31",
+      "to": "sift31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count the sifted differences before fixing the residue.",
+      "from": "lift31",
+      "to": "sift31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the signed representatives.",
+      "from": "transfer31",
+      "to": "tests31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check numerical gain.",
+      "from": "pairprice31",
+      "to": "tests31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use shorter progressions and unit dual signs.",
+      "from": "moment31",
+      "to": "class31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the remainder over products of linear sieve weights.",
+      "from": "class31",
+      "to": "vector31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound low denominator Fourier terms.",
+      "from": "lift31",
+      "to": "vector31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek a mask independent of the quotient.",
+      "from": "transfer31",
+      "to": "chenblock31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Insert the positive difference mask in (17).",
+      "from": "chenblock31",
+      "to": "chensingle31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the uniform error (15).",
+      "from": "transfer31",
+      "to": "chensingle31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Charge the primes above the first cutoff.",
+      "from": "vector31",
+      "to": "charges31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Take expectations after inserting extra exclusions.",
+      "from": "charges31",
+      "to": "centering31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Kill singletons without losing rough quotient density.",
+      "from": "centering31",
+      "to": "fourier31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply restriction to the full autocorrelation.",
+      "from": "chenblock31",
+      "to": "fourier31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Transfer the signed polynomial including the mask.",
+      "from": "class31",
+      "to": "fourier31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose a fixed interval just below exponent one sixth.",
+      "from": "chensingle31",
+      "to": "largescale31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain four or fewer factors in the quotient.",
+      "from": "largescale31",
+      "to": "both31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove repeated charged primes and count.",
+      "from": "fourier31",
+      "to": "both31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Upper sieve the representations for each difference.",
+      "from": "both31",
+      "to": "manyd31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the multiplicities when separating the ranks.",
+      "from": "manyd31",
+      "to": "semionly31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the two possible ranks at a fixed modulus.",
+      "from": "semionly31",
+      "to": "example31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify the arithmetic by integer powers and trial division.",
+      "from": "tests31",
+      "to": "example31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Change the cap for rows chosen using observed hits.",
+      "from": "pairprice31",
+      "to": "bilinear31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Estimate the ordinary cost of every negative term.",
+      "from": "bilinear31",
+      "to": "pricebfi31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the full count bound to the sufficient threshold. The comparison still falls short.",
+      "from": "pricebfi31",
+      "to": "single31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a free slot between 3/14 and 3/7.",
+      "from": "bilinear31",
+      "to": "ranks31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Move the multiplier interval and discard two ranks.",
+      "from": "largescale31",
+      "to": "ranks31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Run the joint sieve on the retained population.",
+      "from": "both31",
+      "to": "ranks31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the same fixed exponent across all choices.",
+      "from": "ranks31",
+      "to": "common31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the upper bound without the auxiliary congruence.",
+      "from": "manyd31",
+      "to": "common31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply convexity on the dyads retaining many pairs.",
+      "from": "common31",
+      "to": "rectangle31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Distinguish the actual endpoints from the translated primes.",
+      "from": "rectangle31",
+      "to": "rankend31"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the uniform common set and disjoint multiplier pairs.",
+      "from": "semionly31",
+      "to": "rankend31"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "rankpair30",
+        "moment31",
+        "transfer31",
+        "single31"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "both31",
+        "manyd31",
+        "semionly31"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "both31",
+        "manyd31",
+        "ranks31",
+        "common31",
+        "rectangle31",
+        "rankend31"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}

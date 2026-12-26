@@ -6,6 +6,17 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Where to resume
 
+[Paper 31, One difference per quotient in a four-prime correlation](31-prime-gaps.pdf) is the latest working draft. It studies two prime multipliers $p,r$ for which $np-2$ and $nr-2$ are prime. Write $d=r-p$. The translated primes differ by $nd$. The two pairs at distance two are $d-1,d+1$ and $nd/2-1,nd/2+1$.
+
+1. **Start with [pages 1–7](31-prime-gaps.pdf#page=1).** The target is infinitude. Equation (32) leaves only one possible signed difference per quotient. Its normalized count at most $3.632$ on a positive proportion of the auxiliary primes along arbitrarily large dyads would suffice. The residue is fixed at two across all rows.
+2. **Check the current upper estimate on [pages 53–59](31-prime-gaps.pdf#page=53).** Theorem 10 gives $\limsup(F+3.5\tau)<12.996$ for the original ordered count. It uses the classical bilinear estimates and the separated sieve of Paper 30. The lower test under a shortage of twins is $\liminf F>3.6328$. The upper estimate concerns $F$, not a pointwise cap on (32).
+3. **Trace the new configurations from [Theorem 8](31-prime-gaps.pdf#page=32) to [Theorems 11–12](31-prime-gaps.pdf#page=60).** At $H=\lfloor X^{0.1659}\rfloor$ the draft obtains prime or semiprime quotients, $d-1$ prime, and $d+1$ with at most two prime factors. The two neighbors of $nd/2$ have at most ten factors each and sixteen in total, counted with multiplicity. These rows use (179), a different cutoff from (3).
+4. **Focus on [page 66](31-prime-gaps.pdf#page=66).** Finitely many twins would force the common differences to support (193) with a composite upper endpoint after discarding squares. To use this route, find an upper bound incompatible with the multiplicities and common sets in (185)–(192). Counting all candidates by order of magnitude alone leaves room for both ranks. [Page 52](31-prime-gaps.pdf#page=52) exhibits both outcomes at the same modulus.
+
+The [research map](31-research-map.json) connects the tests to their prerequisites and the earlier [Paper 30 map](30-research-map.json). Run `python3 -B 31-prime-gaps-checks.py` with Python 3.12 and NumPy to replay the arithmetic, including the two examples, the cost of the weighted sieve and the rank comparison. The calculations check finite statements only. The [Typst source](31-prime-gaps.typ) uses Times New Roman and STIX Two Math.
+
+## Paper 30 and its inputs
+
 [Paper 30, pp. 131–152](30-prime-factors-draft.pdf#page=131) studies the primes $p$ and $r$ for which $pn-2$ and $rn-2$ are both prime. The common quotient $n$ is prime or a product of two distinct primes. The goal is to prove that $\pi_2(X)$ tends to infinity. A density formula is unnecessary.
 
 1. Start with (398)–(406). The four-prime count $F$ uses **ordered, distinct pairs** and the weight $w_n$ appears once. If twin primes are finite, the manuscript derives $\liminf F>3.6328$. Showing $F\le 3.632$ along an unbounded sequence would suffice.
@@ -29,6 +40,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 31 · One difference per quotient in a four-prime correlation | Which differences can support many pairs of prime translates at once? | [Working paper, 67 pp.](31-prime-gaps.pdf) · [Typst](31-prime-gaps.typ) · [Checks](31-prime-gaps-checks.py) · [Map](31-research-map.json) |
 | 30 · Prime factors and correlations at distance two | How often can two prime multipliers succeed at the same quotient? | [Working paper, 153 pp.](30-prime-factors-draft.pdf) · [Typst](30-prime-factors-draft.typ) · [Checks](30-prime-factors-draft-checks.py) · [Map](30-research-map.json) |
 | 29 · Divisor products beyond the square root and the variation at distance two | What can the covariance of divisor sums tell us about pairs at distance two? | [Working paper, 141 pp.](29-divisor-products-draft.pdf) · [Typst](29-divisor-products-draft.typ) · [Checks](29-divisor-products-draft-checks.py) |
 | 28 · Centering at successive prime factors | What variation in composite neighbor counts would be necessary if twins stopped? | [PDF, 213 pp.](28-centering-at-successive-primes.pdf) · [Typst](28-centering-at-successive-primes.typ) · [Checks](28-centering-at-successive-primes-checks.py) |
