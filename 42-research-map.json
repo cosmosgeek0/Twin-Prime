@@ -1,0 +1,300 @@
+{
+  "goal": "inf",
+  "paper": "Three shifted primes and the missing fourth value",
+  "status": "Research draft. Theorem 3 and the upper bound in Theorem 2 are unconditional. Theorem 1 and the matching lower bound use Pouly (9). A small fourth-value loss at arbitrarily large prime inputs remains open.",
+  "source": "42-three-shifted-primes.typ",
+  "predecessor": "41-research-map.json",
+  "start": [
+    "force42",
+    "loss42",
+    "cover42",
+    "three42"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "source39",
+      "title": "Find an independent lower bound at depth zero",
+      "claim": "The contribution from all positive lengths is determined, but the term B_0 still needs a lower bound on unbounded scales. A nonnegative full signed sum at one sufficiently small negative argument on arbitrarily large dyads would suffice and would give more than infinitude.",
+      "page": 2,
+      "anchor": "(6) and final discussion on p. 15",
+      "role": "Open test",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "lower41",
+      "title": "Linear minorants cannot force a positive total",
+      "claim": "Even if the inequality is imposed only at genuine primes, any minorant in the specified space has nonpositive total. The second-moment inequality bounds concentration on rough mates.",
+      "page": 10,
+      "anchor": "(33)–(34)",
+      "role": "Obstruction",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "rigid41",
+      "title": "Separate exact arithmetic from real moment matching",
+      "claim": "Unique factorization forces rational weights preserving the total first log moment to be identically one. This prevents real reweighting within rational weights but cannot force a twin when none is assumed.",
+      "page": 13,
+      "anchor": "(40)",
+      "role": "Obstruction",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "three42",
+      "title": "Count three prime values",
+      "claim": "With (9) assumed, the product-weighted count of ac+h, bd+h, g·c·d+h has a uniform singular series with a power saving in log D.",
+      "page": 2,
+      "anchor": "Theorem 1, (2)–(4)",
+      "role": "Conditional",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "cover42",
+      "title": "Cover composite neighbors from finitely many primes",
+      "claim": "For each nonterminal prime outside a finite set, the neighbor is a smaller seed neighbor multiplied by one or two ratios of arbitrarily large composite neighbors. None of the individual terms is divisible by the target.",
+      "page": 3,
+      "anchor": "Theorem 3, (7)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "links42",
+      "title": "Choose simultaneous prime values twice",
+      "claim": "Arrange the coordinate pairs by small residues. Maynard supplies common multipliers coprime to a fixed product. Finite Ramsey selection gives both links on one pair, including repeated coordinates.",
+      "page": 4,
+      "anchor": "(8)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "assume42",
+      "title": "State exactly what is assumed",
+      "claim": "Use the proposed comparison of Pouly, Proposition 2.2 with the explicit support in §11. After setting v=gd, the two masks depend separately on c and v.",
+      "page": 5,
+      "anchor": "(9)–(11)",
+      "role": "Hypothesis",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "restrict42",
+      "title": "Keep the short prime condition",
+      "claim": "Apply a second sieve to the excluded multipliers with too few distinguished factors. The cardinality estimate alone would lose the prime density.",
+      "page": 7,
+      "anchor": "(12)–(15)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "model42",
+      "title": "Compare the true central prime to the presieve",
+      "claim": "Sieve the two prime forms in d before removing excluded c. The remaining weights allow the assumed comparison. Count higher powers by the number of divisors.",
+      "page": 8,
+      "anchor": "(16)–(17)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "local42",
+      "title": "Keep the single common residue pair",
+      "claim": "The two lines and hyperbola in the local count have a common point exactly at the good primes dividing ab+gh. Dropping it changes the singular series.",
+      "page": 10,
+      "anchor": "(18)–(20)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "lower42",
+      "title": "Sum disjoint scales for a rational",
+      "claim": "Use Theorem 1 on ac+h, d+h, Bcd+h with a=A. The sum of the dyadic contributions supplies the factor log log X under (9).",
+      "page": 11,
+      "anchor": "(21)–(23)",
+      "role": "Conditional",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "upper42",
+      "title": "Exclude a repeated prime before sieving",
+      "claim": "The unconditional upper bound splits A between the two numerator factors, excludes Q=R and averages the determinant correction over the shorter variable.",
+      "page": 12,
+      "anchor": "(24)–(26)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "isolated42",
+      "title": "Exclude all fixed close gaps",
+      "claim": "For any fixed distance k, triples in which even one prime has another prime within k contribute O(X/log² X) unconditionally. Assuming (9), the full order persists among the remaining triples.",
+      "page": 13,
+      "anchor": "Theorem 4, (27)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "loss42",
+      "title": "Identify the exact dependence on p+2",
+      "claim": "The normalized local loss is 1/(p²+p+2) on twin starts and at least 1/(p+2) otherwise. This algebra is unconditional. Estimate (9) is needed to transfer it to the prime triple count.",
+      "page": 14,
+      "anchor": "(28)–(32)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "limits42",
+      "title": "Take one limit at a time",
+      "claim": "The fixed moments have a limiting Euler product of order 1/log j. The proof fixes j before sending the prime scale to infinity.",
+      "page": 15,
+      "anchor": "(33)–(35)",
+      "role": "Obstruction",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "moving42",
+      "title": "Identify the two moment regimes",
+      "claim": "Subpower moments have the Euler prediction by a randomly selected sieve. Throughout x≤j≤x^(3/2), the genuine mean equals the fraction of twin starts to O(1/log² x). The Euler extrapolation fails on at least one of the two end scales.",
+      "page": 16,
+      "anchor": "(36)–(37)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "force42",
+      "title": "Force an individual prime into the smaller range",
+      "claim": "Show Δ(p)<1/(p+2) for an unbounded set of primes, or directly rule out eventual compositeness. The three-prime counts retain the factors of p+2. Substituting a large moving moment into the fixed-moment formula would assume a quantitative supply.",
+      "page": 17,
+      "anchor": "(37)",
+      "role": "Open test",
+      "source": "42",
+      "branch": "Three shifted primes and the fourth value"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Use actual integer products of shifted primes.",
+      "from": "rigid41",
+      "to": "links42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Select at most one fewer than a Ramsey number of seeds per class.",
+      "from": "links42",
+      "to": "cover42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A prime cannot have the displayed product representation.",
+      "from": "cover42",
+      "to": "force42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pass from single-prime observations to a joint count.",
+      "from": "lower41",
+      "to": "assume42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The precise exceptional set matters on a sparse prime support.",
+      "from": "assume42",
+      "to": "restrict42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound both contributions from excluded multipliers.",
+      "from": "restrict42",
+      "to": "model42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use two separate progression estimates and retain each local condition.",
+      "from": "model42",
+      "to": "local42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Normalize by the three prime densities.",
+      "from": "local42",
+      "to": "three42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use uniformity over dyadic scales.",
+      "from": "three42",
+      "to": "lower42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the order of magnitude independently from above.",
+      "from": "lower42",
+      "to": "upper42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Specialize to h=2, g=a=1 and b=p.",
+      "from": "local42",
+      "to": "loss42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Average only at fixed powers before studying large powers.",
+      "from": "loss42",
+      "to": "limits42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sieve one additional form in the large or small coordinate.",
+      "from": "upper42",
+      "to": "isolated42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Counting the three primes can succeed after excluding all twins.",
+      "from": "isolated42",
+      "to": "force42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use positive sieve weights at small powers and two-form upper bounds at large powers.",
+      "from": "limits42",
+      "to": "moving42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "An independent estimate is needed at the joint limit.",
+      "from": "moving42",
+      "to": "force42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A small loss would yield a terminal starting prime.",
+      "from": "force42",
+      "to": "source39"
+    }
+  ],
+  "rules": []
+}

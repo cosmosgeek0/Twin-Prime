@@ -8,6 +8,16 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 42, Three shifted primes and the missing fourth value](42-three-shifted-primes.pdf) studies the four numbers $ab+2,ad+2,bc+2,cd+2$. With $a=1$ and $b=p$ prime the first is $p+2$. In the predicted frequency for the other three to be prime, every odd prime dividing $p+2$ removes one residue pair. [Equations (28)–(32)](42-three-shifted-primes.pdf#page=14) isolate the resulting loss. What remains is to force one prime above every cutoff with loss below $1/(p+2)$. [Pages 15–17](42-three-shifted-primes.pdf#page=15) prove that the fixed-moment prediction fails on at least one of two growing scales.
+
+**Unconditional results.** [Theorem 3](42-three-shifted-primes.pdf#page=3) uses Maynard's theorem and finite Ramsey selection to express each composite neighbor outside a finite set through a smaller one and at most two ratios of arbitrarily large composite neighbors. No term is divisible by the target. The upper bound in [Theorem 2](42-three-shifted-primes.pdf#page=12) also holds unconditionally. [Theorem 4](42-three-shifted-primes.pdf#page=13) bounds the contribution of all triples containing a prime within any fixed distance of another prime by $O(X/(\log X)^2)$.
+
+**Conditional results.** The three-prime asymptotic and the lower bound in Theorem 2 use [Pouly's proposed estimate](https://hexagonmath.org/pdf/2612.08594v1#page=5) with the [specific support on pages 5–7 of Paper 42](42-three-shifted-primes.pdf#page=5). For a fixed positive rational $A/B$ in lowest terms and fixed nonzero shift $h$ coprime to $AB$, the resulting count of distinct-prime representations $(P-h)(Q-h)/(R-h)=A/B$ with $X<R\le 2X$ has order $X\log\log X/(\log X)^2$. The proof keeps the condition at the smaller prime when discarding exceptional multipliers.
+
+[Source](42-three-shifted-primes.typ) · [Research map](42-research-map.json).
+
+## What matching progression counts can miss
+
 [Paper 41, Exact progression counts after removing twin endpoints](41-prime-weights.pdf) rules out a class of linear lower bounds. On the genuine primes in a dyadic interval, a nonnegative real weight can give zero to every twin endpoint while matching ordinary counts and the first two logarithmic moments exactly. [Pages 1–2](41-prime-weights.pdf#page=1) specify the simultaneous progression moduli, short intervals, and the factor information retained on both sides.
 
 One weight can even match products of up to $\lfloor(\log\log X)^2\rfloor$ of the specified observations. The weights change individual prime masses and remove some composite mates as well. For the whole class of observed functions, Theorem 2 shows that rough composite mates alone carry the full order of the squared mass. [Pages 10–13](41-prime-weights.pdf#page=10) show why that matters. A proof relying on the specified linear data alone would have to remain valid under this change. Arithmetic information outside that space is still available. The theorem uses classical results and does not require the recent marked comparison.
