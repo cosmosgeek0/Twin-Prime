@@ -402,5 +402,132 @@
     "input": "C=F−P, with f flat through 1/3 and zero after 0.45. The two short products are in [X^(1/3)/2,X^(1/2−δ)].",
     "forced": "A correlation ≥cX/(log X)^4 in magnitude on mn−qy=2, for at least c(log X)^2 pairs of short dyads separated by a fixed power of X, with both long residuals satisfying (D2). Each mixed term is negligible by the additive large sieve.",
     "open": "Exclude the simultaneous long residuals on the actual unequal boxes. The determinant-one announcement and the single-column estimate have different hypotheses."
+  },
+  "transfer": {
+    "source": "determinant-transfer.md",
+    "basedOn": "README.md#the-four-weights-a-last-twin-pair-would-force",
+    "status": "A deduction from hypothetical finiteness. Ruling out (D8) is open.",
+    "nodes": [
+      {
+        "id": "splitD4",
+        "title": "Remove the exceptional products with their signs",
+        "claim": "Move the cutoff close to one half. A signed sieve estimate removes the exceptional rough cofactor before taking absolute values. Both long indicators can be chosen with at least two prime slots.",
+        "page": null,
+        "role": "Manuscript",
+        "anchor": "Signed removal",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "powerD4",
+        "title": "Subtract a rational-frequency model",
+        "claim": "The two long residuals satisfy (D2) and a power saving at all additive frequencies on each interval. The divisor bound in (D4) replaces the old unit bound.",
+        "page": null,
+        "role": "Manuscript",
+        "anchor": "(D4)",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "gaussD5",
+        "title": "Use the phase at shift two",
+        "claim": "The hybrid large sieve treats the nonconstant rational modes. In the remaining mode a Gauss sum gives a saving at large denominators. This controls the mixed terms of the new projection.",
+        "page": null,
+        "role": "Manuscript",
+        "anchor": "(D5)–(D6)",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "shortD7",
+        "title": "Choose single primes on the short sides",
+        "claim": "With a second splitting, both short factors can be taken prime, of size between X^η/2 and X^(1/3−δ), while both long prime products still split.",
+        "page": null,
+        "role": "Manuscript",
+        "anchor": "Second split",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "traceD7",
+        "title": "Keep only one function",
+        "claim": "A last pair forces the fourth matrix moment to be at least a constant times N²/log⁹ X, with the same long residual on every row. Zero differences can be removed.",
+        "page": null,
+        "role": "Manuscript",
+        "anchor": "(D7)",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "stepsD8",
+        "title": "Keep both differences small",
+        "claim": "Partition the two progressions into blocks and average their origins. A last pair forces a positive weighted sum over nonzero differences even for polylogarithmic block lengths.",
+        "page": null,
+        "role": "Manuscript",
+        "anchor": "(D8)",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "jointD8",
+        "title": "Exclude the contribution from distinct entries",
+        "claim": "The unresolved sum is a product of four evaluations of one and the same residual with determinant sjk. The entries, the exact displacement and the simultaneous size ranges must be kept.",
+        "page": null,
+        "role": "Requirement",
+        "anchor": "After (D8)",
+        "source": "projection",
+        "branch": "Unequal factors at shift two"
+      }
+    ],
+    "edges": [
+      {
+        "kind": "feeds",
+        "detail": "Retain the sign while discarding the prime long sides.",
+        "from": "inverseD1",
+        "to": "splitD4"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Use both groups in the bilinear Fourier estimate.",
+        "from": "splitD4",
+        "to": "powerD4"
+      },
+      {
+        "kind": "feeds",
+        "detail": "The projected residual satisfies both required bounds.",
+        "from": "powerD4",
+        "to": "gaussD5"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Transfer the original correlation after choosing the prime slots.",
+        "from": "gaussD5",
+        "to": "shortD7"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Apply the operator norm bound and Brun–Titchmarsh.",
+        "from": "shortD7",
+        "to": "traceD7"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Average the block origins before bounding zero differences.",
+        "from": "traceD7",
+        "to": "stepsD8"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Keep the same function across the moduli.",
+        "from": "stepsD8",
+        "to": "jointD8"
+      },
+      {
+        "kind": "feeds",
+        "detail": "An incompatible upper bound along an unbounded sequence would rule out a last pair.",
+        "from": "jointD8",
+        "to": "dyad"
+      }
+    ]
   }
 }

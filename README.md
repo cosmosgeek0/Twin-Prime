@@ -6,15 +6,17 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–42, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,954 entries with 3,080 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–42, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,961 entries with 3,088 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. For the latest proof attempt, go to [the four weights a last twin pair would force](#the-four-weights-a-last-twin-pair-would-force).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. For the latest deduction, see [the determinant at shift two](determinant-transfer.md).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
-**Start with [equation (55) on page 24 of Paper 42](42-three-shifted-primes.pdf#page=24).** Take $n=p+2$ with $p$ prime and $x<p\le 2x$. For the cutoffs and sets defined in [(38)–(40)](42-three-shifted-primes.pdf#page=18), the unconditional formula is
+**The current argument continues in [Two composite factors and the determinant at shift two](determinant-transfer.md).** Starting from [the four-weight calculation](#the-four-weights-a-last-twin-pair-would-force), the deduction removes the cases with a prime long factor. Both remaining weights admit power savings against every additive frequency. [Equations (D7)–(D8)](determinant-transfer.md#a-single-signed-sum) show what a last pair would force in a sum involving only one of those weights, evaluated four times. Bounding that signed sum with its exact displacement remains open.
+
+**Earlier reduction.** See [equation (55) on page 24 of Paper 42](42-three-shifted-primes.pdf#page=24). Take $n=p+2$ with $p$ prime and $x<p\le 2x$. For the cutoffs and sets defined in [(38)–(40)](42-three-shifted-primes.pdf#page=18), the unconditional formula is
 
 ```math
 \pi_2(2x)-\pi_2(x)=2N_3-\sum_{n\in\mathcal B\cup\mathcal D} A_D(n)+o(x/\log^2 x),
