@@ -479,6 +479,10 @@
     "detresume": {
       "title": "The four weights a last twin pair would force",
       "url": "https://github.com/cosmosgeek0/Twin-Prime/blob/2d171a399e9f633f236f529b527de55a137a946e/README.md#the-four-weights-a-last-twin-pair-would-force"
+    },
+    "projection": {
+      "title": "Two composite factors and the determinant at shift two",
+      "url": "https://github.com/cosmosgeek0/Twin-Prime/blob/99361906ac519fbea18f6805072e47daf275e1f6/determinant-transfer.md"
     }
   },
   "nodes": [
@@ -20020,6 +20024,76 @@
       "role": "Requirement",
       "source": "detresume",
       "branch": "A determinant at the fixed shift"
+    },
+    {
+      "id": "splitD4",
+      "title": "Remove the exceptional products with their signs",
+      "claim": "Move the cutoff close to one half. A signed sieve estimate removes the exceptional rough cofactor before taking absolute values. Both long indicators can be chosen with at least two prime slots.",
+      "page": null,
+      "role": "Manuscript",
+      "anchor": "Signed removal",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
+    },
+    {
+      "id": "powerD4",
+      "title": "Subtract a rational-frequency model",
+      "claim": "The two long residuals satisfy (D2) and a power saving at all additive frequencies on each interval. The divisor bound in (D4) replaces the old unit bound.",
+      "page": null,
+      "role": "Manuscript",
+      "anchor": "(D4)",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
+    },
+    {
+      "id": "gaussD5",
+      "title": "Use the phase at shift two",
+      "claim": "The hybrid large sieve treats the nonconstant rational modes. In the remaining mode a Gauss sum gives a saving at large denominators. This controls the mixed terms of the new projection.",
+      "page": null,
+      "role": "Manuscript",
+      "anchor": "(D5)–(D6)",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
+    },
+    {
+      "id": "shortD7",
+      "title": "Choose single primes on the short sides",
+      "claim": "With a second splitting, both short factors can be taken prime, of size between X^η/2 and X^(1/3−δ), while both long prime products still split.",
+      "page": null,
+      "role": "Manuscript",
+      "anchor": "Second split",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
+    },
+    {
+      "id": "traceD7",
+      "title": "Keep only one function",
+      "claim": "A last pair forces the fourth matrix moment to be at least a constant times N²/log⁹ X, with the same long residual on every row. Zero differences can be removed.",
+      "page": null,
+      "role": "Manuscript",
+      "anchor": "(D7)",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
+    },
+    {
+      "id": "stepsD8",
+      "title": "Keep both differences small",
+      "claim": "Partition the two progressions into blocks and average their origins. A last pair forces a positive weighted sum over nonzero differences even for polylogarithmic block lengths.",
+      "page": null,
+      "role": "Manuscript",
+      "anchor": "(D8)",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
+    },
+    {
+      "id": "jointD8",
+      "title": "Exclude the contribution from distinct entries",
+      "claim": "The unresolved sum is a product of four evaluations of one and the same residual with determinant sjk. The entries, the exact displacement and the simultaneous size ranges must be kept.",
+      "page": null,
+      "role": "Requirement",
+      "anchor": "After (D8)",
+      "source": "projection",
+      "branch": "Unequal factors at shift two"
     }
   ],
   "edges": [
@@ -38502,6 +38576,54 @@
       "detail": "If the required correlations cannot persist, the last-pair assumption fails.",
       "from": "inverseD1",
       "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the sign while discarding the prime long sides.",
+      "from": "inverseD1",
+      "to": "splitD4"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use both groups in the bilinear Fourier estimate.",
+      "from": "splitD4",
+      "to": "powerD4"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The projected residual satisfies both required bounds.",
+      "from": "powerD4",
+      "to": "gaussD5"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Transfer the original correlation after choosing the prime slots.",
+      "from": "gaussD5",
+      "to": "shortD7"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the operator norm bound and Brun–Titchmarsh.",
+      "from": "shortD7",
+      "to": "traceD7"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Average the block origins before bounding zero differences.",
+      "from": "traceD7",
+      "to": "stepsD8"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the same function across the moduli.",
+      "from": "stepsD8",
+      "to": "jointD8"
+    },
+    {
+      "kind": "feeds",
+      "detail": "An incompatible upper bound along an unbounded sequence would rule out a last pair.",
+      "from": "jointD8",
+      "to": "dyad"
     }
   ],
   "rules": [
@@ -42330,14 +42452,18 @@
   "scope": "Numbered project manuscripts 01–42 on primes at distance two. Proof claims and references are attributed, with numerical conditions interpreted in the conventions of their source.",
   "schema": "twin-prime-project/knowledge-graph/2",
   "research": {
-    "date": "27 December 2026",
+    "date": "28 December 2026",
     "focus": "dyad",
-    "title": "Can the simultaneous correlation persist?",
-    "question": "On mn−qy=2 each long residual is separately uniform on progressions and Mellin twists. A last pair would force a large joint correlation on a positive fraction of separated short dyads.",
-    "next": "Control the signed product with both long residuals present, using the separation of the two short scales. A one-column or three-weight estimate does not supply this.",
-    "update": "The GitHub continuation after Paper 42 gives the deduction D1–D3. Its final inverse estimate remains open.",
+    "title": "Can the four values stay correlated?",
+    "question": "If the twin pairs stop, (D8) forces a positive sum over nonzero differences even on short blocks. The same long weight occurs at all four arguments.",
+    "next": "Control the signed contribution in (D8) with both nonzero differences. The four arguments have determinant sjk and must be evaluated with the same function across all moduli.",
+    "update": "The determinant continuation gives the signed deletion, rational projection and trace argument. Each long prime-product indicator now has at least two slots. D4 replaces the old unit bound by a divisor bound.",
     "pinned": [
       "dyad",
+      "jointD8",
+      "stepsD8",
+      "traceD7",
+      "powerD4",
       "inverseD1",
       "jointD1",
       "longD2",
@@ -42369,6 +42495,9 @@
       "sparsediffopen30"
     ],
     "evidence": [
+      "splitD4",
+      "gaussD5",
+      "shortD7",
       "shiftD3",
       "mixedD2",
       "weighted42",
@@ -42692,16 +42821,17 @@
         24,
         25
       ],
-      "lastTests": "Archive at e72b08c compared with all 106 project files by Git object ID and size. All 42 numbered PDFs and their section links passed the offline check. The additional mean-square idea in this snapshot is unverified.",
-      "decision": "Control the signed product with both long residuals present, using the separation of the two short scales. A one-column or three-weight estimate does not supply this.",
+      "lastTests": "Compared the proof text, README and portable research map at 9936190. Reviewed mixed terms, pointwise losses, the second splitting range and diagonal costs. Internal mathematical review only.",
+      "decision": "Control the signed contribution in (D8) with both nonzero differences. The four arguments have determinant sjk and must be evaluated with the same function across all moduli.",
       "open": [
+        "jointD8",
         "inverseD1",
         "five42",
         "force42",
         "source39",
         "dyad"
       ],
-      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/e72b08c969ea52ff34a2574f309955551948f3a2",
+      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/99361906ac519fbea18f6805072e47daf275e1f6",
       "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/970cb0c814cfed14e00db813d444e9b15d5514cf",
       "files": {
         "30-prime-factors-draft.pdf": "26675020cfbd7bdbfa6c3e83142087c7fa7943c284159a043da27ae0292afa40",
@@ -42712,7 +42842,7 @@
         "31-prime-gaps.typ": "a3d2699aae8dfee6182bc17fc70bbee634108f957f275a2145cb05eb589c9b77",
         "31-prime-gaps-checks.py": "6dd747c7c7bc8c93617232cb8afed3e342cb6235ae5689dd47294ed25bd3db9a",
         "31-research-map.json": "b713713847ce9825fd0aac6eeb92cd41858dce80c27c4c805dc674bd62059033",
-        "README.md": "db2fbf49a55d4415e8ffacb8f05c6d084086dbd9193528f8dac95bf718237ae3",
+        "README.md": "e6b6f4c46d70409dda4087191ae54af5817cc3652226898fd832a78a0965b060",
         "32-signed-composites.pdf": "ab5e9e8492453eef5c23a32bf9eac67485f276bd231e1b8ec5e69325ffe72825",
         "32-signed-composites.typ": "e2b2f1d9b9e6e557652d7081192144b4e5e5a10075b84ade93f5f726e613330e",
         "32-signed-composites-checks.py": "b8f1a0ee38948a84291984341108d1e31cba66519ace5734687a9c091c1ac0f9",
@@ -42752,7 +42882,8 @@
         "41-research-map.json": "c62eb9a911b6509b9a80d83e6af0cf7e6b9f1c9bbc9141896e8510c2a357387d",
         "42-three-shifted-primes.pdf": "c1d31e8cc70227a0fd1e0f49a3a801bff7ca2a4db5cb4e530d1383c3b313e25e",
         "42-three-shifted-primes.typ": "03ef12e1f8dfb1aab5c83fb5f5cef14cd26924b5d4420a93fe9f174de862a6ee",
-        "42-research-map.json": "45d955026f8f9c388e73aa5acf563b6ce9287524d5382a5f185874a0ef7edb21"
+        "42-research-map.json": "3c2498732305b0a003a350f77df2d18c3f105f8007196da58d595facc1f2eecb",
+        "determinant-transfer.md": "a38ea5a73153f2011f67c327dc8cf0cff31ff40c9f2526b8b99ef52d0d6c813f"
       },
       "paper32Experiment": "import numpy as np, math\nfor e in [18,20,22]:\n X=1<<e; Y=2*X;L=math.log(X);R=int(math.sqrt(X)*math.exp(-L**(1/3)))\n spf=np.arange(Y+1,dtype=np.int32)\n for p in range(math.isqrt(Y),1,-1):spf[p*p::p]=p\n primes=np.flatnonzero(spf==np.arange(Y+1))[2:]\n rows={}; cases=0;signs=[0,0,0]\n for p0 in primes:\n  p=int(p0)\n  if p*p>=Y:break\n  for n in range((X+2)//p+1,Y//p+1):\n   j=int(spf[n]);k=n//j\n   if j<=math.isqrt(math.isqrt(Y)) or n*j<=Y or n**35*Y**4>X**35:continue\n   if k!=1 and (k==j or spf[k]!=k):continue\n   m=n*p-2\n   assert spf[m+2]==p\n   fs=[];v=m\n   while v>1:\n    z=int(spf[v]);fs.append(z);v//=z\n   if len(set(fs))<len(fs):continue\n   s=[(1,1)]\n   for f in fs:s+=[(a*f,-b) for a,b in s if a*f<=R]\n   A=sum(b for a,b in s)\n   q=int(len(fs)==1); E=int(len(fs)==2 and fs[0]>R)\n   B=-A if len(fs)>=3 and fs[-1]*R<=Y else 0\n   assert q+E-B==A\n   rows.setdefault(n,[]).append((q,E,A,B))\n   signs[1+int(B>0)-int(B<0)]+=1;cases+=1\n a=b=0\n for n,r in rows.items():\n  z=np.array(r,dtype=np.int64);P,E,T,B=z.sum(axis=0)\n  assert B-P==E-T\n  s=0\n  for i in range(len(r)):\n   c=r[i][3]\n   s+=c*sum(r[j][3] for j in range(len(r)) if i!=j)\n  assert s==B*B-z[:,3]@z[:,3]\n  if s<0:a+=1\n  if s>0:b+=1\n print('exponent, cutoff, squarefree inputs, rows, coefficient signs (-,0,+), signed pair rows (-,+):',e,R,cases,len(rows),signs,a,b)\n",
       "paper32Lemma": "Paper 32 after (23). Restrict Ω(m)≤15 log L. By Cauchy in p and uniqueness, the squared norm of the omitted row score is at most a constant times L⁴/X times the sum of 4^ω(m) over excluded squarefree m. Majorize by 3^(−15 log L) times the summatory twelve-fold divisor function. The bound L^(15−15 log 3) is o(L^(−4/3)), so the change in (24) is o(L^(−2/3)) using (8) and (23). This does not give a fixed rank cutoff.",
@@ -42775,7 +42906,7 @@
         "next": "Attack the exceptional prime-only event by finding a structural obstruction to (39) using information independent of the existence of a later root. Another route is to derive a necessary nonzero tail in (37) from the arithmetic of the genuine prime-to-factor transitions. Additional ratio identities are only valid after checking their label defect.",
         "source": "https://arxiv.org/pdf/1309.1124#page=3"
       },
-      "latestBranch": "Goal π₂(X)→∞ only. Read the repository README.md section The four weights a last twin pair would force (commit 440eeeb, formatting 2d171a3) and 42-three-shifted-primes.typ §8 (55)–(56). D1 is forced under finiteness for ≫log²X separated short scales M,Q between X^(1/3)/2 and X^(.5−δ); both long weights are centered prime products and D2 holds unconditionally. D3 and the mixed terms were audited. No proof of the joint cancellation. Thrubwell https://hexagonmath.org/pdf/2612.03390v1 p.3 announces only determinant 1 in a common box. Pouly https://hexagonmath.org/pdf/2612.09287v1 §4 has three weights; the quotient becomes a function of two columns. Next attack the full conditional covariance. For M<Q, m fixed, q=q0+mu, y=y0+mv, n=n0+y0u+q0v+muv. Both steps vary by powers; one needs cancellation for actual long weights on this entire rectangle. The Mellin detection has a surviving band t of order X even when both transforms are small.",
+      "latestBranch": "Goal π₂(X)→∞. Read determinant-transfer.md (locally temp/determinant-transfer.md) at 9936190 and the D1–D3 section of README.md. Moving the plateau and using a signed estimate removes prime long indicators. The projected residuals satisfy (D2) and (D4). The two short variables can be individual primes, so M<Q≪X^(1/3−δ), Q/M≫X^κ and N≫Q² by a power. (D7)–(D8) force a positive sum with one common b at n, n+jy, n+kq and n+jy+kq+jkm, mn−qy=s=±2. The product difference is sjk. The nonzero displacements may be restricted to polylogarithmic lengths or prescribed spacings. No bound excluding the actual joint correlation. Next work on the common origin in D8. Cancellation averaged over independent translations cannot replace the unshifted row pairing.",
       "completeCase35": "The argument cannot simply drop the strict-weight premise. Set h identically one. For the matrix M_{B,1} in (20) the column at b sums to Z(Y,B)−1_{d(b)=1}, with Z(Y,B)=∏_{Y<q≤B}(1−1/q)^{-1}. This follows from the exact same lift count, restricted to primes up to B. The spectral radius is at least the minimum column sum by applying the transpose to the all-ones vector. For B≥Q=∏_{5≤q≤Y}q the lower bound tends to infinity by the prime number theorem and Mertens. This part alone would not exclude moving B closer to Y.\n\nThere is a separate obstruction applying even to B just above Y. Uniformly as B→∞, the sum of 1/p over primes p>B whose mate is composite and has all factors ≤B has strictly positive lower limit. In the window B^1.05<p≤B^1.1 mark primes B^.2<q≤B^.3 with q|T(p). Each marked mate has q<B and complementary factor O(B^.9) below B, and is composite. On every full dyad [x,2x] in the window, the number of incidences is asymptotic to (log(3/2)) x/log x by Bombieri–Vinogradov in the two reduced classes modulo 6q, followed by reciprocal prime summation. The moduli are below x^.29. The multiplicity per prime is at most six. Thus summing 1/p over the marked primes in those dyads gives a positive constant lower bound. This is genuine input, with no terminal assumption. In the induction on page 9 any vector v with minimum entry at least one costs at least this much even at s≤1. The allowed cap r there shrinks to zero if one uses even the small-prime Euler product through B in the quadratic bound, as that product grows like a constant times log B. The same induction therefore cannot work merely by replacing the crude smooth-input estimate by the exact count or shrinking B relative to Q. It would need a different treatment of the joint nonlinear term or a different argument.",
       "resetAfter35": "Secondary route from Paper 35 (7)–(19), unweighted smooth multipliers only. Forced-return bound: before the empty set, expected steps with 1<d≤R through n ≤ n/2+O(R). After activation of ℓ, the ℓ−1 possible uniform resets give distinct finite return ranks, so the mean return time truncated at ℓ−1 is ≥ℓ/2 and E Nℓ≤2n/ℓ+2. At most one reset value can give a forced return. Sum E Nℓ/(ℓ−1) over 5≤ℓ≤R. Other returns without first activations have conditional odds ≤1 independently per coordinate, so any exact active set costs no more than the empty set. At most R such small nonempty products and total empty probability at most one. The finite result excludes a stationary infinite law with finite nonempty activations almost surely. The transfer to actual branching remains unproved. In the unweighted prime tree stripping small factors often leaves a composite, so a chain estimate alone cannot exclude a complete list.",
       "branch36": "The two-pair proof for J=1 is independent of the earlier manuscripts. The exact family on pages 8–11 uses Paper 34 on typical cofactor vectors. Under a finite alphabet the count of possible vectors is immediately polylogarithmic. The surplus at J=2 is jz+V(s_j)−V(p). For the typical family all its coordinates are nonpositive, as proved after (35). Focus on a coordinate that is small in the target. The example on p. 12 works for all J but does not scale. The proof needs no prescribed density of twin primes.",
@@ -42801,16 +42932,15 @@
         "temp/variance31.py": "twin prime tree/variance31.py"
       },
       "archiveResume": {
-        "state": "Work in progress. The determinant correlation in (D1) has not been excluded.",
-        "argument": "Use README.md, The four weights a last twin pair would force, together with Paper 42, equations (55)–(56). The mixed terms have been separated. The unresolved term has both long residuals on mn−qy=2 in unequal ranges.",
+        "state": "Open. No proof of infinitude claimed.",
+        "argument": "If the twin pairs stop, (D8) forces a positive sum over nonzero differences even on short blocks. The same long weight occurs at all four arguments.",
         "pending": [
-          "Unverified factor split. Move the cutoff close to 1/2. When the largest prime exceeds the midpoint and the input has a small prime factor, group those two factors together. The proposed removal of exceptional rough inputs needs a signed estimate before taking absolute values.",
-          "Unverified projection argument. Separate small rational frequencies of a long weight after a Mellin twist. The suggested calculation uses the multiplicative transform on units, a Gauss sum at shift two and a hybrid large sieve. It still needs a uniform estimate for both residuals at once.",
-          "Unverified mean-square argument at t of order N. In the single Mellin representation of b((qy+2)/m), expand the divisibility m | qy+2 in primitive characters. The suggested way to recover the factor √M is to use the character phase to return to the exact progression before averaging over the other short modulus. Check the terms with common factors and quantify any logarithmic saving. No checked derivation is available yet."
+          "Control the signed contribution in (D8) with both nonzero differences. The four arguments have determinant sjk and must be evaluated with the same function across all moduli.",
+          "The interrupted character-phase estimate recovers a factor √M in a mean-square calculation by returning to the progression before Cauchy. Its off-diagonal term still needs a strict saving. Do not use it as a completed joint bound."
         ],
-        "scope": "The three proposals are unfinished leads. None is an input to the published deductions."
+        "scope": "The first two proposals of the 27 December snapshot are now developed in the determinant continuation. It does not rely on the unfinished mean-square proposal."
       },
-      "determinantRelease": "https://github.com/cosmosgeek0/Twin-Prime/commit/2d171a399e9f633f236f529b527de55a137a946e"
+      "determinantRelease": "https://github.com/cosmosgeek0/Twin-Prime/commit/e72b08c969ea52ff34a2574f309955551948f3a2"
     }
   }
 }
