@@ -4,6 +4,12 @@
 
 These papers study pairs of integers two apart. They were prepared with OpenAI Codex and have not been independently peer reviewed. **The twin prime conjecture remains open in this project.**
 
+## Complete research archive
+
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–42, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,954 entries with 3,080 links. Earlier editions and source files remain available in this repository.
+
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. For the latest proof attempt, go to [the four weights a last twin pair would force](#the-four-weights-a-last-twin-pair-would-force).
+
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
