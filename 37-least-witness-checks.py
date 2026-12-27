@@ -1,4 +1,4 @@
-"""Exact finite checks for Paper 37. Use Python 3.10 or later."""
+"""Exact finite checks for Paper 37. Use Python 3.9 or later."""
 from collections import Counter
 from fractions import Fraction
 from math import isqrt, prod
@@ -79,7 +79,7 @@ for n in V:
     v = spf[t]
     a = 1 if v == t else kept[v]*kept[t//v]
     kept[n] = a
-    assert V[a] == Counter({5: V[n][5]})
+    assert V[a] == +Counter({5: V[n][5]})
     lost = {r:k for r,k in V[n].items() if r != 5}
     assert 2*a*prod((2*r-1)**k for r,k in lost.items()) <= (2*n-1)*2**sum(lost.values())
     outside += 1
@@ -107,7 +107,7 @@ for p in primes:
         else:
             row.subtract(V[v])
         t //= v
-    assert row == direct
+    assert all(k >= 0 for k in row.values()) and +row == direct
     tested += 1
 print("direct incidence rows",tested)
 
