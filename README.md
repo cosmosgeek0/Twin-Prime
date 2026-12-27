@@ -8,6 +8,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 40, Avoiding small primes along every branch of the descent](40-branch-avoidance.pdf) asks what a last twin pair would force at every fixed depth. [Theorem 1](40-branch-avoidance.pdf#page=2) gives an **unconditional** upper bound for primes whose trees continue splitting above a fixed cutoff. If the cutoff exceeds a last twin pair, this bound would cover the entire population that avoids the cutoff.
+
+Under [Hughes’s Theorems 12 and 36](https://arxiv.org/pdf/2612.15815v1#page=40), the same logarithmic exponent occurs even among trees where every vertex at depth $h-2$ reaches every prime from five through the cutoff two steps later. [Pages 11–12](40-branch-avoidance.pdf#page=11) give the distinction between continuing branches and early twin endpoints. Increasing the fixed depth in that construction does not contradict a last pair.
+
+[Source](40-branch-avoidance.typ) · [Research map](40-research-map.json).
+
+## The signed contribution
+
 [Paper 39, The first steps of a random descent to twin primes](39-random-descent.pdf) proves a signed asymptotic assuming [Hughes, Theorem 12](https://arxiv.org/pdf/2612.15815v1#page=5). The walk starts at a prime and stops as soon as its neighbor is prime. Depth zero counts twin endpoints exactly. For small fixed $t>0$, [equation (6)](39-random-descent.pdf#page=2) shows the contribution from positive depths to the average of $(-t)^D$ is strictly negative. The proof handles a large child by descending one more time and retaining every prime-power occurrence.
 
 **Why opposing signs do not force a new pair.** The positive and negative parts of the rescaled conditional means both diverge. The [single-pair identity on page 15](39-random-descent.pdf#page=15) proves this already happens for walks ending at 5 or 7. The missing input is independent control of the full mean, including the contribution at depth zero.
@@ -102,6 +110,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 40 · Avoiding small primes along every branch of the descent | What a last pair would imply at fixed depth | [Working paper, 12 pp.](40-branch-avoidance.pdf) · [Typst](40-branch-avoidance.typ) · [Map](40-research-map.json) |
 | 39 · The first steps of a random descent to twin primes | The signed contribution from paths of positive length under Hughes’s estimate | [Working paper, 15 pp.](39-random-descent.pdf) · [Typst](39-random-descent.typ) · [Map](39-research-map.json) |
 | 38 · Prescribing terminal counts in balanced prime products | Exact balanced comparisons under Hughes’s estimates | [Working paper, 13 pp.](38-balanced-products.pdf) · [Typst](38-balanced-products.typ) · [Checks](38-balanced-products-checks.py) · [Map](38-research-map.json) |
 | 37 · The least failed comparison in the prime descent | A single small witness and the cost of covering a whole interval | [Working paper, 10 pp.](37-least-witness.pdf) · [Typst](37-least-witness.typ) · [Checks](37-least-witness-checks.py) · [Map](37-research-map.json) |
