@@ -1,0 +1,252 @@
+{
+  "goal": "inf",
+  "paper": "Exact progression counts after removing twin endpoints",
+  "status": "Research draft. Actual primes can be reweighted to preserve the specified ordinary and logarithmic counts. Individual weights change, and the theorem does not decide infinitude.",
+  "source": "41-prime-weights.typ",
+  "predecessor": "40-research-map.json",
+  "start": [
+    "delete41",
+    "mass41",
+    "lower41",
+    "rigid41"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "marked39",
+      "title": "Mark the complementary factor",
+      "claim": "For each power qʲ dividing the mate, select the first occupied bands of the remaining factor. The coefficient after marking depends only on the cofactor, allowing Hughes’s stated Theorem 12.",
+      "page": 5,
+      "anchor": "(8)–(10), (18)–(19)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "source39",
+      "title": "Find an independent lower bound at depth zero",
+      "claim": "The contribution from all positive lengths is determined, but the term B_0 still needs a lower bound on unbounded scales. A nonnegative full signed sum at one sufficiently small negative argument on arbitrarily large dyads would suffice and would give more than infinitude.",
+      "page": 2,
+      "anchor": "(6) and final discussion on p. 15",
+      "role": "Open test",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "early40",
+      "title": "Locate the contribution excluded by continuous splitting",
+      "claim": "For h≥5 the count of primes in S_h differs from the count of twin endpoints by O(X/(log X)^3). There is no lower bound at the twin scale from this construction. Forcing a contribution from a new endpoint remains open.",
+      "page": 12,
+      "anchor": "(33)–(34)",
+      "role": "Open test",
+      "source": "40",
+      "branch": "Avoidance through all branches"
+    },
+    {
+      "id": "cells41",
+      "title": "Fix the exact observations",
+      "claim": "Each cell specifies the short interval, orientation and an increasing-prime record of the opposite neighbor through Z. Include every residue modulo each q≤Q and the first two logarithmic moments.",
+      "page": 1,
+      "anchor": "(1)–(3)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "delete41",
+      "title": "Remove all prime mates using real weights",
+      "claim": "A single real nonnegative weight on actual primes matches every stated count exactly. It vanishes on every endpoint whose mate has no small factor through X^δ and stays at one when the mate has a factor through Z.",
+      "page": 2,
+      "anchor": "Theorem 1, (4)–(7)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "exception41",
+      "title": "Keep the possible exceptional character",
+      "claim": "An averaged progression formula keeps the possible exceptional term in a common residue model. The smallest model density still exceeds the transfer error on the logarithmic scale.",
+      "page": 3,
+      "anchor": "(8)–(14)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "poly41",
+      "title": "Control the support of the polynomial",
+      "claim": "A product of squared Chebyshev polynomials detects blocks of prime divisors. Its expansion is supported below X^(1/10) and the coefficient cost is subexponential in the square root of log X.",
+      "page": 5,
+      "anchor": "(15)–(19)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "center41",
+      "title": "Center conditionally before transferring",
+      "claim": "Omit the intermediate primes of the exceptional conductor from the polynomial. Its centering then survives the character term while the omitted primes are handled separately.",
+      "page": 6,
+      "anchor": "(20)–(22)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "budget41",
+      "title": "Keep the cost per modulus small",
+      "claim": "Use the first crossing of D to include oversize smooth parts. Truncate the low sieve and keep each residue function through Q² in the exponential error budget.",
+      "page": 8,
+      "anchor": "(23)–(27)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "gram41",
+      "title": "Correct all the counts simultaneously",
+      "claim": "On a conditional product basis the weighted Gram matrix has a quantitative inverse. The final correction is uniformly tiny and preserves every zero.",
+      "page": 9,
+      "anchor": "(28)–(32)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "lower41",
+      "title": "Linear minorants cannot force a positive total",
+      "claim": "Even if the inequality is imposed only at genuine primes, any minorant in the specified space has nonpositive total. The second-moment inequality bounds concentration on rough mates.",
+      "page": 10,
+      "anchor": "(33)–(34)",
+      "role": "Obstruction",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "mass41",
+      "title": "Bound the contribution from genuine composite mates below and above",
+      "claim": "On the full progression span the squared mass on rough composite mates alone has the same order as the squared mass on all rough mates. The proof uses a divisor polynomial that requires a proper factor between Y and Y².",
+      "page": 11,
+      "anchor": "Theorem 2, (35)–(39)",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "powers41",
+      "title": "Preserve products of observations",
+      "claim": "One set of weights can match products of up to floor((log log X)²) original observations simultaneously. The larger Gram basis uses only moduli with prime factors through Z.",
+      "page": 12,
+      "anchor": "Section 7.2",
+      "role": "Manuscript",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    },
+    {
+      "id": "rigid41",
+      "title": "Separate exact arithmetic from real moment matching",
+      "claim": "Unique factorization forces rational weights preserving the total first log moment to be identically one. This prevents real reweighting within rational weights but cannot force a twin when none is assumed.",
+      "page": 13,
+      "anchor": "(40)",
+      "role": "Obstruction",
+      "source": "41",
+      "branch": "Simultaneous residue observations on actual primes"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Retain the unit possibility while testing a proposed lower bound.",
+      "from": "early40",
+      "to": "cells41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The marked mate terms remain pointwise unchanged.",
+      "from": "marked39",
+      "to": "cells41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Condition on all small-factor data.",
+      "from": "cells41",
+      "to": "exception41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Place the intermediate factors beyond Z.",
+      "from": "cells41",
+      "to": "poly41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the expectation in the independent residue model.",
+      "from": "poly41",
+      "to": "center41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the centered factor in the model exactly.",
+      "from": "center41",
+      "to": "budget41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the transfer error smaller than every cell loss.",
+      "from": "exception41",
+      "to": "budget41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the comparison to each matrix entry.",
+      "from": "budget41",
+      "to": "gram41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The multiplicative correction keeps the weights nonnegative.",
+      "from": "gram41",
+      "to": "delete41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the same real measure to the claimed minorant.",
+      "from": "delete41",
+      "to": "lower41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the full quadratic moment comparison on a genuine composite subset.",
+      "from": "lower41",
+      "to": "mass41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a larger basis and bound product moduli by Q to twice the degree.",
+      "from": "gram41",
+      "to": "powers41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Explain why unit prime weights carry additional information.",
+      "from": "delete41",
+      "to": "rigid41"
+    },
+    {
+      "kind": "feeds",
+      "detail": "An independent prime-mate lower bound needs more than these linear data.",
+      "from": "lower41",
+      "to": "source39"
+    }
+  ],
+  "rules": []
+}

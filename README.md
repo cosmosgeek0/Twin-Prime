@@ -8,6 +8,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 41, Exact progression counts after removing twin endpoints](41-prime-weights.pdf) rules out a class of linear lower bounds. On the genuine primes in a dyadic interval, a nonnegative real weight can give zero to every twin endpoint while matching ordinary counts and the first two logarithmic moments exactly. [Pages 1–2](41-prime-weights.pdf#page=1) specify the simultaneous progression moduli, short intervals, and the factor information retained on both sides.
+
+One weight can even match products of up to $\lfloor(\log\log X)^2\rfloor$ of the specified observations. The weights change individual prime masses and remove some composite mates as well. For the whole class of observed functions, Theorem 2 shows that rough composite mates alone carry the full order of the squared mass. [Pages 10–13](41-prime-weights.pdf#page=10) show why that matters. A proof relying on the specified linear data alone would have to remain valid under this change. Arithmetic information outside that space is still available. The theorem uses classical results and does not require the recent marked comparison.
+
+[Source](41-prime-weights.typ) · [Research map](41-research-map.json).
+
+## Avoidance in the full tree
+
 [Paper 40, Avoiding small primes along every branch of the descent](40-branch-avoidance.pdf) asks what a last twin pair would force at every fixed depth. [Theorem 1](40-branch-avoidance.pdf#page=2) gives an **unconditional** upper bound for primes whose trees continue splitting above a fixed cutoff. If the cutoff exceeds a last twin pair, this bound would cover the entire population that avoids the cutoff.
 
 Under [Hughes’s Theorems 12 and 36](https://arxiv.org/pdf/2612.15815v1#page=40), the same logarithmic exponent occurs even among trees where every vertex at depth $h-2$ reaches every prime from five through the cutoff two steps later. [Pages 11–12](40-branch-avoidance.pdf#page=11) give the distinction between continuing branches and early twin endpoints. Increasing the fixed depth in that construction does not contradict a last pair.
@@ -110,6 +118,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 41 · Exact progression counts after removing twin endpoints | A limitation of linear lower bounds on genuine primes | [Working paper, 14 pp.](41-prime-weights.pdf) · [Typst](41-prime-weights.typ) · [Map](41-research-map.json) |
 | 40 · Avoiding small primes along every branch of the descent | What a last pair would imply at fixed depth | [Working paper, 12 pp.](40-branch-avoidance.pdf) · [Typst](40-branch-avoidance.typ) · [Map](40-research-map.json) |
 | 39 · The first steps of a random descent to twin primes | The signed contribution from paths of positive length under Hughes’s estimate | [Working paper, 15 pp.](39-random-descent.pdf) · [Typst](39-random-descent.typ) · [Map](39-research-map.json) |
 | 38 · Prescribing terminal counts in balanced prime products | Exact balanced comparisons under Hughes’s estimates | [Working paper, 13 pp.](38-balanced-products.pdf) · [Typst](38-balanced-products.typ) · [Checks](38-balanced-products-checks.py) · [Map](38-research-map.json) |
