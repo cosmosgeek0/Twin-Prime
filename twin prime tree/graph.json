@@ -42692,7 +42692,7 @@
         24,
         25
       ],
-      "lastTests": "The determinant reduction was checked for prime-product support, progression estimates, Mellin uniformity and endpoint restrictions. The joint inverse estimate remains open.",
+      "lastTests": "Archive at e72b08c compared with all 106 project files by Git object ID and size. All 42 numbered PDFs and their section links passed the offline check. The additional mean-square idea in this snapshot is unverified.",
       "decision": "Control the signed product with both long residuals present, using the separation of the two short scales. A one-column or three-weight estimate does not supply this.",
       "open": [
         "inverseD1",
@@ -42701,7 +42701,7 @@
         "source39",
         "dyad"
       ],
-      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/2d171a399e9f633f236f529b527de55a137a946e",
+      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/e72b08c969ea52ff34a2574f309955551948f3a2",
       "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/970cb0c814cfed14e00db813d444e9b15d5514cf",
       "files": {
         "30-prime-factors-draft.pdf": "26675020cfbd7bdbfa6c3e83142087c7fa7943c284159a043da27ae0292afa40",
@@ -42805,10 +42805,12 @@
         "argument": "Use README.md, The four weights a last twin pair would force, together with Paper 42, equations (55)–(56). The mixed terms have been separated. The unresolved term has both long residuals on mn−qy=2 in unequal ranges.",
         "pending": [
           "Unverified factor split. Move the cutoff close to 1/2. When the largest prime exceeds the midpoint and the input has a small prime factor, group those two factors together. The proposed removal of exceptional rough inputs needs a signed estimate before taking absolute values.",
-          "Unverified projection argument. Separate small rational frequencies of a long weight after a Mellin twist. The suggested calculation uses the multiplicative transform on units, a Gauss sum at shift two and a hybrid large sieve. It still needs a uniform estimate for both residuals at once."
+          "Unverified projection argument. Separate small rational frequencies of a long weight after a Mellin twist. The suggested calculation uses the multiplicative transform on units, a Gauss sum at shift two and a hybrid large sieve. It still needs a uniform estimate for both residuals at once.",
+          "Unverified mean-square argument at t of order N. In the single Mellin representation of b((qy+2)/m), expand the divisibility m | qy+2 in primitive characters. The suggested way to recover the factor √M is to use the character phase to return to the exact progression before averaging over the other short modulus. Check the terms with common factors and quantify any logarithmic saving. No checked derivation is available yet."
         ],
-        "scope": "The two proposals above are leads from the interrupted calculation. Neither is an input to the published deductions."
-      }
+        "scope": "The three proposals are unfinished leads. None is an input to the published deductions."
+      },
+      "determinantRelease": "https://github.com/cosmosgeek0/Twin-Prime/commit/2d171a399e9f633f236f529b527de55a137a946e"
     }
   }
 }
