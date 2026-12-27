@@ -8,6 +8,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 37, The least failed comparison in the prime descent](37-least-witness.pdf) replaces the family of multiplier tests by one question. For a prime $p$ whose neighbor in the descent is composite, let $H(p)$ be the least positive integer coprime to six whose terminal vector exceeds $V(p)$ somewhere. Infinitude is equivalent to $\log H(p)/\log p\to 0$ along those primes. [Page 4](37-least-witness.pdf#page=4) proves both directions using Linnik’s theorem. [Equation (16)](37-least-witness.pdf#page=5) is a weaker sufficient test using Paper 35.
+
+The [recurrence on page 2](37-least-witness.pdf#page=2) computes the least cost of each label exactly. [Pages 5–8](37-least-witness.pdf#page=5) prove a bounded-error formula for covering an entire interval of tests. The [rank criterion](37-least-witness.pdf#page=9) counts only immediate terminal contributions. **The step to prove is that small failures must occur without assuming more twin pairs.** No fixed finite collection of computed labels proves the limit.
+
+[Source](37-least-witness.typ) · [Finite checks](37-least-witness-checks.py) · [Research map](37-research-map.json). The standard-library checker covers 25,995 prime inputs, 7,176 joint minima and 20,009 incidence rows.
+
+## Exact differences at the first multiplier
+
 [Paper 36, A genuine failure of divisibility in the prime descent](36-first-exponent.pdf) proves the $J=1$ case of [Paper 35, (37)](35-prime-descent.pdf#page=13). The [two-pair proof](36-first-exponent.pdf#page=2) uses the prime number theorem in a fixed progression and the pairs $(5,7)$ and $(29,31)$. It stands independently of the earlier manuscripts.
 
 The second argument uses Papers 34 and 35 to prescribe signed changes of size $o(\log X)$ in any fixed list of counts, up to the error in (8). A separate [exact construction](36-first-exponent.pdf#page=8) gives $X^{2-o(1)}$ comparisons with an identity in **every** terminal coordinate. Its counting step uses the tail bound of Paper 34. The two cofactors can be different integers with the same full vector.
@@ -78,6 +86,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 37 · The least failed comparison in the prime descent | A single small witness and the cost of covering a whole interval | [Working paper, 10 pp.](37-least-witness.pdf) · [Typst](37-least-witness.typ) · [Checks](37-least-witness-checks.py) · [Map](37-research-map.json) |
 | 36 · A genuine failure of divisibility in the prime descent | The first case and exact changes of the terminal vector | [Working paper, 12 pp.](36-first-exponent.pdf) · [Typst](36-first-exponent.typ) · [Checks](36-first-exponent-checks.py) · [Map](36-research-map.json) |
 | 35 · Prime descent from finitely many twin pairs | Can a finite list account for every prime? | [Working paper, 14 pp.](35-prime-descent.pdf) · [Typst](35-prime-descent.typ) · [Checks](35-prime-descent-checks.py) · [Map](35-research-map.json) |
 | 34 · The distribution of prime factors in the descent to twin pairs | How does an existing terminal pair affect later primes? | [Working paper, 14 pp.](34-twin-descent.pdf) · [Typst](34-twin-descent.typ) · [Checks](34-twin-descent-checks.py) · [Map](34-research-map.json) |

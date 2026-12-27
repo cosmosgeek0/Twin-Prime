@@ -1,0 +1,288 @@
+{
+  "goal": "inf",
+  "paper": "The least failed comparison in the prime descent",
+  "status": "Research draft. The first witness criterion is equivalent to infinitude. The independent small-witness construction remains open.",
+  "source": "37-least-witness.typ",
+  "checks": "37-least-witness-checks.py",
+  "predecessor": "36-research-map.json",
+  "start": [
+    "small37",
+    "first37",
+    "power37",
+    "direct37",
+    "mix37"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "exact36",
+      "title": "Cancel the common vector in every coordinate",
+      "claim": "The two cofactors may differ as integers. Pairing them independently inside a single class gives X^(2−o(1)) pairs with V(q sⱼ)−V(p)=j z+V(sⱼ). For nonnegative z the full family can win at J=1 and never at J=2.",
+      "page": 11,
+      "anchor": "Theorem 3, (23)–(24), (33)–(34)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "force36",
+      "title": "Find a selective gain at each fixed J ≥ 2",
+      "claim": "At J=2 one copy of the target remains. To establish the criterion for every J, force a positive coordinate of V(qs)−J V(p) on X^(2−o(1)) comparisons along unbounded scales. The coordinate may depend on the comparison.",
+      "page": 11,
+      "anchor": "(35) and Paper 35 (37)",
+      "role": "Open test",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "first37",
+      "title": "Look for the smallest failed comparison",
+      "claim": "H(n) is the least positive integer coprime to six with a count larger than that of n. Q(n) restricts the witness to a prime whose mate is composite. Their logarithms are comparable by (12).",
+      "page": 1,
+      "anchor": "(1)–(3), (13)",
+      "role": "Equivalence",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "cost37",
+      "title": "Minimize the cost of a single label",
+      "claim": "Multiply two earlier minima at the cheapest split of k. Subtract two if that gives a prime. The resulting number carries exactly k copies of the chosen label and no other label.",
+      "page": 2,
+      "anchor": "Theorem 2, (4)–(7)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "slope37",
+      "title": "Bound the cost error at all multiplicities",
+      "claim": "The best logarithmic cost per copy through index m is within 2/(r−1)^(m+1) of its limit. The total logarithmic error for k copies is at most 2/(r−2)².",
+      "page": 3,
+      "anchor": "Theorem 3, (8)–(11)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "power37",
+      "title": "Turn a small failure into every fixed multiplier",
+      "claim": "If H(p)≤X^ε, choose a prime q with q−2 divisible by 5H(p)^J. A fixed progression supplies the other factor. The cost in the exponent of the count is LJε.",
+      "page": 4,
+      "anchor": "(12)–(15)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "small37",
+      "title": "Force a small first witness at actual primes",
+      "claim": "Prove log H(p)/log p tends to zero on nonterminal primes, or establish (16) on a set of full upper counting exponent as ε falls to zero. The forward construction in (14) starts with arbitrarily many labels.",
+      "page": 5,
+      "anchor": "(3), (14), (16)",
+      "role": "Open test",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "cover37",
+      "title": "Dominate an entire interval",
+      "claim": "U(y) is the least integer covering all demands up to y. Its logarithm is between one quarter and one times R(y) log y, where R counts lower twin endpoints from five.",
+      "page": 5,
+      "anchor": "(17)–(20)",
+      "role": "Equivalence",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "prune37",
+      "title": "Remove one occurrence and bound the change",
+      "claim": "Deleting a copy of label r reduces the least representative by a factor of at least r−1/2. The reciprocal sum over all joint minima is finite by Brun’s theorem.",
+      "page": 6,
+      "anchor": "(21)–(24)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "round37",
+      "title": "Bound the loss from rounding every vector type",
+      "claim": "Keep the integer coefficient of each vector and split its fractional part only once. The children preserve demand and the total charge is bounded uniformly, even with infinitely many available labels.",
+      "page": 7,
+      "anchor": "(25)–(28)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "mix37",
+      "title": "A mixed representative at 449 saves a fixed power",
+      "claim": "The least cover has log U(y)=log D(y)−τ log y+O(1), with 0<τ<2/3. A shift from 449 to 451 couples 11 and 41. If there are m labels then log U(y)/log y tends to m−τ.",
+      "page": 8,
+      "anchor": "Theorem 4, (20), (29)–(31)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "rank37",
+      "title": "Use direct incidences instead of the full tree",
+      "claim": "The least nonterminal prime dominating all nonterminal rows through y has logarithm comparable to their rational rank times log y. Subtracting child rows leaves just the direct terminal factors.",
+      "page": 9,
+      "anchor": "Theorem 5, (32)–(34)",
+      "role": "Equivalence",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "direct37",
+      "title": "Prove unbounded rank without presupposing more roots",
+      "claim": "Force unbounded rank for the nonterminal rows using an independent property of the prime substitutions. Internal depth alone disappears under the triangular row operation.",
+      "page": 9,
+      "anchor": "(33)",
+      "role": "Open test",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "test37",
+      "title": "Check first failures and the costs of joint labels",
+      "claim": "Tests cover 100,000 integers, 25,995 prime comparisons, 7,176 joint minima, 4,182 splittings, and 20,009 direct incidence rows. Finite checks cannot decide (3).",
+      "page": 10,
+      "anchor": "Finite checks and scope",
+      "role": "Finite check",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Change the size of the first witness to permit amplification.",
+      "from": "exact36",
+      "to": "first37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Isolate each label at its first excess.",
+      "from": "first37",
+      "to": "cost37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Unfold the minimizing splits.",
+      "from": "cost37",
+      "to": "slope37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use one arithmetic progression for all copies.",
+      "from": "first37",
+      "to": "power37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count primes carrying a cheap excess.",
+      "from": "power37",
+      "to": "small37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "With the frequency test one small failure supplies every fixed multiplier.",
+      "from": "small37",
+      "to": "force36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The pointwise limit suffices by Theorem 1.",
+      "from": "small37",
+      "to": "inf"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Take coordinate maxima over a whole interval.",
+      "from": "cost37",
+      "to": "cover37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow joint demands rather than separate costs.",
+      "from": "cover37",
+      "to": "prune37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the rounding errors over vector types using Brun.",
+      "from": "prune37",
+      "to": "round37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Normalize the required number of each label.",
+      "from": "slope37",
+      "to": "mix37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the integer minimum with the homogeneous cost.",
+      "from": "round37",
+      "to": "mix37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify the explicit mixed replacement and deletions.",
+      "from": "mix37",
+      "to": "test37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Restrict the test inputs to nonterminal primes.",
+      "from": "first37",
+      "to": "rank37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract original child rows exactly.",
+      "from": "rank37",
+      "to": "test37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Find an independent reason for unbounded rank.",
+      "from": "rank37",
+      "to": "direct37"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Finitely many labels imply bounded rank.",
+      "from": "direct37",
+      "to": "inf"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "first37",
+        "power37",
+        "small37"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "rank37",
+        "direct37"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}
