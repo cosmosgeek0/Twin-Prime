@@ -388,5 +388,11 @@
       "to": "force42"
     }
   ],
-  "rules": []
+  "rules": [],
+  "continuation": {
+    "source": "README.md",
+    "basedOn": "Paper 42, equations (38), (45)–(48), (55)–(56)",
+    "claim": "For B(n) defined in the README, positive mass on actual composite members of 𝒜 having a divisor in (E,D] is at least c |𝒜| log U for large x. Here E=D z^(−ℓ²). This holds with or without further twins.",
+    "implication": "Changing the five-factor sign off this interval does not settle (55). A proposed lower bound must control the entire contribution from (E,D] under the same weight."
+  }
 }

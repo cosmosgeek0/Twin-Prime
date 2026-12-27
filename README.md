@@ -8,13 +8,54 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
-**Start with the unconditional formula on [page 24 of Paper 42](42-three-shifted-primes.pdf#page=24).** For $n=p+2$ with $x<p\le 2x$ prime, write $A_D(n)=\sum_{d\mid n,\,d\le D}\mu(d)$. With the exact restrictions in [(38)–(40)](42-three-shifted-primes.pdf#page=18), equation (55) gives
+**Start with [equation (55) on page 24 of Paper 42](42-three-shifted-primes.pdf#page=24).** Take $n=p+2$ with $p$ prime and $x<p\le 2x$. For the cutoffs and sets defined in [(38)–(40)](42-three-shifted-primes.pdf#page=18), the unconditional formula is
 
-$
-\pi_2(2x)-\pi_2(x)=2N_3-\sum_{n\in\mathcal B\cup\mathcal D} A_D(n)+o(x/\log^2 x).
-$
+```math
+\pi_2(2x)-\pi_2(x)=2N_3-\sum_{n\in\mathcal B\cup\mathcal D} A_D(n)+o(x/\log^2 x),
+\qquad A_D(n)=\sum_{\substack{d\mid n\\d\le D}}\mu(d).
+```
 
-The three-factor count $N_3$ enters positively. Every integer in the signed sum is squarefree with at least five distinct prime factors. A positive term from divisors just below the square root in (41) cancels in (54), independently of whether twin pairs continue. The open step is to rule out cancellation of $2N_3$ by the remaining signed sum with enough precision to force a pair on unbounded scales. This part uses classical results.
+If there were a last twin pair, the restricted sum would equal $2N_3+o(x/\log^2 x)$ on every sufficiently large dyadic interval. The issue is whether that cancellation can persist. The term $N_3$ counts three-factor neighbors. Each integer in the subtracted sum is squarefree with at least five distinct prime factors.
+
+Two cancellations matter here. The positive main term in (41) reappears with the opposite sign in (54). The estimate in (56) averages over a larger set that includes every twin start. Using it for the restricted sum would discard the very contribution being sought.
+
+<details>
+<summary>Why the change of divisor weights still allows cancellation</summary>
+
+This calculation extends [Section 8](42-three-shifted-primes.pdf#page=18) and uses its notation. Put $\ell=\log L$, $E=D z^{-\ell^2}$ and $M=|\mathcal A|$. For $n\in\mathcal A$ consider
+
+```math
+B(n)=\sum_{\substack{d\mid n\\d\le D}}\mu(d)
+\sum_{\substack{a\mid d\\a\le E}}\mu(a)(1-\omega(a)).
+```
+
+On a prime input $B(n)=1$. On a composite input with no divisor in $(E,D]$, inversion gives $B(n)=1-\omega_D(n)$, where $\omega_D(n)$ counts prime factors at most $D$. Indeed the inner sum is one on the empty product and single primes, and zero on products of two or more distinct primes. The interval $(E,D]$ cannot be discarded. In fact, for an absolute $c>0$ and all sufficiently large $x$,
+
+```math
+\sum_{\substack{n\in\mathcal A,\ n\ {\rm composite}\\
+\exists d\mid n,\ E<d\le D}}\max(B(n),0)
+\ \ge\ c M\log U .
+```
+
+**Proof.** First, the mean of $B$ over the whole set is negligible. In [(45)–(48)](42-three-shifted-primes.pdf#page=20) the coefficient on a squarefree divisor $d$ is bounded by $\tau(d)^2$. These divisor factors are admissible by Cauchy–Schwarz. Indeed if $e(m)$ is the maximum absolute prime counting error in a reduced class modulo $m$ on the dyad, the square of the weighted error is bounded by
+
+```math
+\left(\sum_m e(m)\right)\left(\sum_m \tau(m)^4 e(m)\right).
+```
+
+The first sum saves arbitrary powers of $L$ by [Bombieri–Vinogradov](https://ford126.web.illinois.edu/sieve2023.pdf#page=35), and the second is $O(xL^{O(1)})$ by the trivial progression bound. Both sums use only the moduli in (45), each of which uniquely determines the rough divisor. The factorial bound there absorbs the same divisor weights. The square divisibility error is negligible by $|B(n)|\le\tau(n)^3$ and summation over $q^2\mid n$ with $q>z$.
+
+In the main term write $d=ab$. For every allowed $a\le E$ the remaining Möbius sum is $M_z(D/a)$ with the additional restriction $(b,a)=1$. Dropping that restriction costs $O(LU/z)$ by summing $1/\varphi(b)$ over multiples of each prime of $a$. Since $D/a\ge z^{\ell^2}$, the tail bound in (48) is $O((\log z)\exp(-\ell^2/2))$. The outer absolute coefficient sum is at most $\sum_{a\le E}(1+\omega(a))/\varphi(a)\ll L^{O(1)}$. Thus $\sum_{n\in\mathcal A} B(n)\ll_j xL^{-j}$ for every fixed $j$.
+
+Next, the same progression count without signs gives $M\sim I(x)V(z)$ and, for $z<q\le D$ prime, a count $I(x)V(z)/(q-1)$ for $q\mid n$, with errors summable to any logarithmic precision. The mean of $\sum_{q\mid n,\ q\le D}\log q$ is therefore $(1/2+o(1))L$. The interval $D<q\le (2x+2)/E$ supplies only $o(ML)$ total logarithmic mass. For each such $q$ write $n=qm$ and sieve $m$ through $z$ and $qm-2$ through $x^{1/20}$. The [upper sieve](https://ford126.web.illinois.edu/sieve2023.pdf#page=18) gives $O(x/(qL\log z))$ possibilities. The reciprocal prime sum over this interval is $O(\ell^{-2})$.
+
+The remaining factors therefore supply $(1/2+o(1))ML$ logarithmic mass. Since each input supplies at most $\log(2x+2)$, at least $(1/2-o(1))M$ inputs have a prime factor $r>(2x+2)/E$. For these inputs $n=mr$ with $m<E$ and $r>D$, so $B(n)=1-\omega(m)$. Almost every input in $\mathcal A$ has at least $(\log U)/2$ prime factors through $x^{1/5}$. Indeed their count has mean $\log U+O(1)$ and variance $O(\log U)$ by the same progression calculation for one and two distinct primes, whose products are below $D$.
+
+This gives negative mass $\gg M\log U$. The negligible signed total forces at least this much positive mass up to a negligible error. Prime inputs and composites with every prime factor above $D$ contribute at most $M$ together. All remaining positive mass requires a divisor in $(E,D]$, as claimed.
+
+This conclusion holds independently of whether there is a last twin pair. The sign of the restricted sum in (55) remains the issue.
+
+</details>
 
 ## Three shifted primes
 
