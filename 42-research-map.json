@@ -1,14 +1,14 @@
 {
   "goal": "inf",
   "paper": "Three shifted primes and the missing fourth value",
-  "status": "Research draft. Theorem 3 and the upper bound in Theorem 2 are unconditional. Theorem 1 and the matching lower bound use Pouly (9). A small fourth-value loss at arbitrarily large prime inputs remains open.",
+  "status": "Research draft. Theorems 3, 4, 5 and the upper bound in Theorem 2 are unconditional. Theorem 1 and the matching lower bound use Pouly (9). Controlling the restricted sum in (55) remains open.",
   "source": "42-three-shifted-primes.typ",
   "predecessor": "41-research-map.json",
   "start": [
-    "force42",
-    "loss42",
-    "cover42",
-    "three42"
+    "five42",
+    "signed42",
+    "cancel42",
+    "moving42"
   ],
   "nodes": [
     {
@@ -190,6 +190,56 @@
       "role": "Open test",
       "source": "42",
       "branch": "Three shifted primes and the fourth value"
+    },
+    {
+      "id": "signed42",
+      "title": "Separate a signed sum on genuine prime inputs",
+      "claim": "For n=p+2 retain squarefree integers with least prime factor greater than z. The high divisor sum is restricted to the two sets in (40). No comparison from a recent preprint is assumed.",
+      "page": 18,
+      "anchor": "Theorem 5, (38)–(41)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "The signed contribution at shift two"
+    },
+    {
+      "id": "low42",
+      "title": "Stay below the square root with the full sieve",
+      "claim": "The small-factor cutoff leaves room for two alternating truncations. Each progression modulus determines both factors, and a short Möbius sum gives the coefficient in (46).",
+      "page": 20,
+      "anchor": "(42)–(48)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "The signed contribution at shift two"
+    },
+    {
+      "id": "middle42",
+      "title": "Discard the central divisors for a growing range of ranks",
+      "claim": "The reciprocal sum on the central interval saves enough for the full divisor multiplicity. Above K, a factorial bound on the counts of the remaining factors is summable.",
+      "page": 22,
+      "anchor": "(49)–(52)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "The signed contribution at shift two"
+    },
+    {
+      "id": "cancel42",
+      "title": "Locate the apparent main term",
+      "claim": "The term from q dividing p+2 in (y,D] occurs again with a negative sign. Its mass comes from the set with more than R distinct factors, whether or not twin primes continue.",
+      "page": 24,
+      "anchor": "(53)–(54)",
+      "role": "Manuscript",
+      "source": "42",
+      "branch": "The signed contribution at shift two"
+    },
+    {
+      "id": "five42",
+      "title": "Compare three factors against five or more",
+      "claim": "Equation (55) retains twice the count N₃ with positive sign. The subtracted sum uses actual p+2 with five or more distinct factors. A last pair would force that sum to equal 2N₃ up to o(x/log² x).",
+      "page": 24,
+      "anchor": "(55)",
+      "role": "Open test",
+      "source": "42",
+      "branch": "The signed contribution at shift two"
     }
   ],
   "edges": [
@@ -294,6 +344,48 @@
       "detail": "A small loss would yield a terminal starting prime.",
       "from": "force42",
       "to": "source39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Switch from moments to actual finite divisor sums.",
+      "from": "moving42",
+      "to": "signed42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Bombieri–Vinogradov only at admissible moduli.",
+      "from": "signed42",
+      "to": "low42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate even and odd counts of prime factors.",
+      "from": "signed42",
+      "to": "middle42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Identify exactly the removed prime divisors.",
+      "from": "low42",
+      "to": "cancel42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Locate the mass among the higher ranks.",
+      "from": "middle42",
+      "to": "cancel42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the full repeated term before judging the sign.",
+      "from": "cancel42",
+      "to": "five42"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A surplus at arbitrarily large x would produce twin starts.",
+      "from": "five42",
+      "to": "force42"
     }
   ],
   "rules": []

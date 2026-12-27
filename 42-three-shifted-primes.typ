@@ -42,7 +42,7 @@
 #v(.6em)
 #text(size:10.7pt,fill:rgb("#465970"))[Twin Prime Project   ·   27 December 2026]]
 #v(.5em)
-*Abstract.* Fix a row and a column of a multiplication table. We count ways of choosing another row and column so that three entries of the resulting rectangle become primes after a fixed translation. We identify the local dependence on the unused entry. Assuming a bilinear estimate of Pouly, we obtain a uniform asymptotic and the order of magnitude for representations of a given rational by three shifted primes. Unconditionally we bound the contribution of triples containing a close prime neighbor, and prove a finite covering theorem for composite neighbors.
+*Abstract.* Fix a row and a column of a multiplication table. We count ways of choosing another row and column so that three entries of the resulting rectangle become primes after a fixed translation. We identify the local dependence on the unused entry. Assuming a bilinear estimate of Pouly, we obtain a uniform asymptotic and the order of magnitude for representations of a given rational by three shifted primes. Unconditionally we bound the contribution of triples containing a close prime neighbor, prove a finite covering theorem for composite neighbors, and isolate a signed remainder on neighbors with at least five distinct prime factors.
 
 = Three values and a fourth
 
@@ -297,6 +297,128 @@ It follows that the extrapolation $A_j(x) ∼ M_j$ must actually fail on at leas
 A matching estimate on the scale of (34) in this range would assert a quantitative supply of twin primes. Infinitude alone asks for much less. In terms of (29), it suffices that for arbitrarily large $x$ just one prime in the interval have $Delta(p)<1/(p+2)$.
 
 Under (9), the three-prime theorem evaluates the expression attached to each given $p$. The local factor in that evaluation still contains every prime dividing $p+2$. Neither the number of representations in (6) nor the existence of the products in (7) forces an input with the smaller loss.
+
+
+== Returning to signed divisors
+
+Instead of taking powers, we next expand a finite product over primes dividing $p+2$. We keep the actual upper limit on divisors. A cutoff just below the square root leaves room to apply Bombieri–Vinogradov even after requiring that $p+2$ has no small prime factor. The remaining sum has a rigid sign on several classes of factorizations. We show exactly where a negative contribution could still occur.
+
+The remaining argument is unconditional. We use neither (9) nor any distribution estimate beyond the square root.
+#pagebreak()
+= An unconditional signed formula
+
+Start fresh with $x$ large, $L=log x$, $l=log L$, and put
+#eq(38)[$ U=l^4, quad z=x^(1/U), quad D=sqrt(x) z^(-l^2), quad
+ y=D/z, quad R=floor(sqrt(log l)). $]
+All subsequent assertions are for sufficiently large $x$, so $R>=5$. Write $N=2x+2$, $K=ceil(10 log U)$. For each prime $x<p<=2x$ set $n=p+2$. Keep the set $calA$ of these $n$ that are squarefree and have least prime factor greater than $z$. Write $k(n)=omega(n)$ and $P^+(n)$ for the largest prime factor, taking $P^+(1)=1$. Define
+#eq(39)[$ T_(y)(n)=sum_(d divides n,d>D,P^+(d)<=y) mu(d), $]
+where $mu$ denotes the Möbius function. Let $N_3$ count $n in calA$ with $k(n)=3$ and $P^+(n)<=y$. Consider the following disjoint subsets of $calA$.
+#eq(40)[$ calB=\{n in calA: 5<=k(n)<=R, k(n) " odd", P^+(n)<=y\}, $]
+$ calD=\{n in calA:R<k(n)<=K, P^+(n)<= N/D\}. $
+
+*Theorem 5.* With $B_2$ from page 15,
+#eq(41)[$ pi_2(2x)-pi_2(x)=(4 e^(-gamma) B_2+o(1)) x/L^2
+ +2 N_3 + sum_(n in calB union calD) T_y(n). $]
+The threshold $R$ tends to infinity. The formula eliminates every fixed even number of factors, and the three-factor term has positive sign. There is a cancellation hidden in (41). On page 24 we identify where the entire explicit main term is lost and state the resulting shorter formula.
+#pagebreak()
+== A finite inclusion-exclusion
+
+The sum of $mu(d)$ over all divisors of $n$ with $P^+(d)<=y$ is the indicator that $n$ has no prime factor at most $y$. Since $y^3>N$, the only composites counted have two prime factors exceeding $y$. Even without imposing squarefreeness their contribution is
+#eq(42)[$ ll x/L^2 sum_(y<q<=sqrt(N)) 1/q =o(x/L^2). $]
+Here and below $q$ denotes a prime. For (42), write $n=q r$ with $q<=r$ and sieve $r,q r-2$ from above. The only exceptional primes are two and $q$. The last estimate follows from $log y ∼ L/2$ and Mertens' theorem. Hence
+#eq(43)[$ pi_2(2x)-pi_2(x)=sum_(n in calA) (F(n)+T_(y)(n)) +o(x/L^2), $]
+$ F(n)=sum_(d divides n,d<=D,P^+(d)<=y) mu(d). $
+
+In evaluating the total of $F$ we may drop the squarefree requirement. Indeed a nonsquarefree retained integer has $q^2 divides n$ for some $q>z$. Use $abs(F(n))<=tau(n)$ and $tau(q^2 m)<=3 tau(m)$ to bound the change by $O(x L/z)$.
+
+For a rough input the divisors in $F$ have no prime factor through $z$. Any such divisor at most $D$ with a factor greater than $y$ must itself be prime since $y z=D$. Thus let $calI$ consist of the squarefree $d<=D$ with every prime factor in $(z,y]$, including $d=1$. The coefficient sum to evaluate is
+#eq(44)[$ sum_(d in calI) mu(d)/ph(d)
+ = M_(z)(D)+sum_(y<q<=D) 1/(q-1), $]
+where $M_(z)(t)$ sums $mu(d)/ph(d)$ over $d<=t$ with no prime factor through $z$.
+#pagebreak()
+== Room for the progression estimate
+
+For each $d in calI$, count primes with $d divides p+2$ and no prime through $z$ dividing $p+2$. Two is automatic. Apply the upper and lower Bonferroni sums to the odd primes through $z$, with adjacent orders $J-1,J$ and $J=2 floor(l^2/4)$. Every resulting modulus has the form $d e$ where $e$ is squarefree and composed of those odd primes. We have
+#eq(45)[$ d e<= D z^J <=sqrt(x) z^(-l^2/2). $]
+The modulus determines $d$ and $e$ since their prime factors lie on different sides of $z$. The class $-2$ is reduced. Thus the total absolute progression error for either truncation is $O_(A)(x L^(-A))$ for every fixed $A$, by Bombieri–Vinogradov. For negative $mu(d)$ exchange the two bounding sums.
+
+Write
+$ V(z)=product_(2<q<=z) (1-1/(q-1)), quad I(x)=integral_x^(2x) (dif t)/(log t). $
+For each $d$, the corresponding density differs from $V(z)/ph(d)$ by at most
+$ 1/ph(d) (sum_(2<q<=z) 1/(q-1))^J/(J!). $
+Since the sum in parentheses is $O(l)$, the error factor saves every power of $L$. Also $sum_(d<=D)1/ph(d) ll log(2D)$, by expanding $d/ph(d)=sum_(e divides d)mu(e)^2/ph(e)$. Consequently
+#eq(46)[$ sum_(n in calA) F(n)
+ =I(x)V(z) (M_(z)(D)+sum_(y<q<=D)1/(q-1))+o(x/L^2). $]
+The absence of repeated moduli in (45) is important here. It lets us retain the signs in the divisor sum without an estimate at level greater than one half.
+#pagebreak()
+== The short Möbius sum
+
+Let $M(t)$ be the sum of $mu(d)/ph(d)$ over odd $d<=t$. For every fixed $A>0$ the classical prime number theorem for the Möbius function gives
+#eq(47)[$ M(t) ll_A (log(2t))^(-A). $]
+To see the weight change, convolve $mu(d)/d$ with the coefficients of
+$ (1-2^(-1-s))^(-1)
+ product_(q>2) (1-q^(-s)/(q-1))/(1-q^(-1-s)). $
+This series converges absolutely at $s=-1/4$, since the sum of absolute local terms of positive degree is $O(q^(-7/4))$. Split the convolution at $sqrt(t)$ in the new coefficient. Use partial summation of the Möbius prime number theorem for the first part and absolute convergence with the power saving for the rest.
+
+Define $h_z$ multiplicatively, supported on odd numbers formed from primes through $z$, by $h_(z)(q^a)=(q-1)^(-a)$ on those primes. Removal of these Euler factors gives
+#eq(48)[$ M_(z)(D)=sum_(m<=D) h_(z)(m) M(D/m). $]
+At $sigma=1/(log z)$ we have $sum_m h_(z)(m)m^sigma ll log z$. Indeed the unweighted product is $1/V(z)$, and the logarithm of the ratio is $O(sum_(q<=z) (log q)/(q log z))=O(1)$. Hence the part with $m>sqrt(D)$ is $O((log z) exp(-U/5))$. For the rest apply (47). This gives $M_(z)(D)=o(1/U)$.
+
+By Mertens' theorem and prime summation,
+$ V(z) ∼ (2 B_2 e^(-gamma))/(log z), quad
+ sum_(y<q<=D) 1/(q-1) =log((log D)/(log y))+O(1/L) ∼ 2/U. $
+Since $log z=L/U$, (46) gives the main term of (41).
+#pagebreak()
+== Products close to the square root
+
+We discard a thin set of factorizations, with an estimate that allows $R$ to grow. Call $n in calA$ central if it has a divisor $d$ with
+#eq(49)[$ D<=d<=N/y. $]
+We claim
+#eq(50)[$ sum_(n in calA,k(n)<=R,n " central") 2^(k(n))=o(x/L^2). $]
+
+First the reciprocal sum of the possible $d$ in (49) is $l^(-2+o(1))$ or smaller. Indeed set $W=x^(1/(3R))$. Since $D>x^(1/3)$, one factor of $d$ must be at least $W$. Fix the other factors, whose product is $a$. The large prime lies in $[D/a,N/(a y)]$ above $W$. The logarithmic length is $log(N/(D y))=O(L/l^2)$. By Mertens' theorem its reciprocal sum is $O(R/l^2)$, with endpoint error $O(1/(log W))$. Allowing all the other factors costs at most
+#eq(51)[$ sum_(i=0)^R (sum_(z<q<=N) 1/q)^i <= (O(1+log U))^(R+1)=l^(o(1)). $]
+
+Now $n/d>=x y/N>x^(1/3)$ as well. Write $n/d=b r$ with $r>=W$ prime. For fixed $d,b$ use the upper sieve on $r,d b r-2$ up to $2x/(d b)+2/(d b)$. This gives
+$ ll (x R^2)/(d b L^2) $
+possibilities whenever the interval is nonempty. The prime divisors of $d b$ exceed $z$, with at most $R$ of them, so the local correction is bounded. The reciprocal sum over $b$ again costs at most (51). Since $2^R R^2=l^(o(1))$, even counting every eligible $d$ proves (50).
+#pagebreak()
+== Removing the extreme numbers of factors
+
+First we have
+#eq(52)[$ sum_(n in calA,k(n)>K) 2^(k(n))=o(x/L^2). $]
+For $k=k(n)$ write $n=m r$ with $r$ its largest prime. Then $r>=x^(1/k)$ and $k<=2U$ since all prime divisors exceed $z$. The two-form upper sieve on $r,m r-2$ gives $O(x k^2/(m L^2))$ possibilities for fixed $m$ in any nonempty range. Indeed the interval can be bounded above by $N/m$, and $log(N/m)>=L/k$. The correction at the prime factors of $m$ is $exp(O(U/z))$. The reciprocal sum over the squarefree $m$ is at most
+$ 1/((k-1)!) (sum_(z<q<=N) 1/q)^(k-1)
+ <= (log U+O(1))^(k-1)/((k-1)!). $
+After multiplying by $2^k k^2$, the series tail tends to zero by the factorial bound, since $k>10 log U$. This proves (52).
+
+For all remaining terms of (43) with $P^+(n)>N/D$, no divisor counted by $T_y$ exists. If $k(n)<= R$ and $P^+(n)>y$, any term of $T_y$ would have $D<d<=N/y$, already covered by (50).
+
+Suppose $k(n)<= R$, $P^+(n)<=y$, and $n$ is not central. For each complementary divisor pair precisely one member exceeds $D$, since $D^2<x$ and the absence of a central divisor precludes two such members. When $k(n)$ is even the two signs agree, so the high sum is half the complete sum and vanishes. One prime factor is impossible here. With three factors every singleton is small, so all pairs are large and the sum is $3-1=2$. The terms from central inputs can be restored with error (50). This proves (41). #endproof
+#pagebreak()
+== Where the apparent main term goes
+
+For $n in calA$ put
+#eq(53)[$ A_(D)(n)=sum_(d divides n,d<=D)mu(d), quad
+ J(n)=sum_(y<q<=D,q divides n)1. $]
+On this set $F(n)=A_(D)(n)+J(n)$ exactly, as in (44). The proof of (46) applied separately to $J$ gives
+#eq(54)[$ sum_(n in calA) J(n)=(4e^(-gamma)B_2+o(1))x/L^2. $]
+Every input counted by $J$ is central, using the divisor $n/q$ in (49). Any prime factor other than the indicated $q$ divides $n/q$. To enter $calD$ we need the stronger bound $P^+(n)<=N/D$. If $P^+(n)>N/D$ and $J(n)>0$, these two prime factors leave a cofactor smaller than $D/y=z$, necessarily one. Such products have both primes above $y$ and cost $o(x/L^2)$ by (42), including multiplicity. By (50) and (52) the remaining mass in (54) lies in $calD$ up to $o(x/L^2)$.
+
+Every input of $calB union calD$ has a factor at most $y$, as $y^3>N$. Hence its $T_(y)(n)$ equals $-A_(D)(n)-J(n)$. Substituting (54) into (41) proves unconditionally
+#eq(55)[$ pi_2(2x)-pi_2(x)=2N_3-sum_(n in calB union calD) A_(D)(n)+o(x/L^2). $]
+
+The cancellation of the explicit constant holds regardless of the number of twin pairs. The remaining sum is over squarefree integers with at least five distinct prime factors. A five-factor input, if present with all five logarithms between $0.19 L$ and $0.21 L$, would have an adverse sign. Indeed, exactly the empty product, singletons and pairs are at most $D$ for large $x$, giving $A_(D)(n)=1-5+10=6$.
+#pagebreak()
+== Scope of the reduction
+
+As a check on the cancellation, apply the proof of (46) directly to $A_(D)$ and use (48). For every fixed $a>0$ this gives
+#eq(56)[$ sum_(n in calA) A_(D)(n) ll_(a) x L^(-a). $]
+This estimate includes the very primes one wants to count, each with weight one. Applying it to the restricted sum in (55) would lose the distinction.
+
+The sum in (55) keeps the genuine prime condition on $n-2$. For instance, a fixed positive surplus of $2N_3$ over that sum in units of $x/L^2$ along an unbounded sequence would suffice. Nothing in (55) requires infinitude itself to have such a rate. The upper sieves in this section bound discarded ranges. They do not control the sign of the remaining sum.
+
+One distinction between (55) and the local comparison is worth making. The factors of the integer $p+2$ enter the local count in (29) through a product with nonnegative terms. In (55) they enter through a truncated alternating sum on composites only. The three-prime comparison does not evaluate this alternating sum. A last pair would require its value to be $2N_3+o(x/L^2)$ on every sufficiently large dyadic interval.
 
 #heading(level:1,numbering:none)[References]
 

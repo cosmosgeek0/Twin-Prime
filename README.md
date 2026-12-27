@@ -8,6 +8,16 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+**Start with the unconditional formula on [page 24 of Paper 42](42-three-shifted-primes.pdf#page=24).** For $n=p+2$ with $x<p\le 2x$ prime, write $A_D(n)=\sum_{d\mid n,\,d\le D}\mu(d)$. With the exact restrictions in [(38)–(40)](42-three-shifted-primes.pdf#page=18), equation (55) gives
+
+$
+\pi_2(2x)-\pi_2(x)=2N_3-\sum_{n\in\mathcal B\cup\mathcal D} A_D(n)+o(x/\log^2 x).
+$
+
+The three-factor count $N_3$ enters positively. Every integer in the signed sum is squarefree with at least five distinct prime factors. A positive term from divisors just below the square root in (41) cancels in (54), independently of whether twin pairs continue. The open step is to rule out cancellation of $2N_3$ by the remaining signed sum with enough precision to force a pair on unbounded scales. This part uses classical results.
+
+## Three shifted primes
+
 [Paper 42, Three shifted primes and the missing fourth value](42-three-shifted-primes.pdf) studies the four numbers $ab+2,ad+2,bc+2,cd+2$. With $a=1$ and $b=p$ prime the first is $p+2$. In the predicted frequency for the other three to be prime, every odd prime dividing $p+2$ removes one residue pair. [Equations (28)–(32)](42-three-shifted-primes.pdf#page=14) isolate the resulting loss. What remains is to force one prime above every cutoff with loss below $1/(p+2)$. [Pages 15–17](42-three-shifted-primes.pdf#page=15) prove that the fixed-moment prediction fails on at least one of two growing scales.
 
 **Unconditional results.** [Theorem 3](42-three-shifted-primes.pdf#page=3) uses Maynard's theorem and finite Ramsey selection to express each composite neighbor outside a finite set through a smaller one and at most two ratios of arbitrarily large composite neighbors. No term is divisible by the target. The upper bound in [Theorem 2](42-three-shifted-primes.pdf#page=12) also holds unconditionally. [Theorem 4](42-three-shifted-primes.pdf#page=13) bounds the contribution of all triples containing a prime within any fixed distance of another prime by $O(X/(\log X)^2)$.
