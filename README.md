@@ -8,6 +8,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 34, The distribution of prime factors in the descent to twin pairs](34-twin-descent.pdf) keeps the integer multiplicities of the terminal pairs in Paper 33. The proof on [pages 3–12](34-twin-descent.pdf#page=3) gives concentration of the full vector and a positive limiting slope for every existing terminal pair. It uses the multiplicative large sieve, upper sieves and Bombieri–Vinogradov.
+
+**The proof target is on [pages 13–14](34-twin-descent.pdf#page=13).** In the substitution test (39), finitely many twins would let one fixed exponent work for almost all primes. Infinitely many would force the least exponent to grow on every sequence of primes. The open step is to force failure on a positive proportion along a subsequence for every fixed exponent, independently of a new twin pair. The strict record test (41) explains why extending an existing tree alone cannot do this.
+
+[Source](34-twin-descent.typ) · [Finite checks](34-twin-descent-checks.py) · [Research map](34-research-map.json). The checker uses Python’s standard library. It tests the exact recursion, divisibility and records without assuming a limiting distribution.
+
+## The earlier composite ratio test
+
 [Paper 33, Twin primes and products of rational numbers modulo cubes](33-prime-neighbors.pdf) studies an exact alternative to the density tests. Theorem 1 recovers the total number of twin pairs starting at five or later from a limit involving only neighboring composites. Theorem 2 excludes representations of bounded logarithmic cost. **The open step is the exchange of limits in [equation (19)](33-prime-neighbors.pdf#page=8).** Both paths can descend far before cancelling at small prime factors. Any proposed proof must handle those long representations.
 
 [Source](33-prime-neighbors.typ) · [Checks](33-prime-neighbors-checks.py) · [Research map](33-research-map.json). The script uses only the Python standard library and compares two independent algorithms for finite membership. The logarithmic cancellation input is [Tao, Theorem 1.3](https://arxiv.org/pdf/1509.05422#page=5). These checks do not certify an exchange of limits.
@@ -52,6 +60,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 34 · The distribution of prime factors in the descent to twin pairs | How does an existing terminal pair affect later primes? | [Working paper, 14 pp.](34-twin-descent.pdf) · [Typst](34-twin-descent.typ) · [Checks](34-twin-descent-checks.py) · [Map](34-research-map.json) |
 | 33 · Twin primes and products of rational numbers modulo cubes | Can long representations account for positive logarithmic density? | [Working paper, 8 pp.](33-prime-neighbors.pdf) · [Typst](33-prime-neighbors.typ) · [Checks](33-prime-neighbors-checks.py) · [Map](33-research-map.json) |
 | 32 · A signed formula on squarefree composites for a four-prime moment | Can the paired score be estimated using only composite translates? | [Working paper, 9 pp.](32-signed-composites.pdf) · [Typst](32-signed-composites.typ) · [Checks](32-signed-composites-checks.py) · [Map](32-research-map.json) |
 | 31 · One difference per quotient in a four-prime correlation | Which differences can support many pairs of prime translates at once? | [Working paper, 67 pp.](31-prime-gaps.pdf) · [Typst](31-prime-gaps.typ) · [Checks](31-prime-gaps-checks.py) · [Map](31-research-map.json) |

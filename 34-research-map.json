@@ -1,0 +1,231 @@
+{
+  "goal": "inf",
+  "paper": "The distribution of prime factors in the descent to twin pairs",
+  "status": "Working paper. A proof of the required failure of (39) for every fixed exponent remains open.",
+  "source": "34-twin-descent.typ",
+  "checks": "34-twin-descent-checks.py",
+  "predecessor": "33-research-map.json",
+  "start": [
+    "force34",
+    "divide34",
+    "record34",
+    "vector34"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "desc33",
+      "title": "Eliminate prime ratios in decreasing order",
+      "claim": "Work modulo cubes. If the partner of a prime is composite, its prime factors are strictly smaller. Each twin pair supplies exactly one free coordinate.",
+      "page": 2,
+      "anchor": "(4)",
+      "role": "Equivalence",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "count34",
+      "title": "Count terminal labels with multiplicity",
+      "claim": "V records all terminal twin roots reached by prime factorization. The full weighted sum of the nonnegative coordinates is bounded by a constant times log n.",
+      "page": 1,
+      "anchor": "(1)–(2)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "prod34",
+      "title": "Allow arbitrary selected divisor products",
+      "claim": "Direct multiplicative large sieve and small-conductor estimates permit one unrestricted complementary factor of logarithmic length.",
+      "page": 3,
+      "anchor": "(7)–(10)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "mom34",
+      "title": "Isolate the single block in the high moment",
+      "claim": "The leading coefficient in (18) is O(1/k). Repeated large factors and near-total products, including twin transitions, are covered separately.",
+      "page": 5,
+      "anchor": "(11)–(20)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "endpoint34",
+      "title": "Narrow the interval at every subsequent scale",
+      "claim": "A moving endpoint makes the smaller-index tail rare. A two-divisor Bombieri–Vinogradov calculation starts the induction. Both tails retain a bound on every earlier interval.",
+      "page": 8,
+      "anchor": "(21)–(32)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "positive34",
+      "title": "Propagate one nonzero coordinate",
+      "claim": "An arithmetic progression seeds the lower induction. Any existing terminal coordinate has a strictly positive limiting slope, with no claim of a common positive lower bound.",
+      "page": 11,
+      "anchor": "(33)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "vector34",
+      "title": "Concentrate the full vector",
+      "claim": "A uniform scalar bound and a cutoff on the terminal primes give convergence in weighted mean. The limit beyond B is positive exactly when a twin pair starts beyond B.",
+      "page": 12,
+      "anchor": "Theorem 1, (34)–(37)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "divide34",
+      "title": "Test all squares in the prime substitution monoid",
+      "claim": "If there are finitely many roots, one fixed exponent passes (39) at almost all primes. Infinitely many roots force the least exponent to diverge on all primes.",
+      "page": 13,
+      "anchor": "Theorem 3, (38)–(40)",
+      "role": "Equivalence",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "force34",
+      "title": "Force failure of every fixed exponent",
+      "claim": "For each fixed J show that failure of (39) has positive upper limiting proportion on logarithmic prime intervals. A construction using a previously unspecified new root is circular.",
+      "page": 14,
+      "anchor": "After (40)",
+      "role": "Open test",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "record34",
+      "title": "Identify the strict records",
+      "claim": "The ratio log(p+1)/C(p) sets a strict record exactly at twin endpoints. At a composite split the ratio is strictly below the maximum among the children.",
+      "page": 14,
+      "anchor": "(41)–(42)",
+      "role": "Equivalence",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "tests34",
+      "title": "Compare records and direct divisibility",
+      "claim": "The checker compares the record test with 29,975 prime inputs, and tests complete and projected divisibility on 166 primes. These are finite checks.",
+      "page": 14,
+      "anchor": "Numerical checks for (38)–(42)",
+      "role": "Finite check",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Keep the nonnegative integer coordinates before reduction.",
+      "from": "desc33",
+      "to": "count34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Estimate primes with selected divisors of their mates.",
+      "from": "count34",
+      "to": "prod34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the weights over the distinct prime factors.",
+      "from": "prod34",
+      "to": "mom34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the rare lower or upper tail.",
+      "from": "mom34",
+      "to": "endpoint34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Start above zero on a progression.",
+      "from": "endpoint34",
+      "to": "positive34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use each fixed coordinate separately.",
+      "from": "positive34",
+      "to": "vector34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use uniformity in the tail weight.",
+      "from": "endpoint34",
+      "to": "vector34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Distinguish finite support from an unbounded list of active coordinates.",
+      "from": "vector34",
+      "to": "divide34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Rule out a fixed successful exponent.",
+      "from": "divide34",
+      "to": "force34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Failure for each exponent on sufficiently many inputs would give infinitude.",
+      "from": "force34",
+      "to": "inf"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the exact product inequality.",
+      "from": "count34",
+      "to": "record34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test the record equivalence by integer powers.",
+      "from": "record34",
+      "to": "tests34"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test the divisibility condition with and without projections.",
+      "from": "divide34",
+      "to": "tests34"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "count34",
+        "prod34",
+        "mom34",
+        "endpoint34",
+        "positive34",
+        "vector34",
+        "divide34",
+        "force34"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}
