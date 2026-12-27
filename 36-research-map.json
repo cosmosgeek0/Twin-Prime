@@ -1,0 +1,316 @@
+{
+  "goal": "inf",
+  "paper": "A genuine failure of divisibility in the prime descent",
+  "status": "Research draft. The first case J=1 is proved. The full criterion requires every fixed J, with the next case J=2.",
+  "source": "36-first-exponent.typ",
+  "checks": "36-first-exponent-checks.py",
+  "predecessor": "35-research-map.json",
+  "start": [
+    "force36",
+    "exact36",
+    "quartile36",
+    "barrier36"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "vector34",
+      "title": "Concentrate the full vector",
+      "claim": "A uniform scalar bound and a cutoff on the terminal primes give convergence in weighted mean. The limit beyond B is positive exactly when a twin pair starts beyond B.",
+      "page": 12,
+      "anchor": "Theorem 1, (34)–(37)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "transfer35",
+      "title": "Transfer a saving at the terminal primes",
+      "claim": "Fix one contracting matrix, then the cutoff and finally the exponent. Split by the number of children above the cutoff. The one-child term contracts, and the rest are controlled by a small tail and a quadratic term.",
+      "page": 9,
+      "anchor": "Theorem 2, (20)–(25)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "fixed35",
+      "title": "A fixed exponent leaves very few exceptional primes under finiteness",
+      "claim": "Under a last pair, for some fixed J, all a≤p coprime to six satisfy V(a)≤J V(p) outside a power-sparse set of primes p.",
+      "page": 11,
+      "anchor": "(29)–(32)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "lift35",
+      "title": "Restrict test products to two nonterminal primes",
+      "claim": "The count of failed tests with squarefree inputs q s has a power saving at one fixed exponent if the list is finite. Under infinitude it has exponent two for every fixed J by a prime progression argument.",
+      "page": 12,
+      "anchor": "Theorem 3, (33)–(36)",
+      "role": "Equivalence",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "force35",
+      "title": "Force many failed tests without assuming another terminal",
+      "claim": "For every fixed J show that the total of E_J(p) in a prime dyad has upper growth exponent two. The lower construction in Theorem 3 starts from an arbitrarily large supply of distinct terminal labels.",
+      "page": 13,
+      "anchor": "(37)",
+      "role": "Open test",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "quartile36",
+      "title": "Prove the first case with two twin pairs",
+      "claim": "If both lower quartiles always increase by at least two, their contributions exceed the logarithmic budget. Thus the sum of E₁(p) is at least a constant times X²/(log X)² on arbitrarily large dyads. The proof uses no earlier draft.",
+      "page": 2,
+      "anchor": "Theorem 1, (4)–(7)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "rep36",
+      "title": "Move the size while keeping the chosen counts",
+      "claim": "At 23 replace 25 by 49. At 47 replace 49 by 25. Propagate the strict size changes through products, keeping the projection onto F. The weighted theorem supplies a power saving for exceptions.",
+      "page": 3,
+      "anchor": "(10)–(12)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "cone36",
+      "title": "Realize both signs in every fixed finite projection",
+      "claim": "Two representatives with identical projected labels and different logarithmic sizes exclude a separating linear functional. Round representations of the signed unit vectors on fixed prime support.",
+      "page": 4,
+      "anchor": "Section 3.2",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "res36",
+      "title": "Transfer changes from an integer to a prime",
+      "claim": "A progression on a fixed prime support gives the lower count. Brun–Titchmarsh for each prime power controls the residual factor including at the end of the range.",
+      "page": 5,
+      "anchor": "(13)–(16)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "signed36",
+      "title": "Prescribe sublinear changes with two comparable primes",
+      "claim": "For each fixed finite projection and any vector z of size o(log X), almost every prime p has X^(1−o(1)) products with projected difference z up to a sublinear power of log X. This uses Papers 34 and 35.",
+      "page": 6,
+      "anchor": "Theorem 2, (8)–(9), (17)–(20)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "barrier36",
+      "title": "Separate one coordinate from simultaneous doubling",
+      "claim": "The product inequalities rule out doubling all counts when qs≤p. Forcing the criterion for all J on one fixed finite list would already rule out every power saving for the twin count.",
+      "page": 7,
+      "anchor": "(21)–(22)",
+      "role": "Obstruction",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "levels36",
+      "title": "Build many prime progressions with the same vector",
+      "claim": "The coefficients at each level all have the same vector. A grid of exponents at 23 and 47 gives many distinct representatives and rounding keeps the ratio within the margin in (34).",
+      "page": 9,
+      "anchor": "(25)–(29)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "sieve36",
+      "title": "Find two levels with a common residual population",
+      "claim": "Bounded multiplicity per residue square controls the two-form upper sieve on average. A fixed fraction of eligible integers occurs at each level, so two levels overlap on a positive fraction.",
+      "page": 10,
+      "anchor": "(30)–(31)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "class36",
+      "title": "Count the full vectors of the cofactors",
+      "claim": "Paper 34 controls the logarithmic mass on large labels. After discarding o(M) integers only M^o(1) vectors remain. If the list is finite this follows directly from the count bound.",
+      "page": 10,
+      "anchor": "(32)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "exact36",
+      "title": "Cancel the common vector in every coordinate",
+      "claim": "The two cofactors may differ as integers. Pairing them independently inside a single class gives X^(2−o(1)) pairs with V(q sⱼ)−V(p)=j z+V(sⱼ). For nonnegative z the full family can win at J=1 and never at J=2.",
+      "page": 11,
+      "anchor": "Theorem 3, (23)–(24), (33)–(34)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "test36",
+      "title": "Check the substitutions and a shared factor of 13",
+      "claim": "The primes 79627 and 379 have shifted neighbors sharing 13. Comparing 79627 with 379 times 127 wins at label 29 for every J. This one absence gives no frequency statement.",
+      "page": 12,
+      "anchor": "Finite checks",
+      "role": "Finite check",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "force36",
+      "title": "Find a selective gain at each fixed J ≥ 2",
+      "claim": "At J=2 one copy of the target remains. To establish the criterion for every J, force a positive coordinate of V(qs)−J V(p) on X^(2−o(1)) comparisons along unbounded scales. The coordinate may depend on the comparison.",
+      "page": 11,
+      "anchor": "(35) and Paper 35 (37)",
+      "role": "Open test",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Set J equal to one.",
+      "from": "force35",
+      "to": "quartile36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use two distinct completely multiplicative weights.",
+      "from": "transfer35",
+      "to": "rep36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Force orthogonality to the slope vector.",
+      "from": "rep36",
+      "to": "cone36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use positivity at every known label.",
+      "from": "vector34",
+      "to": "cone36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose a modulus with fixed prime support.",
+      "from": "cone36",
+      "to": "res36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose a complementary nonterminal prime.",
+      "from": "res36",
+      "to": "signed36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A sublinear shift does not pay a fixed linear cost.",
+      "from": "signed36",
+      "to": "barrier36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check what a fixed witness set would imply.",
+      "from": "fixed35",
+      "to": "barrier36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek an exact identity in the full vector.",
+      "from": "force35",
+      "to": "levels36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Split by sign before sieving the determinant.",
+      "from": "levels36",
+      "to": "sieve36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pass from the prime tail to its mean on integers.",
+      "from": "vector34",
+      "to": "class36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep two levels having many common successes.",
+      "from": "sieve36",
+      "to": "exact36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pair the cofactors within one complete label class.",
+      "from": "class36",
+      "to": "exact36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check both target and test product.",
+      "from": "exact36",
+      "to": "test36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the term that survives at J greater than one.",
+      "from": "exact36",
+      "to": "force36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow a different witnessing label on each input.",
+      "from": "barrier36",
+      "to": "force36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The first integer case is settled separately.",
+      "from": "quartile36",
+      "to": "force36"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Together with the first case apply Paper 35 (37).",
+      "from": "force36",
+      "to": "inf"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "lift35",
+        "quartile36",
+        "force36"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}

@@ -2,15 +2,25 @@
 
 ## Selected working papers · December 2026
 
-These papers study pairs of integers two apart. They were prepared with OpenAI Codex and have not been independently peer reviewed. **The signed lower bound needed to prove the twin prime conjecture remains open.**
+These papers study pairs of integers two apart. They were prepared with OpenAI Codex and have not been independently peer reviewed. **The twin prime conjecture remains open in this project.**
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 36, A genuine failure of divisibility in the prime descent](36-first-exponent.pdf) proves the $J=1$ case of [Paper 35, (37)](35-prime-descent.pdf#page=13). The [two-pair proof](36-first-exponent.pdf#page=2) uses the prime number theorem in a fixed progression and the pairs $(5,7)$ and $(29,31)$. It stands independently of the earlier manuscripts.
+
+The second argument uses Papers 34 and 35 to prescribe signed changes of size $o(\log X)$ in any fixed list of counts, up to the error in (8). A separate [exact construction](36-first-exponent.pdf#page=8) gives $X^{2-o(1)}$ comparisons with an identity in **every** terminal coordinate. Its counting step uses the tail bound of Paper 34. The two cofactors can be different integers with the same full vector.
+
+**The open step is to reach every fixed $J\ge 2$.** At $J=2$, [equation (35)](36-first-exponent.pdf#page=11) leaves a full copy of the target vector to overcome. The proof even constructs a family of full counting exponent that wins at $J=1$ and never at $J=2$ when $z$ is nonnegative. One successful comparison appears on page 12. It does not give the required frequency. Doubling every coordinate simultaneously is impossible. A single coordinate suffices and it may vary from one comparison to another.
+
+[Source](36-first-exponent.typ) · [Finite checks](36-first-exponent-checks.py) · [Research map](36-research-map.json). Start with the map and the proof on page 2. The exact-integer checker uses the Python standard library.
+
+## The criterion for infinitely many pairs
+
 [Paper 35, Prime descent from finitely many twin pairs](35-prime-descent.pdf) proves an all-or-sparse alternative. If a finite list omits even one twin pair, the primes whose descent stays entirely in the list have counting function $O(x^{1-\delta})$ for some $\delta>0$. If the list is complete, it accounts for every prime above three. The proof uses a finite matrix and a translation of residues on [pages 4–9](35-prime-descent.pdf#page=4).
 
-**The new proof target is [equation (37)](35-prime-descent.pdf#page=13).** It counts failures of the divisibility test using only products of two primes whose own neighbors are composite. The challenge is to prove the stated lower growth for each fixed exponent without starting from additional twin pairs. [Page 14](35-prime-descent.pdf#page=14) gives an explicit false positive when an intermediate prime is counted as a terminal label. The initial convergence argument on page 2 needs a nontrivial weight and cannot be applied to the indicator of a complete list.
+**The full criterion is [equation (37)](35-prime-descent.pdf#page=13).** It counts failures of the divisibility test using only products of two primes whose own neighbors are composite. The challenge is to prove the stated lower growth for each fixed exponent without starting from additional twin pairs. [Page 14](35-prime-descent.pdf#page=14) gives an explicit false positive when an intermediate prime is counted as a terminal label. The initial convergence argument on page 2 needs a nontrivial weight and cannot be applied to the indicator of a complete list.
 
 [Source](35-prime-descent.typ) · [Finite checks](35-prime-descent-checks.py) · [Research map](35-research-map.json). The checker uses the Python standard library.
 
@@ -68,6 +78,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 36 · A genuine failure of divisibility in the prime descent | The first case and exact changes of the terminal vector | [Working paper, 12 pp.](36-first-exponent.pdf) · [Typst](36-first-exponent.typ) · [Checks](36-first-exponent-checks.py) · [Map](36-research-map.json) |
 | 35 · Prime descent from finitely many twin pairs | Can a finite list account for every prime? | [Working paper, 14 pp.](35-prime-descent.pdf) · [Typst](35-prime-descent.typ) · [Checks](35-prime-descent-checks.py) · [Map](35-research-map.json) |
 | 34 · The distribution of prime factors in the descent to twin pairs | How does an existing terminal pair affect later primes? | [Working paper, 14 pp.](34-twin-descent.pdf) · [Typst](34-twin-descent.typ) · [Checks](34-twin-descent-checks.py) · [Map](34-research-map.json) |
 | 33 · Twin primes and products of rational numbers modulo cubes | Can long representations account for positive logarithmic density? | [Working paper, 8 pp.](33-prime-neighbors.pdf) · [Typst](33-prime-neighbors.typ) · [Checks](33-prime-neighbors-checks.py) · [Map](33-research-map.json) |
