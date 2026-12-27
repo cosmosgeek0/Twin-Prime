@@ -1,0 +1,19 @@
+# Twin Prime research tree
+
+This folder preserves the numbered editions of Papers 01–42, covering 3,401 pages. The [research graph](graph.json) connects 1,954 entries with 3,080 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+
+## Open the tree offline
+
+Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip) and extract it. Open **00 - Twin prime tree.html** in a browser. Keep the numbered PDFs beside the HTML file so its page links work. The viewer embeds the graph and requires no server.
+
+## Resume the argument
+
+Start with the [four weights forced by a last pair](../README.md#the-four-weights-a-last-twin-pair-would-force) and [Paper 42, Section 8](../42-three-shifted-primes.pdf#page=18). The open step is joint cancellation on the exact equation $mn-qy=2$. The bounds for each of the longer weights separately do not establish that step.
+
+[Paper 42's portable map](../42-research-map.json) records the reductions and their hypotheses. The [repository root](../) contains the available manuscript sources and checks. Where earlier PDFs have the same paper number, the offline viewer uses the numbered version in this folder.
+
+## Verify the archive
+
+With Python 3 and `pypdf` installed, run `python3 -B tree.py --check` from this folder to verify the PDF hashes, page counts, graph references and embedded snapshot. These checks concern the archive. The mathematical arguments require separate review.
+
+Two additional calculations are included here. [Integer certificate](proof-19-certificate.py) concerns Paper 30, equations (410) and (421). [Variance calculation](variance31.py) contains the full-list divisor calculation and its assumptions.
