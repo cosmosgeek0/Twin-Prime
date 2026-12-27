@@ -6,6 +6,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Where to resume
 
+The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+[Paper 33, Twin primes and products of rational numbers modulo cubes](33-prime-neighbors.pdf) studies an exact alternative to the density tests. Theorem 1 recovers the total number of twin pairs starting at five or later from a limit involving only neighboring composites. Theorem 2 excludes representations of bounded logarithmic cost. **The open step is the exchange of limits in [equation (19)](33-prime-neighbors.pdf#page=8).** Both paths can descend far before cancelling at small prime factors. Any proposed proof must handle those long representations.
+
+[Source](33-prime-neighbors.typ) · [Checks](33-prime-neighbors-checks.py) · [Research map](33-research-map.json). The script uses only the Python standard library and compares two independent algorithms for finite membership. The logarithmic cancellation input is [Tao, Theorem 1.3](https://arxiv.org/pdf/1509.05422#page=5). These checks do not certify an exchange of limits.
+
+## Earlier signed estimates
+
 [Paper 32, A signed formula on squarefree composites for a four-prime moment](32-signed-composites.pdf) gives a second way to compute the moment in Paper 31, up to an error that tends to zero. In [equation (24)](32-signed-composites.pdf#page=8), both translates are squarefree products of at least three primes, each prime factor at most $2\sqrt X\exp((\log X)^{1/3})$. The multiplier remains prime. The signed sum is taken before squaring. The unresolved target is equation (25). Check the squarefree expansion on pages 3–5 and the mean square on page 7. [Typst](32-signed-composites.typ) · [Finite checks](32-signed-composites-checks.py) · [Research map](32-research-map.json).
 
 ## The original count and common differences
@@ -44,6 +52,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 33 · Twin primes and products of rational numbers modulo cubes | Can long representations account for positive logarithmic density? | [Working paper, 8 pp.](33-prime-neighbors.pdf) · [Typst](33-prime-neighbors.typ) · [Checks](33-prime-neighbors-checks.py) · [Map](33-research-map.json) |
 | 32 · A signed formula on squarefree composites for a four-prime moment | Can the paired score be estimated using only composite translates? | [Working paper, 9 pp.](32-signed-composites.pdf) · [Typst](32-signed-composites.typ) · [Checks](32-signed-composites-checks.py) · [Map](32-research-map.json) |
 | 31 · One difference per quotient in a four-prime correlation | Which differences can support many pairs of prime translates at once? | [Working paper, 67 pp.](31-prime-gaps.pdf) · [Typst](31-prime-gaps.typ) · [Checks](31-prime-gaps-checks.py) · [Map](31-research-map.json) |
 | 30 · Prime factors and correlations at distance two | How often can two prime multipliers succeed at the same quotient? | [Working paper, 153 pp.](30-prime-factors-draft.pdf) · [Typst](30-prime-factors-draft.typ) · [Checks](30-prime-factors-draft-checks.py) · [Map](30-research-map.json) |

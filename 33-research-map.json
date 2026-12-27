@@ -1,0 +1,180 @@
+{
+  "goal": "inf",
+  "paper": "Twin primes and products of rational numbers modulo cubes",
+  "status": "Research draft. The exchange of limits in (19) is open.",
+  "source": "33-prime-neighbors.typ",
+  "checks": "33-prime-neighbors-checks.py",
+  "predecessor": "32-research-map.json",
+  "start": [
+    "order33",
+    "ratio33",
+    "cost33"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "desc33",
+      "title": "Eliminate prime ratios in decreasing order",
+      "claim": "Work modulo cubes. If the partner of a prime is composite, its prime factors are strictly smaller. Each twin pair supplies exactly one free coordinate.",
+      "page": 2,
+      "anchor": "(4)",
+      "role": "Equivalence",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "cubic33",
+      "title": "Rule out exceptional cubic characters",
+      "claim": "Every nontrivial cubic projection of the recursive labels has divergent pretentious distance from every Dirichlet character. The real character modulo twelve is not cubic.",
+      "page": 3,
+      "anchor": "(6)–(8)",
+      "role": "Manuscript",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "ratio33",
+      "title": "Recover the number of twin pairs from neighboring composites",
+      "claim": "The conditional logarithmic probability of B/A in H_y G³ among pairs with all prime factors at most y tends to 3^(−r). Here r counts all twin pairs starting at five or later.",
+      "page": 1,
+      "anchor": "Theorem 1, (2)",
+      "role": "Equivalence",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "forest33",
+      "title": "Isolate a branch from every other visit",
+      "claim": "For a root factor in (12), high vertices within any fixed depth are typically not visited elsewhere in the full forest. A second path may be arbitrarily deep.",
+      "page": 6,
+      "anchor": "(11)–(14)",
+      "role": "Manuscript",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "cost33",
+      "title": "Exclude short representations",
+      "claim": "For each fixed K the probability of a representation with sum |e_p| log p ≤ K log X tends to zero. The result also holds for K=o(log log X / log log log X).",
+      "page": 7,
+      "anchor": "Theorem 2, (15)–(18)",
+      "role": "Manuscript",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "order33",
+      "title": "Control long representations after both paths descend",
+      "claim": "Prove that the limits in (19) commute, or show that the unrestricted conditional probability has lower limit zero. Long paths can merge among small factors. Short representations alone do not suffice.",
+      "page": 8,
+      "anchor": "(19)",
+      "role": "Open test",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "test33",
+      "title": "Compare elimination with recursive labels",
+      "claim": "Two algorithms agreed in four windows at X=1024, 4096, 16384 and 65536. This checks the finite identities only.",
+      "page": 2,
+      "anchor": "(4), numerical checker",
+      "role": "Finite check",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Test eventual absence using the admissible neighbor of each prime.",
+      "from": "dyad",
+      "to": "desc33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the two finite descriptions.",
+      "from": "desc33",
+      "to": "test33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the additive labels in the character lemma.",
+      "from": "desc33",
+      "to": "cubic33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Characterize membership on smooth pairs.",
+      "from": "desc33",
+      "to": "ratio33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply logarithmic two-point cancellation with a moving smoothness mask.",
+      "from": "cubic33",
+      "to": "ratio33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Trace the pivots that an expansion must use.",
+      "from": "desc33",
+      "to": "forest33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum disjoint generations of large factors.",
+      "from": "forest33",
+      "to": "cost33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the limit with the cost restriction fixed.",
+      "from": "cost33",
+      "to": "order33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the unrestricted limit.",
+      "from": "ratio33",
+      "to": "order33"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Equality of the limits would imply infinitely many twin pairs.",
+      "from": "order33",
+      "to": "inf"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "desc33",
+        "cubic33",
+        "ratio33",
+        "forest33",
+        "cost33",
+        "order33"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}
