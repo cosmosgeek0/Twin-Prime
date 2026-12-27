@@ -57,6 +57,179 @@ This conclusion holds independently of whether there is a last twin pair. The si
 
 </details>
 
+### The four weights a last twin pair would force
+
+A last pair would force a large correlation on $mn-qy=2$ even though each of the two longer weights has arbitrarily strong logarithmic cancellation against all the progression and Mellin tests below. The implication is proved here. **Ruling out this joint correlation is open.**
+
+<details>
+<summary>Derivation for the actual displacement two</summary>
+
+#### Statement
+
+Put $L=\log X$ and write $m\sim M$ for $M<m\le 2M$, with the same convention for $n,q,y$. If there is a last twin pair, there are constants $\delta,c,\kappa>0$ such that for all sufficiently large $X$ at least $cL^2$ distinct pairs of dyadic short scales $M,Q$ admit dyadic long scales $N,Y$ with
+
+```math
+X/4\le MN,QY\le 2X,\qquad
+X^{1/3}/2\le M,Q\le X^{1/2-\delta},\qquad |\log(M/Q)|\ge \kappa L,
+```
+
+and, for each pair, four real weights of absolute value at most one on their respective intervals satisfying
+
+```math
+\left|\sum_{mn-qy=2}\alpha(m)b(n)\gamma(q)d(y)\right|
+\ \ge\ cX/L^4. \qquad\text{(D1)}
+```
+
+All four weights vanish on even arguments. For **both** $(g,V)=(b,N),(d,Y)$, and every fixed $A,H>0$,
+
+```math
+\sup_{\substack{I\subset(V,2V]\ {\rm interval}\\
+r\le L^H,\ a\bmod r,\ |t|\le XL^H}}
+\left|\sum_{\substack{v\in I\\v\equiv a\bmod r}}g(v)v^{it}\right|
+\ll_{A,H} V L^{-A}. \qquad\text{(D2)}
+```
+
+The short weights are indicators of products of primes in prescribed intervals. Each long weight is such an indicator minus an explicit local model. Each weight may be restricted to a subinterval of its dyad and extended by zero. The choice of weights for each cell is independent of the precision in (D2).
+
+#### 1. Remove the prime terms exactly
+
+Use a smooth compactly supported real $f$ on the line, equal to one on $[0,1/3]$ and zero on $[0.45,\infty)$. Put
+
+```math
+F(u)=\sum_{a\mid u}\mu(a)f(\log a/L),\qquad
+C(u)=F(u)-\mathbf 1_{\mathbb P}(u).
+```
+
+Write $[G,H]$ for the sum of $G(u)H(u-2)$ over $u,u-2\in(X,2X]$, and $P$ for the prime indicator. Then for every fixed $J>0$,
+
+```math
+\sum_{X<u\le 2X} C(u)\sim-X/L,\qquad
+[C,C]=[P,P]+O_J(XL^{-J}). \qquad\text{(D3)}
+```
+
+Indeed $[P,F]$ and $[F,P]$ save every power of $L$ by Bombieri–Vinogradov, since the divisors are at most $X^{0.45}$ and even divisors do not contribute. The sums of $\mu(a)/\varphi(a)$ on odd integers with this cutoff have the same saving by [Paper 42, (47)](42-three-shifted-primes.pdf#page=21) and partial summation. The single mean of $F$ follows in the same way with $1/a$.
+
+For $[F,F]$ use the Chinese remainder theorem. The rounding cost is $O(X^{0.9})$. For divisors $a,b$ the main density is $(a,b)/(ab)$ if $(a,b)\mid 2$, and zero otherwise. Strip the possible factors of two. For fixed odd part of $b$, excluding its prime factors from the remaining Möbius sum preserves arbitrary logarithmic savings uniformly. To see this, convolve $\mu(a)/a$ with $1/j$ on numbers supported on primes dividing $2b$. For $j\le X^{1/6}$ use the prime number theorem for Möbius sums. For the tail use Rankin's bound with exponent $1/\log L$. The product over primes dividing $2b$ of $(1-p^{-1+1/\log L})^{-1}$ is $L^{O(1)}$, by splitting the primes at $L^2$. This proves (D3).
+
+#### 2. Reduce to fixed lists of prime factors
+
+The absolute cost of removing composites with a prime factor at most $X^\eta$ is $O_f(\eta X/L)$ in the first sum of (D3) and $O_f(\eta X/L^2)$ in the second, for fixed small $\eta>0$. Here are details of the uniformity.
+
+Fourier inversion bounds each composite weight by integrating
+$\prod_{p\mid u}\min(2,|t|\log p/L)$ against the absolute Fourier transform of $f$. For two weights put $v=100+|t|+|s|$. The range $v>\sqrt L$ costs arbitrarily little by rapid decay and the ordinary divisor second moment. Otherwise put $Z=X^{1/v}$. For each odd prime through $Z$, independently exclude each of the two forbidden residues with probability $1-v\log p/L$. The expected survival indicator gives the desired small-prime majorant. The local density product is
+
+```math
+\prod_{3\le p\le Z}\left(1-\frac2p+\frac{2v\log p}{pL}\right)
+\ll (v/L)^2
+```
+
+since the perturbation of its logarithm costs $O(v\log Z/L)=O(1)$. At two the shared Fourier factor on an even pair is at most $(v\log 2/L)^2$.
+
+If $k$ distinct primes above $Z$ divide $u(u-2)$, the largest possible weight from them is $2^k$. Taking the smallest $\lfloor k/4\rfloor$ shows that this is bounded by eight times the sum of $16^{\omega(j)}$ over squarefree $j\mid u(u-2)$ through $X^{0.51}$ with all factors above $Z$. There are enough such small divisors because the product of the smallest quarter is at most $(u(u-2))^{1/4}$. For each such $j$ use the [upper sieve](https://ford126.web.illinois.edu/sieve2023.pdf#page=18) in each of at most $2^{\omega(j)}$ classes modulo $j$. After averaging the exclusions this costs $O(Xv^2/(jL^2))$ per class by Mertens' theorem. The sum of $32^{\omega(j)}/j$ on this support is $O(v^{32})$.
+
+When $\eta v<1$, expose a factor $p\le X^\eta$ by one additional congruence, retaining its factor $v\log p/L$. This costs an extra $O(\eta v)$ after summing $1/p$ with that weight. The rounding cost per progression is $O(Z\log Z)$, absorbed since $jp\le X^{0.52}$ and $Z\le X^{0.01}$. When $\eta v\ge 1$ the extra bound is automatic. Integrate using rapid decay. The one-variable argument uses a single forbidden residue. Repeated factors above $X^\eta$ can be discarded by square counting and the divisor bound.
+
+In the two-variable count the Fourier majorization applies on the composite support of each weight $C$. Each remaining composite has a bounded number of prime factors. Write their increasing logarithms divided by $L$ as $t_i$. If the largest exceeds $2/3+\epsilon$, then $F=0$ for large $X$. Divisors containing that prime have weight zero and those avoiding it give a complete Möbius sum on a cofactor greater than one.
+
+Partition the lists into finitely many small boxes with disjoint coordinate intervals within each list. We may discard thin strips at coordinate ties and at proper subset sums $1/3,1/2,2/3$. Their normalized cost tends to zero with the strip widths at fixed $\eta$. Indeed, leave one prime free, writing $u=ap$. Sieve $p$ and $ap\pm2$ through $X^{\eta/10}$ to bound the count by $O_\eta(X/(aL^2))$. The correction from prime factors of $a$ is bounded. For a single mean use $O_\eta(X/(aL))$. Integrating the remaining prime coordinates with reciprocal weights gives a bounded density on the truncated simplex, since the last coordinate equals one minus the others up to $O(1/L)$. Each indicated strip has vanishing volume. Take $\epsilon$ below the strip width and discard the zero-weight boxes above the upper boundary. Take the mesh much smaller than the strip width divided by the largest retained rank. On the retained boxes freeze $F$ at a constant with arbitrarily small error by continuity.
+
+Group the primes in decreasing order up to the first product reaching $X^{1/3}$. Its exponent is at most $2/3$ because either the first prime suffices or each selected exponent is below $1/3$. Both groups are nonempty. By removing the strips just described, we can put the shorter product in $[X^{1/3},X^{1/2-2\delta}]$ for some fixed $\delta>0$. All choices depend only on the box. This yields an approximation
+
+```math
+C_*(u)=\sum_i c_i \sum_{mn=u}\alpha_i(m)\beta_i(n),
+```
+
+where the two weights are indicators of the specified prime products. Disjoint intervals ensure unique attribution. For any prescribed $\varepsilon>0$ we can achieve errors below $\varepsilon X/L$ and $\varepsilon X/L^2$ in the two sums of (D3), choosing $\eta$, then strips, then mesh. Constants below may depend on these fixed choices.
+
+#### 3. Separate the local model on each long side
+
+Let $w=\exp((\log L)^2)$, and let $\Lambda_w(n)$ equal $\prod_{p\le w}p/(p-1)$ when no prime through $w$ divides $n$, and zero otherwise. For each $\beta_i$, single out one prime slot with interval $J_i$. Write $s$ for the product in the other slots, allowing $s=1$. Set
+
+```math
+\rho_i(t)=\sum_{s:\ t/s\in J_i}\frac{1}{s\log(t/s)},\qquad
+b_i(n)=\beta_i(n)-\Lambda_w(n)\rho_i(n).
+```
+
+The sum uses exactly the other prescribed slots. Both supremum and total variation of $\rho_i$ are $O_\eta(1/L)$, with the implicit constant allowed to depend on the partition. In particular $|b_i|\le1$ eventually. All factors of $s$ exceed $w$.
+
+We claim (D2) on each long dyad. For the prime sum fix $s$ and use the prime number theorem twisted by $p^{it}$ on $J_i\cap(I/s)$ in the class $a\bar s\bmod r$. The factor $s^{it}$ and the change of variables $v=sp$ give the stated density. In reduced classes modulo $r$ the main term after summing $s$ is
+
+```math
+\frac{1}{\varphi(r)}\int_I v^{it}\rho_i(v)\,dv.
+```
+
+The error saves every power of $L$. For clarity, the prime interval has lower scale at least $X^\eta$. For its von Mangoldt sum use truncated Perron inversion on the logarithmic derivative of a Dirichlet $L$-function shifted by $it$, at height $X^4$. Use half-integer endpoints. The [Vinogradov–Korobov region](https://arxiv.org/pdf/2210.06457#page=1) and Siegel's theorem at small heights allow a left shift by a constant times $L^{-2/3}(\log L)^{-1/3}$, uniformly for $r\le L^H$. On a line halfway into this region the logarithmic derivative costs only a power of $L$ by the local partial fraction formula. The principal pole gives the integral. The shifted line and the horizontal and truncation errors save arbitrary logarithmic powers. Remove prime powers and apply partial summation. The sum of $1/s$ in the prescribed ranges is bounded.
+
+For the model, truncate inclusion-exclusion at adjacent orders near $(\log L)^2$. The absolute error saves arbitrary logarithms by bounding the first omitted symmetric sum on the support, before twisting. The moduli are at most $\exp(O((\log L)^4))$. On a progression of step $h$, compare the sum of $v^{it}$ with $1/h$ times the corresponding integral. For $|t|\le L^J$ the error is $O(1+L^J)$ by total variation. Otherwise the second derivative bound for the sum and integration by parts for the integral cost $O(\sqrt{|t|}+V/(h\sqrt{|t|}))$ together. These estimates hold on every subinterval, so partial summation incorporates $\rho_i$. In the reduced class the retained divisors are coprime to $r$, and $h$ is $r$ times the divisor. The sum of their reciprocal steps is $O(\log w)$. The number of terms is $X^{o(1)}$. Thus the quadrature costs $X^{1/2+o(1)}+O(V(\log w)^2L^{-J/2})$, in addition to the truncation error. This suffices since $V\gg X^{1/2+\delta}$ and $J$ is arbitrary. The density in reduced classes is $1/\varphi(r)$, and both weights vanish in nonreduced classes. This proves (D2).
+
+#### 4. Both long residuals are necessary
+
+Expand $[C_*,C_*]$ using the local model plus $b_i$ on each long side. First consider a mixed term, with $b_i(n)$ and the model on $y$. Work on dyadic boxes in $mn-qy=2$, where $m,q$ are odd and necessarily coprime. Truncating the sieve on $y$ as above leaves divisors $d\le X^{o(1)}$. The unsigned truncation error saves arbitrary logarithms. In fact for fixed $m,q$ the progression parameter has length $O(X/(mq))$ and the extra condition $d\mid y$ selects one class modulo $d$, since $(m,d)=1$. The rounding errors total $MQX^{o(1)}$.
+
+The product boundaries and the bounded-variation weight $\rho_j(y)$ can be separated at arbitrary logarithmic precision. Use partial summation in $y$, then partition the $m,q,n$ ranges at relative mesh $L^{-J}$. For each $m,q,d$ the lost boundary has $O(L^{-J}N/(qd)+1)$ terms by the congruence below. Summing costs $O(XL^{-J+O(1)}+MQX^{o(1)})$. The polynomial number of boxes is harmless since the next estimate saves every logarithmic power.
+
+Group $q d=h$, at cost at most $\tau(h)$ in the coefficients. Only odd $d$ are needed, as $y$ is automatically odd on the other supports. It suffices to sum $b_i(n)$ in the classes $n\equiv 2\bar m\bmod h$. Expand in additive characters and group by reduced denominator $r\mid h$. Small denominators through $L^B$ are negligible by (D2), with $t=0$ and sufficiently large precision. For $r\sim R>L^B/2$, Cauchy's inequality and orthogonality give
+
+```math
+\sum_{a\bmod r}^{*}
+\left|\sum_{(m,h)=1}\alpha_i(m)e(-2a\bar m/r)\right|^2
+\ll M(M+r),
+```
+
+where $e(t)=\exp(2\pi it)$ and the $m$-sum is restricted to the box. The inverse permutation and the oddness of $r$ give this bound even with the coprimality restriction. Also $\sum_{h\le QX^{o(1)},\ r\mid h}\tau(h)/h\ll L^2\tau(r)/r$. By the triangle inequality in the frequency norm, summing the squared coefficient bounds over $r\sim R$ costs at most $L^{O(1)} M(M+R)/R$, using $\sum_{r\sim R}\tau(r)^2\ll RL^3$. Cauchy and the additive large sieve applied to the $n$-sums now cost at most
+
+```math
+L^{O(1)} \sqrt{M(M+R)N(N+R^2)/R}.
+```
+
+After division by $MN$ the square of the nonlogarithmic factor is $1/R+1/M+R/N+R^2/(MN)$. Since $R\le X^{1/2-\delta+o(1)}$, take $B$ sufficiently large. This proves the mixed term estimate. Interchanging the two sides changes only the sign of the shift.
+
+#### 5. The model contribution
+
+Write
+
+```math
+J(t)=\sum_i c_i\sum_m \frac{\alpha_i(m)}{m}\rho_i(t/m).
+```
+
+For fixed coprime $m,q$, parameterize the two long variables by $n=n_0+qk$, $y=y_0+mk$. The two presieves remove two residues of $k$ at each odd prime through $w$ and one at two. Indeed every prime factor of $mq$ exceeds $w$, and the shift is two. The resulting normalized factor is
+
+```math
+\mathfrak S_w=2\prod_{2<p\le w}\left(1-\frac{1}{(p-1)^2}\right).
+```
+
+The same Bonferroni truncation and partial summation give the contribution with both model weights as
+
+```math
+\mathfrak S_w \int_{X+2}^{2X} J(t)J(t-2)\,dt + o(X/L^2).
+```
+
+The Jacobian is $1/(mq)$ and the rounding cost is $O(X^{1-2\delta+o(1)})$. Extending the integral to all $m,q$ costs negligibly, since a common prime would exceed $X^\eta$ and the sum of $1/(mq)$ over those pairs is $O(L^2 X^{-\eta})$.
+
+The reciprocal prime sums and the variation bounds on the densities give $\|J\|_\infty+\operatorname{Var}(J)\ll 1/L$, where variation is on $[X,2X]$. Integration followed by the prime number theorem in the free slot gives $\int_X^{2X}J(t)\,dt=\sum_{X<u\le 2X} C_*(u)+o(X/L)$. Bounded variation controls the change under translation by two, and Cauchy's inequality gives
+
+```math
+\int_{X+2}^{2X} J(t)J(t-2)\,dt
+=\int_X^{2X}J(t)^2\,dt+O(L^{-2})
+\ge \frac{1}{X}\left(\int_X^{2X}J(t)\,dt\right)^2-O(L^{-2}).
+```
+
+#### 6. The precise missing estimate
+
+The model contribution is consequently at least $(2C_2-O(\varepsilon)-o(1))X/L^2$, where $2C_2=\lim\mathfrak S_w>0$. Under a last pair (D3) gives $[C,C]=o(X/L^2)$. Fix $\varepsilon$ sufficiently small. The sum with both long residuals, including the two coefficients from the box expansion, must be negative with magnitude $\gg X/L^2$.
+
+To isolate ordinary rectangles, divide the four ranges into geometric intervals of a sufficiently small **fixed** relative width $\lambda$. Discard cells crossing the dyad endpoints. More precisely, retain interior cells before expanding the long weights. For the original counts the discarded part costs $O_\eta(\lambda X/L^2)$ by the two-residue upper sieve on $u,u-2$, both free of prime factors through $X^\eta$. For the model the same bound follows from the integral using absolute coefficients. The mixed estimates apply on the retained cells with arbitrary logarithmic precision.
+
+There are $O_\lambda(L^2)$ cells meeting the product restrictions, since choosing the $m,q$ intervals leaves boundedly many $n,y$ intervals. Use dyadic intervals subdivided at relative width $\lambda$, extending weights by zero inside the parent dyads. There are boundedly many types and subdivisions for each dyadic pair $M,Q$.
+
+Each cell contributes $O(X/L^4)$ in absolute value. Indeed the short-variable counts are $O(M/L)$ and $O(Q/L)$ by the upper sieve, since both variables are free of factors through $X^\eta$. For fixed coprime $m,q$, sieve the progression parameter in the enclosing dyads. For either long indicator use the cutoff $X^{\min(\eta/2,\delta/10)}$, and for a long model term use $w$ and its prefactor $O((\log w)/L)$. These cutoffs are below every prime factor of $mq$. The two forbidden residues are distinct at every odd prime common to the two sieves. The dimension-two upper sieve therefore gives a bound $O(X/(mqL^2))$ in all four expansions. Even for a clipped cell one can enlarge to a parameter interval of length comparable to $X/(mq)\gg X^{2\delta}$.
+
+It follows that $\gg L^2$ distinct short dyad pairs must each have an interior cell satisfying (D1), for some fixed sufficiently small $c$. The strip $|\log(M/Q)|<\kappa L$ contains only $O(\kappa L^2+L)$ dyad pairs. Choose $\kappa$ sufficiently small and decrease $c$ once more. This proves the implication.
+
+The open step is to exclude this many instances of (D1) under (D2) for these weights. [Thrubwell, page 3](https://hexagonmath.org/pdf/2612.03390v1#page=3) states a Mellin inverse theorem for determinant **one** in a common box, with the proof described as available separately. Padding these unequal scales to the longest one loses a power of $X$. For odd entries, replacing $n,y$ by $(n+q)/2,(y+m)/2$ gives determinant one but mixes the weights. [Pouly, Sections 3–4](https://hexagonmath.org/pdf/2612.09287v1#page=7) controls four linear forms on one column and a different sum with three weighted entries. The calculation above requires the two residual weights together with both short weights.
+
+</details>
+
 ## Three shifted primes
 
 [Paper 42, Three shifted primes and the missing fourth value](42-three-shifted-primes.pdf) studies the four numbers $ab+2,ad+2,bc+2,cd+2$. With $a=1$ and $b=p$ prime the first is $p+2$. In the predicted frequency for the other three to be prime, every odd prime dividing $p+2$ removes one residue pair. [Equations (28)–(32)](42-three-shifted-primes.pdf#page=14) isolate the resulting loss. What remains is to force one prime above every cutoff with loss below $1/(p+2)$. [Pages 15–17](42-three-shifted-primes.pdf#page=15) prove that the fixed-moment prediction fails on at least one of two growing scales.

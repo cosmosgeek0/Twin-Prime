@@ -394,5 +394,13 @@
     "basedOn": "Paper 42, equations (38), (45)–(48), (55)–(56)",
     "claim": "For B(n) defined in the README, positive mass on actual composite members of 𝒜 having a divisor in (E,D] is at least c |𝒜| log U for large x. Here E=D z^(−ℓ²). This holds with or without further twins.",
     "implication": "Changing the five-factor sign off this interval does not settle (55). A proposed lower bound must control the entire contribution from (E,D] under the same weight."
+  },
+  "determinant": {
+    "source": "README.md#the-four-weights-a-last-twin-pair-would-force",
+    "goal": "inf",
+    "status": "Deduction from a hypothetical last pair. No inverse estimate for (D1) is assumed or proved.",
+    "input": "C=F−P, with f flat through 1/3 and zero after 0.45. The two short products are in [X^(1/3)/2,X^(1/2−δ)].",
+    "forced": "A correlation ≥cX/(log X)^4 in magnitude on mn−qy=2, for at least c(log X)^2 pairs of short dyads separated by a fixed power of X, with both long residuals satisfying (D2). Each mixed term is negligible by the additive large sieve.",
+    "open": "Exclude the simultaneous long residuals on the actual unequal boxes. The determinant-one announcement and the single-column estimate have different hypotheses."
   }
 }
