@@ -1,0 +1,248 @@
+{
+  "goal": "inf",
+  "paper": "The first steps of a random descent to twin primes",
+  "status": "Research draft. Signed asymptotic conditional on Hughes v1 Theorem 12. The contribution at depth zero is unresolved.",
+  "source": "39-random-descent.typ",
+  "predecessor": "38-research-map.json",
+  "start": [
+    "boundary39",
+    "sign39",
+    "pair39",
+    "source39"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "hughes38",
+      "title": "Use Hughes’s uniform marked comparison",
+      "claim": "The conditional argument uses the preprint arXiv:2612.15815v1, Theorems 12 and 36, with three common choices of scale parameters. The choice of accuracy precedes the bands.",
+      "page": 5,
+      "anchor": "(12)–(14)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "tail38",
+      "title": "Transfer a uniform tail estimate by the shifted-prime comparison",
+      "claim": "Using Hughes Theorem 3 on small phases gives a first moment identity. The integral equation controls the weight of labels beyond Z uniformly. This step can be omitted for a finite alphabet.",
+      "page": 10,
+      "anchor": "(15), (28)–(32)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "walk39",
+      "title": "Separate paths of length zero",
+      "claim": "Start at a prime and choose each child with probability proportional to its log mass. The paths that stop immediately count twin endpoints. B_z−B_0 contains exactly the paths of positive length.",
+      "page": 1,
+      "anchor": "(1)–(3)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "marked39",
+      "title": "Mark the complementary factor",
+      "claim": "For each power qʲ dividing the mate, select the first occupied bands of the remaining factor. The coefficient after marking depends only on the cofactor, allowing Hughes’s stated Theorem 12.",
+      "page": 5,
+      "anchor": "(8)–(10), (18)–(19)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "missing39",
+      "title": "Control the band omissions",
+      "claim": "The missing bands give a reciprocal saving. The full model weights combine to q log q/(q−1)² when all powers are retained.",
+      "page": 6,
+      "anchor": "(20)–(24)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "oneMore39",
+      "title": "Follow a large child one further step",
+      "claim": "Once terminal parents are removed the other factor is at least five. One further split gives three nondegenerate prime forms or two forms in a long complementary variable.",
+      "page": 8,
+      "anchor": "(25)–(29)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "renew39",
+      "title": "Control the remainder uniformly near zero",
+      "claim": "Solve the integral equation with an initial supremum, then absorb it uniformly in the radius of the complex parameter.",
+      "page": 9,
+      "anchor": "Proposition 2, (13), (30)–(32)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "boundary39",
+      "title": "Evaluate the positive-depth contribution",
+      "claim": "Assuming Hughes’s marked comparison, the coefficient at depth one is a partial sum over terminal primes with a power saving in log x. Positive depths contribute a negative signed term at small fixed negative arguments.",
+      "page": 2,
+      "anchor": "Theorem 1, (4)–(7), (33)–(34)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "profile39",
+      "title": "Separate positive depths from the endpoint",
+      "claim": "At k proportional to log log x, the Poisson coefficient is multiplied by an explicit positive amplitude. A finite set of terminal labels already yields a positive amplitude for every positive parameter.",
+      "page": 11,
+      "anchor": "Theorem 3, (35)–(40)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "sign39",
+      "title": "Both contributions grow after rescaling",
+      "claim": "Under the same hypothesis, fixed congruence conditions isolate opposite signs. The positive and negative parts of the rescaled means both diverge.",
+      "page": 13,
+      "anchor": "Theorem 4, (41)–(46)",
+      "role": "Manuscript",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "pair39",
+      "title": "A single terminal pair already gives exact cancellation",
+      "claim": "Keeping only paths ending at five or seven gives a conditionally convergent series with value zero, and divergent absolute sum. This occurs on the actual factorization graph.",
+      "page": 15,
+      "anchor": "(47)",
+      "role": "Obstruction",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    },
+    {
+      "id": "source39",
+      "title": "Find an independent lower bound at depth zero",
+      "claim": "The contribution from all positive lengths is determined, but the term B_0 still needs a lower bound on unbounded scales. A nonnegative full signed sum at one sufficiently small negative argument on arbitrarily large dyads would suffice and would give more than infinitude.",
+      "page": 2,
+      "anchor": "(6) and final discussion on p. 15",
+      "role": "Open test",
+      "source": "39",
+      "branch": "Random descent and the terminal contribution"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Choose a child by its logarithmic contribution.",
+      "from": "tail38",
+      "to": "walk39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the absolute cofactor form of the marked comparison.",
+      "from": "hughes38",
+      "to": "marked39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count each occurrence through the corresponding prime power.",
+      "from": "walk39",
+      "to": "marked39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate incomplete coverage of the bands.",
+      "from": "marked39",
+      "to": "missing39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the terminal term before sieving the upper edge.",
+      "from": "walk39",
+      "to": "oneMore39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the contribution from the largest children.",
+      "from": "oneMore39",
+      "to": "renew39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compute the main term with its local correction.",
+      "from": "missing39",
+      "to": "renew39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Integrate down to the neighborhood of zero.",
+      "from": "renew39",
+      "to": "boundary39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Extract coefficients at real radii between zero and one.",
+      "from": "renew39",
+      "to": "profile39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep track of signed cancellation on fixed residue classes.",
+      "from": "boundary39",
+      "to": "sign39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Restrict the final label to five.",
+      "from": "sign39",
+      "to": "pair39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Divergence of opposing contributions is insufficient.",
+      "from": "pair39",
+      "to": "source39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The positive-depth profile leaves the term at zero undecided.",
+      "from": "profile39",
+      "to": "source39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A full signed lower bound would overcome the negative term.",
+      "from": "boundary39",
+      "to": "source39"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Positive dyadic counts on unbounded scales give infinitude.",
+      "from": "source39",
+      "to": "inf"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "marked39",
+        "renew39",
+        "boundary39",
+        "source39"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}

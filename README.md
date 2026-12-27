@@ -8,6 +8,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 39, The first steps of a random descent to twin primes](39-random-descent.pdf) proves a signed asymptotic assuming [Hughes, Theorem 12](https://arxiv.org/pdf/2612.15815v1#page=5). The walk starts at a prime and stops as soon as its neighbor is prime. Depth zero counts twin endpoints exactly. For small fixed $t>0$, [equation (6)](39-random-descent.pdf#page=2) shows the contribution from positive depths to the average of $(-t)^D$ is strictly negative. The proof handles a large child by descending one more time and retaining every prime-power occurrence.
+
+**Why opposing signs do not force a new pair.** The positive and negative parts of the rescaled conditional means both diverge. The [single-pair identity on page 15](39-random-descent.pdf#page=15) proves this already happens for walks ending at 5 or 7. The missing input is independent control of the full mean, including the contribution at depth zero.
+
+[Source](39-random-descent.typ) · [Research map](39-research-map.json).
+
+## Balanced products
+
 [Paper 38, Prescribing terminal counts in balanced prime products](38-balanced-products.pdf) gives a **conditional exact comparison**. It assumes [Hughes, v1](https://arxiv.org/abs/2612.15815v1), Theorems 3, 12 and 36. For $X<p\le 2X$ it compares $p$ with $p/2<qs\le p$ where $q,s$ are both of order $\sqrt X$. The difference of the full terminal vectors can be prescribed independently of the immediate terminal counts at all three primes, within the logarithmic budget on [page 2](38-balanced-products.pdf#page=2).
 
 [Page 12](38-balanced-products.pdf#page=12) gives the key test. One winning coordinate at multiplier two in a common class of the required size on unbounded scales would imply Paper 37 (16). The same prescribed differences can all occur without such a win. The [finite example](38-balanced-products.pdf#page=13) still has a small witness through a different test. **What needs control is the common vector left after the difference is taken.**
@@ -94,6 +102,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 39 · The first steps of a random descent to twin primes | The signed contribution from paths of positive length under Hughes’s estimate | [Working paper, 15 pp.](39-random-descent.pdf) · [Typst](39-random-descent.typ) · [Map](39-research-map.json) |
 | 38 · Prescribing terminal counts in balanced prime products | Exact balanced comparisons under Hughes’s estimates | [Working paper, 13 pp.](38-balanced-products.pdf) · [Typst](38-balanced-products.typ) · [Checks](38-balanced-products-checks.py) · [Map](38-research-map.json) |
 | 37 · The least failed comparison in the prime descent | A single small witness and the cost of covering a whole interval | [Working paper, 10 pp.](37-least-witness.pdf) · [Typst](37-least-witness.typ) · [Checks](37-least-witness-checks.py) · [Map](37-research-map.json) |
 | 36 · A genuine failure of divisibility in the prime descent | The first case and exact changes of the terminal vector | [Working paper, 12 pp.](36-first-exponent.pdf) · [Typst](36-first-exponent.typ) · [Checks](36-first-exponent-checks.py) · [Map](36-research-map.json) |
