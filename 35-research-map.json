@@ -1,0 +1,257 @@
+{
+  "goal": "inf",
+  "paper": "Prime descent from finitely many twin pairs",
+  "status": "Research draft. The exponent-two lower growth in (37) still needs an independent proof.",
+  "source": "35-prime-descent.typ",
+  "checks": "35-prime-descent-checks.py",
+  "predecessor": "34-research-map.json",
+  "start": [
+    "force35",
+    "defect35",
+    "lift35",
+    "tail35"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "count34",
+      "title": "Count terminal labels with multiplicity",
+      "claim": "V records all terminal twin roots reached by prime factorization. The full weighted sum of the nonnegative coordinates is bounded by a constant times log n.",
+      "page": 1,
+      "anchor": "(1)–(2)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "divide34",
+      "title": "Test all squares in the prime substitution monoid",
+      "claim": "If there are finitely many roots, one fixed exponent passes (39) at almost all primes. Infinitely many roots force the least exponent to diverge on all primes.",
+      "page": 13,
+      "anchor": "Theorem 3, (38)–(40)",
+      "role": "Equivalence",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "defect35",
+      "title": "Keep only the terminal comparison",
+      "claim": "Counting visits at a single internal prime can give the desired apparent growth. The inputs 851 and 863 have identical terminal labels but different counts at 23.",
+      "page": 14,
+      "anchor": "(38)–(40)",
+      "role": "Obstruction",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "list35",
+      "title": "Choose a finite list of twin pairs",
+      "claim": "Every prime has a finite descent. The primes terminating entirely in a fixed list are either all primes above three or a set admitting a power saving.",
+      "page": 1,
+      "anchor": "Theorem 1, (1)–(2)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "weight35",
+      "title": "Obtain initial summability from a strict defect",
+      "claim": "A single prime of weight below one yields a progression of deficient primes. Random selection in a dimension-two upper sieve gives a convergent Euler product.",
+      "page": 2,
+      "anchor": "(3)–(5)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "tight35",
+      "title": "Control both directions of the transition",
+      "claim": "The normalized rows lose mass at every deficient prime. Column tails are summable. Two stationary Jensen inequalities give tightness without a rate.",
+      "page": 5,
+      "anchor": "(7)–(15)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "translate35",
+      "title": "Force a nonzero translation",
+      "claim": "Holding one active prime in the modulus permits two affine operations. Their composition translates a second residue to the deficient class. No primitive root hypothesis is needed.",
+      "page": 7,
+      "anchor": "(16)–(19)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "transfer35",
+      "title": "Transfer a saving at the terminal primes",
+      "claim": "Fix one contracting matrix, then the cutoff and finally the exponent. Split by the number of children above the cutoff. The one-child term contracts, and the rest are controlled by a small tail and a quadratic term.",
+      "page": 9,
+      "anchor": "Theorem 2, (20)–(25)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "tail35",
+      "title": "One missing pair forces many occurrences",
+      "claim": "If E omits any twin pair, integers carrying at most a small logarithmic amount of terminal mass outside E have counting function O(x^(1−δ)) for some δ>0.",
+      "page": 10,
+      "anchor": "(26)–(28)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "fixed35",
+      "title": "A fixed exponent leaves very few exceptional primes under finiteness",
+      "claim": "Under a last pair, for some fixed J, all a≤p coprime to six satisfy V(a)≤J V(p) outside a power-sparse set of primes p.",
+      "page": 11,
+      "anchor": "(29)–(32)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "lift35",
+      "title": "Restrict test products to two nonterminal primes",
+      "claim": "The count of failed tests with squarefree inputs q s has a power saving at one fixed exponent if the list is finite. Under infinitude it has exponent two for every fixed J by a prime progression argument.",
+      "page": 12,
+      "anchor": "Theorem 3, (33)–(36)",
+      "role": "Equivalence",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "force35",
+      "title": "Force many failed tests without assuming another terminal",
+      "claim": "For every fixed J show that the total of E_J(p) in a prime dyad has upper growth exponent two. The lower construction in Theorem 3 starts from an arbitrarily large supply of distinct terminal labels.",
+      "page": 13,
+      "anchor": "(37)",
+      "role": "Open test",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "test35",
+      "title": "Check the finite transition equations",
+      "claim": "Rational arithmetic checks the lift counts, row sums including zero weights, and the affine translation. These checks are independent of the limiting contraction argument.",
+      "page": 7,
+      "anchor": "(8), (16)–(18) and checker",
+      "role": "Finite check",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Remove all internal defects before counting failures.",
+      "from": "force35",
+      "to": "defect35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Distinguish complete lists from proper lists.",
+      "from": "count34",
+      "to": "list35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a multiplicative weight on the true factor tree.",
+      "from": "count34",
+      "to": "weight35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control the sum over large multipliers.",
+      "from": "weight35",
+      "to": "tight35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "First fix the cutoff and then remove it by tightness.",
+      "from": "tight35",
+      "to": "translate35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Verify the finite transition law.",
+      "from": "translate35",
+      "to": "test35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose a fixed contracting matrix.",
+      "from": "translate35",
+      "to": "transfer35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the indicator weight of a list.",
+      "from": "transfer35",
+      "to": "list35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Penalize only the labels outside the list.",
+      "from": "transfer35",
+      "to": "tail35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply separate weights at each of finitely many labels.",
+      "from": "transfer35",
+      "to": "fixed35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the exact partial order from (38).",
+      "from": "divide34",
+      "to": "fixed35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count the exceptional nonterminal products.",
+      "from": "fixed35",
+      "to": "lift35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove reliance on new labels in the lower direction.",
+      "from": "lift35",
+      "to": "force35"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The required lower growth contradicts (33).",
+      "from": "force35",
+      "to": "inf"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "count34",
+        "weight35",
+        "tight35",
+        "translate35",
+        "transfer35",
+        "fixed35",
+        "lift35",
+        "force35"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}
