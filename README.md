@@ -8,6 +8,14 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
+[Paper 38, Prescribing terminal counts in balanced prime products](38-balanced-products.pdf) gives a **conditional exact comparison**. It assumes [Hughes, v1](https://arxiv.org/abs/2612.15815v1), Theorems 3, 12 and 36. For $X<p\le 2X$ it compares $p$ with $p/2<qs\le p$ where $q,s$ are both of order $\sqrt X$. The difference of the full terminal vectors can be prescribed independently of the immediate terminal counts at all three primes, within the logarithmic budget on [page 2](38-balanced-products.pdf#page=2).
+
+[Page 12](38-balanced-products.pdf#page=12) gives the key test. One winning coordinate at multiplier two in a common class of the required size on unbounded scales would imply Paper 37 (16). The same prescribed differences can all occur without such a win. The [finite example](38-balanced-products.pdf#page=13) still has a small witness through a different test. **What needs control is the common vector left after the difference is taken.**
+
+[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,028 local residue tests and the three-prime example.
+
+## The least witness
+
 [Paper 37, The least failed comparison in the prime descent](37-least-witness.pdf) replaces the family of multiplier tests by one question. For a prime $p$ whose neighbor in the descent is composite, let $H(p)$ be the least positive integer coprime to six whose terminal vector exceeds $V(p)$ somewhere. Infinitude is equivalent to $\log H(p)/\log p\to 0$ along those primes. [Page 4](37-least-witness.pdf#page=4) proves both directions using Linnik’s theorem. [Equation (16)](37-least-witness.pdf#page=5) is a weaker sufficient test using Paper 35.
 
 The [recurrence on page 2](37-least-witness.pdf#page=2) computes the least cost of each label exactly. [Pages 5–8](37-least-witness.pdf#page=5) prove a bounded-error formula for covering an entire interval of tests. The [rank criterion](37-least-witness.pdf#page=9) counts only immediate terminal contributions. **The step to prove is that small failures must occur without assuming more twin pairs.** No fixed finite collection of computed labels proves the limit.
@@ -86,6 +94,7 @@ For the earlier route, [Paper 16, p. 48](16-fourth-moments.pdf#page=48) gives a 
 
 | Paper | Main question | Files |
 | --- | --- | --- |
+| 38 · Prescribing terminal counts in balanced prime products | Exact balanced comparisons under Hughes’s estimates | [Working paper, 13 pp.](38-balanced-products.pdf) · [Typst](38-balanced-products.typ) · [Checks](38-balanced-products-checks.py) · [Map](38-research-map.json) |
 | 37 · The least failed comparison in the prime descent | A single small witness and the cost of covering a whole interval | [Working paper, 10 pp.](37-least-witness.pdf) · [Typst](37-least-witness.typ) · [Checks](37-least-witness-checks.py) · [Map](37-research-map.json) |
 | 36 · A genuine failure of divisibility in the prime descent | The first case and exact changes of the terminal vector | [Working paper, 12 pp.](36-first-exponent.pdf) · [Typst](36-first-exponent.typ) · [Checks](36-first-exponent-checks.py) · [Map](36-research-map.json) |
 | 35 · Prime descent from finitely many twin pairs | Can a finite list account for every prime? | [Working paper, 14 pp.](35-prime-descent.pdf) · [Typst](35-prime-descent.typ) · [Checks](35-prime-descent-checks.py) · [Map](35-research-map.json) |

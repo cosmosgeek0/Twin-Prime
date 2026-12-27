@@ -1,0 +1,273 @@
+{
+  "goal": "inf",
+  "paper": "Prescribing terminal counts in balanced prime products",
+  "status": "Research draft. Theorem 1 assumes Hughes v1 Theorems 3, 12 and 36. Its exact difference does not force a winning common class.",
+  "source": "38-balanced-products.typ",
+  "checks": "38-balanced-products-checks.py",
+  "predecessor": "37-research-map.json",
+  "start": [
+    "win38",
+    "protect38",
+    "balanced38",
+    "small37"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "lift35",
+      "title": "Restrict test products to two nonterminal primes",
+      "claim": "The count of failed tests with squarefree inputs q s has a power saving at one fixed exponent if the list is finite. Under infinitude it has exponent two for every fixed J by a prime progression argument.",
+      "page": 12,
+      "anchor": "Theorem 3, (33)–(36)",
+      "role": "Equivalence",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "exact36",
+      "title": "Cancel the common vector in every coordinate",
+      "claim": "The two cofactors may differ as integers. Pairing them independently inside a single class gives X^(2−o(1)) pairs with V(q sⱼ)−V(p)=j z+V(sⱼ). For nonnegative z the full family can win at J=1 and never at J=2.",
+      "page": 11,
+      "anchor": "Theorem 3, (23)–(24), (33)–(34)",
+      "role": "Manuscript",
+      "source": "36",
+      "branch": "Terminal counts in the divisibility criterion"
+    },
+    {
+      "id": "power37",
+      "title": "Turn a small failure into every fixed multiplier",
+      "claim": "If H(p)≤X^ε, choose a prime q with q−2 divisible by 5H(p)^J. A fixed progression supplies the other factor. The cost in the exponent of the count is LJε.",
+      "page": 4,
+      "anchor": "(12)–(15)",
+      "role": "Manuscript",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "small37",
+      "title": "Force a small first witness at actual primes",
+      "claim": "Prove log H(p)/log p tends to zero on nonterminal primes, or establish (16) on a set of full upper counting exponent as ε falls to zero. The forward construction in (14) starts with arbitrarily many labels.",
+      "page": 5,
+      "anchor": "(3), (14), (16)",
+      "role": "Open test",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "rank37",
+      "title": "Use direct incidences instead of the full tree",
+      "claim": "The least nonterminal prime dominating all nonterminal rows through y has logarithm comparable to their rational rank times log y. Subtracting child rows leaves just the direct terminal factors.",
+      "page": 9,
+      "anchor": "Theorem 5, (32)–(34)",
+      "role": "Equivalence",
+      "source": "37",
+      "branch": "Least witness and simultaneous covering"
+    },
+    {
+      "id": "unit38",
+      "title": "Isolate a single terminal factor",
+      "claim": "For each label r choose an endpoint t and a prime u with u−2=tb, where b has no terminal prime divisor and u is at most a fixed power of r. Thus V(u)−V(b) is the unit vector at r.",
+      "page": 3,
+      "anchor": "Lemma 2, (6)–(8)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "code38",
+      "title": "Set first-split counts and adjust full counts separately",
+      "claim": "Use the unit relation to correct the full vector without introducing direct terminal factors. The primes 37 and 47 have equal vectors and balance the sizes.",
+      "page": 4,
+      "anchor": "(9)–(11)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "hughes38",
+      "title": "Use Hughes’s uniform marked comparison",
+      "claim": "The conditional argument uses the preprint arXiv:2612.15815v1, Theorems 12 and 36, with three common choices of scale parameters. The choice of accuracy precedes the bands.",
+      "page": 5,
+      "anchor": "(12)–(14)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "tail38",
+      "title": "Transfer a uniform tail estimate by the shifted-prime comparison",
+      "claim": "Using Hughes Theorem 3 on small phases gives a first moment identity. The integral equation controls the weight of labels beyond Z uniformly. This step can be omitted for a finite alphabet.",
+      "page": 10,
+      "anchor": "(15), (28)–(32)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "slots38",
+      "title": "Free a second slot to remove atypical primes",
+      "claim": "Sieve two groups separately. At fixed cofactors, the count of forbidden classes is independent of every other slot in the same group. The second slot supplies the matching upper bound.",
+      "page": 7,
+      "anchor": "(18)–(21)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "recover38",
+      "title": "Recover both large factors from the parent cofactor",
+      "claim": "Two large cofactor primes and disjoint auxiliary bands prevent a loss of the full band width when summing errors. Typical label classes give complete equality after pairing independently.",
+      "page": 8,
+      "anchor": "(22)–(27)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "balanced38",
+      "title": "Obtain the prescribed difference in every coordinate",
+      "claim": "Assuming the stated Hughes preprint estimates, the comparison has X^(2−o(1)) pairs at balanced sizes with exact signed difference z and independently prescribed immediate counts. The weighted input cost is at most C log log X.",
+      "page": 2,
+      "anchor": "Theorem 1, (3)–(5)",
+      "role": "Manuscript",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "protect38",
+      "title": "The exact change can be made without any doubling",
+      "claim": "Insert the same terminal-free compensator on both sides. The ratio and every prescribed count survive while V(qs)≤2V(p) throughout. This rules out deduction from the prescribed data alone.",
+      "page": 12,
+      "anchor": "(36)",
+      "role": "Obstruction",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "win38",
+      "title": "Force a winning common vector class",
+      "claim": "A single coordinate exceeding twice the target in a class of the size proved in (27) forces H(p)≤(log X)^C for X^(1−o(1)) primes. Produce such classes on unbounded scales without relying on new labels. This is sufficient, not asserted necessary.",
+      "page": 12,
+      "anchor": "(33)–(35)",
+      "role": "Open test",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    },
+    {
+      "id": "test38",
+      "title": "Check a gain of one at label five",
+      "claim": "At X=76,000,000 the primes 140263391, 5309 and 16127 have no immediate terminal factors. Their full counts at five are 10, 5 and 6. The product wins by one copy and cannot double the target.",
+      "page": 13,
+      "anchor": "(37) and finite checks",
+      "role": "Finite check",
+      "source": "38",
+      "branch": "Prescribed full vectors and immediate rows"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Isolate one genuine column of the immediate matrix.",
+      "from": "rank37",
+      "to": "unit38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the identity with zero immediate factors in the correction.",
+      "from": "unit38",
+      "to": "code38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace the unknown multiple and fixed extra vector by exact data.",
+      "from": "exact36",
+      "to": "hughes38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The separate unmarked comparison suffices for label tails.",
+      "from": "hughes38",
+      "to": "tail38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Partition retained primes by the exact vector in each slot.",
+      "from": "tail38",
+      "to": "slots38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Preserve the encoded factors.",
+      "from": "code38",
+      "to": "slots38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Select the successful classes after removing the global errors.",
+      "from": "slots38",
+      "to": "recover38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the stated estimate with factored masks only.",
+      "from": "hughes38",
+      "to": "recover38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pair independently within one common class.",
+      "from": "recover38",
+      "to": "balanced38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Test whether the prescribed information forces a win at two.",
+      "from": "balanced38",
+      "to": "protect38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Check the coordinates using exact integer factorization.",
+      "from": "balanced38",
+      "to": "test38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control the retained vector, not just the difference.",
+      "from": "balanced38",
+      "to": "win38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The common component must be small in a winning coordinate.",
+      "from": "protect38",
+      "to": "win38"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Equation (35) implies Paper 37 (16).",
+      "from": "win38",
+      "to": "small37"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "balanced38",
+        "win38",
+        "power37",
+        "lift35"
+      ],
+      "conclusion": "inf"
+    }
+  ]
+}
