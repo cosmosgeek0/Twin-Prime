@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–46, covering 3,519 pages. The [research graph](graph.json) connects 2,045 entries with 3,216 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–47, covering 3,540 pages. The [research graph](graph.json) connects 2,060 entries with 3,238 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,9 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 46, equations (82)–(86)](../46-signed-classes.pdf#page=24) and its [portable map](../46-research-map.json). Two disjoint regions can be removed from the signed sum for the twin count. The first contains large contributions of both signs. The remaining task is a positive difference on the exact complement. The estimate with a specified divisor begins at [Theorem 5](../46-signed-classes.pdf#page=13).
+Start with [Paper 47, Theorem 1](../47-nearby-cofactors.pdf#page=3) and its [portable map](../47-research-map.json). If there were a last twin pair, a four-term difference of prime counts would remain large on nearby choices of both cofactors. The precise sampling rules are on pages 1–3. The [open comparison](../47-nearby-cofactors.pdf#page=20) concerns the counts together.
+
+The earlier signed approach is in [Paper 46, equations (82)–(86)](../46-signed-classes.pdf#page=24) and its [portable map](../46-research-map.json). Two disjoint regions can be removed from the signed sum for the twin count. The first contains large contributions of both signs. The remaining task is a positive difference on the exact complement. The estimate with a specified divisor begins at [Theorem 5](../46-signed-classes.pdf#page=13).
 
 The underlying identity is [Paper 45, Theorem 5](../45-composite-completions.pdf#page=28) and the [portable map](../45-research-map.json). The signed sum at distance two recovers the twin count with a controllable error. A lower bound exceeding this error on unbounded scales remains open. The same weight replaces every prime entry in [Theorem 4](../45-composite-completions.pdf#page=24). For that argument the open estimate is an upper bound below 7/5 for a normalized signed grid root.
 
