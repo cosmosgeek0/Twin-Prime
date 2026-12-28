@@ -1,14 +1,14 @@
 {
   "goal": "inf",
   "paper": "Prime factors and persistent excess at shift two",
-  "status": "Working draft. Theorems 1 and 2 give necessary discrepancies under the last-pair hypothesis. Propositions 5 and 7 exclude particular corrections. The upper estimates for (5) and (36) remain open.",
+  "status": "Working draft. Theorem 8 retains endpoint order and uses only composites. Corollary 9 rules out a class of corrections through length four. Longer lists can preserve every stated mark. The bounds on (73) and (65) remain open.",
   "source": "43-rank-and-multipliers.typ",
   "predecessor": "42-research-map.json",
   "start": [
+    "orderedopen43",
     "paired43",
-    "rankopen43",
-    "semiexclude43",
-    "higher43"
+    "negative43",
+    "opposite43"
   ],
   "rules": [
     {
@@ -22,6 +22,13 @@
       "allOf": [
         "cross43",
         "paired43"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "ordered43",
+        "orderedopen43"
       ],
       "conclusion": "inf"
     }
@@ -230,7 +237,7 @@
     {
       "id": "semiexclude43",
       "title": "Use semiprimes to exclude the second correction",
-      "claim": "The marked triple in (61) opposite a semiprime satisfies Maynard’s Type II estimate. The second correction predicts a nonzero discrepancy. This rules out its specific density on a whole box when the semiprime projection is nonzero.",
+      "claim": "The three selected primes opposite a semiprime in (61)–(64) give zero limiting directed deficit. This uses residue +2 in Maynard’s Proposition 8.1 and excludes the second specific product correction.",
       "source": "43",
       "page": 24,
       "anchor": "Proposition 7, (61)–(64)",
@@ -306,6 +313,86 @@
       "role": "Manuscript",
       "source": "29",
       "branch": "Projecting the midpoint onto marked divisor sums"
+    },
+    {
+      "id": "bins43",
+      "title": "Separate the intervals for the largest prime",
+      "claim": "Choose finitely many ordered intervals in (11/25, 1/2) with gaps. Equation (68) follows from the integral shortfall in (58)–(60).",
+      "source": "43",
+      "page": 27,
+      "anchor": "(66)–(68)",
+      "role": "Manuscript",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "mark43",
+      "title": "Remove every four-factor completion",
+      "claim": "In (70), omitting the unique largest coordinate reconstructs a list of length four. The remaining difference Kᵢ starts at five factors.",
+      "source": "43",
+      "page": 28,
+      "anchor": "(69)–(70)",
+      "role": "Manuscript",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "order43",
+      "title": "Test the later mark against earlier triples",
+      "claim": "With the shift oriented at +2, earlier triples satisfy the needed progression estimate against the later marks. The positive gap between exponent intervals supplies fixed slack.",
+      "source": "43",
+      "page": 29,
+      "anchor": "(75)–(78)",
+      "role": "Manuscript",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "ordered43",
+      "title": "A signed inequality on composites alone",
+      "claim": "Theorem 8 bounds the expression in (73) above by a strictly negative value under a last pair. The two directions in (72) remain separate. No positivity of the deficit form is assumed.",
+      "source": "43",
+      "page": 28,
+      "anchor": "Theorem 8, (71)–(74)",
+      "role": "Manuscript",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "orderedopen43",
+      "title": "Lower-bound the actual composite expression",
+      "claim": "Show that the expression in (73) reaches −g or higher on unbounded scales for arbitrarily small fixed δ. Keep the ordered pair terms and contributions from both types of longer completion.",
+      "source": "43",
+      "page": 28,
+      "anchor": "After (74)",
+      "role": "Open test",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "negative43",
+      "title": "Exclude positive semidefinite corrections through length four",
+      "claim": "Every symmetric correction supported through length four preserving the half-level marks and the earlier-triple comparisons with zero prime-pair mass has a strictly negative square. All product corrections in this class are therefore excluded.",
+      "source": "43",
+      "page": 32,
+      "anchor": "Corollary 9, (84)",
+      "role": "Manuscript",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "escape43",
+      "title": "An obstruction at every fixed level below one",
+      "claim": "The normalized modified Liouville construction preserves all marks through any prescribed level below one and removes the prime pair. Its length bound depends on the level. This is a model of lists only.",
+      "source": "43",
+      "page": 33,
+      "anchor": "Proposition 10, (85)–(88)",
+      "role": "Obstruction",
+      "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "opposite43",
+      "title": "Two models give opposite signs on the same pairing",
+      "claim": "In (89)–(90) only the mixed terms can be negative. After multiplying by (91), only the final pairing in (73) is negative. Both examples have zero prime-pair mass and preserve the marks needed in (75).",
+      "source": "43",
+      "page": 35,
+      "anchor": "(89)–(92)",
+      "role": "Obstruction",
+      "branch": "Ordered comparisons at the actual displacement"
     }
   ],
   "edges": [
@@ -494,6 +581,84 @@
       "kind": "equivalent",
       "to": "inf",
       "detail": "Disjoint dyads can be chosen successively."
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the same masses with a smaller interval of maxima.",
+      "from": "cap43",
+      "to": "bins43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the coordinate thresholds fixed.",
+      "from": "bins43",
+      "to": "mark43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the gap between successive intervals.",
+      "from": "bins43",
+      "to": "order43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The total marked exponent remains within reach.",
+      "from": "mark43",
+      "to": "order43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the directed estimate before symmetrizing.",
+      "from": "order43",
+      "to": "ordered43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace the prime terms by signed composite terms.",
+      "from": "rank43",
+      "to": "ordered43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The upper estimate supplies the contradiction threshold.",
+      "from": "ordered43",
+      "to": "orderedopen43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A lower estimate at the stated strength suffices.",
+      "from": "orderedopen43",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "On four factors the longer completions disappear.",
+      "from": "ordered43",
+      "to": "negative43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pass from one tested product to a whole class.",
+      "from": "semiexclude43",
+      "to": "negative43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Length four is essential to the conclusion.",
+      "from": "negative43",
+      "to": "escape43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare two normalized corrections using the same tests.",
+      "from": "escape43",
+      "to": "opposite43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A sign argument needs additional information on the genuine pairs.",
+      "from": "opposite43",
+      "to": "orderedopen43"
     }
   ],
   "sources": {
@@ -546,10 +711,10 @@
     },
     "43": {
       "title": "Prime factors and persistent excess at shift two",
-      "pages": 26,
-      "equations": 65,
+      "pages": 35,
+      "equations": 92,
       "file": "43 - Prime factors and persistent excess at shift two.pdf",
-      "sha256": "2e883a87c58b1b8367ed514e40ab59473168492d22015cff28b2af839552c833",
+      "sha256": "8e74debf051ca25b69e3fae7b4664fe6cefacf0110c0f1c34f33134160ccd459",
       "status": "Working paper"
     }
   }

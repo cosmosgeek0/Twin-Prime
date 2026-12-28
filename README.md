@@ -6,7 +6,7 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–43, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,984 entries with 3,123 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–43, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,992 entries with 3,136 links. Earlier editions and source files remain available in this repository.
 
 To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 43](43-rank-and-multipliers.pdf).
 
@@ -16,9 +16,13 @@ The goal is to find a pair of primes two apart beyond every proposed cutoff. No 
 
 ### Paper 43 · Prime factors and persistent excess at shift two
 
-[Working paper, 26 pages](43-rank-and-multipliers.pdf) · [Typst source](43-rank-and-multipliers.typ) · [Research map](43-research-map.json)
+[Working paper, 35 pages](43-rank-and-multipliers.pdf) · [Typst source](43-rank-and-multipliers.typ) · [Research map](43-research-map.json)
 
-Start with [Proposition 3](43-rank-and-multipliers.pdf#page=13) and [the count in (65)](43-rank-and-multipliers.pdf#page=26). If there were a last twin pair, then for either fixed sign $s=\pm2$, primes $q$ and $r$ in separated ranges would have to produce an excess of simultaneous primes $qy+s$ and $ry+s$ with the **same** cofactor $y$. The first moments are controlled. The upper bound on their product remains open.
+[Theorem 8](43-rank-and-multipliers.pdf#page=28) gives an inequality on composite pairs at the actual displacement. The argument tests a mark against products of three primes in an earlier exponent interval. Equation (72) preserves the order of the endpoints. A lower bound for (73) at the stated threshold would imply infinitude.
+
+[Corollary 9](43-rank-and-multipliers.pdf#page=32) rules out every positive semidefinite correction supported through four factors that meets the stated comparisons and removes the prime pair. [Proposition 10](43-rank-and-multipliers.pdf#page=33) shows how longer lists escape this conclusion. The two constructions on pages 34–35 give opposite signs for the last pairing in (73). These are models of prime-factor lists. They do not realize the shift on integers.
+
+For the second route, see [Proposition 3](43-rank-and-multipliers.pdf#page=13) and [the count in (65)](43-rank-and-multipliers.pdf#page=26). If there were a last twin pair, then for either fixed sign $s=\pm2$, primes $q$ and $r$ in separated ranges would have to produce an excess of simultaneous primes $qy+s$ and $ry+s$ with the **same** cofactor $y$. The first moments are controlled. The upper bound on their product remains open.
 
 [Theorem 1](43-rank-and-multipliers.pdf#page=2) gives a separate route through composite pairs. At least one endpoint of every term in (5) has four or more distinct prime factors. The limit in $X$ is taken before the roughness exponent tends to zero.
 

@@ -32,7 +32,7 @@
 #align(center)[#text(size:19.4pt,weight:"bold")[Prime factors and persistent excess at shift two]
 #v(.32em)
 #text(size:10.6pt,fill:rgb("#455c6c"))[Twin Prime Project   ·   Research draft   ·   28 December 2026]]
-#block(inset:(x:9pt))[#text(size:11pt)[*Abstract.* We give two necessary consequences of a last twin pair. The first is a signed discrepancy in which both integers are composite and at least one has four or more distinct prime factors. The second concerns primes $q$ for which $q y+s$ is prime, with $s=plus.minus 2$. On a set of multipliers of positive reciprocal mass, the same $y$ must exhibit excess on many separated scales of $q$. A four-factor model preserves all prescribed sublists through $11/21$. A comparison with semiprimes excludes this model for the actual shift.]]
+#block(inset:(x:9pt))[#text(size:11pt)[*Abstract.* We study what a last twin pair would force. One consequence is a signed discrepancy in which both integers are composite and at least one has four or more distinct prime factors. Another concerns primes $q$ for which $q y+s$ is prime, with $s=plus.minus 2$. On a set of multipliers of positive reciprocal mass, the same $y$ must exhibit excess on many separated scales of $q$. A four-factor model preserves all prescribed sublists through $11/21$. A comparison with semiprimes excludes this model. Ordered triple comparisons give a further criterion involving only composites and rule out every positive semidefinite correction through length four satisfying the stated observations. Longer lists can evade the argument.]]
 
 = A discrepancy on composite pairs
 Put $I=(X,2X]$, $L=log X$, and
@@ -389,9 +389,13 @@ Replacing the prime at the opposite endpoint changes the distribution estimate a
 #eq(61)[$ 0.058, quad 0.190, quad 0.278, $]
 each again with radius $0.0005$. Use the same roughness cutoff $X^alpha$. Let $B_X$ be the indicator of products of two primes in $I$ whose smaller prime has logarithmic exponent in $(0.48,0.49)$.
 
-*Proposition 7.* With $Delta$ defined by (2),
+Use the directed form
+$ calD(A,B)=m(A)m(B)-1/Z sum_n A(n+2)B(n). $
+Then $Delta$ is its symmetrization. This keeps the tested residue equal to $+2$ throughout, in accordance with [4, Section 6].
+
+*Proposition 7.* With this orientation,
 #eq(62)[$ lim_(alpha arrow.r 0) limsup_(X arrow.r infinity)
- abs(Delta(B_X,N_X))=0 . $]
+ abs(calD(B_X,N_X))=0 . $]
 The second correction of Theorem 6 predicts a strictly positive deficit. Thus neither of the explicit product corrections in this paper represents the observed joint counts at distance two.
 
 *Proof.* Again use the first marked prime as one modulus factor and group the other two primes with the small sieve divisor of size at most $X^(0.001)$. The upper exponents are $a=0.0585$ and $b=0.470$. These obey
@@ -412,7 +416,7 @@ The same comparison applies to subintervals of the three slots and of the semipr
 
 The restriction changes if higher lengths are allowed. For example, keeping both the nonzero semiprime integral and the rank-four density of the second construction would require the higher lengths to contribute exactly $+209 dot 10^(-9)$ to the marked marginal, assuming a product correction of bounded length. The additional factors of the cofactor are not observed by the mark. In particular one cannot discard the longer completions when applying (62) to the integers.
 #pagebreak()
-= The remaining arithmetic question
+= Two routes using actual integers
 For a pair of disjoint exponent intervals in Proposition 3, expand the left side of (36). Before normalization by $Sg^2$, it is the positive count
 #eq(65)[$ sum_(y in calY) 1/y
  sum_(q,r in PP, log q/L in J, log r/L in J')
@@ -426,9 +430,161 @@ Either of the following estimates on unbounded scales would suffice.
 - Show that the signed composite expression (5) stays strictly below the required positive threshold in Theorem 1.
 - Exclude the excess in (36) for the finite family supplied by Proposition 3. A bound for every fixed choice on one common sequence would suffice.
 
-The open step in each case is the estimate for the two quantities evaluated together.
+The open step in each case is the estimate for the two quantities evaluated together. Theorem 8 below supplies a further composite criterion which separates the higher lengths from the quadratic comparisons.
 
 #v(.5em)
+
+The next argument organizes products of three primes by their largest factor. It extracts another criterion on the integers, then uses the same algebra to exclude a class of corrections in the model. The order of the intervals will let an earlier product test a later one. This avoids any estimate at two exactly equal exponents.
+#pagebreak()
+= Ordered intervals of prime factors
+Return to $I=(X,2X]$, $w=X^(delta^2)$ and the iterated limit of Theorem 1. For the rest of the paper, integer weights use squarefree rough inputs except where the original $F$ occurs. Use the coordinates $log p/log n$ of the factors of $n$ so that they sum to one exactly. Write $T$ for the indicator of triples with maximum below $1/2$ in these coordinates. The change from Section 2 lies inside the strip of Section 4.
+
+Choose a finite ordered family of nonempty compact intervals $I_i$ of positive length in $(11/25,1/2)$, with positive gaps. Let $B_i$ select the members of $T$ with largest coordinate in $I_i$, and let $S_i$ select the semiprimes with smaller coordinate there. Put
+#eq(66)[$ L_i=sum_(j<i)B_j, quad B=sum_i B_i, quad A=T-B, quad C_i=B_i+S_i. $]
+Use the simplex masses $t_i=nu(B_i)$, $s_i=nu(S_i)$, $a=nu(A)$, meaning that the same coordinate conditions are applied to lists. These are the limits of the arithmetic masses in the order fixed above. Define
+#eq(67)[$ w_i=sum_(j<i) s_j, quad W_i=w_i+s_i, quad h=sum_i s_i, quad g=1/2-a-h. $]
+Fix the intervals so that
+#eq(68)[$ g>0, quad sum_i t_i^2/W_i < g. $]
+To see that this is possible, (58)–(60) give
+$ I_3(11/25)+log(14/11)<1/2 . $
+First trim the ends of the range slightly. On the resulting compact interval the density of triple maxima is bounded by (59) and that of the smaller semiprime coordinate is bounded above and below by positive constants. Divide it into $k$ equal parts and remove gaps of total length $O(1/k)$, leaving comparable lengths. Then $t_i ll 1/k$, $W_i gg i/k$ and the sum is $O((log k)/k)$. Choose the intervals once, before $delta$ and $X$.
+
+== A mark with no four-factor term
+For any list $x$, put
+#eq(69)[$ f_i(x)=sum_(t in x inter I_i) (1 - sum_(b in x, b!=t) ind_(b<1-2t)). $]
+Here and below each occurrence is counted, and lists with ties can be ignored.
+#pagebreak()
+For a three-coordinate sublist $J$ let $v_J=1-sum_(t in J)t$. Define
+#eq(70)[$ M_i(x)=f_i(x) - sum_(J subset.eq x, abs(J)=3, v_J>max J)
+ f_i(J union {v_J}), quad K_i=M_i-C_i . $]
+On semiprimes the first sum counts precisely the smaller coordinate if it is in the interval. On triples a selected largest coordinate contributes one, since the smaller of the other two exceeds $1-2t$. A selected nonlargest coordinate has exactly one partner below $1-2t$ and contributes zero. On quadruples the unique sublist omitting the largest coordinate reconstructs the whole list. Thus $K_i$ is supported on lengths at least five.
+
+Each mark in (69)–(70) has total at most $1-inf I_i$. For a pair this follows from $t+b<1-t$. For a triple completing with nonzero coefficient, its omitted largest coordinate must be at least $inf I_i$.
+
+== The arithmetic inequality
+Let $E_5$ be $F$ restricted to squarefree inputs with at least five prime factors. Write $[U,V]=Delta(U,V)$ and set
+#eq(71)[$ Y=2T-B/h, quad G_i=L_i+(w_i/s_i) S_i quad (i>=2), $]
+#eq(72)[$ R_i=2calD(L_i,K_i)+calD(L_i,C_i)-calD(C_i,L_i). $]
+The last two terms retain the order of the endpoints. Define the following expression using only composite inputs,
+#eq(73)[$ calE = h[Y,Y]+sum_(i>=2) (s_i [G_i,G_i])/(w_i W_i) + sum_i R_i/W_i $]
+$ + [E_5,(2-4h)T+2B-(1-h) E_5] . $
+
+*Theorem 8.* For the fixed intervals above,
+#eq(74)[$ calE <= -2g+sum_i t_i^2/W_i +(1-h)tau+o_*(1). $]
+Under a last pair the right side is strictly below $-g$ for sufficiently small fixed $delta$ and all sufficiently large $X$ depending on $delta$. A lower bound $calE>=-g$ on unbounded scales for arbitrarily small fixed $delta$ suffices for infinitude. This particular sufficient estimate would in fact give a positive lower bound for $tau$ along a subsequence. Infinitude alone makes no such demand.
+#pagebreak()
+= Comparing an earlier triple with a later mark
+The main analytic input to Theorem 8 is
+#eq(75)[$ calD(B_j,M_i)=o_*(1) quad (j<i). $]
+Fix $j<i$ and choose $d$ strictly between $1-inf I_i$ and $1-sup I_j$. In particular $d<14/25$. We first bound the sum over odd moduli through $X^d$ of absolute progression errors at residue $2$ for the earlier triples, using the coprime main term.
+
+On a prime box let the three ordered exponents be $u<=v<=t$ and $t in I_j$. We have $u>=1-2sup I_j>0$ and $u+v=1-t>d$. Take the lengths in [4, Section 8] to have exponents $v,u,t$ in the order $K,L_1,M$. For moduli from $sqrt X L^(-C)$ to $X^d$, there are two cases.
+
+- For $v<=3u$ apply [4, Lemma 8.6]. We have $u+v<14/25<4/7$, $d<127/224$ and $L_1<=K<=(K L_1)^(3/4)$ with the last comparison interpreted on the actual dyadic lengths.
+- For $v>3u$ apply [4, Proposition 8.3]. Indeed $u<(u+v)/4$, and
+#eq(76)[$ v+d<1, quad u+v+d/7<16/25<153/224, $]
+$ v+4u+d<77/50<57/32 . $
+These inequalities have fixed slack on the closed ranges under consideration, including the second case at $v=3u$. At a dyadic boundary choose the case by the actual lengths, interchanging the two smaller slots if necessary. A perturbation of exponents of size $O(1/L)$ is absorbed by this slack.
+
+The two smaller slots are primes of polynomial size and satisfy the required rough-support condition. The Siegel–Walfisz hypothesis on the $K$ slot follows from the prime number theorem in progressions for small moduli, deleting prime divisors of an auxiliary integer at cost at most its divisor count. For larger moduli the trivial progression estimate suffices. The fixed shift here is $+2$.
+#pagebreak()
+For clarity, the box restriction can be imposed as follows. Subdivide the three dyads at relative mesh $L^(-J)$, with $J$ a sufficiently large constant. The product, order and largest-coordinate boundaries affect at most $O(X L^(-J+O(1)))$ triples, by fixing two factors and counting possible third factors in the swept intervals. At the ratio boundary one may always vary the largest factor. The same estimate holds for the number of affected products, with bounded multiplicity. For a boundary population $calA$ the absolute sum of errors costs at most
+#eq(77)[$ ll sum_(n in calA) tau_0(n-2)+L abs(calA)
+ ll sqrt(X L^3 abs(calA))+L abs(calA), $]
+where $tau_0$ counts divisors. Thus the boundary cost can be made $O(X L^(-10))$. On interior boxes choose the logarithmic precision in [4] large enough to absorb all box counts. For moduli below $sqrt X L^(-C)$ use the convolution argument of Section 3 on the full earlier population, with $C$ sufficiently large. The precision in [4] can be chosen larger than $C$ to overlap the two ranges.
+
+For the later mark choose fixed $xi>0$ with $1-inf I_i+2xi<d$. A marked product $m$ has at most three prime factors, all above $w$. Freeze the marked coordinates at denominator $log X$. The changed tuples meet strips of width $O(1/L)$ along finitely many affine hyperplanes. For fixed $delta$ their reciprocal mass tends to zero by prime summation. This remains valid for the triple subtraction, where $v_J$ is computed by complementation.
+
+Use the fundamental lemma at level $X^xi$ for the small primes of the marked input. The total modulus $m e$ is below $X^d$ and identifies the two parts. The marked coefficients are bounded, and
+#eq(78)[$ sum_m 1/m ll (1+log(1/delta))^3 . $]
+The primes dividing the earlier product exceed a fixed power of $X$ by the lower bound on $u$. Replacing the coprime count by the full count therefore costs a power saving, by the argument preceding (14). As in (12)–(13), the two local products have ratio tending to $Sg$. The sieve error $O(exp(-c xi/delta^2))$ absorbs (78) and the factor $L V_w$. The same upper bound on the unsigned boundary marks justifies freezing the coordinates. Repeated factors on the marked side have negligible cost at fixed $delta$. This proves (75). #endproof
+#pagebreak()
+= Proof of the composite inequality
+We first show
+#eq(79)[$ [F,Q]=[R,Q]=o_*(1), quad R=F-P+2T-E_5, $]
+for $Q=P,T,B,R,F$. The earlier estimates apply with one enlargement. On four distinct factors the full alternating sum below $sqrt n$ is zero by complementation. A change at $D$ requires a subset product between $D$ and $2X/D$. Use the complement if necessary to obtain such a product avoiding the largest prime.
+
+Fix the other three factors. One of the selected exponents is at least $1/7$ for small $delta$. Summing that prime last gives a reciprocal cost $O(delta)+o_delta(1)$. The other two give at most $O((1+log(1/delta))^2)$ together. The largest prime now has scale at least $X^(1/4)$. In (16) use cutoff $X^(1/100)$ and expose at most three small factors of the opposite product. The residual progression length is at least a constant times $X^(0.22)$. This proves the low-rank strip estimates, including $[R,R]=o_*(1)$. For $[F,R]$ use (13) on the strip population. The largest prime and its complement both have polynomial size and the restrictions again give boundedly many intervals. Any nonsquarefree terms are negligible by the fixed cutoff.
+
+By (75) and symmetrization, $2[L_i,B_i]=-2[L_i,S_i]-R_i+o_*(1)$. Expand the square at $L_(i+1)=L_i+B_i$. For $i>=2$ this gives
+#eq(80)[$ ([L_(i+1),L_(i+1)])/W_i - ([L_i,L_i])/w_i
+ + (s_i [G_i,G_i])/(w_i W_i) + R_i/W_i $]
+$ = ([B_i,B_i]+(w_i/s_i)[S_i,S_i])/W_i+o_*(1). $
+Start the sum with $[B_1,B_1]/s_1$. The right side summed over all intervals is bounded above by
+#eq(81)[$ sum_i (t_i^2+w_i s_i)/W_i +o_*(1)
+ <= h+sum_i t_i^2/W_i +o_*(1). $]
+Here the only positivity input is the nonnegativity of the pair counts for $S_i$ and $B_i$ separately.
+#pagebreak()
+Write $Y'=P-B/h$. By $P=F+2T-E_5-R$ and (79), we have $[E_5,F-R]=o_*(1)$ by substitution. Consequently
+#eq(82)[$ h[Y',Y']=(h-1)[P,P]+2[P,A]-[P,E_5]+[B,B]/h +o_*(1), $]
+#eq(83)[$ [Y',Y']=[Y,Y]-[E_5,P+2T-2B/h]+o_*(1). $]
+Subtract the common terms and use $[P,E_5]=[2T-E_5,E_5]+o_*(1)$. From $[P,A]<=a+o_*(1)$ and (80)–(81), the upper bound for (73) becomes
+$ (h-1)(1-tau)+2a+h+sum_i t_i^2/W_i+o_*(1). $
+Since $g=1/2-a-h$, this is (74). #endproof
+
+The loss from nonnegativity can be recorded exactly. Set $Pi(U,V)=m(U)m(V)-[U,V]$. Keeping each diagonal in (81) and the full value of $[P,A]$ gives
+$ calE=(1-h)tau-2g-2Pi(P,A) $
+$ +sum_i (t_i^2-s_i^2-Pi(B_i,B_i)-(w_i/s_i)Pi(S_i,S_i))/W_i +o_*(1). $
+Thus the upper estimate by itself gives no lower bound for $tau$. A proof along this route needs information on the signed terms of (73) beyond the earlier-triple comparisons.
+
+== A consequence for general symmetric corrections
+*Corollary 9.* Suppose the symmetric correction in (40) is supported through length four, cancels every mark below one half, and gives zero deficit in each earlier-triple comparison (75). If its density $1-C$ is nonnegative and $C((1),(1))=1$, then its bilinear form takes a strictly negative value on one of the squares $Y$ or $G_i$ in (71).
+
+Indeed on these lengths $E_5=K_i=0$. The alternating sum below one half equals $P-2T$, and the exceptional strips are absent. Symmetry removes the directed differences in (72). The same calculation gives
+#eq(84)[$ h [Y,Y]+sum_(i>=2) (s_i [G_i,G_i])/(w_i W_i) < -g . $]
+All coefficients are positive. Thus no positive semidefinite correction in this class can remove the prime pair. In particular this excludes *every* product correction of the form $phi(x)phi(y)$ through length four satisfying these observations.
+
+Neither symmetry of a model nor positive semidefiniteness is used in (74) for integers. In particular the orientation terms in (72) have not been discarded in the arithmetic inequality.
+
+#pagebreak()
+= Why longer lists change the conclusion
+Corollary 9 cannot be extended to all lengths using only the indicated marginal comparisons. We give a product correction, using the modified Liouville functions of Ford and Maynard [5, Section 9]. This also identifies a term of (73) that can supply the whole negative contribution in a model.
+
+*Proposition 10.* Fix $0<theta<1$. There is a bounded-length product correction preserving all marks of level $theta$, with $phi((1))=1$ and a strict uniform bound $abs(phi)<1$ on composite lists. The length bound depends on $theta$.
+
+*Proof.* Fix $0<c<(1-theta)/2$. For sufficiently small $0<xi<c$, take $M=M^((c,xi))$ from [5, (9.5)]. We record the properties used. The function is zero below $xi$. By [5, Lemma 9.3] it satisfies
+#eq(85)[$ -1<=M(t)<=-1+ 1/(c xi) rho(c/xi-1) quad (xi<=t<=1), $]
+where $rho$ is Dickman's function. For $m=1,2$ and $u>m c$, [5, Lemma 9.2] gives
+#eq(86)[$ sum_(j>=1) m^j/(j!) integral_(sum x_i=u) product_(i=1)^j (M(x_i))/(x_i)
+ dif x_1 dots dif x_(j-1) = 0 . $]
+The integral uses positive coordinates and the final coordinate is determined by the sum. All terms with $j>u/xi$ vanish.
+
+Put $k_0=floor(1/xi)$ and $epsilon_0=2^(-k_0-1)$. The error in (85) is smaller than $epsilon_0$ for sufficiently small $xi$, by Dickman decay. On a list of length $j$ take
+#eq(87)[$ phi(x)= (1-epsilon_0 2^j)/((1-2epsilon_0) M(1)) product_(i=1)^j M(x_i). $]
+This normalizes the prime atom. On composite lists of nonzero weight, $2<=j<=k_0$, giving
+#eq(88)[$ abs(phi(x)) <= (1-4epsilon_0)/((1-2epsilon_0)(1-epsilon_0)) < 1 . $]
+#pagebreak()
+For any selected sublist of sum below $theta$, the sum of the unselected coordinates is greater than $2c$. In (87) separate the two powers $1^j$ and $2^j$. For either power, integration over all completions gives exactly (86) times the fixed factor from the selected entries. This includes the empty mark. The support has bounded length and is separated from all coordinate faces, so all the integrals are absolutely convergent. Once $xi$ is fixed, imposing a minimum coordinate $delta^2<xi$ leaves the signed correction unchanged. #endproof
+
+== Where the discrepancy occurs
+Take $theta=14/25$ and let $lambda(U)=integral U phi dif nu$. Then every $M_i$ in (70) has zero integral against $phi$. As $xi$ tends to zero at fixed intervals, dominated convergence on the two low ranks gives
+#eq(89)[$ lambda(K_i) arrow.r s_i-t_i<0, quad lambda(L_i) arrow.r sum_(j<i)t_j . $]
+Indeed (59) gives a ratio $log(t/(1-2t))>1$ between the triple and semiprime densities on the chosen interval. At fixed length $j$, (87) tends to $(-1)^(j-1)$ in the interior.
+
+In this model only, form $E_5$ using the exact alternating sublist sum below one half on lengths at least five. Complementation removes length four. The full alternating mark has zero integral by (86), so
+#eq(90)[$ lambda(E_5)=2lambda(T)-1 arrow.r pi^2/6-1>0 . $]
+The other argument of its pairing in (73) has limiting integral
+$ (1-h) - 2h nu(T)+2nu(B)>0 $
+by $h<=log(14/11)$ and $nu(T)=pi^2/12$. All square terms are nonnegative and all orientation differences vanish. Thus only the mixed terms with $K_i$ can contribute negatively in this example for small $xi$. This example uses no information about the actual matching of integers at distance two.
+
+The exact half cutoff used for this model is consistent with the order of limits. At fixed $xi$ the correction is unchanged by any minimum coordinate below $xi$. The hyperplanes on which a proper sublist sums to one half have zero measure. The lengths are bounded at that fixed $xi$, so dominated convergence permits taking the moving cutoff to one half before sending $xi$ to zero.
+
+#pagebreak()
+== The opposite sign is also possible
+We can make the last pairing in (73) the only negative contribution. Take (87) with $theta=0.97$. Let $m$ count coordinates below $1/5$ and set
+#eq(91)[$ psi(x)=phi(x)(1-m)(1-m/4)
+ =phi(x)(1-m+1/2 binom(m,2)). $]
+There are at most four such coordinates, so the multiplier has absolute value at most one and equals one on the prime atom. The new product correction still cancels every mark of level $14/25$. In the product of a mark with the last expression in parentheses, group by the union of the selected sublists. Even if two new coordinates enter, the union has total below $0.56+0.4=0.96$. Thus each integral vanishes for the original $phi$.
+
+Write $lambda_psi(U)=integral U psi dif nu$. A balanced triple has at most one coordinate below $1/5$. Exactly those with no such coordinate survive. By (17),
+#eq(92)[$ lim_(xi arrow.r 0)lambda_psi(T)=pi^2/12-
+ integral_0^(1/5) (-log(1-2t))/(t(1-t)) dif t <0.43, $]
+since the integrand exceeds two. Thus $lambda_psi(E_5) < -0.14$ for small $xi$. The other argument of its pairing in (73) has positive integral by $h<1/4$ and $lambda_psi(B)>=0$.
+
+At a maximum $t in (0.44,0.5)$ the two remaining coordinates must be at least $0.2$. Integrating from $0.2$ to $0.8-t$ as in (17) gives the ratio $log((0.8-t)/0.2)$ to the semiprime density. This lies strictly between zero and one. Thus $0<lim lambda_psi(B_i)<s_i$, whereas $lambda_psi(S_i) arrow.r -s_i$. It follows that $lambda_psi(K_i)>0$ for small $xi$. Every mixed term with $i>=2$ is positive and all squares are nonnegative.
+
+Both examples give zero prime-pair mass. They show why a lower bound for (73) must address both types of longer completion. The shared-cofactor bound in (65) remains a separate route.
+
 #heading(numbering:none)[References]
 #set text(size:10.6pt)
 \[1\] T. Tao. #href("https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/","The large sieve and the Bombieri–Vinogradov theorem"). 254A, Notes 3 (2015).
@@ -437,7 +593,9 @@ The open step in each case is the estimate for the two quantities evaluated toge
 
 \[3\] J. D. Lichtman. #href("https://arxiv.org/pdf/2109.02851","A modification of the linear sieve, and the count of twin primes"). Theorem 2.2 (Bombieri–Friedlander–Iwaniec), equations (3.1), (3.2) and (4.9).
 
-\[4\] J. Maynard. #href("https://arxiv.org/pdf/2006.06572#page=4","Primes in arithmetic progressions to large moduli I. Fixed residue classes"). Corollary 1.4 and Proposition 8.1.
+\[4\] J. Maynard. #href("https://arxiv.org/pdf/2006.06572#page=4","Primes in arithmetic progressions to large moduli I. Fixed residue classes"). Corollary 1.4, Propositions 8.1 and 8.3, and Lemma 8.6.
+
+\[5\] K. Ford and J. Maynard. #href("https://arxiv.org/pdf/2407.14368#page=72","On the theory of prime producing sieves"). Section 9, in particular Lemmas 9.2 and 9.3.
 
 #v(.5em)
 #text(fill:rgb("#496075"),size:9.8pt)[This working draft was prepared with OpenAI Codex. It has not received independent peer review.]
