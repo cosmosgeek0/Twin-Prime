@@ -6,13 +6,23 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–44, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,008 entries with 3,158 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–45, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,028 entries with 3,190 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 44](44-prime-grids.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 45](45-composite-completions.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 45 · Composite completions of prime grids
+
+[Working paper, 32 pages](45-composite-completions.pdf) · [Typst source](45-composite-completions.typ) · [Research map](45-research-map.json)
+
+Start with [Theorem 5, equation (89)](45-composite-completions.pdf#page=28). For the signed weight defined in [(71)–(73)](45-composite-completions.pdf#page=24), the sum of $W_2(n)W_2(n+2)$ over $X<n\le 2X-2$ equals the number of twin pairs wholly in $(X,2X]$ up to $O_A(X/(\log X)^A)$ for every fixed $A>0$. Only squarefree composites contribute to this sum. With (88), equation (91) excludes semiprimes too, at the cost of a larger error.
+
+**The open step** is to prove a positive lower bound exceeding the error on unbounded scales. For instance $X/(\log X)^B$ for one fixed $B>0$ in (89) would suffice by taking $A>B$. The transfer does not determine this sign.
+
+[Theorem 4](45-composite-completions.pdf#page=24) uses the same weight with (71) at every grid position. A last twin pair would force both signed grid roots in (77) to have lower limit at least $7/5$. The alternative route is a strict upper bound below that threshold on a sequence. [Theorem 1](45-composite-completions.pdf#page=2) gives a small strict gain over the previous sieve. [Theorem 3](45-composite-completions.pdf#page=17) prescribes which entries are composite. [Section 8](45-composite-completions.pdf#page=21) shows the limitation of using single-entry divisor frequencies alone.
 
 ### Paper 44 · Prime grids in the shifted multiplication table
 
