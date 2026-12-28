@@ -6,13 +6,23 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–47, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,060 entries with 3,238 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–48, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,078 entries with 3,263 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 47](47-nearby-cofactors.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 48](48-centered-determinants.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 48 · Centered prime weights on a determinant of two
+
+[Working paper, 36 pages](48-centered-determinants.pdf) · [Typst source](48-centered-determinants.typ) · [Research map](48-research-map.json)
+
+[Theorem 1](48-centered-determinants.pdf#page=2) expresses the discrepancy in the weighted twin count as a correlation on $bv-au=2$. Both individual prime comparisons in (10) hold in mean square. The remaining expression is a product of two centered weights.
+
+[Theorem 2](48-centered-determinants.pdf#page=3) shows what a last twin pair would force on every sufficiently large set of short shifts. [Theorem 4](48-centered-determinants.pdf#page=15) gives large **positive** correlations at shifts $j$ with $j+1$ prime and $j-1$ free of small factors. [Theorem 6](48-centered-determinants.pdf#page=21) gives large **absolute** correlations while also requiring that $j-1$ have at most two prime factors.
+
+**The open step** is on [page 35](48-centered-determinants.pdf#page=35). Under finiteness, the shifts in Theorem 6 eventually satisfy $j-1=pq$ with distinct primes and $j+1=pq+2$ prime. Equation (106) would exclude enough large correlations on this family to prove infinitude. The paper does not establish that upper bound. [Equation (70)](48-centered-determinants.pdf#page=20) gives a separate sufficient estimate.
 
 ### Paper 47 · Nearby cofactors in a prime determinant
 
@@ -288,7 +298,7 @@ Under [Hughes’s Theorems 12 and 36](https://arxiv.org/pdf/2612.15815v1#page=40
 
 [Page 12](38-balanced-products.pdf#page=12) gives the key test. One winning coordinate at multiplier two in a common class of the required size on unbounded scales would imply Paper 37 (16). The same prescribed differences can all occur without such a win. The [finite example](38-balanced-products.pdf#page=13) still has a small witness through a different test. **What needs control is the common vector left after the difference is taken.**
 
-[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,060 local residue tests and the three-prime example.
+[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,078 local residue tests and the three-prime example.
 
 ## The least witness
 

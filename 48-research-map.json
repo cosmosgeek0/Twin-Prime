@@ -1,0 +1,457 @@
+{
+  "goal": "inf",
+  "paper": "Centered prime weights on a determinant of two",
+  "status": "Working draft. The estimates (70) and (106) are sufficient conditions and remain open.",
+  "source": "48-centered-determinants.typ",
+  "predecessor": "47-research-map.json",
+  "start": [
+    "semi48",
+    "gap48",
+    "chen48",
+    "meanopen48",
+    "ident48",
+    "marginal48",
+    "short48",
+    "sync48"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "trilinear29",
+      "title": "Simultaneous divisibility through exponent 0.5151",
+      "claim": "Apply Bettin–Chandee Theorem 1 after dividing out the common divisor. The larger exponent in the two error terms is 0.999915 before losses.",
+      "page": 25,
+      "anchor": "(85)–(89)",
+      "role": "Manuscript",
+      "source": "29",
+      "branch": "The same centered weight at both positions"
+    },
+    {
+      "id": "identity47",
+      "title": "An identity on two prime labels",
+      "claim": "The reciprocal sum of F(a)F(b)K(a,b) in the retained region equals T/(𝔖X)−1 in the successive limits. T here is weighted by logarithms. No prime distribution beyond one half is used.",
+      "source": "47",
+      "page": 12,
+      "anchor": "(39)–(43)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "joint47",
+      "title": "The four simultaneous primality tests",
+      "claim": "The off-diagonal terms of a squared count require p,q,p+jb,q+ja prime on bq−ap=2. The mixed count also compares different coefficient pairs.",
+      "source": "47",
+      "page": 20,
+      "anchor": "(66)",
+      "role": "Open test",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "center48",
+      "title": "Keep the exact common interval",
+      "claim": "Write g as the prime logarithm minus the small-prime model. In bv−au=2 both long labels exceed Y and their product exceeds X^(41/40). The two cofactors are nonunit, rough and squarefree.",
+      "source": "48",
+      "page": 1,
+      "anchor": "(1)–(8)",
+      "role": "Definition",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "ident48",
+      "title": "The centered sum equals the twin discrepancy",
+      "claim": "The sum of g(u)g(v) over the determinant equals T−𝔖X+O(X log^−0.09 X), with no signed weights on the cofactors. T uses the two prime logarithms.",
+      "source": "48",
+      "page": 2,
+      "anchor": "Theorem 1, (9)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "bfi48",
+      "title": "Move both prime factors above the square root",
+      "claim": "Above the ordinary distribution range the fixed residue estimate is needed only at two common endpoints. The number of dyads and one logarithm give the error in (23).",
+      "source": "48",
+      "page": 5,
+      "anchor": "Lemma 3, (15)–(23)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "triangle48",
+      "title": "Subtract a triangular region on both sides",
+      "claim": "Poisson summation and the trilinear bound handle the two large prime labels with product at most X^1.025. The corresponding reciprocal cofactor area agrees before averaging the position.",
+      "source": "48",
+      "page": 8,
+      "anchor": "(24)–(34)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "marginal48",
+      "title": "Remove both individual prime terms",
+      "claim": "The mixed prime and sieve averages in both orientations, and the double sieve, have the same main term with arbitrary fixed logarithmic accuracy in harmonic mean square. The joint term remains.",
+      "source": "48",
+      "page": 12,
+      "anchor": "Theorem 1, (35)–(45)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "short48",
+      "title": "Force a fourfold correlation for every short shift set",
+      "claim": "Any fixed positive discrepancy on the X scale forces (13) over the differences of every set of at least log^9 X shifts of diameter at most X^0.024.",
+      "source": "48",
+      "page": 3,
+      "anchor": "Theorem 2, (11)–(14)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "square48",
+      "title": "Enlarge only after squaring",
+      "claim": "Cauchy on each common progression yields nonnegative squares. The diagonal can be removed after optional enlargement to all coprime odd cofactors in the range.",
+      "source": "48",
+      "page": 13,
+      "anchor": "(46)–(49)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "sync48",
+      "title": "Choose the displacement on each progression",
+      "claim": "One can use shifts divisible by a primorial or synchronize product displacements at macroscopic separations. These are distinct conclusions with different index sets.",
+      "source": "48",
+      "page": 14,
+      "anchor": "(50)–(53)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "arc48",
+      "title": "Fourier mass near zero",
+      "claim": "An excess in (12) forces mass near zero for the nonnegative measure whose Fourier coefficients are the actual autocorrelations.",
+      "source": "48",
+      "page": 15,
+      "anchor": "(55)–(57)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "mask48",
+      "title": "Use a local distribution with nonnegative Fourier coefficients",
+      "claim": "The weights at 0 and ±1 modulo each small odd prime give (61). On the major arcs the exceptional character is bounded using primitivity, Gauss sums and Siegel’s theorem.",
+      "source": "48",
+      "page": 16,
+      "anchor": "Lemma 5, (58)–(67)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "prime48",
+      "title": "Require a prime next to the shift",
+      "claim": "At least a constant times H/log^25 X shifts have j+1 prime, j−1 rough through z, and a large positive fourfold correlation under (12).",
+      "source": "48",
+      "page": 15,
+      "anchor": "Theorem 4, (54) and (68)–(69)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "meanopen48",
+      "title": "Bound a weighted average over shifts",
+      "claim": "An upper estimate of smaller order than X/log^(3/2) X in (70) on unbounded scales suffices for infinitude.",
+      "source": "48",
+      "page": 20,
+      "anchor": "(70)",
+      "role": "Open test",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "switch48",
+      "title": "Exchange the roles of a prime and three prime factors",
+      "claim": "A signed lower sieve and a switched upper sieve on sorted triples isolate prime or semiprime neighbors. The limiting lower estimate for the normalizing scalar is strictly positive.",
+      "source": "48",
+      "page": 22,
+      "anchor": "(75)–(84)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "minor48",
+      "title": "Control the minor arcs after splitting each modulus",
+      "claim": "Keep the first residue in the outer Cauchy index. The product of scales after (95) has denominator g₀³. The resulting g₀² in the tolerance costs only logarithmic powers.",
+      "source": "48",
+      "page": 29,
+      "anchor": "(85)–(95)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "major48",
+      "title": "Match the two principal terms at the same frequency",
+      "claim": "The density factor in (78) makes the switched integral constant. The local distributions for j+1 and j−1 agree, so the Fourier lower bound holds uniformly.",
+      "source": "48",
+      "page": 33,
+      "anchor": "(96)–(101)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "chen48",
+      "title": "Force many shifts with a prime and at most two factors",
+      "claim": "Under a fixed discrepancy there are ≫ H/log^42 X shifts with j+1 prime, j−1 squarefree with at most two factors above H^(1/8), and large absolute correlation. The square is needed for the signed sieve.",
+      "source": "48",
+      "page": 21,
+      "anchor": "Theorem 6, (71)–(72) and (102)–(104)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "semi48",
+      "title": "The semiprime implication of a last pair",
+      "claim": "A last twin pair forces the two-factor alternative j−1=pq with distinct primes, j+1=pq+2 prime and |C(j)| large on at least a constant times H/log^42 X shifts.",
+      "source": "48",
+      "page": 35,
+      "anchor": "(105)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "gap48",
+      "title": "Exclude large correlations at semiprime displacements",
+      "claim": "For each fixed c>0 show there are o(H/log^42 X) shifts meeting (105) on an unbounded sequence. Only the large-correlation subset matters.",
+      "source": "48",
+      "page": 35,
+      "anchor": "(106)",
+      "role": "Open test",
+      "branch": "Centered prime weights on a determinant of two"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Start with the weighted determinant, changing the cutoff.",
+      "from": "identity47",
+      "to": "center48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace both prime logarithms by centered functions.",
+      "from": "joint47",
+      "to": "short48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the two unequal exponents.",
+      "from": "trilinear29",
+      "to": "triangle48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Both large labels have nonunit short cofactors.",
+      "from": "center48",
+      "to": "bfi48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the correct reciprocal main term.",
+      "from": "bfi48",
+      "to": "triangle48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the uncentered identity.",
+      "from": "triangle48",
+      "to": "ident48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the two mixed main terms and restore one.",
+      "from": "marginal48",
+      "to": "ident48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control moving endpoints by the maximal large sieve.",
+      "from": "center48",
+      "to": "marginal48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a discrepancy of order X.",
+      "from": "ident48",
+      "to": "square48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Discard the diagonal after summing the squares.",
+      "from": "square48",
+      "to": "short48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose shift sets on the actual progressions.",
+      "from": "short48",
+      "to": "sync48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose consecutive shifts.",
+      "from": "square48",
+      "to": "arc48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use mass on the central arc.",
+      "from": "arc48",
+      "to": "prime48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Integrate the nonnegative weight.",
+      "from": "mask48",
+      "to": "prime48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A small enough average would contradict (68).",
+      "from": "prime48",
+      "to": "meanopen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Preserve the same local transform on both sides.",
+      "from": "mask48",
+      "to": "switch48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the beta-sieve support to allocate prime factors.",
+      "from": "switch48",
+      "to": "minor48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the exact normalizing scalar.",
+      "from": "switch48",
+      "to": "major48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Exclude a large Fourier error away from the major arcs.",
+      "from": "minor48",
+      "to": "chen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the common triangular transform.",
+      "from": "major48",
+      "to": "chen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Convolve the Fourier measure with itself.",
+      "from": "arc48",
+      "to": "chen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Above a last pair the rough neighbor must be composite.",
+      "from": "chen48",
+      "to": "semi48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek an incompatible upper estimate on those shifts.",
+      "from": "semi48",
+      "to": "gap48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Combine with (105).",
+      "from": "gap48",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use (68) to force the expected weighted twin count on a sequence.",
+      "from": "meanopen48",
+      "to": "dyad"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "semi48",
+        "gap48"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "prime48",
+        "meanopen48"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "dyad"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "sources": {
+    "29": {
+      "title": "Divisor products beyond the square root and the variation at distance two",
+      "equations": 452,
+      "pages": 141,
+      "file": "29 - Divisor products beyond the square root and the variation at distance two.pdf",
+      "sha256": "cbcde4afe80eef0cc6a8a4f1961b75f0b6f67228626e4b250aa910043b626bd8"
+    },
+    "47": {
+      "title": "Nearby cofactors in a prime determinant",
+      "pages": 21,
+      "equations": 66,
+      "file": "47 - Nearby cofactors in a prime determinant.pdf",
+      "sha256": "7b7aab37386fd58af7ebba276d1b24f860619fd556fdc44ffeeaa2272a6cb1b5",
+      "status": "Working paper"
+    },
+    "48": {
+      "title": "Centered prime weights on a determinant of two",
+      "pages": 36,
+      "equations": 106,
+      "file": "48 - Centered prime weights on a determinant of two.pdf",
+      "sha256": "55cb02282cc058cecbde25db4c6384298027b9c21aec83acb9b351a80fb0a164",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}
