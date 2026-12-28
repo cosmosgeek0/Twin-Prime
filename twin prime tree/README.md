@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–45, covering 3,494 pages. The [research graph](graph.json) connects 2,028 entries with 3,190 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–46, covering 3,519 pages. The [research graph](graph.json) connects 2,045 entries with 3,216 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,9 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 45, Theorem 5](../45-composite-completions.pdf#page=28) and the [portable map](../45-research-map.json). The signed sum at distance two recovers the twin count with a controllable error. A lower bound exceeding this error on unbounded scales remains open. The same weight replaces every prime entry in [Theorem 4](../45-composite-completions.pdf#page=24). For that argument the open estimate is an upper bound below 7/5 for a normalized signed grid root.
+Start with [Paper 46, equations (82)–(86)](../46-signed-classes.pdf#page=24) and its [portable map](../46-research-map.json). Two disjoint regions can be removed from the signed sum for the twin count. The first contains large contributions of both signs. The remaining task is a positive difference on the exact complement. The estimate with a specified divisor begins at [Theorem 5](../46-signed-classes.pdf#page=13).
+
+The underlying identity is [Paper 45, Theorem 5](../45-composite-completions.pdf#page=28) and the [portable map](../45-research-map.json). The signed sum at distance two recovers the twin count with a controllable error. A lower bound exceeding this error on unbounded scales remains open. The same weight replaces every prime entry in [Theorem 4](../45-composite-completions.pdf#page=24). For that argument the open estimate is an upper bound below 7/5 for a normalized signed grid root.
 
 The earlier grid argument begins with [Paper 44, Theorem 1](../44-prime-grids.pdf#page=1). The remaining comparison is [equation (69)](../44-prime-grids.pdf#page=23) or the [unweighted completion count](../44-prime-grids.pdf#page=25). The [portable map](../44-research-map.json) links the two alternatives and the restrictions of the sieve estimates.
 
