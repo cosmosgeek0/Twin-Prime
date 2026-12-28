@@ -387,7 +387,7 @@
     {
       "id": "opposite43",
       "title": "Two models give opposite signs on the same pairing",
-      "claim": "In (89)–(90) only the mixed terms can be negative. After multiplying by (91), only the final pairing in (73) is negative. Both examples have zero prime-pair mass and preserve the marks needed in (75).",
+      "claim": "In the first model only the mixed terms can contribute negatively. In the corrected second model the final pairing in (73) is negative, with no assertion about the signs of the mixed terms. Both models give zero prime-pair mass and satisfy the prescribed marks.",
       "source": "43",
       "page": 35,
       "anchor": "(89)–(92)",
@@ -714,7 +714,7 @@
       "pages": 35,
       "equations": 92,
       "file": "43 - Prime factors and persistent excess at shift two.pdf",
-      "sha256": "8e74debf051ca25b69e3fae7b4664fe6cefacf0110c0f1c34f33134160ccd459",
+      "sha256": "f470a52fb88b6b76d9699173d39a3510791fd6a9bf1beea8a613ebc8798a690b",
       "status": "Working paper"
     }
   }

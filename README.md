@@ -18,6 +18,8 @@ The goal is to find a pair of primes two apart beyond every proposed cutoff. No 
 
 [Working paper, 35 pages](43-rank-and-multipliers.pdf) · [Typst source](43-rank-and-multipliers.typ) · [Research map](43-research-map.json)
 
+**Revision to page 35.** Equation (91) now uses the sum of coordinates at least 0.43. The earlier multiplier incorrectly assumed that at most four coordinates could be below one fifth. The revised argument proves that the last pairing in (73) changes sign between the two models. It leaves the signs of the individual mixed terms in the second model unspecified.
+
 [Theorem 8](43-rank-and-multipliers.pdf#page=28) gives an inequality on composite pairs at the actual displacement. The argument tests a mark against products of three primes in an earlier exponent interval. Equation (72) preserves the order of the endpoints. A lower bound for (73) at the stated threshold would imply infinitude.
 
 [Corollary 9](43-rank-and-multipliers.pdf#page=32) rules out every positive semidefinite correction supported through four factors that meets the stated comparisons and removes the prime pair. [Proposition 10](43-rank-and-multipliers.pdf#page=33) shows how longer lists escape this conclusion. The two constructions on pages 34–35 give opposite signs for the last pairing in (73). These are models of prime-factor lists. They do not realize the shift on integers.

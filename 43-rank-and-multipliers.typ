@@ -571,19 +571,17 @@ The exact half cutoff used for this model is consistent with the order of limits
 
 #pagebreak()
 == The opposite sign is also possible
-We can make the last pairing in (73) the only negative contribution. Take (87) with $theta=0.97$. Let $m$ count coordinates below $1/5$ and set
-#eq(91)[$ psi(x)=phi(x)(1-m)(1-m/4)
- =phi(x)(1-m+1/2 binom(m,2)). $]
-There are at most four such coordinates, so the multiplier has absolute value at most one and equals one on the prime atom. The new product correction still cancels every mark of level $14/25$. In the product of a mark with the last expression in parentheses, group by the union of the selected sublists. Even if two new coordinates enter, the union has total below $0.56+0.4=0.96$. Thus each integral vanishes for the original $phi$.
+The sign in (90) depends on the construction. Take (87) with $theta=0.995$ and define
+#eq(91)[$ psi(x)=phi(x)(1-sum_(t in x, t<0.43)t)=phi(x)sum_(t in x, t>=0.43)t . $]
+Since the coordinates sum to one, the multiplier belongs to $[0,1]$ for every list and equals one on the prime atom. The new correction $psi(x)psi(y)$ still preserves every mark below $14/25$. Multiply the mark by the sum removed in (91) and group terms according to the union of the selected coordinates. If the extra coordinate was already present, the total is unchanged. Otherwise it is less than $0.56+0.43=0.99$. Both contributions vanish by (86) applied to the original construction. This includes the empty mark.
 
-Write $lambda_psi(U)=integral U psi dif nu$. A balanced triple has at most one coordinate below $1/5$. Exactly those with no such coordinate survive. By (17),
-#eq(92)[$ lim_(xi arrow.r 0)lambda_psi(T)=pi^2/12-
- integral_0^(1/5) (-log(1-2t))/(t(1-t)) dif t <0.43, $]
-since the integrand exceeds two. Thus $lambda_psi(E_5) < -0.14$ for small $xi$. The other argument of its pairing in (73) has positive integral by $h<1/4$ and $lambda_psi(B)>=0$.
+Write $lambda_psi(U)=integral U psi dif nu$. On a balanced triple, the multiplier is the sum of all its coordinates at least $0.43$. By (17) and dominated convergence,
+#eq(92)[$ lim_(xi arrow.r 0)lambda_psi(T)=
+ integral_0^0.14 (-log v)/(1+v) dif v
+ <=0.14(1-log 0.14)<0.42 . $]
+Here $v=1-2t$. Thus $lambda_psi(E_5)=2lambda_psi(T)-1 < -0.16$ for sufficiently small $xi$. The other argument of its pairing in (73) has positive integral since $lambda_psi(B)>=0$ and $h<1/4$. The last pairing is therefore negative, the opposite sign from (90). We make no assertion about the individual mixed terms in this second example.
 
-At a maximum $t in (0.44,0.5)$ the two remaining coordinates must be at least $0.2$. Integrating from $0.2$ to $0.8-t$ as in (17) gives the ratio $log((0.8-t)/0.2)$ to the semiprime density. This lies strictly between zero and one. Thus $0<lim lambda_psi(B_i)<s_i$, whereas $lambda_psi(S_i) arrow.r -s_i$. It follows that $lambda_psi(K_i)>0$ for small $xi$. Every mixed term with $i>=2$ is positive and all squares are nonnegative.
-
-Both examples give zero prime-pair mass. They show why a lower bound for (73) must address both types of longer completion. The shared-cofactor bound in (65) remains a separate route.
+Both examples have zero prime-pair mass. A lower bound for (73) must address the actual matching at distance two. The upper estimate for the shared-cofactor count (65) remains a separate route.
 
 #heading(numbering:none)[References]
 #set text(size:10.6pt)
