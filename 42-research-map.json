@@ -409,6 +409,66 @@
     "status": "A last pair would force (D8) even after deleting the exceptional rows in (D9). The joint estimate at the common origin is open.",
     "nodes": [
       {
+        "id": "dyad",
+        "role": "Equivalence",
+        "title": "One pair on unbounded scales",
+        "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+        "source": "7",
+        "page": 1,
+        "anchor": "§1, (3)",
+        "branch": "Goal"
+      },
+      {
+        "id": "shiftD3",
+        "title": "Keep the displacement equal to two",
+        "claim": "With f flat to 1/3 and zero after 0.45, F has negligible single and mixed means. C=F−P is supported on composites and [C,C] equals the count of twin pairs up to arbitrary inverse logarithmic savings.",
+        "anchor": "D3",
+        "page": null,
+        "role": "Manuscript",
+        "source": "detresume",
+        "branch": "A determinant at the fixed shift"
+      },
+      {
+        "id": "longD2",
+        "title": "Center both long factors",
+        "claim": "Discard small prime factors with a uniform Fourier majorant. Split each remaining composite at the first product reaching X^(1/3). Each long residual has arbitrary logarithmic cancellation in progressions with Mellin twists.",
+        "anchor": "D2",
+        "page": null,
+        "role": "Manuscript",
+        "source": "detresume",
+        "branch": "A determinant at the fixed shift"
+      },
+      {
+        "id": "mixedD2",
+        "title": "Eliminate the two mixed terms",
+        "claim": "The additive large sieve controls the terms with only one residual. The local models together contribute at least the twin main term up to the partition error.",
+        "anchor": "Steps 4–5",
+        "page": null,
+        "role": "Manuscript",
+        "source": "detresume",
+        "branch": "A determinant at the fixed shift"
+      },
+      {
+        "id": "jointD1",
+        "title": "A last pair forces large correlations on many unequal boxes",
+        "claim": "The remaining determinant sum on mn−qy=2 must reach cX/log⁴ X in magnitude for at least c log² X pairs of short dyadic scales with ratios separated by a fixed power of X. Both long weights satisfy D2.",
+        "anchor": "D1, Step 6",
+        "page": null,
+        "role": "Manuscript",
+        "source": "detresume",
+        "branch": "A determinant at the fixed shift"
+      },
+      {
+        "id": "inverseD1",
+        "title": "Exclude the simultaneous residuals",
+        "claim": "It suffices to exclude this family of correlations on an unbounded sequence. The determinant-one inverse announced by Thrubwell has different scale and weight hypotheses. The four forms on one column in Pouly also leave this term untreated.",
+        "anchor": "After Step 6",
+        "page": null,
+        "role": "Requirement",
+        "source": "detresume",
+        "branch": "A determinant at the fixed shift"
+      },
+      {
         "id": "splitD4",
         "title": "Remove the exceptional products with their signs",
         "claim": "Move the cutoff close to one half. A signed sieve estimate removes the exceptional rough cofactor before taking absolute values. Both long indicators can be chosen with at least two prime slots.",
@@ -512,6 +572,42 @@
     "edges": [
       {
         "kind": "feeds",
+        "detail": "Replace the sharp cutoff with a smooth divisor sum on both sides.",
+        "from": "five42",
+        "to": "shiftD3"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Separate prime-product slots.",
+        "from": "shiftD3",
+        "to": "longD2"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Use the progression bound at frequency zero.",
+        "from": "longD2",
+        "to": "mixedD2"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Bound the contribution per product box before summing the short scales.",
+        "from": "mixedD2",
+        "to": "jointD1"
+      },
+      {
+        "kind": "feeds",
+        "detail": "An additional joint estimate is needed.",
+        "from": "jointD1",
+        "to": "inverseD1"
+      },
+      {
+        "kind": "feeds",
+        "detail": "If the required correlations cannot persist, the last-pair assumption fails.",
+        "from": "inverseD1",
+        "to": "dyad"
+      },
+      {
+        "kind": "feeds",
         "detail": "Retain the sign while discarding the prime long sides.",
         "from": "inverseD1",
         "to": "splitD4"
@@ -588,6 +684,25 @@
         "from": "surviveD9",
         "to": "jointD8"
       }
-    ]
+    ],
+    "start": [
+      "surviveD9",
+      "rowsD9",
+      "jointD8"
+    ],
+    "sources": {
+      "detresume": {
+        "title": "The four weights a last twin pair would force",
+        "url": "https://github.com/cosmosgeek0/Twin-Prime/blob/2d171a399e9f633f236f529b527de55a137a946e/README.md#the-four-weights-a-last-twin-pair-would-force"
+      },
+      "projection": {
+        "title": "Two composite factors and the determinant at shift two",
+        "url": "https://github.com/cosmosgeek0/Twin-Prime/blob/99361906ac519fbea18f6805072e47daf275e1f6/determinant-transfer.md"
+      },
+      "rowuniform": {
+        "title": "Uniformity on the individual rows",
+        "url": "https://github.com/cosmosgeek0/Twin-Prime/blob/1adfe06d2ad566ef1cbe7de124d0ce908468a4db/determinant-transfer.md#uniformity-on-the-individual-rows"
+      }
+    }
   }
 }

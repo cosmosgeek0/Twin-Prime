@@ -6,15 +6,27 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–42, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,964 entries with 3,093 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–43, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,984 entries with 3,123 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. For the latest deduction, see [the determinant at shift two](determinant-transfer.md).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 43](43-rank-and-multipliers.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
-**The current argument continues in [Two composite factors and the determinant at shift two](determinant-transfer.md).** Starting from [the four-weight calculation](#the-four-weights-a-last-twin-pair-would-force), the deduction removes the cases with a prime long factor. Both remaining weights admit power savings against every additive frequency. [Equations (D7)–(D8)](determinant-transfer.md#a-single-signed-sum) show what a last pair would force in a sum involving only one of those weights, evaluated four times. The [individual-row estimate (D9)](determinant-transfer.md#uniformity-on-the-individual-rows) allows a different polynomial phase on each row. The signed sum would still have to persist after all exceptional rows are removed. The missing step is to control two rows at the same column index.
+### Paper 43 · Prime factors and persistent excess at shift two
+
+[Working paper, 26 pages](43-rank-and-multipliers.pdf) · [Typst source](43-rank-and-multipliers.typ) · [Research map](43-research-map.json)
+
+Start with [Proposition 3](43-rank-and-multipliers.pdf#page=13) and [the count in (65)](43-rank-and-multipliers.pdf#page=26). If there were a last twin pair, then for either fixed sign $s=\pm2$, primes $q$ and $r$ in separated ranges would have to produce an excess of simultaneous primes $qy+s$ and $ry+s$ with the **same** cofactor $y$. The first moments are controlled. The upper bound on their product remains open.
+
+[Theorem 1](43-rank-and-multipliers.pdf#page=2) gives a separate route through composite pairs. At least one endpoint of every term in (5) has four or more distinct prime factors. The limit in $X$ is taken before the roughness exponent tends to zero.
+
+[Sections 10–13](43-rank-and-multipliers.pdf#page=15) construct two explicit models of the prime-factor lists that remove every prime pair. One preserves every prescribed sublist below $11/21$. A comparison with semiprimes rules out that specific model, while products with more factors can contribute to the same observation. The paper makes no claim that these are the only possible models.
+
+### Determinant at shift two
+
+[Two composite factors and the determinant at shift two](determinant-transfer.md) develops another route. Starting from [the four-weight calculation](#the-four-weights-a-last-twin-pair-would-force), the deduction removes the cases with a prime long factor. Both remaining weights admit power savings against every additive frequency. [Equations (D7)–(D8)](determinant-transfer.md#a-single-signed-sum) show what a last pair would force in a sum involving only one of those weights, evaluated four times. The [individual-row estimate (D9)](determinant-transfer.md#uniformity-on-the-individual-rows) allows a different polynomial phase on each row. The signed sum would still have to persist after all exceptional rows are removed. The missing step is to control two rows at the same column index.
 
 **Earlier reduction.** See [equation (55) on page 24 of Paper 42](42-three-shifted-primes.pdf#page=24). Take $n=p+2$ with $p$ prime and $x<p\le 2x$. For the cutoffs and sets defined in [(38)–(40)](42-three-shifted-primes.pdf#page=18), the unconditional formula is
 
