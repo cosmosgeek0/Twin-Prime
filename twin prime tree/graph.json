@@ -495,6 +495,14 @@
       "file": "43 - Prime factors and persistent excess at shift two.pdf",
       "sha256": "f470a52fb88b6b76d9699173d39a3510791fd6a9bf1beea8a613ebc8798a690b",
       "status": "Working paper"
+    },
+    "44": {
+      "title": "Prime grids in the shifted multiplication table",
+      "pages": 26,
+      "equations": 76,
+      "file": "44 - Prime grids in the shifted multiplication table.pdf",
+      "sha256": "a3037c40d48236f7b8e25b3e6108719143a7046aa8914c982abb361470709de4",
+      "status": "Working paper"
     }
   },
   "nodes": [
@@ -20416,6 +20424,166 @@
       "anchor": "(89)–(92)",
       "role": "Obstruction",
       "branch": "Ordered comparisons at the actual displacement"
+    },
+    {
+      "id": "grid44",
+      "title": "Count grids on one hyperbolic interval",
+      "claim": "Count ordered k by k grids of distinct primes uᵢvⱼ+s, with k the ceiling of (log log X)² and s fixed at 2 or −2. The integer inputs satisfy the size conditions (2). Normalize as in (3).",
+      "source": "44",
+      "page": 1,
+      "anchor": "(1)–(4)",
+      "role": "Definition",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "local44",
+      "title": "Compute the correction for the small primes",
+      "claim": "The k²-th root of the Euler product differs from H by a relative o(1). The calculation retains repeated residues at each prime.",
+      "source": "44",
+      "page": 3,
+      "anchor": "Lemma 2, (7)–(10)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "inject44",
+      "title": "Require all k² outputs to be different",
+      "claim": "At density d on a rectangle with diffuse vertex weights, Jensen gives at least Xᵏ times d to the power k², up to the loss in (12). Equal products cost a power of X.",
+      "source": "44",
+      "page": 4,
+      "anchor": "Lemma 3, (11)–(12)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "base44",
+      "title": "Obtain the unconditional grid lower bound",
+      "claim": "Average ordinary prime progressions and select one residue class. Its compatible columns give R at least 1 − o(1).",
+      "source": "44",
+      "page": 5,
+      "anchor": "(14)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "pos44",
+      "title": "Transfer missing prime mass into a rectangle",
+      "claim": "The positive weight on one dyad has total coefficient at most 2/ρ, with ρ below 4/7. Removing prime inputs forces excess on a prime multiplier rectangle if there are too few twins.",
+      "source": "44",
+      "page": 6,
+      "anchor": "Lemma 4 and (22)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "force44",
+      "title": "An excess of prime grids if twins stop",
+      "claim": "Theorem 1 yields R ≥ 1 + (2/5)(1 − τ)₊ − o(1) for each sign. A last pair forces a lower limit at least 7/5 even when taking the smaller sign at each scale.",
+      "source": "44",
+      "page": 1,
+      "anchor": "(5)–(6)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "edge44",
+      "title": "Replace a single edge under arbitrary vertex weights",
+      "claim": "The pointwise Selberg square and the additive large sieve give (28) with an error exponentially small in a power of log X. The shorter side can be as small as exp(√log X) up to constant factors.",
+      "source": "44",
+      "page": 10,
+      "anchor": "Lemma 5, (27)–(37)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "upper44",
+      "title": "Replace all k² entries in turn",
+      "claim": "With the other vertices fixed the remaining restrictions factor into two vertex weights. Iteration and a joint small-prime count give R ≤ 4 + o(1).",
+      "source": "44",
+      "page": 13,
+      "anchor": "(38)–(41)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "tilt44",
+      "title": "A restriction on simultaneous local majorants",
+      "claim": "Changing the joint residue measure preserves each allowed marginal when the product of the observed primes is at most X raised to Ck. A majorant valid on all local configurations then loses at least a factor of order k in the normalized root.",
+      "source": "44",
+      "page": 14,
+      "anchor": "Theorem 6, (42)–(47)",
+      "role": "Obstruction",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "barrier44",
+      "title": "The scalar coefficient four is sharp in its stated class",
+      "claim": "The Liouville comparison on the smaller interval bounds the main coefficient of pointwise divisor majorants with the specified support. This restriction does not cover estimates using correlations among other entries.",
+      "source": "44",
+      "page": 16,
+      "anchor": "(48)–(51)",
+      "role": "Obstruction",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "corner44",
+      "title": "Relax exactly one primality condition",
+      "claim": "The ratio of the weighted count with one composite output to the prime-grid count satisfies (54). All other outputs are required to be genuine primes.",
+      "source": "44",
+      "page": 18,
+      "anchor": "Proposition 7, (53)–(58)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "alter44",
+      "title": "Sparse additions can change the root by a constant",
+      "claim": "One global set of semiprimes can be smaller than every logarithmic error and create no new pairs at distance two while raising both normalized grid counts beyond four.",
+      "source": "44",
+      "page": 22,
+      "anchor": "(66)–(67)",
+      "role": "Obstruction",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "delete44",
+      "title": "Allow arbitrary exceptional outputs",
+      "claim": "Deleting o(X/log² X) labels preserves the lower bound from the original twin count. A prime output has bounded multiplicity in the first construction and a unique least-factor representation in the second.",
+      "source": "44",
+      "page": 23,
+      "anchor": "Theorem 9, (68)–(70)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "clean44",
+      "title": "Find an upper bound after deleting exceptions",
+      "claim": "Choose deletion sets of size o(X/log² X) so that the smaller normalized root is at most 7/5 − c on an unbounded sequence for one fixed c > 0.",
+      "source": "44",
+      "page": 23,
+      "anchor": "(69)",
+      "role": "Open test",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "plain44",
+      "title": "Count completions without divisor weights",
+      "claim": "The normalized count B allows just one entry to be w-rough while all other entries are surviving primes. The proof gives B ≥ 1/4 − o(1) and R B ≤ 1 + o(1).",
+      "source": "44",
+      "page": 25,
+      "anchor": "Proposition 10, (71)–(76)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "gap44",
+      "title": "Increase the number of rough completions",
+      "claim": "Prove B ≥ 5/7 + c for a fixed c > 0 along an unbounded sequence of admissible scales and deletions. The same position is relaxed in every grid.",
+      "source": "44",
+      "page": 25,
+      "anchor": "After (72)",
+      "role": "Open test",
+      "branch": "Prime grids in the shifted multiplication table"
     }
   ],
   "edges": [
@@ -39234,6 +39402,138 @@
       "detail": "A sign argument needs additional information on the genuine pairs.",
       "from": "opposite43",
       "to": "orderedopen43"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the positive sieve comparison on a single interval.",
+      "from": "persist43",
+      "to": "pos44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A shared cofactor is one column of the new grid.",
+      "from": "paired43",
+      "to": "grid44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Normalize the count with its local prediction.",
+      "from": "grid44",
+      "to": "local44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Amplify a rectangle and remove coincidences.",
+      "from": "grid44",
+      "to": "inject44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a compatible unit class for the prime output.",
+      "from": "inject44",
+      "to": "base44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The density loss per vertex vanishes on the root scale.",
+      "from": "inject44",
+      "to": "force44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the unconditional lower bound when τ is large.",
+      "from": "base44",
+      "to": "force44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A prime shortage raises the lower bound.",
+      "from": "pos44",
+      "to": "force44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the grid remaining after replacement.",
+      "from": "local44",
+      "to": "upper44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Peel off a single prime condition at a time.",
+      "from": "edge44",
+      "to": "upper44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The individual edge method uses integer information outside the local relaxation.",
+      "from": "tilt44",
+      "to": "upper44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The pointwise scalar method has a limitation.",
+      "from": "barrier44",
+      "to": "edge44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Leave one special position unfilled.",
+      "from": "edge44",
+      "to": "corner44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the presieved estimate in the mixed Hölder inequality.",
+      "from": "upper44",
+      "to": "corner44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Account for the multiplicity of each removed value.",
+      "from": "force44",
+      "to": "delete44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow sparse exceptional values in the criterion.",
+      "from": "alter44",
+      "to": "delete44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A strict upper bound would contradict a last pair.",
+      "from": "delete44",
+      "to": "clean44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (68) on the selected sequence.",
+      "from": "clean44",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate the exact product and distinctness mask in the free column.",
+      "from": "corner44",
+      "to": "plain44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The surviving count still absorbs the comparison error.",
+      "from": "delete44",
+      "to": "plain44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The remaining lower threshold in (72) is 5/7 with a fixed margin.",
+      "from": "plain44",
+      "to": "gap44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the upper bound for the product R B.",
+      "from": "gap44",
+      "to": "clean44"
     }
   ],
   "rules": [
@@ -43078,18 +43378,38 @@
         "orderedopen43"
       ],
       "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "delete44",
+        "clean44"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "plain44",
+        "gap44"
+      ],
+      "conclusion": "clean44"
     }
   ],
-  "scope": "Numbered project manuscripts 01–43 on primes at distance two. Proof claims and references are attributed, with numerical conditions interpreted in the conventions of their source.",
+  "scope": "Numbered project manuscripts 01–44 on primes at distance two. Proof claims and references are attributed, with numerical conditions interpreted in the conventions of their source.",
   "schema": "twin-prime-project/knowledge-graph/2",
   "research": {
     "date": "28 December 2026",
     "focus": "dyad",
-    "title": "What forces the sign on actual composite pairs?",
-    "question": "Theorem 8 would require a strictly negative expression if there were a last twin pair. Corollary 9 eliminates positive semidefinite corrections through length four with the stated marginals. Two longer-list models explain different ways this argument can fail.",
-    "next": "Establish the lower bound after (74), including both kinds of longer completion and the orientation terms, or bound the common-cofactor count in (65) on one sequence of scales.",
-    "update": "Paper 43 now gives a directed comparison at residue +2 and a composite-only criterion. Read pp. 27–35. The arithmetic estimates remain open.",
+    "title": "How often can the first corner be composite?",
+    "question": "If there were a last twin pair, the normalized grid count would have lower limit at least 7/5 after arbitrary sparse deletions. The upper bound in the draft is 4 plus a vanishing error.",
+    "next": "Control the unweighted completion ratio B in (71). A lower bound above 5/7 by a fixed margin on one sequence suffices. Alternatively prove the upper bound (69) directly with a chosen exceptional set.",
+    "update": "Paper 44 compares the genuine integer grid with a grid in which one entry may have no small factor. Equations (43) and (49) limit specific local majorants. The proof still needs information from other entries of the same grid.",
     "pinned": [
+      "clean44",
+      "gap44",
+      "force44",
+      "plain44",
+      "alter44",
+      "barrier44",
       "orderedopen43",
       "negative43",
       "opposite43",
@@ -43142,6 +43462,20 @@
       "sparsediffopen30"
     ],
     "evidence": [
+      "grid44",
+      "local44",
+      "inject44",
+      "base44",
+      "pos44",
+      "force44",
+      "edge44",
+      "upper44",
+      "tilt44",
+      "barrier44",
+      "corner44",
+      "alter44",
+      "delete44",
+      "plain44",
       "bins43",
       "mark43",
       "order43",
@@ -43448,7 +43782,8 @@
       "nestedgain28"
     ],
     "checks": [
-      "Checked all 43 numbered PDFs against their graph hashes, page counts and embedded outlines.",
+      "Checked all 44 PDF hashes and embedded section outlines.",
+      "Paper 44 has 26 pages, 76 numbered equations and 27 headings. Internal review covered the two signs, the loss per vertex, the one-entry bound, deletion of exceptional labels, and the exact product mask.",
       "Paper 43 has 35 pages, 92 numbered equations and 38 headings. The Bernstein certificates use rational arithmetic. The directed sign in (62), the modulus ranges and the algebra in (79)–(84) were checked internally. The corrected (91)–(92) use a sum of coordinates bounded by one at every length.",
       "Paper 42 has 25 pages, 56 equations and 29 headings. Its second revision identifies the canceled term in (54) and restricts the signed remainder to inputs with at least five distinct prime factors.",
       "Paper 41 has 40 equations and 19 headings. The intermediate transfer (24) requires every prime divisor of the modulus to be at most Z. All products used in the Gram matrix meet that restriction.",
@@ -43465,45 +43800,39 @@
       "The finite checks do not establish analytic inequalities. Every route to infinitude retains a specific open step.",
       "The signed identity and ordered cross terms also passed on 564,293 admissible squarefree inputs across three dyads. The exact experiment is in research.record.lastExperiment."
     ],
-    "files": "The viewer, graph.json, tree.py and the numbered editions of Papers 01–43 are together in the twin prime tree folder. See the repository root for manuscript sources and portable maps, and record.archivePaths for alternative filenames.",
+    "files": "The viewer, graph.json, tree.py and the numbered editions of Papers 01–44 are together in the twin prime tree folder. See the repository root for manuscript sources and portable maps, and record.archivePaths for alternative filenames.",
     "record": {
       "objective": "Prove that for every P there is a prime p>P such that p+2 is prime. A complete, independently checkable proof is the only finish condition.",
-      "paper": 43,
-      "source": "temp/43-rank-and-multipliers.typ",
-      "sourceSHA256": "8275c92db2660bd846cb723c5819a4ce903b2d4f54cd977a34a25713b96e5796",
-      "verification": "Paper 43, pp. 1–35, (1)–(92). Revised (62) to use the positive residue directly. Distinguish the exact directed arithmetic terms in (72) from a symmetric model. No external peer review.",
+      "paper": 44,
+      "source": "temp/44-prime-grids.typ",
+      "sourceSHA256": "61a9c362667c478417663fd8bf88ade50acc2dc687483e6ca5192da56411173a",
+      "verification": "Paper 44, pp. 1–26, (1)–(76). The two-sided comparison in (75) retains the exact product and distinctness mask. No external peer review.",
       "testSHA256": null,
       "importantPages": [
+        1,
         2,
         3,
         4,
-        7,
+        6,
+        9,
         10,
         12,
         13,
         14,
-        15,
+        16,
         18,
         19,
-        21,
         22,
         23,
         24,
         25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35
+        26
       ],
-      "lastTests": "Verified the signed identity, both rational Bernstein certificates, positive-residue convention in (62) and (75), and algebra in (80)–(84). Reviewed the Ford–Maynard input in (85)–(90) and both signs in the models. Checked all 35 pages, PDF hashes, archive links and embedded offline snapshot. Internal review only. Page 35 corrected after an internal objection. Two reviewers and a direct derivation check the coordinate sum, total mark below 0.99, and negative last pairing. No exclusivity claim.",
-      "decision": "Establish the lower bound after (74), including both kinds of longer completion and the orientation terms, or bound the common-cofactor count in (65) on one sequence of scales.",
+      "lastTests": "Checked the hyperbolic support, local singular product, BV and well-factorable ranges, sieve coefficient, signed CRT obstruction and arbitrary deletions. Rendered 26 pages, inspected margins and verified the archive.",
+      "decision": "Control the unweighted completion ratio B in (71). A lower bound above 5/7 by a fixed margin on one sequence suffices. Alternatively prove the upper bound (69) directly with a chosen exceptional set.",
       "open": [
+        "clean44",
+        "gap44",
         "orderedopen43",
         "paired43",
         "rankopen43",
@@ -43516,8 +43845,8 @@
         "source39",
         "dyad"
       ],
-      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/465fa8e4b2e0a50864f3b9c27b51b93a32d99c58",
-      "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/156d236d562fafc4c7b18a2e61e54da7c92b248b",
+      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/48f6100999a67ee5b99e449b53f81d0ba0693375",
+      "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/b5e32ea434d8e648d3926a34a6d3d5a772612702",
       "files": {
         "30-prime-factors-draft.pdf": "26675020cfbd7bdbfa6c3e83142087c7fa7943c284159a043da27ae0292afa40",
         "30-prime-factors-draft.typ": "2823340d6a44e765803af83ebdd1e65c14a6df0ae9eb54853cddd20f6c67c701",
@@ -43527,7 +43856,7 @@
         "31-prime-gaps.typ": "a3d2699aae8dfee6182bc17fc70bbee634108f957f275a2145cb05eb589c9b77",
         "31-prime-gaps-checks.py": "6dd747c7c7bc8c93617232cb8afed3e342cb6235ae5689dd47294ed25bd3db9a",
         "31-research-map.json": "b713713847ce9825fd0aac6eeb92cd41858dce80c27c4c805dc674bd62059033",
-        "README.md": "ce7c1d70e871e9768770a19b2278ccbfaaee865b1936204ca5de09c537fc6edd",
+        "README.md": "9e9bf4a34ed9b715c86b66317bbe9f5c9f2bebb539df4791c024f7428acccd66",
         "32-signed-composites.pdf": "ab5e9e8492453eef5c23a32bf9eac67485f276bd231e1b8ec5e69325ffe72825",
         "32-signed-composites.typ": "e2b2f1d9b9e6e557652d7081192144b4e5e5a10075b84ade93f5f726e613330e",
         "32-signed-composites-checks.py": "b8f1a0ee38948a84291984341108d1e31cba66519ace5734687a9c091c1ac0f9",
@@ -43571,7 +43900,10 @@
         "determinant-transfer.md": "a753d14477ad3e512eb398e2775e232a982bb539fe3befa561a133a44118c49e",
         "43-rank-and-multipliers.typ": "8275c92db2660bd846cb723c5819a4ce903b2d4f54cd977a34a25713b96e5796",
         "43-rank-and-multipliers.pdf": "f470a52fb88b6b76d9699173d39a3510791fd6a9bf1beea8a613ebc8798a690b",
-        "43-research-map.json": "bb1ab07c70a89aa7e9c6a91ec3ad24ba186073da7df6503ad39d53d76e9587a1"
+        "43-research-map.json": "bb1ab07c70a89aa7e9c6a91ec3ad24ba186073da7df6503ad39d53d76e9587a1",
+        "44-prime-grids.typ": "61a9c362667c478417663fd8bf88ade50acc2dc687483e6ca5192da56411173a",
+        "44-prime-grids.pdf": "a3037c40d48236f7b8e25b3e6108719143a7046aa8914c982abb361470709de4",
+        "44-research-map.json": "48fc72545195376c59a72c18e0306678c8fba805601d851a96c1f14c4c7aa507"
       },
       "paper32Experiment": "import numpy as np, math\nfor e in [18,20,22]:\n X=1<<e; Y=2*X;L=math.log(X);R=int(math.sqrt(X)*math.exp(-L**(1/3)))\n spf=np.arange(Y+1,dtype=np.int32)\n for p in range(math.isqrt(Y),1,-1):spf[p*p::p]=p\n primes=np.flatnonzero(spf==np.arange(Y+1))[2:]\n rows={}; cases=0;signs=[0,0,0]\n for p0 in primes:\n  p=int(p0)\n  if p*p>=Y:break\n  for n in range((X+2)//p+1,Y//p+1):\n   j=int(spf[n]);k=n//j\n   if j<=math.isqrt(math.isqrt(Y)) or n*j<=Y or n**35*Y**4>X**35:continue\n   if k!=1 and (k==j or spf[k]!=k):continue\n   m=n*p-2\n   assert spf[m+2]==p\n   fs=[];v=m\n   while v>1:\n    z=int(spf[v]);fs.append(z);v//=z\n   if len(set(fs))<len(fs):continue\n   s=[(1,1)]\n   for f in fs:s+=[(a*f,-b) for a,b in s if a*f<=R]\n   A=sum(b for a,b in s)\n   q=int(len(fs)==1); E=int(len(fs)==2 and fs[0]>R)\n   B=-A if len(fs)>=3 and fs[-1]*R<=Y else 0\n   assert q+E-B==A\n   rows.setdefault(n,[]).append((q,E,A,B))\n   signs[1+int(B>0)-int(B<0)]+=1;cases+=1\n a=b=0\n for n,r in rows.items():\n  z=np.array(r,dtype=np.int64);P,E,T,B=z.sum(axis=0)\n  assert B-P==E-T\n  s=0\n  for i in range(len(r)):\n   c=r[i][3]\n   s+=c*sum(r[j][3] for j in range(len(r)) if i!=j)\n  assert s==B*B-z[:,3]@z[:,3]\n  if s<0:a+=1\n  if s>0:b+=1\n print('exponent, cutoff, squarefree inputs, rows, coefficient signs (-,0,+), signed pair rows (-,+):',e,R,cases,len(rows),signs,a,b)\n",
       "paper32Lemma": "Paper 32 after (23). Restrict Ω(m)≤15 log L. By Cauchy in p and uniqueness, the squared norm of the omitted row score is at most a constant times L⁴/X times the sum of 4^ω(m) over excluded squarefree m. Majorize by 3^(−15 log L) times the summatory twelve-fold divisor function. The bound L^(15−15 log 3) is o(L^(−4/3)), so the change in (24) is o(L^(−2/3)) using (8) and (23). This does not give a fixed rank cutoff.",
@@ -43594,7 +43926,7 @@
         "next": "Attack the exceptional prime-only event by finding a structural obstruction to (39) using information independent of the existence of a later root. Another route is to derive a necessary nonzero tail in (37) from the arithmetic of the genuine prime-to-factor transitions. Additional ratio identities are only valid after checking their label defect.",
         "source": "https://arxiv.org/pdf/1309.1124#page=3"
       },
-      "latestBranch": "Goal π₂(X)→∞. See temp/43-rank-and-multipliers.typ, pp. 27–35. (73) and (74) require a lower bound for a signed expression entirely on composites. Negative squares are possible in arithmetic. The rank-four obstruction (84) is valid for symmetric corrections satisfying the stated marginals. The last pairing in (73) has opposite signs in two longer-list models. In (91) use the sum of coordinates at least 0.43. The second model has no established sign for the individual mixed terms. A genuinely independent route is (36)/(65) with the same y. Keep the unobserved factors. Earlier D9 reduction is preserved separately.",
+      "latestBranch": "Goal π₂(X)→∞. Read temp/44-prime-grids.typ §§10–13. Under a last pair both grid roots must stay at least 7/5 in the limit even after deleting o(X/log² X) outputs. Bound in hand is 4+o(1). The unweighted ratio in (71) is bounded below by 1/4−o(1) and must exceed 5/7 by a fixed margin on a sequence to force a contradiction via (72). Avoid local-only majorants and changes of the prime predicate. The criterion proves more than infinitude if met. Earlier signed routes remain under paper43 and determinantCheckpoint.",
       "completeCase35": "The argument cannot simply drop the strict-weight premise. Set h identically one. For the matrix M_{B,1} in (20) the column at b sums to Z(Y,B)−1_{d(b)=1}, with Z(Y,B)=∏_{Y<q≤B}(1−1/q)^{-1}. This follows from the exact same lift count, restricted to primes up to B. The spectral radius is at least the minimum column sum by applying the transpose to the all-ones vector. For B≥Q=∏_{5≤q≤Y}q the lower bound tends to infinity by the prime number theorem and Mertens. This part alone would not exclude moving B closer to Y.\n\nThere is a separate obstruction applying even to B just above Y. Uniformly as B→∞, the sum of 1/p over primes p>B whose mate is composite and has all factors ≤B has strictly positive lower limit. In the window B^1.05<p≤B^1.1 mark primes B^.2<q≤B^.3 with q|T(p). Each marked mate has q<B and complementary factor O(B^.9) below B, and is composite. On every full dyad [x,2x] in the window, the number of incidences is asymptotic to (log(3/2)) x/log x by Bombieri–Vinogradov in the two reduced classes modulo 6q, followed by reciprocal prime summation. The moduli are below x^.29. The multiplicity per prime is at most six. Thus summing 1/p over the marked primes in those dyads gives a positive constant lower bound. This is genuine input, with no terminal assumption. In the induction on page 9 any vector v with minimum entry at least one costs at least this much even at s≤1. The allowed cap r there shrinks to zero if one uses even the small-prime Euler product through B in the quadratic bound, as that product grows like a constant times log B. The same induction therefore cannot work merely by replacing the crude smooth-input estimate by the exact count or shrinking B relative to Q. It would need a different treatment of the joint nonlinear term or a different argument.",
       "resetAfter35": "Secondary route from Paper 35 (7)–(19), unweighted smooth multipliers only. Forced-return bound: before the empty set, expected steps with 1<d≤R through n ≤ n/2+O(R). After activation of ℓ, the ℓ−1 possible uniform resets give distinct finite return ranks, so the mean return time truncated at ℓ−1 is ≥ℓ/2 and E Nℓ≤2n/ℓ+2. At most one reset value can give a forced return. Sum E Nℓ/(ℓ−1) over 5≤ℓ≤R. Other returns without first activations have conditional odds ≤1 independently per coordinate, so any exact active set costs no more than the empty set. At most R such small nonempty products and total empty probability at most one. The finite result excludes a stationary infinite law with finite nonempty activations almost surely. The transfer to actual branching remains unproved. In the unweighted prime tree stripping small factors often leaves a composite, so a chain estimate alone cannot exclude a complete list.",
       "branch36": "The two-pair proof for J=1 is independent of the earlier manuscripts. The exact family on pages 8–11 uses Paper 34 on typical cofactor vectors. Under a finite alphabet the count of possible vectors is immediately polylogarithmic. The surplus at J=2 is jz+V(s_j)−V(p). For the typical family all its coordinates are nonpositive, as proved after (35). Focus on a coordinate that is small in the target. The example on p. 12 works for all J but does not scale. The proof needs no prescribed density of twin primes.",
@@ -43604,7 +43936,7 @@
       "branch39": "Paper 39 (4) separates the positive-length walk from the unknown terminal starting mass. For sufficiently small t>0, positive depths contribute strictly negatively at z=−t. If the support is finite the transform has a simple zero in the limiting amplitude and a strictly negative overall mean eventually. Equation (47) proves conditional cancellation and absolute divergence even with just the genuine label five. Merely improving estimates for that component cannot force fresh terminal mass.",
       "branch40": "Paper 40 (4)–(6), (33)–(34). For fixed h≥5, S_h counts terminal starts up to O(X/log³ X). A finite last pair below B makes all of S_h equal R_h, with upper exponent h−1−c. The lower construction is already inside R_h without any assumption on twin primes. Higher fixed depth cannot by itself refute finiteness. The key distinction is the multiplier 1, excluded by every marked step. Next seek a direct way of retaining that contribution without already asserting primality. Avoid further fixed-depth numerical work and distinguish reciprocal summability from finiteness.",
       "branch41": "The exact deletion result (4)–(6) rules out a pointwise linear minorant on genuine prime inputs from these restricted data. It preserves proper marks through Z, including the corresponding mate-side Hughes terms, but it changes real individual weights and gives no arbitrary opposite-cofactor observation. Equation (35) is a lower bound for actual composite mates, independent of any deformation. Rational log rigidity cannot establish existence on its own. Further work should confront a genuinely unmarked joint prime condition. Avoid returning to local calibration or growing-depth parameter tuning.",
-      "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/465fa8e4b2e0a50864f3b9c27b51b93a32d99c58",
+      "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/48f6100999a67ee5b99e449b53f81d0ba0693375",
       "archivePaths": {
         "temp/25.typ": "25-prime-multipliers.typ",
         "temp/26.typ": "26-rare-factor-count.typ",
@@ -43621,12 +43953,12 @@
       },
       "archiveResume": {
         "state": "The target is infinitude. No proof claimed.",
-        "argument": "Theorem 8 would require a strictly negative expression if there were a last twin pair. Corollary 9 eliminates positive semidefinite corrections through length four with the stated marginals. Two longer-list models explain different ways this argument can fail.",
+        "argument": "If there were a last twin pair, the normalized grid count would have lower limit at least 7/5 after arbitrary sparse deletions. The upper bound in the draft is 4 plus a vanishing error.",
         "pending": [
-          "Establish the lower bound after (74), including both kinds of longer completion and the orientation terms, or bound the common-cofactor count in (65) on one sequence of scales.",
-          "Neither model in (87) and (91) enforces the integer displacement. Arithmetic information beyond sublist marginals is required."
+          "Control the unweighted completion ratio B in (71). A lower bound above 5/7 by a fixed margin on one sequence suffices. Alternatively prove the upper bound (69) directly with a chosen exceptional set.",
+          "Use the same actual integers at every occurrence of a vertex. The sparse additions in §11 show the danger of replacing the predicate at logarithmic precision."
         ],
-        "scope": "The determinant at exact shift two and the previous graphs remain available."
+        "scope": "Grid estimates and logical limitations are separated. No estimate for the unweighted completion ratio beyond the stated lower bound is assumed."
       },
       "determinantRelease": "https://github.com/cosmosgeek0/Twin-Prime/commit/e72b08c969ea52ff34a2574f309955551948f3a2",
       "previousDeterminant": "https://github.com/cosmosgeek0/Twin-Prime/commit/99361906ac519fbea18f6805072e47daf275e1f6",
@@ -43646,6 +43978,21 @@
         "source": "temp/42-three-shifted-primes.typ",
         "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/1adfe06d2ad566ef1cbe7de124d0ce908468a4db",
         "latestBranch": "Only goal π₂(X)→∞. Read temp/determinant-transfer.md (D7)–(D9), commit 1adfe06, with the centered weights in temp/README.md. Global polynomial cancellation uses prime product splitting, primitive characters, unit dilations and Weyl. CRT intersections have length N/Q², a fixed power. Use Theorem 5.2 at https://arxiv.org/pdf/2411.05770#page=53, first with two multiplier labels fixed, then align the centers on their overlaps. After deleting the exceptional prime rows the signed sum still needs cancellation of two actual rows at the same origin. The two affine row maps at distinct m have a nonzero commutator smaller than one, so both compositions cannot be integral on a common input. Do not replace the exact column by an independent shift average. The open step is extraction of structure from the joint sum or a direct estimate for its actual coefficients."
+      },
+      "branch44": {
+        "summary": "Paper 44 compares the genuine integer grid with a grid in which one entry may have no small factor. Equations (43) and (49) limit specific local majorants. The proof still needs information from other entries of the same grid.",
+        "decision": "Control the unweighted completion ratio B in (71). A lower bound above 5/7 by a fixed margin on one sequence suffices. Alternatively prove the upper bound (69) directly with a chosen exceptional set.",
+        "checked": "Paper 44, pp. 1–26, (1)–(76). The two-sided comparison in (75) retains the exact product and distinctness mask. No external peer review.",
+        "references": [
+          "44-prime-grids.typ",
+          "44-research-map.json",
+          "43-rank-and-multipliers.typ"
+        ]
+      },
+      "paper43": {
+        "source": "temp/43-rank-and-multipliers.typ",
+        "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/465fa8e4b2e0a50864f3b9c27b51b93a32d99c58",
+        "latestBranch": "Goal π₂(X)→∞. See temp/43-rank-and-multipliers.typ, pp. 27–35. (73) and (74) require a lower bound for a signed expression entirely on composites. Negative squares are possible in arithmetic. The rank-four obstruction (84) is valid for symmetric corrections satisfying the stated marginals. The last pairing in (73) has opposite signs in two longer-list models. In (91) use the sum of coordinates at least 0.43. The second model has no established sign for the individual mixed terms. A genuinely independent route is (36)/(65) with the same y. Keep the unobserved factors. Earlier D9 reduction is preserved separately."
       }
     }
   }
