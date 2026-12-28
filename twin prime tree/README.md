@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–47, covering 3,540 pages. The [research graph](graph.json) connects 2,060 entries with 3,238 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–48, covering 3,576 pages. The [research graph](graph.json) connects 2,078 entries with 3,263 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,9 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 47, Theorem 1](../47-nearby-cofactors.pdf#page=3) and its [portable map](../47-research-map.json). If there were a last twin pair, a four-term difference of prime counts would remain large on nearby choices of both cofactors. The precise sampling rules are on pages 1–3. The [open comparison](../47-nearby-cofactors.pdf#page=20) concerns the counts together.
+Start with [Paper 48, Theorem 1](../48-centered-determinants.pdf#page=2) and its [portable map](../48-research-map.json). The signed two-prime average gives the discrepancy in the weighted twin count. [Theorem 6](../48-centered-determinants.pdf#page=21) forces a large absolute correlation on many shifts if there were a last pair. The [remaining semiprime case](../48-centered-determinants.pdf#page=35) is equation (105). Equation (106) is an open sufficient upper bound.
+
+The preceding comparison is [Paper 47, Theorem 1](../47-nearby-cofactors.pdf#page=3) and its [portable map](../47-research-map.json). If there were a last twin pair, a four-term difference of prime counts would remain large on nearby choices of both cofactors. The precise sampling rules are on pages 1–3. The [open comparison](../47-nearby-cofactors.pdf#page=20) concerns the counts together.
 
 The earlier signed approach is in [Paper 46, equations (82)–(86)](../46-signed-classes.pdf#page=24) and its [portable map](../46-research-map.json). Two disjoint regions can be removed from the signed sum for the twin count. The first contains large contributions of both signs. The remaining task is a positive difference on the exact complement. The estimate with a specified divisor begins at [Theorem 5](../46-signed-classes.pdf#page=13).
 

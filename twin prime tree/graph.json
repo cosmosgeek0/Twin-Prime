@@ -527,6 +527,14 @@
       "file": "47 - Nearby cofactors in a prime determinant.pdf",
       "sha256": "7b7aab37386fd58af7ebba276d1b24f860619fd556fdc44ffeeaa2272a6cb1b5",
       "status": "Working paper"
+    },
+    "48": {
+      "title": "Centered prime weights on a determinant of two",
+      "pages": 36,
+      "equations": 106,
+      "file": "48 - Centered prime weights on a determinant of two.pdf",
+      "sha256": "55cb02282cc058cecbde25db4c6384298027b9c21aec83acb9b351a80fb0a164",
+      "status": "Working paper"
     }
   },
   "nodes": [
@@ -21128,6 +21136,186 @@
       "anchor": "(66)",
       "role": "Open test",
       "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "center48",
+      "title": "Keep the exact common interval",
+      "claim": "Write g as the prime logarithm minus the small-prime model. In bv−au=2 both long labels exceed Y and their product exceeds X^(41/40). The two cofactors are nonunit, rough and squarefree.",
+      "source": "48",
+      "page": 1,
+      "anchor": "(1)–(8)",
+      "role": "Definition",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "ident48",
+      "title": "The centered sum equals the twin discrepancy",
+      "claim": "The sum of g(u)g(v) over the determinant equals T−𝔖X+O(X log^−0.09 X), with no signed weights on the cofactors. T uses the two prime logarithms.",
+      "source": "48",
+      "page": 2,
+      "anchor": "Theorem 1, (9)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "bfi48",
+      "title": "Move both prime factors above the square root",
+      "claim": "Above the ordinary distribution range the fixed residue estimate is needed only at two common endpoints. The number of dyads and one logarithm give the error in (23).",
+      "source": "48",
+      "page": 5,
+      "anchor": "Lemma 3, (15)–(23)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "triangle48",
+      "title": "Subtract a triangular region on both sides",
+      "claim": "Poisson summation and the trilinear bound handle the two large prime labels with product at most X^1.025. The corresponding reciprocal cofactor area agrees before averaging the position.",
+      "source": "48",
+      "page": 8,
+      "anchor": "(24)–(34)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "marginal48",
+      "title": "Remove both individual prime terms",
+      "claim": "The mixed prime and sieve averages in both orientations, and the double sieve, have the same main term with arbitrary fixed logarithmic accuracy in harmonic mean square. The joint term remains.",
+      "source": "48",
+      "page": 12,
+      "anchor": "Theorem 1, (35)–(45)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "short48",
+      "title": "Force a fourfold correlation for every short shift set",
+      "claim": "Any fixed positive discrepancy on the X scale forces (13) over the differences of every set of at least log^9 X shifts of diameter at most X^0.024.",
+      "source": "48",
+      "page": 3,
+      "anchor": "Theorem 2, (11)–(14)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "square48",
+      "title": "Enlarge only after squaring",
+      "claim": "Cauchy on each common progression yields nonnegative squares. The diagonal can be removed after optional enlargement to all coprime odd cofactors in the range.",
+      "source": "48",
+      "page": 13,
+      "anchor": "(46)–(49)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "sync48",
+      "title": "Choose the displacement on each progression",
+      "claim": "One can use shifts divisible by a primorial or synchronize product displacements at macroscopic separations. These are distinct conclusions with different index sets.",
+      "source": "48",
+      "page": 14,
+      "anchor": "(50)–(53)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "arc48",
+      "title": "Fourier mass near zero",
+      "claim": "An excess in (12) forces mass near zero for the nonnegative measure whose Fourier coefficients are the actual autocorrelations.",
+      "source": "48",
+      "page": 15,
+      "anchor": "(55)–(57)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "mask48",
+      "title": "Use a local distribution with nonnegative Fourier coefficients",
+      "claim": "The weights at 0 and ±1 modulo each small odd prime give (61). On the major arcs the exceptional character is bounded using primitivity, Gauss sums and Siegel’s theorem.",
+      "source": "48",
+      "page": 16,
+      "anchor": "Lemma 5, (58)–(67)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "prime48",
+      "title": "Require a prime next to the shift",
+      "claim": "At least a constant times H/log^25 X shifts have j+1 prime, j−1 rough through z, and a large positive fourfold correlation under (12).",
+      "source": "48",
+      "page": 15,
+      "anchor": "Theorem 4, (54) and (68)–(69)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "meanopen48",
+      "title": "Bound a weighted average over shifts",
+      "claim": "An upper estimate of smaller order than X/log^(3/2) X in (70) on unbounded scales suffices for infinitude.",
+      "source": "48",
+      "page": 20,
+      "anchor": "(70)",
+      "role": "Open test",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "switch48",
+      "title": "Exchange the roles of a prime and three prime factors",
+      "claim": "A signed lower sieve and a switched upper sieve on sorted triples isolate prime or semiprime neighbors. The limiting lower estimate for the normalizing scalar is strictly positive.",
+      "source": "48",
+      "page": 22,
+      "anchor": "(75)–(84)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "minor48",
+      "title": "Control the minor arcs after splitting each modulus",
+      "claim": "Keep the first residue in the outer Cauchy index. The product of scales after (95) has denominator g₀³. The resulting g₀² in the tolerance costs only logarithmic powers.",
+      "source": "48",
+      "page": 29,
+      "anchor": "(85)–(95)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "major48",
+      "title": "Match the two principal terms at the same frequency",
+      "claim": "The density factor in (78) makes the switched integral constant. The local distributions for j+1 and j−1 agree, so the Fourier lower bound holds uniformly.",
+      "source": "48",
+      "page": 33,
+      "anchor": "(96)–(101)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "chen48",
+      "title": "Force many shifts with a prime and at most two factors",
+      "claim": "Under a fixed discrepancy there are ≫ H/log^42 X shifts with j+1 prime, j−1 squarefree with at most two factors above H^(1/8), and large absolute correlation. The square is needed for the signed sieve.",
+      "source": "48",
+      "page": 21,
+      "anchor": "Theorem 6, (71)–(72) and (102)–(104)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "semi48",
+      "title": "The semiprime implication of a last pair",
+      "claim": "A last twin pair forces the two-factor alternative j−1=pq with distinct primes, j+1=pq+2 prime and |C(j)| large on at least a constant times H/log^42 X shifts.",
+      "source": "48",
+      "page": 35,
+      "anchor": "(105)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "gap48",
+      "title": "Exclude large correlations at semiprime displacements",
+      "claim": "For each fixed c>0 show there are o(H/log^42 X) shifts meeting (105) on an unbounded sequence. Only the large-correlation subset matters.",
+      "source": "48",
+      "page": 35,
+      "anchor": "(106)",
+      "role": "Open test",
+      "branch": "Centered prime weights on a determinant of two"
     }
   ],
   "edges": [
@@ -40558,6 +40746,156 @@
       "detail": "Together with Theorem 1 this would give pairs along an unbounded sequence.",
       "from": "gap47",
       "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Start with the weighted determinant, changing the cutoff.",
+      "from": "identity47",
+      "to": "center48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace both prime logarithms by centered functions.",
+      "from": "joint47",
+      "to": "short48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the two unequal exponents.",
+      "from": "trilinear29",
+      "to": "triangle48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Both large labels have nonunit short cofactors.",
+      "from": "center48",
+      "to": "bfi48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the correct reciprocal main term.",
+      "from": "bfi48",
+      "to": "triangle48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the uncentered identity.",
+      "from": "triangle48",
+      "to": "ident48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the two mixed main terms and restore one.",
+      "from": "marginal48",
+      "to": "ident48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control moving endpoints by the maximal large sieve.",
+      "from": "center48",
+      "to": "marginal48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a discrepancy of order X.",
+      "from": "ident48",
+      "to": "square48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Discard the diagonal after summing the squares.",
+      "from": "square48",
+      "to": "short48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose shift sets on the actual progressions.",
+      "from": "short48",
+      "to": "sync48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose consecutive shifts.",
+      "from": "square48",
+      "to": "arc48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use mass on the central arc.",
+      "from": "arc48",
+      "to": "prime48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Integrate the nonnegative weight.",
+      "from": "mask48",
+      "to": "prime48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A small enough average would contradict (68).",
+      "from": "prime48",
+      "to": "meanopen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Preserve the same local transform on both sides.",
+      "from": "mask48",
+      "to": "switch48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the beta-sieve support to allocate prime factors.",
+      "from": "switch48",
+      "to": "minor48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the exact normalizing scalar.",
+      "from": "switch48",
+      "to": "major48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Exclude a large Fourier error away from the major arcs.",
+      "from": "minor48",
+      "to": "chen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the common triangular transform.",
+      "from": "major48",
+      "to": "chen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Convolve the Fourier measure with itself.",
+      "from": "arc48",
+      "to": "chen48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Above a last pair the rough neighbor must be composite.",
+      "from": "chen48",
+      "to": "semi48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek an incompatible upper estimate on those shifts.",
+      "from": "semi48",
+      "to": "gap48"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Combine with (105).",
+      "from": "gap48",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use (68) to force the expected weighted twin count on a sequence.",
+      "from": "meanopen48",
+      "to": "dyad"
     }
   ],
   "rules": [
@@ -44451,18 +44789,43 @@
         "gap47"
       ],
       "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "semi48",
+        "gap48"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "prime48",
+        "meanopen48"
+      ],
+      "conclusion": "dyad"
     }
   ],
-  "scope": "Numbered project manuscripts 01–47 on primes at distance two. Proof claims and references are attributed, with numerical conditions interpreted in the conventions of their source.",
+  "scope": "Numbered project manuscripts 01–48 on primes at distance two. Proof claims and references are attributed, with numerical conditions interpreted in the conventions of their source.",
   "schema": "twin-prime-project/knowledge-graph/2",
   "research": {
     "date": "29 December 2026",
     "focus": "dyad",
-    "title": "How much do nearby cofactor changes affect the prime count?",
-    "question": "Theorem 1 predicts a large mixed difference under finiteness, even when each change replaces just two factors with one nearby prime.",
-    "next": "Seek cancellation of the genuine four-term difference in (3) on the cell law (6)–(10). A sufficient estimate is (63). Examine the four simultaneous prime conditions in (66), keeping the same determinant and the cross terms from other cofactors.",
-    "update": "Paper 47 uses a smooth divisor sum on fixed-power rough inputs and removes two regions of the distinguished primes. The local mean calculation eliminates all additive effects of either cofactor alone. A parity example in (64) survives boundedness.",
+    "title": "Can the semiprime shifts carry the required correlation?",
+    "question": "A last twin pair forces many large absolute correlations C(j) with j−1=pq, p and q distinct primes above H^(1/8), and j+1 prime. This is a consequence of finiteness, not yet a contradiction.",
+    "next": "Seek an upper estimate for the large-correlation subset in (105) sufficient for (106), or an upper estimate for the signed average in (70). Preserve the exact common progression of (5) and (11).",
+    "update": "Paper 48 removes both individual prime terms in mean square, then uses a nonnegative Fourier measure and Chen switching. The sign in (54) becomes an absolute value in (72), because (103) uses a squared correlation.",
     "pinned": [
+      "semi48",
+      "gap48",
+      "chen48",
+      "meanopen48",
+      "ident48",
+      "marginal48",
+      "short48",
+      "sync48",
+      "switch48",
+      "minor48",
+      "major48",
       "force47",
       "gap47",
       "joint47",
@@ -44550,6 +44913,22 @@
       "sparsediffopen30"
     ],
     "evidence": [
+      "center48",
+      "ident48",
+      "bfi48",
+      "triangle48",
+      "marginal48",
+      "short48",
+      "square48",
+      "sync48",
+      "arc48",
+      "mask48",
+      "prime48",
+      "switch48",
+      "minor48",
+      "major48",
+      "chen48",
+      "semi48",
       "count47",
       "cells47",
       "force47",
@@ -44916,7 +45295,8 @@
       "nestedgain28"
     ],
     "checks": [
-      "Checked all 47 PDF hashes and embedded section outlines.",
+      "Checked all 48 PDF hashes and embedded section outlines.",
+      "Paper 48 has 36 pages, 106 numbered equations and 35 outline entries. Internal review covered the fixed-residue estimate, both cofactor ranges, the shift square, Fourier normalization and switch. After (95) the denominator in the scale product is g₀³.",
       "Paper 47 has 21 pages, 66 equations and 21 outline entries. Internal review covered the conditional sieve multipliers, the two unequal exponents in (32), short-interval means, and both sampling rules.",
       "Paper 46 has 25 pages, 86 equations and 25 outline entries. Internal review covered sign selection, competing divisors, cofactor intervals, the frequency estimate in (68)–(69) and the ordered factor split.",
       "Paper 45 has 32 pages, 101 equations and 36 outline entries. Internal review covered the signed CRT phase, overlapping moduli, grid substitutions, both parameter choices in the direct correlation, and the semiprime correction.",
@@ -44937,36 +45317,42 @@
       "The finite checks do not establish analytic inequalities. Every route to infinitude retains a specific open step.",
       "The signed identity and ordered cross terms also passed on 564,293 admissible squarefree inputs across three dyads. The exact experiment is in research.record.lastExperiment."
     ],
-    "files": "The viewer, graph.json, tree.py and the numbered editions of Papers 01–47 are together in the twin prime tree folder. See the repository root for manuscript sources and portable maps, and record.archivePaths for alternative filenames.",
+    "files": "The viewer, graph.json, tree.py and the numbered editions of Papers 01–48 are together in the twin prime tree folder. See the repository root for manuscript sources and portable maps, and record.archivePaths for alternative filenames.",
     "record": {
       "objective": "Prove that for every P there is a prime p>P such that p+2 is prime. A complete, independently checkable proof is the only finish condition.",
-      "paper": 47,
-      "source": "temp/47-nearby-cofactors.typ",
-      "sourceSHA256": "da0f824e949f05197f5388a5ac1f9259d61b55100ebed1bf8ceb54fb0e2e290a",
-      "verification": "Paper 47 pp. 1–21. The comparison is derived for the two specified sampling rules at fixed σ followed by σ decreasing to zero. Internal review only.",
+      "paper": 48,
+      "source": "temp/48-centered-determinants.typ",
+      "sourceSHA256": "d27911697174ce2c2e0cf166b84733a4b969162c903278795198d2c9fdfe5b7c",
+      "verification": "Paper 48 pp. 1–36. The conclusion at (105) is conditional on finiteness. The arguments are research drafts with internal checks only.",
       "testSHA256": null,
       "importantPages": [
         1,
         2,
         3,
-        4,
-        6,
+        5,
         8,
-        10,
+        9,
         12,
         13,
+        14,
         15,
         16,
-        17,
-        18,
-        19,
-        20
+        20,
+        21,
+        22,
+        24,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35
       ],
-      "lastTests": "Checked (14), (23)–(38), the boxes in (39)–(43), the moving cell law in (47)–(53), and the exact absorption of the signed measure at (60). Rendered all pages and checked margins, equation sequence and outlines.",
-      "decision": "Paper 47 uses a smooth divisor sum on fixed-power rough inputs and removes two regions of the distinguished primes. The local mean calculation eliminates all additive effects of either cofactor alone. A parity example in (64) survives boundedness.",
-      "open": "Seek cancellation of the genuine four-term difference in (3) on the cell law (6)–(10). A sufficient estimate is (63). Examine the four simultaneous prime conditions in (66), keeping the same determinant and the cross terms from other cofactors.",
-      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/487f56a6916e58e33cdeb05b927bf463b8acafbd",
-      "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/7ec319e358728bd3c38c485b32f4639152e34edc",
+      "lastTests": "Checked (9), (10), the BFI exponents (22)–(23), (34), the conductor bounds, diagonal in (49), local weights (61), both switch terms, positive main (84), the minor-arc modulus split and extraction (102)–(104). Corrected the product of scales after (95). Rendered the full paper, checked margins, outlines and equation numbering.",
+      "decision": "Paper 48 removes both individual prime terms in mean square, then uses a nonnegative Fourier measure and Chen switching. The sign in (54) becomes an absolute value in (72), because (103) uses a squared correlation.",
+      "open": "Seek an upper estimate for the large-correlation subset in (105) sufficient for (106), or an upper estimate for the signed average in (70). Preserve the exact common progression of (5) and (11).",
+      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/bb86249174e12e6706e95bfeccc8ea7e34fbbe58",
+      "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/054bdfcf32b96309db44263122c04a6d496e32d6",
       "files": {
         "30-prime-factors-draft.pdf": "26675020cfbd7bdbfa6c3e83142087c7fa7943c284159a043da27ae0292afa40",
         "30-prime-factors-draft.typ": "2823340d6a44e765803af83ebdd1e65c14a6df0ae9eb54853cddd20f6c67c701",
@@ -44976,7 +45362,7 @@
         "31-prime-gaps.typ": "a3d2699aae8dfee6182bc17fc70bbee634108f957f275a2145cb05eb589c9b77",
         "31-prime-gaps-checks.py": "6dd747c7c7bc8c93617232cb8afed3e342cb6235ae5689dd47294ed25bd3db9a",
         "31-research-map.json": "b713713847ce9825fd0aac6eeb92cd41858dce80c27c4c805dc674bd62059033",
-        "README.md": "18344e107415db528dee4f888e1bae957bb021bd2afe5a194a365442509b9429",
+        "README.md": "0bbf568db0cbe32379c043851e0f8c602f1c9e58ff48722ccea7c7699d011020",
         "32-signed-composites.pdf": "ab5e9e8492453eef5c23a32bf9eac67485f276bd231e1b8ec5e69325ffe72825",
         "32-signed-composites.typ": "e2b2f1d9b9e6e557652d7081192144b4e5e5a10075b84ade93f5f726e613330e",
         "32-signed-composites-checks.py": "b8f1a0ee38948a84291984341108d1e31cba66519ace5734687a9c091c1ac0f9",
@@ -45032,7 +45418,10 @@
         "46-signed-classes.pdf": "0e50c4b2c8371ea4d42fd0c2d398d3ba7472c6b6f6b59776b6ab2bd54977c178",
         "47-research-map.json": "eaa4135af7bfdf7b4c8f522e9324ba4245a686a1cb08167b113d3513568b1f8f",
         "47-nearby-cofactors.typ": "da0f824e949f05197f5388a5ac1f9259d61b55100ebed1bf8ceb54fb0e2e290a",
-        "47-nearby-cofactors.pdf": "7b7aab37386fd58af7ebba276d1b24f860619fd556fdc44ffeeaa2272a6cb1b5"
+        "47-nearby-cofactors.pdf": "7b7aab37386fd58af7ebba276d1b24f860619fd556fdc44ffeeaa2272a6cb1b5",
+        "48-research-map.json": "754fc4825c8514d5ceeaa8bda9e07906d2acbcbc99aa9e340d003e3f9042a74a",
+        "48-centered-determinants.typ": "d27911697174ce2c2e0cf166b84733a4b969162c903278795198d2c9fdfe5b7c",
+        "48-centered-determinants.pdf": "55cb02282cc058cecbde25db4c6384298027b9c21aec83acb9b351a80fb0a164"
       },
       "paper32Experiment": "import numpy as np, math\nfor e in [18,20,22]:\n X=1<<e; Y=2*X;L=math.log(X);R=int(math.sqrt(X)*math.exp(-L**(1/3)))\n spf=np.arange(Y+1,dtype=np.int32)\n for p in range(math.isqrt(Y),1,-1):spf[p*p::p]=p\n primes=np.flatnonzero(spf==np.arange(Y+1))[2:]\n rows={}; cases=0;signs=[0,0,0]\n for p0 in primes:\n  p=int(p0)\n  if p*p>=Y:break\n  for n in range((X+2)//p+1,Y//p+1):\n   j=int(spf[n]);k=n//j\n   if j<=math.isqrt(math.isqrt(Y)) or n*j<=Y or n**35*Y**4>X**35:continue\n   if k!=1 and (k==j or spf[k]!=k):continue\n   m=n*p-2\n   assert spf[m+2]==p\n   fs=[];v=m\n   while v>1:\n    z=int(spf[v]);fs.append(z);v//=z\n   if len(set(fs))<len(fs):continue\n   s=[(1,1)]\n   for f in fs:s+=[(a*f,-b) for a,b in s if a*f<=R]\n   A=sum(b for a,b in s)\n   q=int(len(fs)==1); E=int(len(fs)==2 and fs[0]>R)\n   B=-A if len(fs)>=3 and fs[-1]*R<=Y else 0\n   assert q+E-B==A\n   rows.setdefault(n,[]).append((q,E,A,B))\n   signs[1+int(B>0)-int(B<0)]+=1;cases+=1\n a=b=0\n for n,r in rows.items():\n  z=np.array(r,dtype=np.int64);P,E,T,B=z.sum(axis=0)\n  assert B-P==E-T\n  s=0\n  for i in range(len(r)):\n   c=r[i][3]\n   s+=c*sum(r[j][3] for j in range(len(r)) if i!=j)\n  assert s==B*B-z[:,3]@z[:,3]\n  if s<0:a+=1\n  if s>0:b+=1\n print('exponent, cutoff, squarefree inputs, rows, coefficient signs (-,0,+), signed pair rows (-,+):',e,R,cases,len(rows),signs,a,b)\n",
       "paper32Lemma": "Paper 32 after (23). Restrict Ω(m)≤15 log L. By Cauchy in p and uniqueness, the squared norm of the omitted row score is at most a constant times L⁴/X times the sum of 4^ω(m) over excluded squarefree m. Majorize by 3^(−15 log L) times the summatory twelve-fold divisor function. The bound L^(15−15 log 3) is o(L^(−4/3)), so the change in (24) is o(L^(−2/3)) using (8) and (23). This does not give a fixed rank cutoff.",
@@ -45055,7 +45444,7 @@
         "next": "Attack the exceptional prime-only event by finding a structural obstruction to (39) using information independent of the existence of a later root. Another route is to derive a necessary nonzero tail in (37) from the arithmetic of the genuine prime-to-factor transitions. Additional ratio identities are only valid after checking their label defect.",
         "source": "https://arxiv.org/pdf/1309.1124#page=3"
       },
-      "latestBranch": "Goal π₂(X)→∞. Read temp/47-nearby-cofactors.typ §§1, 5–8. Count N(a,b) with bq−ap=2, not arbitrary substituted scores. Under a last pair the normalized mixed difference in (10) stays large with positive probability for both rules. Attack (63) or a one-sided substitute via (55)–(56). Every a,b is >1, rough through X^σ and ab ≤ X^0.9748. Keep the same displacement in (66). The bounded model in (64) imitates the variation, so the missing comparison requires genuine prime information. The two earlier signed exclusions are in paper46.",
+      "latestBranch": "Goal π₂(X)→∞. Read temp/48-centered-determinants.typ §§1, 5–7, 9–10. Under a last pair Theorem 6 implies (105) with |C(j)| large, j−1=pq and j+1 prime. An upper bound (106) would suffice. Keep both T−𝔖X in (9) and the joint correlation. Cauchy loses the first-moment sign. Theorem 4 has a positive correlation for rough j−1, not the full two-factor conclusion. Check (70) independently. Avoid deductions based only on marginal uniformity, which permits multiplicative phase models. Paper 47 retains the alternate cofactor method.",
       "completeCase35": "The argument cannot simply drop the strict-weight premise. Set h identically one. For the matrix M_{B,1} in (20) the column at b sums to Z(Y,B)−1_{d(b)=1}, with Z(Y,B)=∏_{Y<q≤B}(1−1/q)^{-1}. This follows from the exact same lift count, restricted to primes up to B. The spectral radius is at least the minimum column sum by applying the transpose to the all-ones vector. For B≥Q=∏_{5≤q≤Y}q the lower bound tends to infinity by the prime number theorem and Mertens. This part alone would not exclude moving B closer to Y.\n\nThere is a separate obstruction applying even to B just above Y. Uniformly as B→∞, the sum of 1/p over primes p>B whose mate is composite and has all factors ≤B has strictly positive lower limit. In the window B^1.05<p≤B^1.1 mark primes B^.2<q≤B^.3 with q|T(p). Each marked mate has q<B and complementary factor O(B^.9) below B, and is composite. On every full dyad [x,2x] in the window, the number of incidences is asymptotic to (log(3/2)) x/log x by Bombieri–Vinogradov in the two reduced classes modulo 6q, followed by reciprocal prime summation. The moduli are below x^.29. The multiplicity per prime is at most six. Thus summing 1/p over the marked primes in those dyads gives a positive constant lower bound. This is genuine input, with no terminal assumption. In the induction on page 9 any vector v with minimum entry at least one costs at least this much even at s≤1. The allowed cap r there shrinks to zero if one uses even the small-prime Euler product through B in the quadratic bound, as that product grows like a constant times log B. The same induction therefore cannot work merely by replacing the crude smooth-input estimate by the exact count or shrinking B relative to Q. It would need a different treatment of the joint nonlinear term or a different argument.",
       "resetAfter35": "Secondary route from Paper 35 (7)–(19), unweighted smooth multipliers only. Forced-return bound: before the empty set, expected steps with 1<d≤R through n ≤ n/2+O(R). After activation of ℓ, the ℓ−1 possible uniform resets give distinct finite return ranks, so the mean return time truncated at ℓ−1 is ≥ℓ/2 and E Nℓ≤2n/ℓ+2. At most one reset value can give a forced return. Sum E Nℓ/(ℓ−1) over 5≤ℓ≤R. Other returns without first activations have conditional odds ≤1 independently per coordinate, so any exact active set costs no more than the empty set. At most R such small nonempty products and total empty probability at most one. The finite result excludes a stationary infinite law with finite nonempty activations almost surely. The transfer to actual branching remains unproved. In the unweighted prime tree stripping small factors often leaves a composite, so a chain estimate alone cannot exclude a complete list.",
       "branch36": "The two-pair proof for J=1 is independent of the earlier manuscripts. The exact family on pages 8–11 uses Paper 34 on typical cofactor vectors. Under a finite alphabet the count of possible vectors is immediately polylogarithmic. The surplus at J=2 is jz+V(s_j)−V(p). For the typical family all its coordinates are nonpositive, as proved after (35). Focus on a coordinate that is small in the target. The example on p. 12 works for all J but does not scale. The proof needs no prescribed density of twin primes.",
@@ -45065,7 +45454,7 @@
       "branch39": "Paper 39 (4) separates the positive-length walk from the unknown terminal starting mass. For sufficiently small t>0, positive depths contribute strictly negatively at z=−t. If the support is finite the transform has a simple zero in the limiting amplitude and a strictly negative overall mean eventually. Equation (47) proves conditional cancellation and absolute divergence even with just the genuine label five. Merely improving estimates for that component cannot force fresh terminal mass.",
       "branch40": "Paper 40 (4)–(6), (33)–(34). For fixed h≥5, S_h counts terminal starts up to O(X/log³ X). A finite last pair below B makes all of S_h equal R_h, with upper exponent h−1−c. The lower construction is already inside R_h without any assumption on twin primes. Higher fixed depth cannot by itself refute finiteness. The key distinction is the multiplier 1, excluded by every marked step. Next seek a direct way of retaining that contribution without already asserting primality. Avoid further fixed-depth numerical work and distinguish reciprocal summability from finiteness.",
       "branch41": "The exact deletion result (4)–(6) rules out a pointwise linear minorant on genuine prime inputs from these restricted data. It preserves proper marks through Z, including the corresponding mate-side Hughes terms, but it changes real individual weights and gives no arbitrary opposite-cofactor observation. Equation (35) is a lower bound for actual composite mates, independent of any deformation. Rational log rigidity cannot establish existence on its own. Further work should confront a genuinely unmarked joint prime condition. Avoid returning to local calibration or growing-depth parameter tuning.",
-      "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/487f56a6916e58e33cdeb05b927bf463b8acafbd",
+      "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/bb86249174e12e6706e95bfeccc8ea7e34fbbe58",
       "archivePaths": {
         "temp/25.typ": "25-prime-multipliers.typ",
         "temp/26.typ": "26-rare-factor-count.typ",
@@ -45082,12 +45471,12 @@
       },
       "archiveResume": {
         "state": "Infinitude remains the goal.",
-        "argument": "Theorem 1 predicts a large mixed difference under finiteness, even when each change replaces just two factors with one nearby prime.",
+        "argument": "A last twin pair forces many large absolute correlations C(j) with j−1=pq, p and q distinct primes above H^(1/8), and j+1 prime. This is a consequence of finiteness, not yet a contradiction.",
         "pending": [
-          "Seek cancellation of the genuine four-term difference in (3) on the cell law (6)–(10). A sufficient estimate is (63). Examine the four simultaneous prime conditions in (66), keeping the same determinant and the cross terms from other cofactors.",
-          "For the alternate route retain the exact complement in Paper 46 (82)–(83)."
+          "Seek an upper estimate for the large-correlation subset in (105) sufficient for (106), or an upper estimate for the signed average in (70). Preserve the exact common progression of (5) and (11).",
+          "The two sufficient conditions have different sign requirements. Theorem 6 gives absolute values."
         ],
-        "scope": "Paper 47 uses a smooth divisor sum on fixed-power rough inputs and removes two regions of the distinguished primes. The local mean calculation eliminates all additive effects of either cofactor alone. A parity example in (64) survives boundedness."
+        "scope": "Paper 48 removes both individual prime terms in mean square, then uses a nonnegative Fourier measure and Chen switching. The sign in (54) becomes an absolute value in (72), because (103) uses a squared correlation."
       },
       "determinantRelease": "https://github.com/cosmosgeek0/Twin-Prime/commit/e72b08c969ea52ff34a2574f309955551948f3a2",
       "previousDeterminant": "https://github.com/cosmosgeek0/Twin-Prime/commit/99361906ac519fbea18f6805072e47daf275e1f6",
@@ -45167,6 +45556,21 @@
         "source": "temp/46-signed-classes.typ",
         "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/0dc99c47d57308df16fb1bc63084a36022e6d761",
         "latestBranch": "Goal π₂(X)→∞. Read temp/46-signed-classes.typ §§8–9 and 46-research-map.json. Paper 45 (71)–(73), (89) gives the initial signed comparison. The new (84) is on the exact complement of (82)–(83). Seek a strict positive gap (86) on actual pairs, especially where H(x)=H(y)=1. Do not discard the a=1 term of (53), or double-count reverse selections. Try further prime-factor decompositions of those remaining pairs. The auxiliary class gain (17) uses k=2 floor(log ℓ) common factors. The alternative grid comparison remains in gridopen45."
+      },
+      "branch48": {
+        "summary": "Paper 48 removes both individual prime terms in mean square, then uses a nonnegative Fourier measure and Chen switching. The sign in (54) becomes an absolute value in (72), because (103) uses a squared correlation.",
+        "decision": "Seek an upper estimate for the large-correlation subset in (105) sufficient for (106), or an upper estimate for the signed average in (70). Preserve the exact common progression of (5) and (11).",
+        "sources": [
+          "48-centered-determinants.typ",
+          "48-centered-determinants.pdf",
+          "48-research-map.json"
+        ],
+        "checked": "Checked (9), (10), the BFI exponents (22)–(23), (34), the conductor bounds, diagonal in (49), local weights (61), both switch terms, positive main (84), the minor-arc modulus split and extraction (102)–(104). Corrected the product of scales after (95). Rendered the full paper, checked margins, outlines and equation numbering."
+      },
+      "paper47": {
+        "source": "temp/47-nearby-cofactors.typ",
+        "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/487f56a6916e58e33cdeb05b927bf463b8acafbd",
+        "latestBranch": "Goal π₂(X)→∞. Read temp/47-nearby-cofactors.typ §§1, 5–8. Count N(a,b) with bq−ap=2, not arbitrary substituted scores. Under a last pair the normalized mixed difference in (10) stays large with positive probability for both rules. Attack (63) or a one-sided substitute via (55)–(56). Every a,b is >1, rough through X^σ and ab ≤ X^0.9748. Keep the same displacement in (66). The bounded model in (64) imitates the variation, so the missing comparison requires genuine prime information. The two earlier signed exclusions are in paper46."
       }
     }
   }
