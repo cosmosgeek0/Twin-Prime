@@ -406,7 +406,7 @@
   "transfer": {
     "source": "determinant-transfer.md",
     "basedOn": "README.md#the-four-weights-a-last-twin-pair-would-force",
-    "status": "A deduction from hypothetical finiteness. Ruling out (D8) is open.",
+    "status": "A last pair would force (D8) even after deleting the exceptional rows in (D9). The joint estimate at the common origin is open.",
     "nodes": [
       {
         "id": "splitD4",
@@ -477,6 +477,36 @@
         "anchor": "After (D8)",
         "source": "projection",
         "branch": "Unequal factors at shift two"
+      },
+      {
+        "id": "polynomialD9",
+        "title": "Uniformity of the projected long weight",
+        "claim": "For each fixed polynomial degree, choose the projection exponent sufficiently small. Bilinear differencing and a complete character sum on the model force a subpower rational leading coefficient in any putative large sum. Descending in degree contradicts D4.",
+        "source": "rowuniform",
+        "role": "Manuscript",
+        "page": null,
+        "anchor": "Global polynomial estimate",
+        "branch": "The common residual on the prime rows"
+      },
+      {
+        "id": "rowsD9",
+        "title": "Align the phases across the actual rows",
+        "claim": "The common weight and the long intersections of progressions allow the leading coefficients to be identified by the monomial contagion lemma. Except for a power-small fraction of rows, cancellation holds for every phase polynomial of the chosen degree, including row-dependent tests.",
+        "source": "rowuniform",
+        "role": "Manuscript",
+        "page": null,
+        "anchor": "D9",
+        "branch": "The common residual on the prime rows"
+      },
+      {
+        "id": "surviveD9",
+        "title": "Control the common column index",
+        "claim": "D8 survives deletion of every exceptional prime row in D9. Its paired sum uses a second arithmetic row at the identical column index. A polynomial test on either row separately does not bound that inner product.",
+        "source": "rowuniform",
+        "role": "Requirement",
+        "page": null,
+        "anchor": "What survives",
+        "branch": "The common residual on the prime rows"
       }
     ],
     "edges": [
@@ -527,6 +557,36 @@
         "detail": "An incompatible upper bound along an unbounded sequence would rule out a last pair.",
         "from": "jointD8",
         "to": "dyad"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Use the factorization and the character expansion before descending in degree.",
+        "from": "powerD4",
+        "to": "polynomialD9"
+      },
+      {
+        "kind": "feeds",
+        "detail": "A common polynomial bias on the rows would contradict the global estimate.",
+        "from": "polynomialD9",
+        "to": "rowsD9"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Delete the exceptional rows simultaneously for the allowed spacings.",
+        "from": "rowsD9",
+        "to": "surviveD9"
+      },
+      {
+        "kind": "feeds",
+        "detail": "The same signed sum would have to survive on the remaining prime rows.",
+        "from": "stepsD8",
+        "to": "surviveD9"
+      },
+      {
+        "kind": "feeds",
+        "detail": "Retain the common column and the exact displacement.",
+        "from": "surviveD9",
+        "to": "jointD8"
       }
     ]
   }

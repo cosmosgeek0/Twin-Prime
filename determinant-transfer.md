@@ -2,7 +2,7 @@
 
 This is a continuation of [(D1)–(D3)](README.md#the-four-weights-a-last-twin-pair-would-force). We use the notation and the numbered steps of that argument. This working draft was prepared with OpenAI Codex and has not been independently peer reviewed.
 
-We derive a stronger consequence of the existence of a last twin pair. If there is a last twin pair, (D1) still holds on at least $cL^2$ separated pairs of short dyads when **both underlying long indicators are products of at least two prime slots**. Moreover one can replace the two residuals by weights with a power saving against every additive frequency. The final implication, (D8), involves four evaluations of a single weight at nonzero differences. The missing estimate is an upper bound incompatible with that implication.
+We derive a stronger consequence of the existence of a last twin pair. If there is a last twin pair, (D1) still holds on at least $cL^2$ separated pairs of short dyads when **both underlying long indicators are products of at least two prime slots**. Moreover one can replace the two residuals by weights with a power saving against every additive frequency. The implication (D8) involves four evaluations of a single weight at nonzero differences. The missing estimate is an upper bound incompatible with that implication.
 
 ## Signed removal of the exceptional products
 
@@ -267,3 +267,116 @@ To prove this, for fixed $m,a$ number the rows and columns by their progression 
 For these shorter blocks a divisor-moment bound controls the diagonal. The fourth powers of the entries over all matrices sum to $O(X L^{C})$ for a fixed $C$, by (D4) and the same divisor-moment estimate used for the sieve tail, now with $\tau(n)^4$ in place of $\tau(n)^2$. The zero differences therefore cost $O((J+K)XL^C)$ by Cauchy within each row or column. Taking $B>C+10$ proves (D8).
 
 In particular, one can take $A_1=A_2=1$ and $J=K=\lceil L^B\rceil$. In the forced cells some nonzero pair of these small differences gives $\mathcal C(i,l)\gg X/L^9$. The four long arguments then have determinant of size at most $2\lceil L^B\rceil^2$. The restrictions on their differences and the common origin still have to be retained. A bound for independent arguments of comparable size without these restrictions does not give the required signed estimate.
+
+## Uniformity on the individual rows
+
+Consider the common function $b$ in the second splitting. Index a row by $m,q$ with $m$ odd, $(m,q)=1$ and $q$ prime. Write $s=\pm 2$, $V=N/Q$ and $Z=N/Q^2$. Both $Z$ and $Q$ exceed fixed powers of $X$. The notation $\|t\|$ denotes distance to the nearest integer.
+
+**Claim.** For any fixed integer $d\ge1$, choose $\sigma$ sufficiently small in terms of $d$ and the fixed scale margins. There is a constant $c>0$ such that, except for $O(MQX^{-c})$ rows,
+
+```math
+\sup_{I,\ \deg P\le d}
+\left|\sum_{\substack{n\in I\\ mn\equiv s\bmod q}} b(n)e(P(n))\right|
+\ll V X^{-c}.\qquad\text{(D9)}
+```
+
+The polynomial is real and $I$ is any subinterval of the long dyad. Both may be chosen separately on each row. In (D7) and (D8) the lower bounds survive restriction to prime rows and deletion of all these exceptions. The estimate is uniform in the coefficients of the polynomials. The degree is fixed before the projection is chosen.
+
+### A global polynomial estimate
+
+Throughout this argument, failure of a positive power saving means that along a sequence with $X$ tending to infinity the normalized quantity is at least $X^{-o(1)}$. All lengths on which we use this convention exceed fixed powers of $X$. We use the [classical Weyl inequality](https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/) in the following form. For degree $k$, a sum of size at least $H/D$ over a subinterval of $[H,2H]$ forces the top coefficient $\alpha$ to satisfy
+
+```math
+r\le D^{O_k(1)} X^{o(1)},\qquad
+\|r\alpha\|\le H^{-k}D^{O_k(1)}X^{o(1)}
+```
+
+for some positive integer $r$, provided $D$ is a sufficiently small power of $H$ or smaller. This follows by Dirichlet approximation at length $H^k D^{-C_k}X^{-o(1)}$ with the subpower loss chosen to absorb the divisor bound in Weyl differencing. Degree one uses geometric summation. For a translated interval the same leading-coefficient conclusion holds. When approximations for all coefficients are required, strip the top rational by Fourier expansion of its period and remove the smooth error by partial summation. This costs at most $D^{O_k(1)}X^{o(1)}$. Descending through the fixed degrees gives a common denominator with the same form of bound and errors scaled by the corresponding powers of $H$.
+
+We also use a refinement. If $\lambda u^k$ belongs modulo one to a fixed arc of length $\Delta\le X^{-c_0}$ on $H X^{-o(1)}$ integers $u\sim H$, then
+
+```math
+\|r\lambda\|\le X^{o(1)}\Delta/H^k,\qquad 1\le r\le X^{o(1)}.
+```
+
+Indeed Erdős–Turán at a subpower cutoff exceeding a large constant times the reciprocal density gives a large monomial sum. Weyl gives the bound first without $\Delta$. Write $r\lambda$ as an integer plus $\xi$. The range of $\xi u^k$ meets at most $X^{o(1)}$ integer lifts of the dilated arc. One lift contains $HX^{-o(1)}$ such inputs. The derivative on the dyad has magnitude comparable to $|\xi|H^{k-1}$, giving the refinement.
+
+We prove that $\sum_{n\in I}b(n)e(P(n))$ saves a power over $N$ uniformly. Degree one is (D4). For higher degrees first suppose a large sum occurs for $\beta$. Separate the product into the two groups used above. On some pair of dyads of lengths $U,W$ with $UW\asymp N$, Cauchy in the second variable gives at least $U^2 X^{-o(1)}$ pairs $u,u'$ with a sum of size $W X^{-o(1)}$ in the second variable for the difference phase. The cutoffs give intervals. By Weyl, fixing $u'$ and a common subpower denominator $r$ by averaging, we have
+
+```math
+\|r\alpha(u^k-(u')^k)\|\le X^{o(1)}W^{-k}
+```
+
+for $UX^{-o(1)}$ values of $u$, where $\alpha$ is the top coefficient. The refinement yields a subpower rational approximation to $\alpha$ with error $N^{-k}X^{o(1)}$.
+
+### Why the model has the same implication
+
+By the character calculation in the projection section, $G$ is a sum over $\ell\le R$ of terms supported on $\ell\mid n$. At $n=\ell z$ these are superpositions of $\chi(z) z^{it}$ times the cutoff, with character modulus at most $R$, $|t|\le T$ and integrated absolute coefficient mass at most $L^{O(1)}$ for each $\ell$. The cutoff equals one on the cell. Odd restriction is harmless by a character modulo two.
+
+If the model sum is large, some dyad $\ell\sim E$ has $E X^{-o(1)}$ choices of $\ell$ for which a single such character and frequency give a sum of size $H X^{-o(1)}$ on an interval in $z\sim H=N/\ell$ for the phase $P(\ell z)$. Indeed sum the individual trivial bounds $O(N/\ell)$ with the coefficient masses just given. More explicitly, expand the character in additive characters of denominator at most $2R$, then remove the Mellin twist by partial summation at cost $O(1+T)$. Applying the all-coefficient Weyl estimate gives
+
+```math
+P(\ell z)=P_0(z)/D+P_1(z),\qquad
+D,\ \max_{1\le j\le k} H^j |[z^j]P_1|\le R^{O_k(1)},
+```
+
+where $P_0$ has integer coefficients. The additive twist from the character has denominator at most $2R$ and is included in the rational part. Choose $\sigma$ so small that all the indicated fixed powers of $R$ together are smaller than $H^{1/3}$.
+
+Separate the periodic part $\chi(z)e(P_0(z)/D)$ from the smooth part $z^{it}e(P_1(z))$ by summation over full periods and partial summation. The error is bounded by the period times the sum of one and the total variation, hence saves a power. Both the normalized complete sum and the normalized integral must therefore have size at least $X^{-o(1)}$.
+
+The integral forces $H^k |[z^k]P_1|\le X^{o(1)}$. To see this put $z=Hu$ and let $B$ be the largest coefficient modulus of $u(d/du)(P_1(Hu)+(t/2\pi)\log u)$. If $B$ exceeds a fixed power of $X$, the part where the polynomial has magnitude below $\sqrt B$ has length $O_k(B^{-1/(2k)})$ by polynomial interpolation. On the complement split at the bounded number of monotonicity changes of the phase derivative and apply the first derivative bound for integrals.
+
+
+For the complete sum let $D_0$ be the period used, the least common multiple of $D$ and the character modulus. Average the change of variable $z\mapsto uz$ over units $u$ modulo $D_0$, keeping the factor $\chi(u)$ outside the exponential. Cauchy in $z$ shows that a proportion at least $X^{-o(1)}$ of unit pairs $u,u'$ have a large unweighted complete sum for $(P_0(uz)-P_0(u'z))/D$. Indeed the mean over $u$ of $\chi(u)$ times the dilated phase has a large squared mean over the full period, by Cauchy against $\chi(z)$. If the denominator of its top coefficient were at least a fixed positive power of $X$, the ordinary Weyl inequality with that exact denominator, at length $D_0$, would give a power saving. The denominator divides $D_0$ and here $k\ge2$. Hence on a subpower proportion of pairs it is $X^{o(1)}$.
+
+Writing the top rational coefficient of $P_0/D$ in lowest terms with denominator $D_1$, fix $u'$ and a common subpower denominator $r$ on many such pairs. Then $u^k=(u')^k$ modulo $D_1/(D_1,r)$. The number of unit roots of $x^k=1$ modulo $l$ is at most $(2k)^{\omega(l)}$ by the unit groups at prime powers, where $\omega$ counts distinct prime factors. Reduction of units to any divisor of $D_0$ is uniform, so $D_1=X^{o(1)}$.
+
+For each of our many $\ell$ this gives a rational within $X^{o(1)}/N^k$ of $\alpha$, with denominator dividing $\ell^k$ times a subpower integer. The rationals must all coincide by separation, since $\ell\le R$. Write their common reduced denominator as $D_2$. After fixing the subpower multiplier $r$ by pigeonholing, $D_2/(D_2,r)$ divides $\ell^k$ on $EX^{-o(1)}$ inputs. Such $\ell$ are multiples of a single integer at least $(D_2/(D_2,r))^{1/k}$. Thus $D_2=X^{o(1)}$.
+
+This proves the requisite leading-coefficient approximation for the model and the prime product. An odd restriction merely adds a possible linear twist. A large sum on the actual residual would therefore allow its leading phase to be stripped by Fourier expansion of a subpower period and partial summation with subpower cost. Induction reduces to (D4). Thus the global estimate holds for any given fixed degree, with $\sigma$ sufficiently small for that degree.
+
+### Passing from the full interval to individual rows
+
+Suppose (D9) fails. Along a sequence there are $MQX^{-o(1)}$ rows with sums of size $VX^{-o(1)}$, for chosen intervals and phases. Inductively allow a common polynomial twist $P_*$ of degree at most $d$ and independent phases $P_i$ of degree at most $k$ on each row $i=(m,q)$. Initially $P_*=0$, $k=d$. We will reduce $k$ without decreasing the number of rows or the size of the sums by more than subpower factors.
+
+For $k\ge1$, align the signs of the sums and apply Cauchy against the common weight $b(n)e(P_*(n))$. Using (D4), the sum of absolute inner products of the resulting progression tests is at least $M^2 N X^{-o(1)}$. Indeed the aligned first moment is at least $MN X^{-o(1)}$ and the squared norm of the common weight is $O(N)$, so expanding the other squared norm gives this bound. Distinct rows with the same prime $q$ have disjoint progressions because $2M<q$ and $q$ is odd. The diagonal costs $O(MN)$. For distinct $q,q'$ the intersection is an interval in a progression of step $qq'$ with at most $O(Z)$ terms. Thus at least $(MQ)^2 X^{-o(1)}$ ordered pairs have inner products of size $ZX^{-o(1)}$.
+
+Let $\alpha_i$ be the top coefficient of $P_i$ at degree $k$. Weyl on each such intersection, and pigeonholing a common positive $r=X^{o(1)}$, give
+
+```math
+\|r(qq')^k(\alpha_i-\alpha_{i'})\|\le X^{o(1)} Z^{-k}.
+```
+
+The next step uses [the monomial contagion lemma, Theorem 5.2](https://arxiv.org/pdf/2411.05770#page=53). For fixed $m_0$ on the right and $MX^{-o(1)}$ choices of $m$ on the left there are $Q^2X^{-o(1)}$ good pairs of moduli, by averaging first on the right and then on the left. A right index $(m_0,q')$ carries the same label for every such $m$. For each such $m$ use the lemma on these two sets of moduli with labels $r q^k\alpha_{m,q}$ and $r(q')^k\alpha_{m_0,q'}$. Its density is at least $X^{-o(1)}$ and its tolerance is bounded by a negative power of $Q$, as $Z\gg X^{3\delta}$. These meet the hypotheses for a sufficiently small fixed exponent in that lemma.
+
+We obtain a center $\xi_m$ and multiplier $u_m=X^{o(1)}$ such that on at least $QX^{-o(1)}$ moduli on each side,
+
+```math
+\|u_m q^k(r\alpha_i-\xi_m)\|\le X^{o(1)}(Q/N)^k.
+```
+
+Here $q$ denotes the row modulus on the side in question. By counting intersections of the right subsets using Cauchy, one choice $m_*$ shares at least $QX^{-o(1)}$ right moduli with each of $MX^{-o(1)}$ choices of $m$. On these common moduli subtract the two estimates after clearing both multipliers. The monomial refinement above now gives
+
+```math
+\|v_m(\xi_m-\xi_{m_*})\|\le X^{o(1)}N^{-k},\qquad 1\le v_m\le X^{o(1)}.
+```
+
+Consequently, on $MQX^{-o(1)}$ left rows the top coefficient differs from the common value $\xi_{m_*}/r$ by a rational of denominator dividing $q^k D_i$, with $D_i=X^{o(1)}$, plus $O(X^{o(1)}N^{-k})$.
+
+Move the common coefficient into $P_*$. The error costs a subpower factor by partial summation. On $n=n_i+qv$ the rational term becomes a polynomial in $v$ whose top coefficient has denominator dividing $D_i$. For $k\ge2$, expand that top phase in a Fourier series modulo $D_i$. The new linear phase and all lower terms are polynomials in $n$ of degree at most $k-1$. For $k=1$, the rational linear phase on $v$ is a constant times a phase on $n$ of denominator dividing $D_i$, because the prime $q$ exceeds $D_i$. Pigeonhole this last rational phase and move it into $P_*$. This completes the induction.
+
+At degree zero, all rows now use one common phase. Round their interval endpoints to a common mesh of subpower size, fine enough that the error is below half the retained lower bound. This uses the pointwise bound in (D4) and at most $O(V/H+1)$ row entries in a mesh interval of length $N/H$. Pigeonhole a common interval. The total absolute row sum would be at least $MN X^{-o(1)}$.
+
+Finally expand each progression modulo the prime $q$ in additive characters, inserting the separately chosen row signs. The zero mode is negligible by global polynomial cancellation. At nonzero modes the coefficient of each frequency is a signed sum over $m$ divided by $q$, with the phase $e(-as\bar m/q)$. Its squared norm summed over $a$ is at most $M/q$ up to an absolute constant by distinctness of the residues. Cauchy and the additive large sieve bound the total by
+
+```math
+\ll \sqrt{M(N+Q^2)N}\ll N\sqrt M,
+```
+
+a contradiction. This proves (D9).
+
+### What survives
+
+Keep the actual prime rows when applying the two Cauchy inequalities in (D7) and the block argument of (D8). This is allowed before enlarging the trace to all rows. For fixed $j,k$ an exceptional row can occur at either row position and accounts for at most $O(V)$ choices of $y$. Thus the total cost of deleting every exceptional row in (D8) is $O(XJK X^{-c+o(1)})$, uniformly in the spacings. The signed lower bound therefore survives even with (D9) on every participating row.
+
+The unresolved comparison uses the same column index on two such rows. Its second factor is another copy of the arithmetic residual. The polynomial estimate by itself gives no bound for that paired sum.
