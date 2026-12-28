@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–42, covering 3,401 pages. The [research graph](graph.json) connects 1,961 entries with 3,088 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–42, covering 3,401 pages. The [research graph](graph.json) connects 1,964 entries with 3,093 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,7 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [the signed sum at two short differences](../determinant-transfer.md#both-differences-can-be-small). Equations (D7)–(D8) use one function evaluated four times at the same displacement. The earlier steps are the [four weights forced by a last pair](../README.md#the-four-weights-a-last-twin-pair-would-force) and [Paper 42, Section 8](../42-three-shifted-primes.pdf#page=18). The open step is joint cancellation on the exact equation $mn-qy=2$. The bounds for each of the longer weights separately do not establish that step.
+Start with [the individual-row result](../determinant-transfer.md#uniformity-on-the-individual-rows) and [the signed sum at two short differences](../determinant-transfer.md#both-differences-can-be-small). Equations (D7)–(D8) use one function evaluated four times at the same displacement. The earlier steps are the [four weights forced by a last pair](../README.md#the-four-weights-a-last-twin-pair-would-force) and [Paper 42, Section 8](../42-three-shifted-primes.pdf#page=18). The open step is joint cancellation on the exact equation $mn-qy=2$. The bounds for each of the longer weights separately do not establish that step.
 
 [Paper 42's portable map](../42-research-map.json) records the reductions and their hypotheses. The [repository root](../) contains the available manuscript sources and checks. Where earlier PDFs have the same paper number, the offline viewer uses the numbered version in this folder.
 
