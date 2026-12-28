@@ -6,13 +6,23 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–45, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,028 entries with 3,190 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–46, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,045 entries with 3,216 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 45](45-composite-completions.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 46](46-signed-classes.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 46 · Cancellation on composite pairs at distance two
+
+[Working paper, 25 pages](46-signed-classes.pdf) · [Typst source](46-signed-classes.typ) · [Research map](46-research-map.json)
+
+[Equations (82)–(84)](46-signed-classes.pdf#page=24) specify two disjoint sets of actual pairs that can be removed from Paper 45’s signed sum. Their combined effect is smaller than $X/(\log X)^B$ for every fixed $B>0$ as $X$ grows. [Proposition 7](46-signed-classes.pdf#page=23) shows that the first set contains more than the expected twin scale in **each** of the four sign combinations. The signs cancel in the sum over that set.
+
+[Theorem 5](46-signed-classes.pdf#page=13) allows a different weight on each vertex for every specified divisor greater than one. [Theorem 6](46-signed-classes.pdf#page=20) uses this estimate after splitting the first integer at a product of its smallest prime factors. [Theorem 1](46-signed-classes.pdf#page=2) separately removes all pairs touching either of two explicitly defined sign classes, with the error in (11).
+
+**The open question** is whether the like-sign total exceeds the opposite-sign total by enough on the exact complement. [Equation (86)](46-signed-classes.pdf#page=25) is one sufficient estimate. A lower bound on the number of terms of one sign alone does not give the required difference.
 
 ### Paper 45 · Composite completions of prime grids
 
@@ -264,7 +274,7 @@ Under [Hughes’s Theorems 12 and 36](https://arxiv.org/pdf/2612.15815v1#page=40
 
 [Page 12](38-balanced-products.pdf#page=12) gives the key test. One winning coordinate at multiplier two in a common class of the required size on unbounded scales would imply Paper 37 (16). The same prescribed differences can all occur without such a win. The [finite example](38-balanced-products.pdf#page=13) still has a small witness through a different test. **What needs control is the common vector left after the difference is taken.**
 
-[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,028 local residue tests and the three-prime example.
+[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,045 local residue tests and the three-prime example.
 
 ## The least witness
 

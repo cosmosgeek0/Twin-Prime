@@ -1,0 +1,465 @@
+{
+  "goal": "inf",
+  "paper": "Cancellation on composite pairs at distance two",
+  "status": "Working draft. The sign estimate (86) remains open. The complement is specified in (82)–(84).",
+  "source": "46-signed-classes.typ",
+  "predecessor": "45-research-map.json",
+  "start": [
+    "residual46",
+    "gap46",
+    "prefix46",
+    "mark46",
+    "frequency46",
+    "abundant46",
+    "delete46",
+    "limit46"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "mid13",
+      "role": "Manuscript",
+      "title": "Both signs occur at large scale",
+      "claim": "The four sign choices all occur at the same order. The first lower estimates use an adaptation of Hughes. On a constructed family the leading terms cancel.",
+      "source": "13",
+      "page": 2,
+      "anchor": "Theorems 1–2, (7)–(10)",
+      "branch": "Midpoint and parity"
+    },
+    {
+      "id": "phase45",
+      "title": "Separate the inverse phase",
+      "claim": "Split the common divisor of the two vertices before inverting. Retain coprimality of b with both reduced modulus factors. The remaining bilinear sum uses one numerator in Bettin–Chandee.",
+      "source": "45",
+      "page": 6,
+      "anchor": "(20)–(28)",
+      "role": "Manuscript",
+      "branch": "Composite completions of prime grids"
+    },
+    {
+      "id": "lift45",
+      "title": "Allow all other positions to have separate restrictions",
+      "claim": "The transfer error is absolute. Given the other vertices, separate the two weights and expand the interval and exclusions from distinctness. The low-modulus transfer alone covers every rough squarefree index through Z².",
+      "source": "45",
+      "page": 15,
+      "anchor": "(39), (42)–(46)",
+      "role": "Manuscript",
+      "branch": "Composite completions of prime grids"
+    },
+    {
+      "id": "prime45",
+      "title": "Pair a truncated test with primes or semiprimes",
+      "claim": "The prime factors of a balanced semiprime exceed every prime factor of the combined modulus. Character averaging and the multiplicative large sieve control the nonprincipal terms for both shifts.",
+      "source": "45",
+      "page": 30,
+      "anchor": "(96)–(99)",
+      "role": "Manuscript",
+      "branch": "Composite completions of prime grids"
+    },
+    {
+      "id": "pair45",
+      "title": "Recover the twin count with W₂",
+      "claim": "For the cutoffs in (71) or (88), the sum of W₂(n)W₂(n+2) differs from the number of twin pairs wholly in (X,2X] by O_A(X/(log X)^A) for each fixed A.",
+      "source": "45",
+      "page": 28,
+      "anchor": "Theorem 5, (87)–(89)",
+      "role": "Manuscript",
+      "branch": "Composite completions of prime grids"
+    },
+    {
+      "id": "signed46",
+      "title": "The actual pair sum",
+      "claim": "Use the weight W₂ with the parameters of Paper 45 (71). Here Z denotes the twin scale, not the divisor radius.",
+      "source": "46",
+      "page": 1,
+      "anchor": "(1)–(5)",
+      "role": "Definition",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "single46",
+      "title": "Isolate one divisor with a prescribed sign",
+      "claim": "The least prime r pairs off the other divisors. The only remaining divisor in (D/r,D] is pt, so W equals the signed class label.",
+      "source": "46",
+      "page": 3,
+      "anchor": "(13)–(16)",
+      "role": "Definition",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "density46",
+      "title": "Normalize both classes before comparing them",
+      "claim": "Use k=2 floor(log ℓ) prime factors in a common interval and an optional additional prime. This gives c_X=ℓ^(2 log 3−2+o(1)), tending to infinity. A single prime in place of the full product would not give this growth.",
+      "source": "46",
+      "page": 4,
+      "anchor": "(17)–(21)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "cofactor46",
+      "title": "Allow different intervals at each cofactor",
+      "claim": "For the indicated balanced products hq, q prime, a choice of interval and sign depending on h is permitted in the progression estimate.",
+      "source": "46",
+      "page": 5,
+      "anchor": "Lemma 2, (22)–(26)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "weights46",
+      "title": "Compare with a prime in either orientation",
+      "claim": "Against the allowed weights, W can be replaced by the prime indicator with every fixed logarithmic saving. The two representation counts have a common leading multiplier.",
+      "source": "46",
+      "page": 7,
+      "anchor": "Lemma 3, (27)–(32)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "collide46",
+      "title": "Charge every competing divisor",
+      "claim": "A second divisor containing p leads to (34), one omitting p to (35). Summing rough reciprocal masses costs O(2^k ℓ^−4) relatively.",
+      "source": "46",
+      "page": 9,
+      "anchor": "(33)–(39)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "four46",
+      "title": "All four sign pairs outnumber the twin scale",
+      "claim": "Each ordered pair of signs occurs (1+o(1))c_X² Z times on these explicit classes of actual integers two apart. Their signed contributions cancel at leading order.",
+      "source": "46",
+      "page": 2,
+      "anchor": "Theorem 1, (7)–(9)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "delete46",
+      "title": "Delete every pair meeting either class",
+      "claim": "The sum with W* at both positions equals T(X)+o(Z/ℓ²). The reversed cofactor estimate controls the overlap including all collisions.",
+      "source": "46",
+      "page": 11,
+      "anchor": "(40)–(44)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "rows46",
+      "title": "Condition on the largest prime cofactor",
+      "claim": "The total of the maximal interval errors over the complementary cofactors h is o(Z/ℓ²) after the deletion at the other position. This gives no pointwise recovery at h=1.",
+      "source": "46",
+      "page": 12,
+      "anchor": "Corollary 4, (45)–(48)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "mark46",
+      "title": "Sum absolute discrepancies over nonunit divisors",
+      "claim": "For each divisor a>1 specified on the shifted product, permit distinct bounded weights on the two input variables. The error is exponentially small in (log log X)^10 under (49) and either (50) or (51).",
+      "source": "46",
+      "page": 13,
+      "anchor": "Theorem 5, (49)–(52)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "spacing46",
+      "title": "Keep the spacing gain from a common factor",
+      "claim": "When the reduced denominators in a dyad share g, the spacing is at least g/(4R²). This pays for summing over a below the ordinary cutoff.",
+      "source": "46",
+      "page": 15,
+      "anchor": "(56)–(59)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "frequency46",
+      "title": "Retain the frequency as a third variable",
+      "claim": "After Cauchy at a fixed modulus, two small phases become weights on the frequency. Bettin–Chandee yields the two exponents in (69) when the short side has exponent below 1/106.",
+      "source": "46",
+      "page": 18,
+      "anchor": "(60)–(69)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "prefix46",
+      "title": "Sum over the entire small-prime part of the other entry",
+      "claim": "The first entry is split at the first product of its ordered prime factors above X^0.002. For every nonunit record H(y), the two resulting vertex weights may depend on that record.",
+      "source": "46",
+      "page": 20,
+      "anchor": "Theorem 6, (70)–(79)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "abundant46",
+      "title": "Both signs are abundant inside the discarded region",
+      "claim": "Selecting a further prime in (X^0.003,X^0.004] on the first side still leaves ≫ c_X² Z pairs of each sign combination inside (70).",
+      "source": "46",
+      "page": 23,
+      "anchor": "Proposition 7, (80)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "residual46",
+      "title": "Retain the complement of two disjoint regions",
+      "claim": "The signed sum on the exact complement of (82) and (83) is T(X)+O_B(X/log^B X) for every fixed B. The extra H(y)=1 in (83) ensures disjointness.",
+      "source": "46",
+      "page": 24,
+      "anchor": "(81)–(85)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "gap46",
+      "title": "Force a positive signed difference",
+      "claim": "It suffices to show Q₊−Q₋ ≥ X/(log X)^B for one fixed B on unbounded scales. Both totals are weighted, and the error in (85) cannot resolve a single pair.",
+      "source": "46",
+      "page": 25,
+      "anchor": "(86)",
+      "role": "Open test",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "limit46",
+      "title": "Where the divisor restriction matters",
+      "claim": "The argument for (52) uses a>1 to remove the prime term before estimating. With a=1 the prime indicator survives. The region H(y)=1 is not estimated by (71).",
+      "source": "46",
+      "page": 25,
+      "anchor": "After (86)",
+      "role": "Obstruction",
+      "branch": "Cancellation on composite pairs at distance two"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Use Theorem 5 with the first set of cutoffs.",
+      "from": "pair45",
+      "to": "signed46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare isolation at the exact midpoint with the lower cutoff.",
+      "from": "mid13",
+      "to": "single46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Pair divisors at the least prime.",
+      "from": "signed46",
+      "to": "single46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Select a growing number of prime factors.",
+      "from": "single46",
+      "to": "density46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow arbitrary intervals with a divisor bound on their number.",
+      "from": "prime45",
+      "to": "cofactor46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the progression estimate to both terms.",
+      "from": "cofactor46",
+      "to": "weights46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate competitors according to divisibility by p.",
+      "from": "single46",
+      "to": "collide46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the same leading multiplier on each side.",
+      "from": "density46",
+      "to": "four46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Count pairs of representations at shift two.",
+      "from": "weights46",
+      "to": "four46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove excess representations.",
+      "from": "collide46",
+      "to": "four46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Include mixed pairs and both orientations.",
+      "from": "four46",
+      "to": "delete46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Recover prime comparisons with one selected endpoint.",
+      "from": "weights46",
+      "to": "delete46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Select intervals by duality.",
+      "from": "delete46",
+      "to": "rows46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Refine the ordinary additive sieve.",
+      "from": "lift45",
+      "to": "spacing46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the exact phase at a fixed modulus.",
+      "from": "phase45",
+      "to": "frequency46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Treat range (50).",
+      "from": "spacing46",
+      "to": "mark46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Treat range (51).",
+      "from": "frequency46",
+      "to": "mark46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate the first position and expand the record on the second.",
+      "from": "mark46",
+      "to": "prefix46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require a further prime in a fixed interval.",
+      "from": "four46",
+      "to": "abundant46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The additional prime implies selection.",
+      "from": "prefix46",
+      "to": "abundant46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "All these selected pairs are removed.",
+      "from": "abundant46",
+      "to": "residual46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a smaller moving cutoff and a disjoint reverse selection.",
+      "from": "prefix46",
+      "to": "residual46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the two error terms from the original count.",
+      "from": "signed46",
+      "to": "residual46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the unmarked term in the remaining question.",
+      "from": "limit46",
+      "to": "gap46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek a sign estimate on the exact complement.",
+      "from": "residual46",
+      "to": "gap46"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Combine with (85) using a larger logarithmic exponent.",
+      "from": "gap46",
+      "to": "dyad"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "residual46",
+        "gap46"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "dyad"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "sources": {
+    "13": {
+      "title": "Signs of midpoint divisor sums at distance two",
+      "file": "13 - Signs of midpoint divisor sums at distance two.pdf",
+      "pages": 74,
+      "sha256": "a3683cb80dcb882362904fe8da83b573bef3f665e54d5465af7f583d2e5f42e0"
+    },
+    "45": {
+      "title": "Composite completions of prime grids",
+      "pages": 32,
+      "equations": 101,
+      "file": "45 - Composite completions of prime grids.pdf",
+      "sha256": "cdd267547081e2427835e93549e518e1af72505977a0c2b7d904716bcb4c9aa6",
+      "status": "Working paper"
+    },
+    "46": {
+      "title": "Cancellation on composite pairs at distance two",
+      "pages": 25,
+      "equations": 86,
+      "file": "46 - Cancellation on composite pairs at distance two.pdf",
+      "sha256": "0e50c4b2c8371ea4d42fd0c2d398d3ba7472c6b6f6b59776b6ab2bd54977c178",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}
