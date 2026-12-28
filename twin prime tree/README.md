@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–44, covering 3,462 pages. The [research graph](graph.json) connects 2,008 entries with 3,158 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–45, covering 3,494 pages. The [research graph](graph.json) connects 2,028 entries with 3,190 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,9 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 44, Theorem 1](../44-prime-grids.pdf#page=1). The remaining comparison is [equation (69)](../44-prime-grids.pdf#page=23) or the [unweighted completion count](../44-prime-grids.pdf#page=25). The [portable map](../44-research-map.json) links the two alternatives and the restrictions of the sieve estimates.
+Start with [Paper 45, Theorem 5](../45-composite-completions.pdf#page=28) and the [portable map](../45-research-map.json). The signed sum at distance two recovers the twin count with a controllable error. A lower bound exceeding this error on unbounded scales remains open. The same weight replaces every prime entry in [Theorem 4](../45-composite-completions.pdf#page=24). For that argument the open estimate is an upper bound below 7/5 for a normalized signed grid root.
+
+The earlier grid argument begins with [Paper 44, Theorem 1](../44-prime-grids.pdf#page=1). The remaining comparison is [equation (69)](../44-prime-grids.pdf#page=23) or the [unweighted completion count](../44-prime-grids.pdf#page=25). The [portable map](../44-research-map.json) links the two alternatives and the restrictions of the sieve estimates.
 
 For the earlier approach, read [Paper 43, Theorem 8](../43-rank-and-multipliers.pdf#page=28) and its [limitation for longer lists](../43-rank-and-multipliers.pdf#page=33). An independent approach uses [Proposition 3](../43-rank-and-multipliers.pdf#page=13) and the [common-cofactor count](../43-rank-and-multipliers.pdf#page=26). The alternative [signed composite estimate](../43-rank-and-multipliers.pdf#page=2) is equation (5). The [portable map](../43-research-map.json) separates the needed estimates from the results that would make them sufficient.
 
