@@ -6,13 +6,27 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–46, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,045 entries with 3,216 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–47, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,060 entries with 3,238 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 46](46-signed-classes.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 47](47-nearby-cofactors.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 47 · Nearby cofactors in a prime determinant
+
+[Working paper, 21 pages](47-nearby-cofactors.pdf) · [Typst source](47-nearby-cofactors.typ) · [Research map](47-research-map.json)
+
+Let $N(a,b)$ count prime solutions of $bq-ap=2$ with $X<ap\le 2X-2$. [Theorem 1](47-nearby-cofactors.pdf#page=3) gives a necessary consequence of a last twin pair. Under the specified sampling rules, the difference
+
+$$
+N(a,b)-N(a',b)-N(a,b')+N(a',b')
+$$
+
+would repeatedly be large compared with $X/(ab\log^2 X)$. The relative changes to both cofactors are at most $X^{-\sigma/4}$. One rule replaces the two largest prime factors of each composite cofactor by one nearby prime. See [the sampling law](47-nearby-cofactors.pdf#page=2) and [the proof of the replacement](47-nearby-cofactors.pdf#page=18).
+
+**The open question** is whether differences this large persist for the actual counts. [Equation (63)](47-nearby-cofactors.pdf#page=20) would be sufficient for infinitude and would give a stronger asymptotic along a sequence. The parity example on that page explains why a bound on the individual counts alone cannot give it.
 
 ### Paper 46 · Cancellation on composite pairs at distance two
 
@@ -274,7 +288,7 @@ Under [Hughes’s Theorems 12 and 36](https://arxiv.org/pdf/2612.15815v1#page=40
 
 [Page 12](38-balanced-products.pdf#page=12) gives the key test. One winning coordinate at multiplier two in a common class of the required size on unbounded scales would imply Paper 37 (16). The same prescribed differences can all occur without such a win. The [finite example](38-balanced-products.pdf#page=13) still has a small witness through a different test. **What needs control is the common vector left after the difference is taken.**
 
-[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,045 local residue tests and the three-prime example.
+[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,060 local residue tests and the three-prime example.
 
 ## The least witness
 

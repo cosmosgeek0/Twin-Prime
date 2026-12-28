@@ -1,0 +1,401 @@
+{
+  "goal": "inf",
+  "paper": "Nearby cofactors in a prime determinant",
+  "status": "Working draft. Theorem 1 gives a consequence of finiteness. The opposite estimate in (63) is open.",
+  "source": "47-nearby-cofactors.typ",
+  "predecessor": "46-research-map.json",
+  "start": [
+    "force47",
+    "gap47",
+    "joint47",
+    "merge47",
+    "identity47",
+    "cells47",
+    "parity47"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "det",
+      "role": "Manuscript",
+      "title": "The long-divisor identity",
+      "claim": "With Y = exp((log X)ᵗ), t < 1/3, and D = Y√X, the weighted twin count is 𝔖X plus the signed determinant sum and a logarithmic error.",
+      "source": "7",
+      "page": 2,
+      "anchor": "Theorem 1, (4)",
+      "branch": "Determinant sums"
+    },
+    {
+      "id": "trilinear29",
+      "title": "Simultaneous divisibility through exponent 0.5151",
+      "claim": "Apply Bettin–Chandee Theorem 1 after dividing out the common divisor. The larger exponent in the two error terms is 0.999915 before losses.",
+      "page": 25,
+      "anchor": "(85)–(89)",
+      "role": "Manuscript",
+      "source": "29",
+      "branch": "The same centered weight at both positions"
+    },
+    {
+      "id": "residual46",
+      "title": "Retain the complement of two disjoint regions",
+      "claim": "The signed sum on the exact complement of (82) and (83) is T(X)+O_B(X/log^B X) for every fixed B. The extra H(y)=1 in (83) ensures disjointness.",
+      "source": "46",
+      "page": 24,
+      "anchor": "(81)–(85)",
+      "role": "Manuscript",
+      "branch": "Cancellation on composite pairs at distance two"
+    },
+    {
+      "id": "count47",
+      "title": "Count primes on one determinant",
+      "claim": "N(a,b) counts prime labels p,q with ap in (X,2X−2] and bq−ap=2. The mixed difference compares the four actual counts on two nearby cofactors in each coordinate.",
+      "source": "47",
+      "page": 1,
+      "anchor": "(1)–(3)",
+      "role": "Definition",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "cells47",
+      "title": "Sample two small intervals",
+      "claim": "Restrict to the reflected exponent boxes, with ab ≤ X^0.9748. Use reciprocal weights on squarefree cofactors rough through X^σ and relative interval width X^(−σ/4).",
+      "source": "47",
+      "page": 2,
+      "anchor": "(4)–(8)",
+      "role": "Definition",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "force47",
+      "title": "What a last pair forces",
+      "claim": "A last pair forces |ΔN| ≥ κσ X/(ab log² X) with probability at least κσ for both sampling rules at each sufficiently small fixed σ. A persistent discrepancy from the twin prediction has the same consequence.",
+      "source": "47",
+      "page": 3,
+      "anchor": "Theorem 1, (9)–(10)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "weight47",
+      "title": "Attach the large prime factors",
+      "claim": "On each squarefree composite above the roughness cutoff, sum the signed short-divisor weight of its cofactor times the logarithm of each prime above X^0.4995. Both prime labels count if there are two.",
+      "source": "47",
+      "page": 4,
+      "anchor": "(11)–(14)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "dickman47",
+      "title": "Normalize the rough signed derivative",
+      "claim": "The reciprocal Möbius sum is smaller than every power of σ in the successive limits. Its logarithmic derivative gives exp(γ)σ with the same precision.",
+      "source": "47",
+      "page": 6,
+      "anchor": "(15)–(22)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "sieve47",
+      "title": "Sieve both translated inputs",
+      "claim": "Conditioning on the divisibility indicators at the other position gives the factorial error relative to the joint survival probability. The prime side uses moduli up to X^0.4997.",
+      "source": "47",
+      "page": 8,
+      "anchor": "(26)–(31)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "boxes47",
+      "title": "Delete two ranges of prime labels",
+      "claim": "The asymmetric trilinear estimate controls a signed sum of progression discrepancies. Apply it to rectangles whose upper exponents both stay below the first threshold or whose sum stays below the second.",
+      "source": "47",
+      "page": 10,
+      "anchor": "(32)–(38)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "identity47",
+      "title": "An identity on two prime labels",
+      "claim": "The reciprocal sum of F(a)F(b)K(a,b) in the retained region equals T/(𝔖X)−1 in the successive limits. T here is weighted by logarithms. No prime distribution beyond one half is used.",
+      "source": "47",
+      "page": 12,
+      "anchor": "(39)–(43)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "labels47",
+      "title": "Return to ordinary prime counts",
+      "claim": "The upper sieve is uniform since X/(ab) exceeds a fixed power. Replacing both prime logarithms by their cofactor-dependent leading terms and passing to nearby arguments costs o(1).",
+      "source": "47",
+      "page": 13,
+      "anchor": "(40)–(45)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "local47",
+      "title": "Center the signed weights in short cells",
+      "claim": "The last prime lies in an interval of relative length X^(−σ/4). Its prime number theorem yields the local density, whose small size follows from the inverse convolution measures.",
+      "source": "47",
+      "page": 15,
+      "anchor": "(47)–(53)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "double47",
+      "title": "Remove all one-coordinate effects",
+      "claim": "After centering on each cell the paired signed sum depends only on the four-term mixed difference. Every additive predictor depending separately on the two cofactors has zero contribution.",
+      "source": "47",
+      "page": 17,
+      "anchor": "(54)–(56)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "merge47",
+      "title": "Replace two primes by a nearby prime",
+      "claim": "Merge the largest two factors on a composite in each cell. The output identifies the new prime uniquely. A bounded number of steps brings the centered signed measure to zero, forcing a discrepancy in a single simultaneous change.",
+      "source": "47",
+      "page": 18,
+      "anchor": "(57)–(62)",
+      "role": "Manuscript",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "gap47",
+      "title": "Control the genuine mixed difference",
+      "claim": "Show that ab log² X times ΔN divided by X tends to zero in probability under one sampling rule, along a common unbounded sequence for all sufficiently small fixed σ. The mean square bound (63) suffices.",
+      "source": "47",
+      "page": 20,
+      "anchor": "(63)",
+      "role": "Open test",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "parity47",
+      "title": "Parity can imitate an oscillation",
+      "claim": "The auxiliary score 1_{(a,b)=1}(1−μ(a)μ(b)) changes by four in absolute mixed difference on coprime merges. It makes no assertion about the actual prime counts.",
+      "source": "47",
+      "page": 20,
+      "anchor": "(64)–(65)",
+      "role": "Obstruction",
+      "branch": "Nearby cofactors in a prime determinant"
+    },
+    {
+      "id": "joint47",
+      "title": "The four simultaneous primality tests",
+      "claim": "The off-diagonal terms of a squared count require p,q,p+jb,q+ja prime on bq−ap=2. The mixed count also compares different coefficient pairs.",
+      "source": "47",
+      "page": 20,
+      "anchor": "(66)",
+      "role": "Open test",
+      "branch": "Nearby cofactors in a prime determinant"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "The determinant now has prime labels on both large factors.",
+      "from": "det",
+      "to": "count47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The fixed power cutoff places both records in the empty case.",
+      "from": "residual46",
+      "to": "weight47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the exact endpoints and the nonunit cofactors.",
+      "from": "count47",
+      "to": "cells47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Both sampling laws use the same cell distribution.",
+      "from": "cells47",
+      "to": "force47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compute the two weighted reciprocal sums.",
+      "from": "weight47",
+      "to": "dickman47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Normalize the joint main term.",
+      "from": "dickman47",
+      "to": "sieve47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the two inequalities with unequal exponents.",
+      "from": "trilinear29",
+      "to": "boxes47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract both prime terms.",
+      "from": "sieve47",
+      "to": "identity47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove only boxes satisfying (5).",
+      "from": "boxes47",
+      "to": "identity47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare with the unweighted count.",
+      "from": "identity47",
+      "to": "labels47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The same convolution exponential controls cell means.",
+      "from": "dickman47",
+      "to": "local47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the last prime at the moving width.",
+      "from": "cells47",
+      "to": "local47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Normalize the four terms using a common interval.",
+      "from": "labels47",
+      "to": "double47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the two means at negligible cost.",
+      "from": "local47",
+      "to": "double47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A deficit forces a nonzero bilinear expression.",
+      "from": "identity47",
+      "to": "double47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply absolute bounds after taking the mixed difference.",
+      "from": "double47",
+      "to": "force47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Telescope the centered measures before taking absolute values.",
+      "from": "double47",
+      "to": "merge47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Second sampling law.",
+      "from": "merge47",
+      "to": "force47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek an upper estimate incompatible with the forced difference.",
+      "from": "force47",
+      "to": "gap47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require actual arithmetic information.",
+      "from": "parity47",
+      "to": "gap47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "An off-diagonal correlation to address for (63).",
+      "from": "joint47",
+      "to": "gap47"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Together with Theorem 1 this would give pairs along an unbounded sequence.",
+      "from": "gap47",
+      "to": "dyad"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "force47",
+        "gap47"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "dyad"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "sources": {
+    "29": {
+      "title": "Divisor products beyond the square root and the variation at distance two",
+      "equations": 452,
+      "pages": 141,
+      "file": "29 - Divisor products beyond the square root and the variation at distance two.pdf",
+      "sha256": "cbcde4afe80eef0cc6a8a4f1961b75f0b6f67228626e4b250aa910043b626bd8"
+    },
+    "46": {
+      "title": "Cancellation on composite pairs at distance two",
+      "pages": 25,
+      "equations": 86,
+      "file": "46 - Cancellation on composite pairs at distance two.pdf",
+      "sha256": "0e50c4b2c8371ea4d42fd0c2d398d3ba7472c6b6f6b59776b6ab2bd54977c178",
+      "status": "Working paper"
+    },
+    "47": {
+      "title": "Nearby cofactors in a prime determinant",
+      "pages": 21,
+      "equations": 66,
+      "file": "47 - Nearby cofactors in a prime determinant.pdf",
+      "sha256": "7b7aab37386fd58af7ebba276d1b24f860619fd556fdc44ffeeaa2272a6cb1b5",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}
