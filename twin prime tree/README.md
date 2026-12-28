@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–43, covering 3,427 pages. The [research graph](graph.json) connects 1,984 entries with 3,123 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–43, covering 3,436 pages. The [research graph](graph.json) connects 1,992 entries with 3,136 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,7 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 43, Proposition 3](../43-rank-and-multipliers.pdf#page=13) and the [common-cofactor count](../43-rank-and-multipliers.pdf#page=26). The alternative [signed composite estimate](../43-rank-and-multipliers.pdf#page=2) is equation (5). The [portable map](../43-research-map.json) separates the needed upper bounds from the results that would make them sufficient.
+Start with [Paper 43, Theorem 8](../43-rank-and-multipliers.pdf#page=28) and its [limitation for longer lists](../43-rank-and-multipliers.pdf#page=33). An independent approach uses [Proposition 3](../43-rank-and-multipliers.pdf#page=13) and the [common-cofactor count](../43-rank-and-multipliers.pdf#page=26). The alternative [signed composite estimate](../43-rank-and-multipliers.pdf#page=2) is equation (5). The [portable map](../43-research-map.json) separates the needed estimates from the results that would make them sufficient.
 
 For the determinant argument, see [the individual-row result](../determinant-transfer.md#uniformity-on-the-individual-rows) and [the signed sum at two short differences](../determinant-transfer.md#both-differences-can-be-small). Equations (D7)–(D8) use one function evaluated four times at the same displacement. The earlier steps are the [four weights forced by a last pair](../README.md#the-four-weights-a-last-twin-pair-would-force) and [Paper 42, Section 8](../42-three-shifted-primes.pdf#page=18). The open step is joint cancellation on the exact equation $mn-qy=2$. The bounds for each of the longer weights separately do not establish that step.
 
