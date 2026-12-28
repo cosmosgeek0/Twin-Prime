@@ -6,13 +6,23 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–43, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 1,992 entries with 3,136 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–44, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,008 entries with 3,158 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 43](43-rank-and-multipliers.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 44](44-prime-grids.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 44 · Prime grids in the shifted multiplication table
+
+[Working paper, 26 pages](44-prime-grids.pdf) · [Typst source](44-prime-grids.typ) · [Research map](44-research-map.json)
+
+[Theorem 1](44-prime-grids.pdf#page=1) relates the twin count in one interval to the number of grids of distinct primes $u_i v_j+s$ at either fixed shift $s=\pm 2$. The integer inputs obey (2). No primality condition is imposed on them. If there were a last twin pair, the normalized grid count would have lower limit at least $7/5$. The upper estimate obtained here is $4+o(1)$.
+
+[Theorem 9](44-prime-grids.pdf#page=23) allows the removal of any $o(X/\log^2 X)$ exceptional outputs before seeking a strict upper bound below $7/5$ along an unbounded sequence. This matters because [a sparse set of added semiprimes](44-prime-grids.pdf#page=22) changes the grid count without creating new twin pairs.
+
+[Proposition 10](44-prime-grids.pdf#page=25) gives another sufficient condition. Relax one corner to allow an integer without a small prime factor. For the normalized ratio in (71), we obtain a lower bound of $1/4-o(1)$. A bound above $5/7$ by a fixed margin along an unbounded sequence would suffice. Both routes remain open.
 
 ### Paper 43 · Prime factors and persistent excess at shift two
 

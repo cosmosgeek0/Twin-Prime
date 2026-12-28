@@ -1,0 +1,399 @@
+{
+  "goal": "inf",
+  "paper": "Prime grids in the shifted multiplication table",
+  "status": "Working draft. The upper bound needed for infinitude in (69) and the alternative lower bound following (72) are open.",
+  "source": "44-prime-grids.typ",
+  "predecessor": "43-research-map.json",
+  "start": [
+    "clean44",
+    "gap44",
+    "force44",
+    "upper44",
+    "alter44"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "grid44",
+      "title": "Count grids on one hyperbolic interval",
+      "claim": "Count ordered k by k grids of distinct primes uᵢvⱼ+s, with k the ceiling of (log log X)² and s fixed at 2 or −2. The integer inputs satisfy the size conditions (2). Normalize as in (3).",
+      "source": "44",
+      "page": 1,
+      "anchor": "(1)–(4)",
+      "role": "Definition",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "local44",
+      "title": "Compute the correction for the small primes",
+      "claim": "The k²-th root of the Euler product differs from H by a relative o(1). The calculation retains repeated residues at each prime.",
+      "source": "44",
+      "page": 3,
+      "anchor": "Lemma 2, (7)–(10)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "inject44",
+      "title": "Require all k² outputs to be different",
+      "claim": "At density d on a rectangle with diffuse vertex weights, Jensen gives at least Xᵏ times d to the power k², up to the loss in (12). Equal products cost a power of X.",
+      "source": "44",
+      "page": 4,
+      "anchor": "Lemma 3, (11)–(12)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "base44",
+      "title": "Obtain the unconditional grid lower bound",
+      "claim": "Average ordinary prime progressions and select one residue class. Its compatible columns give R at least 1 − o(1).",
+      "source": "44",
+      "page": 5,
+      "anchor": "(14)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "pos44",
+      "title": "Transfer missing prime mass into a rectangle",
+      "claim": "The positive weight on one dyad has total coefficient at most 2/ρ, with ρ below 4/7. Removing prime inputs forces excess on a prime multiplier rectangle if there are too few twins.",
+      "source": "44",
+      "page": 6,
+      "anchor": "Lemma 4 and (22)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "force44",
+      "title": "An excess of prime grids if twins stop",
+      "claim": "Theorem 1 yields R ≥ 1 + (2/5)(1 − τ)₊ − o(1) for each sign. A last pair forces a lower limit at least 7/5 even when taking the smaller sign at each scale.",
+      "source": "44",
+      "page": 1,
+      "anchor": "(5)–(6)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "edge44",
+      "title": "Replace a single edge under arbitrary vertex weights",
+      "claim": "The pointwise Selberg square and the additive large sieve give (28) with an error exponentially small in a power of log X. The shorter side can be as small as exp(√log X) up to constant factors.",
+      "source": "44",
+      "page": 10,
+      "anchor": "Lemma 5, (27)–(37)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "upper44",
+      "title": "Replace all k² entries in turn",
+      "claim": "With the other vertices fixed the remaining restrictions factor into two vertex weights. Iteration and a joint small-prime count give R ≤ 4 + o(1).",
+      "source": "44",
+      "page": 13,
+      "anchor": "(38)–(41)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "tilt44",
+      "title": "A restriction on simultaneous local majorants",
+      "claim": "Changing the joint residue measure preserves each allowed marginal when the product of the observed primes is at most X raised to Ck. A majorant valid on all local configurations then loses at least a factor of order k in the normalized root.",
+      "source": "44",
+      "page": 14,
+      "anchor": "Theorem 6, (42)–(47)",
+      "role": "Obstruction",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "barrier44",
+      "title": "The scalar coefficient four is sharp in its stated class",
+      "claim": "The Liouville comparison on the smaller interval bounds the main coefficient of pointwise divisor majorants with the specified support. This restriction does not cover estimates using correlations among other entries.",
+      "source": "44",
+      "page": 16,
+      "anchor": "(48)–(51)",
+      "role": "Obstruction",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "corner44",
+      "title": "Relax exactly one primality condition",
+      "claim": "The ratio of the weighted count with one composite output to the prime-grid count satisfies (54). All other outputs are required to be genuine primes.",
+      "source": "44",
+      "page": 18,
+      "anchor": "Proposition 7, (53)–(58)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "alter44",
+      "title": "Sparse additions can change the root by a constant",
+      "claim": "One global set of semiprimes can be smaller than every logarithmic error and create no new pairs at distance two while raising both normalized grid counts beyond four.",
+      "source": "44",
+      "page": 22,
+      "anchor": "(66)–(67)",
+      "role": "Obstruction",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "delete44",
+      "title": "Allow arbitrary exceptional outputs",
+      "claim": "Deleting o(X/log² X) labels preserves the lower bound from the original twin count. A prime output has bounded multiplicity in the first construction and a unique least-factor representation in the second.",
+      "source": "44",
+      "page": 23,
+      "anchor": "Theorem 9, (68)–(70)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "clean44",
+      "title": "Find an upper bound after deleting exceptions",
+      "claim": "Choose deletion sets of size o(X/log² X) so that the smaller normalized root is at most 7/5 − c on an unbounded sequence for one fixed c > 0.",
+      "source": "44",
+      "page": 23,
+      "anchor": "(69)",
+      "role": "Open test",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "plain44",
+      "title": "Count completions without divisor weights",
+      "claim": "The normalized count B allows just one entry to be w-rough while all other entries are surviving primes. The proof gives B ≥ 1/4 − o(1) and R B ≤ 1 + o(1).",
+      "source": "44",
+      "page": 25,
+      "anchor": "Proposition 10, (71)–(76)",
+      "role": "Manuscript",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "gap44",
+      "title": "Increase the number of rough completions",
+      "claim": "Prove B ≥ 5/7 + c for a fixed c > 0 along an unbounded sequence of admissible scales and deletions. The same position is relaxed in every grid.",
+      "source": "44",
+      "page": 25,
+      "anchor": "After (72)",
+      "role": "Open test",
+      "branch": "Prime grids in the shifted multiplication table"
+    },
+    {
+      "id": "persist43",
+      "title": "Keep a single cofactor across many scales",
+      "claim": "For either fixed sign and any 1 < θ < 7/5, a last pair forces a set of y of reciprocal mass bounded below. Each y has at least c log X dyadic ranges of q with the excess in (9).",
+      "source": "43",
+      "page": 2,
+      "anchor": "Theorem 2, (8)–(9)",
+      "role": "Manuscript",
+      "branch": "The same cofactor in separated prime ranges"
+    },
+    {
+      "id": "paired43",
+      "title": "Exclude the excess with one shared cofactor",
+      "claim": "An upper bound for the normalized product in (36) by the independent prediction plus o(1) on one common unbounded sequence for all fixed choices would suffice. Keep q, r, qy+s and ry+s prime.",
+      "source": "43",
+      "page": 26,
+      "anchor": "(36), (65)",
+      "role": "Open test",
+      "branch": "The same cofactor in separated prime ranges"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Use the positive sieve comparison on a single interval.",
+      "from": "persist43",
+      "to": "pos44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A shared cofactor is one column of the new grid.",
+      "from": "paired43",
+      "to": "grid44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Normalize the count with its local prediction.",
+      "from": "grid44",
+      "to": "local44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Amplify a rectangle and remove coincidences.",
+      "from": "grid44",
+      "to": "inject44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use a compatible unit class for the prime output.",
+      "from": "inject44",
+      "to": "base44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The density loss per vertex vanishes on the root scale.",
+      "from": "inject44",
+      "to": "force44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the unconditional lower bound when τ is large.",
+      "from": "base44",
+      "to": "force44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A prime shortage raises the lower bound.",
+      "from": "pos44",
+      "to": "force44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Evaluate the grid remaining after replacement.",
+      "from": "local44",
+      "to": "upper44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Peel off a single prime condition at a time.",
+      "from": "edge44",
+      "to": "upper44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The individual edge method uses integer information outside the local relaxation.",
+      "from": "tilt44",
+      "to": "upper44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The pointwise scalar method has a limitation.",
+      "from": "barrier44",
+      "to": "edge44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Leave one special position unfilled.",
+      "from": "edge44",
+      "to": "corner44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the presieved estimate in the mixed Hölder inequality.",
+      "from": "upper44",
+      "to": "corner44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Account for the multiplicity of each removed value.",
+      "from": "force44",
+      "to": "delete44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow sparse exceptional values in the criterion.",
+      "from": "alter44",
+      "to": "delete44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A strict upper bound would contradict a last pair.",
+      "from": "delete44",
+      "to": "clean44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (68) on the selected sequence.",
+      "from": "clean44",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate the exact product and distinctness mask in the free column.",
+      "from": "corner44",
+      "to": "plain44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The surviving count still absorbs the comparison error.",
+      "from": "delete44",
+      "to": "plain44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The remaining lower threshold in (72) is 5/7 with a fixed margin.",
+      "from": "plain44",
+      "to": "gap44"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the upper bound for the product R B.",
+      "from": "gap44",
+      "to": "clean44"
+    },
+    {
+      "from": "dyad",
+      "kind": "equivalent",
+      "to": "inf",
+      "detail": "Disjoint dyads can be chosen successively."
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "delete44",
+        "clean44"
+      ],
+      "conclusion": "inf"
+    },
+    {
+      "allOf": [
+        "plain44",
+        "gap44"
+      ],
+      "conclusion": "clean44"
+    }
+  ],
+  "sources": {
+    "43": {
+      "title": "Prime factors and persistent excess at shift two",
+      "pages": 35,
+      "equations": 92,
+      "file": "43 - Prime factors and persistent excess at shift two.pdf",
+      "sha256": "f470a52fb88b6b76d9699173d39a3510791fd6a9bf1beea8a613ebc8798a690b",
+      "status": "Working paper"
+    },
+    "44": {
+      "title": "Prime grids in the shifted multiplication table",
+      "pages": 26,
+      "equations": 76,
+      "file": "44 - Prime grids in the shifted multiplication table.pdf",
+      "sha256": "a3037c40d48236f7b8e25b3e6108719143a7046aa8914c982abb361470709de4",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}
