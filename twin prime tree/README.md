@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–49, covering 3,612 pages. The [research graph](graph.json) connects 2,098 entries with 3,292 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–50, covering 3,642 pages. The [research graph](graph.json) connects 2,120 entries with 3,326 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,9 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 49, equations (109)–(112)](../49-positive-shifts.pdf#page=35) and its [portable map](../49-research-map.json). The joint lower estimate (111) remains open. [Theorem 5](../49-positive-shifts.pdf#page=30) identifies the only class of tuples whose discrepancy can have order $X$. The [positive correlations](../49-positive-shifts.pdf#page=2) follow under finiteness. They concern exact shifts. Equation (108) bounds how little the gap between averaging windows changes the other comparison.
+Start with [Paper 50, Theorems 1–3](../50-prime-cover.pdf#page=2) and its [portable map](../50-research-map.json). A prime is covered when its neighbor two away that is coprime to six has a divisor in the chosen prime set. The missing construction is (4). [Section 8](../50-prime-cover.pdf#page=20) gives an equivalent question about a single path, and [Section 9](../50-prime-cover.pdf#page=22) shows why an unspecified error tending to zero is insufficient.
+
+For the signed deficit comparison, see [Paper 49, equations (109)–(112)](../49-positive-shifts.pdf#page=35) and its [portable map](../49-research-map.json). The joint lower estimate (111) remains open. [Theorem 5](../49-positive-shifts.pdf#page=30) identifies the only class of tuples whose discrepancy can have order $X$. The [positive correlations](../49-positive-shifts.pdf#page=2) follow under finiteness. They concern exact shifts. Equation (108) bounds how little the gap between averaging windows changes the other comparison.
 
 For the preceding identity see [Paper 48, Theorem 1](../48-centered-determinants.pdf#page=2) and its [portable map](../48-research-map.json). The signed two-prime average gives the discrepancy in the weighted twin count. [Theorem 6](../48-centered-determinants.pdf#page=21) forces a large absolute correlation on many shifts if there were a last pair. The [remaining semiprime case](../48-centered-determinants.pdf#page=35) is equation (105). Equation (106) is an open sufficient upper bound.
 

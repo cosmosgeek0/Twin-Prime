@@ -543,6 +543,14 @@
       "file": "49 - Positive correlations on prime and semiprime shifts.pdf",
       "sha256": "1c01c53a2fea38fa6ff3053bc71072887255983bcfd9a4a4fb599eee01bd9ef6",
       "status": "Working paper"
+    },
+    "50": {
+      "title": "An almost covering criterion for twin primes",
+      "pages": 30,
+      "equations": 90,
+      "file": "50 - An almost covering criterion for twin primes.pdf",
+      "sha256": "3a7cc98620dd6653d8196e3f1e6c2bb4a80989f3f606bf585b38b66b1171a006",
+      "status": "Working paper"
     }
   },
   "nodes": [
@@ -21524,6 +21532,226 @@
       "anchor": "(112)",
       "role": "Obstruction",
       "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "cover50",
+      "title": "Cover all but a small reciprocal mass",
+      "claim": "For primes in S, test whether another member divides the neighbor coprime to six. For fixed 0 < α < α* and β > 0, conditions (4) and (5) each characterize infinitely many twin primes.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Theorem 1, (1)–(5)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "sparse50",
+      "title": "Bound the ancestors of an exceptional set",
+      "claim": "If the exceptional primes through X have reciprocal mass at most exp(−(log log X)^(2+β)), all primes that can reach them through composite neighbors together have mass smaller than every fixed inverse power of log X.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Theorem 2, (7)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "closure50",
+      "title": "Detect a pair inside the set",
+      "claim": "In a set without twins, every covered member has a strictly smaller child in the set. Iteration must end in the uncovered set.",
+      "source": "50",
+      "page": 3,
+      "anchor": "Equation (8)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "grow50",
+      "title": "Grow from any given prime",
+      "claim": "For 0 < λ < α* with α* = 2^(−α*), a seed through (log X)^λ produces a set of ancestors of reciprocal mass at least 3/2 through X^(1/4).",
+      "source": "50",
+      "page": 3,
+      "anchor": "Theorem 3, (9)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "product50",
+      "title": "Retain an arbitrary set of smaller primes",
+      "claim": "In a product of a selected prime and an unrestricted multiplier, a character expansion and the large sieve bound progression discrepancies with weights depending on the number of forms.",
+      "source": "50",
+      "page": 4,
+      "anchor": "Lemma 4, (10)–(18)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "square50",
+      "title": "Sieve all affine forms above a chosen edge",
+      "claim": "The square weight has normalization at least (c log U/(i log log U))^i. The rounded and product estimates retain the dependence on i.",
+      "source": "50",
+      "page": 6,
+      "anchor": "Lemma 5, (19)–(27)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "first50",
+      "title": "Stop at the first large multiplier",
+      "claim": "Choose a length and successive multiplier thresholds for each dyad. Fix all earlier multipliers and signs. The required higher vertices have distinct affine roots.",
+      "source": "50",
+      "page": 8,
+      "anchor": "(28)–(34)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "short50",
+      "title": "Account for a long run of small multipliers",
+      "claim": "Primality at every vertex pays for the sum over short choices. A path that reaches the exceptional set early is charged directly to its mass.",
+      "source": "50",
+      "page": 10,
+      "anchor": "(35)–(36)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "long50",
+      "title": "Keep the leading coefficient absolute",
+      "claim": "At the first large step, the prime below it ranges over the ancestor set. Only the first index contributes at the scale 1/log Y. The remaining coefficients sum to o(1/log Y).",
+      "source": "50",
+      "page": 11,
+      "anchor": "(37)–(41)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "sum50",
+      "title": "Sum with a fixed exponent loss",
+      "claim": "The dyadic recurrence multiplies earlier mass by at most 1+C/n with C independent of the requested accuracy. Arbitrary logarithmic savings survive summation.",
+      "source": "50",
+      "page": 12,
+      "anchor": "(42)–(43)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "growth50",
+      "title": "Count hits in two orientations",
+      "claim": "Bombieri–Vinogradov for the first moment and Brun–Titchmarsh for joint hits give a delayed growth inequality up to fixed reciprocal mass.",
+      "source": "50",
+      "page": 14,
+      "anchor": "(48)–(54)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "pair50",
+      "title": "Build the family from an existing twin pair",
+      "claim": "Start with both endpoints, grow to reciprocal mass one and then add uncovered primes. This implication starts from arbitrarily large pairs.",
+      "source": "50",
+      "page": 15,
+      "anchor": "(55)–(58)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "force50",
+      "title": "Construct sets with the required coverage",
+      "claim": "Produce sets satisfying (4) on arbitrarily large scales without assuming a new pair. The construction in (55) presupposes one.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Equation (4)",
+      "role": "Open test",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "height50",
+      "title": "Bound strict path lengths",
+      "claim": "Above Z = exp((log log X)^(2+β)), paths longer than C_J log log X have exceptional starting mass O((log X)^(−J)). Below Z strict decrease gives the full height bound.",
+      "source": "50",
+      "page": 17,
+      "anchor": "Theorem 6, (59)–(61)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "weight50",
+      "title": "Cap the exponential of the height",
+      "claim": "A maximizing suffix preserves the required inequality for the capped weight. Integrate over its level sets. Only the dispersion error pays for the full cap.",
+      "source": "50",
+      "page": 18,
+      "anchor": "(62)–(67)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "pratt50",
+      "title": "Check the ordinary prime chain case",
+      "claim": "The argument also gives an almost-all upper bound O((log log p)^(2+β)) for ordinary Pratt tree height. This draft claim requires independent review.",
+      "source": "50",
+      "page": 19,
+      "anchor": "Section 7.2",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "walk50",
+      "title": "Distinguish one continuing path from strict descent",
+      "claim": "Allow the whole neighbor as a child when it is prime. A final pair implies a negligible proportion of paths of length (68) above the cutoff. Infinitely many pairs imply upper limit one.",
+      "source": "50",
+      "page": 20,
+      "anchor": "Theorem 7, (68)–(74)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "mass50",
+      "title": "Force long paths above the cutoff",
+      "claim": "Show that an inverse power of log X of the starting primes have a continuation of the specified length on an unbounded sequence. Strict paths alone cannot reach this threshold.",
+      "source": "50",
+      "page": 21,
+      "anchor": "Equation (75)",
+      "role": "Open test",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "obstruction50",
+      "title": "One uncovered prime can support substantial mass",
+      "claim": "Choosing a nonterminal seed of size (log X)^λ yields sets containing no twin pair with reciprocal mass at least one. A vanishing boundary without a rate is insufficient.",
+      "source": "50",
+      "page": 22,
+      "anchor": "Proposition 8, (76)–(77)",
+      "role": "Obstruction",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "color50",
+      "title": "Repair imperfect integer assignments",
+      "claim": "The ancestor estimate repairs errors in additive substitutions. Under finiteness the fraction of disagreeing composite pairs tends uniformly toward the set {0,1}. Under infinitude every intermediate limit is possible.",
+      "source": "50",
+      "page": 23,
+      "anchor": "Theorem 9, (78)–(86)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "interior50",
+      "title": "Force an intermediate disagreement rate",
+      "claim": "Produce additive integer assignments satisfying the small defect bound and having a disagreement rate bounded away from zero and one on an unbounded sequence.",
+      "source": "50",
+      "page": 23,
+      "anchor": "Equation (80)",
+      "role": "Open test",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "tree50",
+      "title": "Construct a binary tree of strict steps",
+      "claim": "Almost every starting prime has a binary tree of depth proportional to log log X, with both orientations and distinct vertices above Z. This matches the order in (60), below the length required in (75).",
+      "source": "50",
+      "page": 27,
+      "anchor": "Theorem 10, (87)–(90)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
     }
   ],
   "edges": [
@@ -41278,6 +41506,210 @@
       "detail": "Use (110) to deduce T ≥ ε𝔖X + o(X) on the sequence.",
       "from": "lower49",
       "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove the need for a positive normalized twin count.",
+      "from": "lower49",
+      "to": "cover50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep only edges with a proper factor.",
+      "from": "defect35",
+      "to": "closure50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow weights from a growing number of forms.",
+      "from": "prod34",
+      "to": "product50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use unit residue discrepancies in the square.",
+      "from": "product50",
+      "to": "square50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Fix every short multiplier above the bottom vertex.",
+      "from": "first50",
+      "to": "short50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (26) in one free variable.",
+      "from": "square50",
+      "to": "short50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the first large multiplier free.",
+      "from": "first50",
+      "to": "long50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (27) to the product.",
+      "from": "square50",
+      "to": "long50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Charge the early hits and the all-short tail.",
+      "from": "short50",
+      "to": "sum50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the remaining terms with an absolute leading constant.",
+      "from": "long50",
+      "to": "sum50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose the saving after the recurrence exponent.",
+      "from": "sum50",
+      "to": "sparse50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound every path ending at an uncovered prime.",
+      "from": "sparse50",
+      "to": "closure50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Exclude a family without pairs.",
+      "from": "closure50",
+      "to": "cover50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Iterate the delayed inequality.",
+      "from": "growth50",
+      "to": "grow50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Grow the given pair to mass one.",
+      "from": "grow50",
+      "to": "pair50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Prove necessity.",
+      "from": "pair50",
+      "to": "cover50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek an independent construction.",
+      "from": "cover50",
+      "to": "force50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use (7) and (8) above each cutoff.",
+      "from": "force50",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Start instead from a nonterminal prime.",
+      "from": "grow50",
+      "to": "obstruction50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "An unspecified rate does not suffice.",
+      "from": "obstruction50",
+      "to": "force50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the main coefficient independent of the cap.",
+      "from": "sum50",
+      "to": "weight50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Markov at the cap.",
+      "from": "weight50",
+      "to": "height50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the forms with translation one.",
+      "from": "height50",
+      "to": "pratt50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Any long path must use a prime neighbor outside the exceptional set.",
+      "from": "height50",
+      "to": "walk50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Amplify an existing pair by the second moment.",
+      "from": "grow50",
+      "to": "walk50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require only one continuing branch at growing depth.",
+      "from": "branch40",
+      "to": "walk50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek the inverse logarithmic lower bound.",
+      "from": "walk50",
+      "to": "mass50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Exclude any final twin pair using (70).",
+      "from": "mass50",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use odd-order characters after repair.",
+      "from": "cubic33",
+      "to": "color50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control the set affected by a changed prime.",
+      "from": "sparse50",
+      "to": "color50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek agreement and disagreement of positive proportion.",
+      "from": "color50",
+      "to": "interior50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (80) under finiteness.",
+      "from": "interior50",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Populate successive bands in both orientations.",
+      "from": "growth50",
+      "to": "tree50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The construction falls short of the necessary length.",
+      "from": "tree50",
+      "to": "mass50"
     }
   ],
   "rules": [
@@ -45192,6 +45624,27 @@
         "lower49"
       ],
       "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "cover50",
+        "force50"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "walk50",
+        "mass50"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "color50",
+        "interior50"
+      ],
+      "conclusion": "dyad"
     }
   ],
   "scope": "Numbered project manuscripts 01–48 on primes at distance two. Proof claims and references are attributed, with numerical conditions interpreted in the conventions of their source.",
@@ -45199,11 +45652,22 @@
   "research": {
     "date": "29 December 2026",
     "focus": "dyad",
-    "title": "How large is the joint deficit for two composite labels?",
-    "question": "In (109) both labels are composite and each avoids primes through a threshold determined by its cofactor. A last twin pair would force a deficit of 𝔖X + o(X) in that count.",
-    "next": "Seek the lower bound (111) using simultaneous factorization of the two labels in bv−au=2. Equations (93) and (108) rule out getting an order-X change by varying the gaps or estimating the other classes alone.",
-    "update": "Paper 49 recovers positive correlations on common shifts under finiteness. The separate composite comparison keeps the sign of the discrepancy. Only the class with exactly one unmarked position can carry a discrepancy of order X.",
+    "title": "Can large primes cover one another with sufficiently few exceptions?",
+    "question": "Choose primes S above a growing cutoff. Every member except for a set of very small reciprocal mass must have a neighbor two away divisible by a member of S. Equations (7)–(8) would then force a twin pair in S.",
+    "next": "Construct (4) independently of a new twin pair, or establish (75) for paths that may continue across prime neighbors. Proposition 8 rules out replacing the error by an unspecified quantity tending to zero.",
+    "update": "Paper 50 controls all primes that reach a very sparse set by strict descent. A growing-dimensional sieve treats the first large multiplier. Theorem 6 controls the height, while Theorem 10 constructs distinct branches at the shorter length.",
     "pinned": [
+      "force50",
+      "cover50",
+      "sparse50",
+      "walk50",
+      "mass50",
+      "height50",
+      "obstruction50",
+      "color50",
+      "interior50",
+      "tree50",
+      "pratt50",
       "two49",
       "lower49",
       "one49",
@@ -45310,6 +45774,25 @@
       "sparsediffopen30"
     ],
     "evidence": [
+      "cover50",
+      "sparse50",
+      "closure50",
+      "grow50",
+      "product50",
+      "square50",
+      "first50",
+      "short50",
+      "long50",
+      "sum50",
+      "growth50",
+      "pair50",
+      "height50",
+      "weight50",
+      "pratt50",
+      "walk50",
+      "obstruction50",
+      "color50",
+      "tree50",
       "positive49",
       "pad49",
       "zero49",
@@ -45711,7 +46194,8 @@
       "nestedgain28"
     ],
     "checks": [
-      "Checked all 49 PDF hashes and embedded section outlines.",
+      "Checked all 50 PDF hashes and embedded section outlines.",
+      "Paper 50 has 30 pages, 90 equations and 29 outline entries. Checked (10)–(27), dependence on the number of forms, the coefficient in (29), growth (48)–(54), and the bound independent of the truncation exponent in (67). Traced (70)–(75), (81) and (90) separately. Reviewed the rendered pages and equation sequence.",
       "Paper 49 has 36 pages, 112 equations and 28 outline entries. Checked the support and normalization in (19)–(33), weighted progression sums in (43), mixed moments and minimax, the local obstruction (63), the window expansion through (89), the reciprocal-weight estimate (98), and the factor localization through (110). Reviewed the rendered pages, equation numbers and outline.",
       "Paper 48 has 36 pages, 106 numbered equations and 35 outline entries. Internal review covered the fixed-residue estimate, both cofactor ranges, the shift square, Fourier normalization and switch. After (95) the denominator in the scale product is g₀³.",
       "Paper 47 has 21 pages, 66 equations and 21 outline entries. Internal review covered the conditional sieve multipliers, the two unequal exponents in (32), short-interval means, and both sampling rules.",
@@ -45734,44 +46218,45 @@
       "The finite checks do not establish analytic inequalities. Every route to infinitude retains a specific open step.",
       "The signed identity and ordered cross terms also passed on 564,293 admissible squarefree inputs across three dyads. The exact experiment is in research.record.lastExperiment."
     ],
-    "files": "The viewer, graph.json, tree.py and the numbered editions of Papers 01–49 are together in the twin prime tree folder. See the repository root for manuscript sources and portable maps, and record.archivePaths for alternative filenames.",
+    "files": "The viewer, graph.json, tree.py and the numbered editions of Papers 01–50 are together in the twin prime tree folder. See the repository root for manuscript sources and portable maps, and record.archivePaths for alternative filenames.",
     "record": {
       "objective": "Prove that for every P there is a prime p>P such that p+2 is prime. A complete, independently checkable proof is the only finish condition.",
-      "paper": 49,
-      "source": "temp/49-positive-shifts.typ",
-      "sourceSHA256": "3d16034c23c52d8daa1f39cd5b73ef8516e3d9f533932cc15abb96b68b5e46cd",
-      "verification": "Paper 49 pp. 1–36. Internal checks only. Theorem 1 assumes finiteness. Theorems 4 and 5 are signed comparisons. The inequality (111) is open.",
+      "paper": 50,
+      "source": "temp/50-prime-cover.typ",
+      "sourceSHA256": "6a72ae127966f5cbcbb423e284c2b9e209a382256cb4eda324f000809d6c3b76",
+      "verification": "Paper 50 pp. 1–30. Research draft with internal checks only. None of the three constructions needed for infinitude has been established on unbounded scales.",
       "testSHA256": null,
       "importantPages": [
+        1,
         2,
         3,
         4,
         6,
-        9,
+        7,
+        8,
         10,
-        13,
+        11,
+        12,
+        14,
+        15,
         16,
+        17,
         18,
+        19,
         20,
         21,
         22,
         23,
-        25,
+        26,
         27,
         28,
-        29,
-        30,
-        31,
-        33,
-        34,
-        35,
-        36
+        29
       ],
-      "lastTests": "Checked the support and normalization in (19)–(33), weighted progression sums in (43), mixed moments and minimax, the local obstruction (63), the window expansion through (89), the reciprocal-weight estimate (98), and the factor localization through (110). Reviewed the rendered pages, equation numbers and outline.",
-      "decision": "Paper 49 recovers positive correlations on common shifts under finiteness. The separate composite comparison keeps the sign of the discrepancy. Only the class with exactly one unmarked position can carry a discrepancy of order X.",
-      "open": "Seek the lower bound (111) using simultaneous factorization of the two labels in bv−au=2. Equations (93) and (108) rule out getting an order-X change by varying the gaps or estimating the other classes alone.",
-      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/13b188c22082990cb12318c6ba33507e53d256f7",
-      "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/92c8ceafeafa7bcd609467854b123610299b141d",
+      "lastTests": "Checked (10)–(27), dependence on the number of forms, the coefficient in (29), growth (48)–(54), and the bound independent of the truncation exponent in (67). Traced (70)–(75), (81) and (90) separately. Reviewed the rendered pages and equation sequence.",
+      "decision": "Paper 50 controls all primes that reach a very sparse set by strict descent. A growing-dimensional sieve treats the first large multiplier. Theorem 6 controls the height, while Theorem 10 constructs distinct branches at the shorter length.",
+      "open": "Construct (4) independently of a new twin pair, or establish (75) for paths that may continue across prime neighbors. Proposition 8 rules out replacing the error by an unspecified quantity tending to zero.",
+      "commit": "https://github.com/cosmosgeek0/Twin-Prime/commit/98e0fd8d87a0ff5b610a557f8eac0d758927adb8",
+      "predecessor": "https://github.com/cosmosgeek0/Twin-Prime/commit/8ed2aa6e309fb2daf7be792b5e8fa305097b9869",
       "files": {
         "30-prime-factors-draft.pdf": "26675020cfbd7bdbfa6c3e83142087c7fa7943c284159a043da27ae0292afa40",
         "30-prime-factors-draft.typ": "2823340d6a44e765803af83ebdd1e65c14a6df0ae9eb54853cddd20f6c67c701",
@@ -45781,7 +46266,7 @@
         "31-prime-gaps.typ": "a3d2699aae8dfee6182bc17fc70bbee634108f957f275a2145cb05eb589c9b77",
         "31-prime-gaps-checks.py": "6dd747c7c7bc8c93617232cb8afed3e342cb6235ae5689dd47294ed25bd3db9a",
         "31-research-map.json": "b713713847ce9825fd0aac6eeb92cd41858dce80c27c4c805dc674bd62059033",
-        "README.md": "2495b8a77edf55ca8116b0f81e0eedc7309a536f4d1eba110df62c9cc522732d",
+        "README.md": "b312ed82912fb6e1cf5959914ebecffc75182d66c90140ce9b0bcdd54ad6fd4c",
         "32-signed-composites.pdf": "ab5e9e8492453eef5c23a32bf9eac67485f276bd231e1b8ec5e69325ffe72825",
         "32-signed-composites.typ": "e2b2f1d9b9e6e557652d7081192144b4e5e5a10075b84ade93f5f726e613330e",
         "32-signed-composites-checks.py": "b8f1a0ee38948a84291984341108d1e31cba66519ace5734687a9c091c1ac0f9",
@@ -45843,7 +46328,10 @@
         "48-centered-determinants.pdf": "55cb02282cc058cecbde25db4c6384298027b9c21aec83acb9b351a80fb0a164",
         "49-research-map.json": "52fd91bb4e64f253ba3c2ede75a339f12393f7d07db61334dba3f22885a74978",
         "49-positive-shifts.typ": "3d16034c23c52d8daa1f39cd5b73ef8516e3d9f533932cc15abb96b68b5e46cd",
-        "49-positive-shifts.pdf": "1c01c53a2fea38fa6ff3053bc71072887255983bcfd9a4a4fb599eee01bd9ef6"
+        "49-positive-shifts.pdf": "1c01c53a2fea38fa6ff3053bc71072887255983bcfd9a4a4fb599eee01bd9ef6",
+        "50-research-map.json": "9e47390d151af46500a084429ced17cb1b5e7119b52f722a254aaee22ba5b19a",
+        "50-prime-cover.typ": "6a72ae127966f5cbcbb423e284c2b9e209a382256cb4eda324f000809d6c3b76",
+        "50-prime-cover.pdf": "3a7cc98620dd6653d8196e3f1e6c2bb4a80989f3f606bf585b38b66b1171a006"
       },
       "paper32Experiment": "import numpy as np, math\nfor e in [18,20,22]:\n X=1<<e; Y=2*X;L=math.log(X);R=int(math.sqrt(X)*math.exp(-L**(1/3)))\n spf=np.arange(Y+1,dtype=np.int32)\n for p in range(math.isqrt(Y),1,-1):spf[p*p::p]=p\n primes=np.flatnonzero(spf==np.arange(Y+1))[2:]\n rows={}; cases=0;signs=[0,0,0]\n for p0 in primes:\n  p=int(p0)\n  if p*p>=Y:break\n  for n in range((X+2)//p+1,Y//p+1):\n   j=int(spf[n]);k=n//j\n   if j<=math.isqrt(math.isqrt(Y)) or n*j<=Y or n**35*Y**4>X**35:continue\n   if k!=1 and (k==j or spf[k]!=k):continue\n   m=n*p-2\n   assert spf[m+2]==p\n   fs=[];v=m\n   while v>1:\n    z=int(spf[v]);fs.append(z);v//=z\n   if len(set(fs))<len(fs):continue\n   s=[(1,1)]\n   for f in fs:s+=[(a*f,-b) for a,b in s if a*f<=R]\n   A=sum(b for a,b in s)\n   q=int(len(fs)==1); E=int(len(fs)==2 and fs[0]>R)\n   B=-A if len(fs)>=3 and fs[-1]*R<=Y else 0\n   assert q+E-B==A\n   rows.setdefault(n,[]).append((q,E,A,B))\n   signs[1+int(B>0)-int(B<0)]+=1;cases+=1\n a=b=0\n for n,r in rows.items():\n  z=np.array(r,dtype=np.int64);P,E,T,B=z.sum(axis=0)\n  assert B-P==E-T\n  s=0\n  for i in range(len(r)):\n   c=r[i][3]\n   s+=c*sum(r[j][3] for j in range(len(r)) if i!=j)\n  assert s==B*B-z[:,3]@z[:,3]\n  if s<0:a+=1\n  if s>0:b+=1\n print('exponent, cutoff, squarefree inputs, rows, coefficient signs (-,0,+), signed pair rows (-,+):',e,R,cases,len(rows),signs,a,b)\n",
       "paper32Lemma": "Paper 32 after (23). Restrict Ω(m)≤15 log L. By Cauchy in p and uniqueness, the squared norm of the omitted row score is at most a constant times L⁴/X times the sum of 4^ω(m) over excluded squarefree m. Majorize by 3^(−15 log L) times the summatory twelve-fold divisor function. The bound L^(15−15 log 3) is o(L^(−4/3)), so the change in (24) is o(L^(−2/3)) using (8) and (23). This does not give a fixed rank cutoff.",
@@ -45866,7 +46354,7 @@
         "next": "Attack the exceptional prime-only event by finding a structural obstruction to (39) using information independent of the existence of a later root. Another route is to derive a necessary nonzero tail in (37) from the arithmetic of the genuine prime-to-factor transitions. Additional ratio identities are only valid after checking their label defect.",
         "source": "https://arxiv.org/pdf/1309.1124#page=3"
       },
-      "latestBranch": "Goal π₂(X)→∞. See temp/49-positive-shifts.typ §§6–8 and 49-research-map.json. Use (109)–(111) on actual labels, with (90) for the two cutoffs. Control the simultaneous lack of small factors on both sides. The other error classes are negligible by (93), and gaps cannot move the comparison by order X by (108). Paper 48 (34) gives the underlying prime product identity. Infinitude unproved.",
+      "latestBranch": "Goal π₂(X)→∞. Read temp/50-prime-cover.typ (1)–(9), (60)–(77), §§10–11 and 50-research-map.json. The construction with one nonterminal seed has boundary ≍ L^−λ while (4) needs exp(−ell^(2+β)). Prove a true covering or path lower bound without assuming new terminals. The height claim (60)–(67) merits independent review. Infinitude remains unproved.",
       "completeCase35": "The argument cannot simply drop the strict-weight premise. Set h identically one. For the matrix M_{B,1} in (20) the column at b sums to Z(Y,B)−1_{d(b)=1}, with Z(Y,B)=∏_{Y<q≤B}(1−1/q)^{-1}. This follows from the exact same lift count, restricted to primes up to B. The spectral radius is at least the minimum column sum by applying the transpose to the all-ones vector. For B≥Q=∏_{5≤q≤Y}q the lower bound tends to infinity by the prime number theorem and Mertens. This part alone would not exclude moving B closer to Y.\n\nThere is a separate obstruction applying even to B just above Y. Uniformly as B→∞, the sum of 1/p over primes p>B whose mate is composite and has all factors ≤B has strictly positive lower limit. In the window B^1.05<p≤B^1.1 mark primes B^.2<q≤B^.3 with q|T(p). Each marked mate has q<B and complementary factor O(B^.9) below B, and is composite. On every full dyad [x,2x] in the window, the number of incidences is asymptotic to (log(3/2)) x/log x by Bombieri–Vinogradov in the two reduced classes modulo 6q, followed by reciprocal prime summation. The moduli are below x^.29. The multiplicity per prime is at most six. Thus summing 1/p over the marked primes in those dyads gives a positive constant lower bound. This is genuine input, with no terminal assumption. In the induction on page 9 any vector v with minimum entry at least one costs at least this much even at s≤1. The allowed cap r there shrinks to zero if one uses even the small-prime Euler product through B in the quadratic bound, as that product grows like a constant times log B. The same induction therefore cannot work merely by replacing the crude smooth-input estimate by the exact count or shrinking B relative to Q. It would need a different treatment of the joint nonlinear term or a different argument.",
       "resetAfter35": "Secondary route from Paper 35 (7)–(19), unweighted smooth multipliers only. Forced-return bound: before the empty set, expected steps with 1<d≤R through n ≤ n/2+O(R). After activation of ℓ, the ℓ−1 possible uniform resets give distinct finite return ranks, so the mean return time truncated at ℓ−1 is ≥ℓ/2 and E Nℓ≤2n/ℓ+2. At most one reset value can give a forced return. Sum E Nℓ/(ℓ−1) over 5≤ℓ≤R. Other returns without first activations have conditional odds ≤1 independently per coordinate, so any exact active set costs no more than the empty set. At most R such small nonempty products and total empty probability at most one. The finite result excludes a stationary infinite law with finite nonempty activations almost surely. The transfer to actual branching remains unproved. In the unweighted prime tree stripping small factors often leaves a composite, so a chain estimate alone cannot exclude a complete list.",
       "branch36": "The two-pair proof for J=1 is independent of the earlier manuscripts. The exact family on pages 8–11 uses Paper 34 on typical cofactor vectors. Under a finite alphabet the count of possible vectors is immediately polylogarithmic. The surplus at J=2 is jz+V(s_j)−V(p). For the typical family all its coordinates are nonpositive, as proved after (35). Focus on a coordinate that is small in the target. The example on p. 12 works for all J but does not scale. The proof needs no prescribed density of twin primes.",
@@ -45876,7 +46364,7 @@
       "branch39": "Paper 39 (4) separates the positive-length walk from the unknown terminal starting mass. For sufficiently small t>0, positive depths contribute strictly negatively at z=−t. If the support is finite the transform has a simple zero in the limiting amplitude and a strictly negative overall mean eventually. Equation (47) proves conditional cancellation and absolute divergence even with just the genuine label five. Merely improving estimates for that component cannot force fresh terminal mass.",
       "branch40": "Paper 40 (4)–(6), (33)–(34). For fixed h≥5, S_h counts terminal starts up to O(X/log³ X). A finite last pair below B makes all of S_h equal R_h, with upper exponent h−1−c. The lower construction is already inside R_h without any assumption on twin primes. Higher fixed depth cannot by itself refute finiteness. The key distinction is the multiplier 1, excluded by every marked step. Next seek a direct way of retaining that contribution without already asserting primality. Avoid further fixed-depth numerical work and distinguish reciprocal summability from finiteness.",
       "branch41": "The exact deletion result (4)–(6) rules out a pointwise linear minorant on genuine prime inputs from these restricted data. It preserves proper marks through Z, including the corresponding mate-side Hughes terms, but it changes real individual weights and gives no arbitrary opposite-cofactor observation. Equation (35) is a lower bound for actual composite mates, independent of any deformation. Rational log rigidity cannot establish existence on its own. Further work should confront a genuinely unmarked joint prime condition. Avoid returning to local calibration or growing-depth parameter tuning.",
-      "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/13b188c22082990cb12318c6ba33507e53d256f7",
+      "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/98e0fd8d87a0ff5b610a557f8eac0d758927adb8",
       "archivePaths": {
         "temp/25.typ": "25-prime-multipliers.typ",
         "temp/26.typ": "26-rare-factor-count.typ",
@@ -45893,12 +46381,12 @@
       },
       "archiveResume": {
         "state": "Infinitude remains the goal.",
-        "argument": "In (109) both labels are composite and each avoids primes through a threshold determined by its cofactor. A last twin pair would force a deficit of 𝔖X + o(X) in that count.",
+        "argument": "Choose primes S above a growing cutoff. Every member except for a set of very small reciprocal mass must have a neighbor two away divisible by a member of S. Equations (7)–(8) would then force a twin pair in S.",
         "pending": [
-          "Seek the lower bound (111) using simultaneous factorization of the two labels in bv−au=2. Equations (93) and (108) rule out getting an order-X change by varying the gaps or estimating the other classes alone.",
-          "The covariance in (112) requires information about the joint count."
+          "Construct (4) independently of a new twin pair, or establish (75) for paths that may continue across prime neighbors. Proposition 8 rules out replacing the error by an unspecified quantity tending to zero.",
+          "The reverse direction (55) assumes a given pair. The strict paths constructed in Theorem 10 have only order log log X length."
         ],
-        "scope": "Paper 49 recovers positive correlations on common shifts under finiteness. The separate composite comparison keeps the sign of the discrepancy. Only the class with exactly one unmarked position can carry a discrepancy of order X."
+        "scope": "Paper 50 controls all primes that reach a very sparse set by strict descent. A growing-dimensional sieve treats the first large multiplier. Theorem 6 controls the height, while Theorem 10 constructs distinct branches at the shorter length."
       },
       "determinantRelease": "https://github.com/cosmosgeek0/Twin-Prime/commit/e72b08c969ea52ff34a2574f309955551948f3a2",
       "previousDeterminant": "https://github.com/cosmosgeek0/Twin-Prime/commit/99361906ac519fbea18f6805072e47daf275e1f6",
@@ -46008,6 +46496,21 @@
         "source": "temp/48-centered-determinants.typ",
         "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/bb86249174e12e6706e95bfeccc8ea7e34fbbe58",
         "latestBranch": "Goal π₂(X)→∞. Read temp/48-centered-determinants.typ §§1, 5–7, 9–10. Under a last pair Theorem 6 implies (105) with |C(j)| large, j−1=pq and j+1 prime. An upper bound (106) would suffice. Keep both T−𝔖X in (9) and the joint correlation. Cauchy loses the first-moment sign. Theorem 4 has a positive correlation for rough j−1, not the full two-factor conclusion. Check (70) independently. Avoid deductions based only on marginal uniformity, which permits multiplicative phase models. Paper 47 retains the alternate cofactor method."
+      },
+      "branch50": {
+        "summary": "Paper 50 controls all primes that reach a very sparse set by strict descent. A growing-dimensional sieve treats the first large multiplier. Theorem 6 controls the height, while Theorem 10 constructs distinct branches at the shorter length.",
+        "decision": "Construct (4) independently of a new twin pair, or establish (75) for paths that may continue across prime neighbors. Proposition 8 rules out replacing the error by an unspecified quantity tending to zero.",
+        "sources": [
+          "50-prime-cover.typ",
+          "50-prime-cover.pdf",
+          "50-research-map.json"
+        ],
+        "checked": "Checked (10)–(27), dependence on the number of forms, the coefficient in (29), growth (48)–(54), and the bound independent of the truncation exponent in (67). Traced (70)–(75), (81) and (90) separately. Reviewed the rendered pages and equation sequence."
+      },
+      "paper49": {
+        "source": "temp/49-positive-shifts.typ",
+        "paperCommit": "https://github.com/cosmosgeek0/Twin-Prime/commit/13b188c22082990cb12318c6ba33507e53d256f7",
+        "latestBranch": "Goal π₂(X)→∞. See temp/49-positive-shifts.typ §§6–8 and 49-research-map.json. Use (109)–(111) on actual labels, with (90) for the two cutoffs. Control the simultaneous lack of small factors on both sides. The other error classes are negligible by (93), and gaps cannot move the comparison by order X by (108). Paper 48 (34) gives the underlying prime product identity. Infinitude unproved."
       }
     }
   }
