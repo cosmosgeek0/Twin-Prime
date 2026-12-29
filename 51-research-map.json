@@ -1,0 +1,473 @@
+{
+  "goal": "inf",
+  "paper": "Detecting twin pairs on rough composite inputs",
+  "status": "Working draft. The independent existence statement in (76) is open. The lower constructions in Theorems 1 and 6 assume infinitude.",
+  "source": "51-composite-detection.typ",
+  "predecessor": "50-research-map.json",
+  "start": [
+    "open51",
+    "detect51",
+    "seed51",
+    "band51",
+    "few51",
+    "single51",
+    "relax51",
+    "reflection51"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "transfer35",
+      "title": "Transfer a saving at the terminal primes",
+      "claim": "Fix one contracting matrix, then the cutoff and finally the exponent. Split by the number of children above the cutoff. The one-child term contracts, and the rest are controlled by a small tail and a quadratic term.",
+      "page": 9,
+      "anchor": "Theorem 2, (20)–(25)",
+      "role": "Manuscript",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "chen48",
+      "title": "Force many shifts with a prime and at most two factors",
+      "claim": "Under a fixed discrepancy there are ≫ H/log^42 X shifts with j+1 prime, j−1 squarefree with at most two factors above H^(1/8), and large absolute correlation. The square is needed for the signed sieve.",
+      "source": "48",
+      "page": 21,
+      "anchor": "Theorem 6, (71)–(72) and (102)–(104)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "cover50",
+      "title": "Cover all but a small reciprocal mass",
+      "claim": "For primes in S, test whether another member divides the neighbor coprime to six. For fixed 0 < α < α* and β > 0, conditions (4) and (5) each characterize infinitely many twin primes.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Theorem 1, (1)–(5)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "sparse50",
+      "title": "Bound the ancestors of an exceptional set",
+      "claim": "If the exceptional primes through X have reciprocal mass at most exp(−(log log X)^(2+β)), all primes that can reach them through composite neighbors together have mass smaller than every fixed inverse power of log X.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Theorem 2, (7)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "closure50",
+      "title": "Detect a pair inside the set",
+      "claim": "In a set without twins, every covered member has a strictly smaller child in the set. Iteration must end in the uncovered set.",
+      "source": "50",
+      "page": 3,
+      "anchor": "Equation (8)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "product50",
+      "title": "Retain an arbitrary set of smaller primes",
+      "claim": "In a product of a selected prime and an unrestricted multiplier, a character expansion and the large sieve bound progression discrepancies with weights depending on the number of forms.",
+      "source": "50",
+      "page": 4,
+      "anchor": "Lemma 4, (10)–(18)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "obstruction50",
+      "title": "One uncovered prime can support substantial mass",
+      "claim": "Choosing a nonterminal seed of size (log X)^λ yields sets containing no twin pair with reciprocal mass at least one. A vanishing boundary without a rate is insufficient.",
+      "source": "50",
+      "page": 22,
+      "anchor": "Proposition 8, (76)–(77)",
+      "role": "Obstruction",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "filters51",
+      "title": "Use one multiplicative function on both populations",
+      "claim": "Choose a set of primes S. Let f(n) be zero if n has a factor in S and one otherwise. Charge prime inputs where the value changes on moving to the neighbor coprime to six. Count disagreements on squarefree rough composite pairs separately.",
+      "source": "51",
+      "page": 1,
+      "anchor": "(1)–(6)",
+      "role": "Definition",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "detect51",
+      "title": "Separate prime agreement from composite disagreement",
+      "claim": "Under finiteness the small prime error forces fewer than X/log^A X composite disagreements for every fixed A, up to a constant. Under infinitude an exact function attains the natural order X/log² X on a sequence.",
+      "source": "51",
+      "page": 2,
+      "anchor": "Theorem 1, (7)–(8)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "repair51",
+      "title": "Control the effect of all altered inputs",
+      "claim": "Repair the assignment in increasing prime order. A change propagates only to primes having a path to a defective prime. Paper 50 controls the total reciprocal cost, and Paper 35 handles nontrivial exact assignments under finiteness.",
+      "source": "51",
+      "page": 3,
+      "anchor": "(9)–(14)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "seed51",
+      "title": "Start with the two endpoints of a given pair",
+      "claim": "Take the prime ancestors of an existing pair through the first crossing of a small fixed reciprocal mass. This assignment is exact. Its starting point assumes the pair.",
+      "source": "51",
+      "page": 4,
+      "anchor": "(15)–(16)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "band51",
+      "title": "Find positive mass in each fixed band",
+      "claim": "The upper recurrence retains mass below any fixed power of X. Two moments for divisibility by primes from that earlier range place positive reciprocal mass between any two fixed powers.",
+      "source": "51",
+      "page": 5,
+      "anchor": "Lemma 2, (17)–(23)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "crt51",
+      "title": "Sieve a progression in the free variable",
+      "claim": "In each allowed progression two roots are excluded per small prime. Bandwise Bonferroni estimates give a lower and upper bound with absolute constants.",
+      "source": "51",
+      "page": 7,
+      "anchor": "Lemma 3, (24)–(28)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "witness51",
+      "title": "Supply a factor on each composite side",
+      "claim": "Two specified divisors keep all other factors within the range of the deletion sieve. The surviving first argument contains exactly one marked prime and its complementary quotient is composite.",
+      "source": "51",
+      "page": 9,
+      "anchor": "(29)–(33)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "relax51",
+      "title": "Allow fractional support from several divisors",
+      "claim": "To arbitrary logarithmic precision the optimum is the reciprocal mass reaching complete twin pairs. A near optimum must be close in reciprocal norm to the indicator of that set.",
+      "source": "51",
+      "page": 11,
+      "anchor": "Theorem 4, (34)–(38)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "transport51",
+      "title": "Bound the dual using integer weights",
+      "claim": "On vertices that do not reach a pair, the inverse counts strict paths. Remove the ancestors of overloaded columns. The remaining integer weights respect the cap and give a negative margin.",
+      "source": "51",
+      "page": 12,
+      "anchor": "(39)–(44)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "attenuate51",
+      "title": "Quantify the effect of damping the edges",
+      "claim": "A small enough change retains the criterion on a sequence. A larger loss, still of order K^(−1+o(1)), makes the optimum negligible even under infinitude.",
+      "source": "51",
+      "page": 14,
+      "anchor": "(45)–(49)",
+      "role": "Obstruction",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "reflection51",
+      "title": "Rule out the proposed residue construction",
+      "claim": "A multiplicative submonoid of the signed residues that contains −5 and is closed under reflection whenever the result is a unit must contain all the units congruent to one modulo six.",
+      "source": "51",
+      "page": 15,
+      "anchor": "Theorem 5, (50)–(57)",
+      "role": "Obstruction",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "integral51",
+      "title": "Separate integer generation from its finite images",
+      "claim": "Multiplication and reflection starting from one and the signed primes through B generate every signed integer exactly when all twin pairs above three have a member through B. Every finite reduction is full for B at least five.",
+      "source": "51",
+      "page": 19,
+      "anchor": "(58)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "switch51",
+      "title": "Switch the two small prime factors",
+      "claim": "In pu+2=ev the small marked p and unmarked e enter opposite progression sums. The actual moduli are ed and pd, with repeated prime factors retained.",
+      "source": "51",
+      "page": 20,
+      "anchor": "(60)–(70)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "few51",
+      "title": "Use a semiprime followed by two or three primes in product",
+      "claim": "Under infinitude the composite discrepancies can be counted with Ω(n)=2 and Ω(n+2) equal to two or three. This version allows both factors of the first argument to be marked.",
+      "source": "51",
+      "page": 19,
+      "anchor": "Theorem 6, (59)–(74)",
+      "role": "Manuscript",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "single51",
+      "title": "A single nonterminal error can mimic the count",
+      "claim": "Without using new twin pairs, a nonterminal seed gives the composite lower bound with one defect of reciprocal cost at most (log X)^−λ for fixed 0<λ<1/2. The size of the error matters.",
+      "source": "51",
+      "page": 26,
+      "anchor": "Proposition 7, (75)",
+      "role": "Obstruction",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    },
+    {
+      "id": "open51",
+      "title": "Construct the multiplicative function independently",
+      "claim": "Find fixed η,c>0 and arbitrarily large X with prime error at most exp(−(log log X)^3) and at least cX/log² X composite disagreements satisfying (5)–(6), without starting from a new twin pair.",
+      "source": "51",
+      "page": 27,
+      "anchor": "(76)",
+      "role": "Open test",
+      "branch": "Detecting twin pairs on rough composite inputs"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Repair each changed value through smaller inputs.",
+      "from": "filters51",
+      "to": "repair51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the primes reached by the error.",
+      "from": "sparse50",
+      "to": "repair51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the surviving integers under finiteness.",
+      "from": "transfer35",
+      "to": "repair51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Prove the upper estimate (7).",
+      "from": "repair51",
+      "to": "detect51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep both endpoints of a chosen pair.",
+      "from": "closure50",
+      "to": "seed51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Look at the first crossing of a fixed mass.",
+      "from": "seed51",
+      "to": "band51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound intermediate child sizes.",
+      "from": "product50",
+      "to": "band51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum over the selected primes.",
+      "from": "band51",
+      "to": "witness51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Supply two factors and remove marked primes.",
+      "from": "crt51",
+      "to": "witness51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Prove the conditional lower estimate.",
+      "from": "witness51",
+      "to": "detect51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Replace coverage by fractional weights.",
+      "from": "cover50",
+      "to": "relax51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove ancestors of heavy columns.",
+      "from": "sparse50",
+      "to": "transport51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control all near-optimal assignments.",
+      "from": "transport51",
+      "to": "relax51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare a changed objective with the exact one.",
+      "from": "relax51",
+      "to": "attenuate51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Consider closure after reduction modulo an integer.",
+      "from": "filters51",
+      "to": "reflection51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Contrast all finite reductions with the integer criterion.",
+      "from": "reflection51",
+      "to": "integral51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Select a small prime in the required exponent band.",
+      "from": "band51",
+      "to": "switch51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Adapt the signed switch to the two extra prime factors.",
+      "from": "chen48",
+      "to": "switch51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the strict margin and delete marked factors.",
+      "from": "switch51",
+      "to": "few51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Grow from a single prime with a composite neighbor.",
+      "from": "obstruction50",
+      "to": "single51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the same factor counts in the obstruction.",
+      "from": "few51",
+      "to": "single51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require the specified reciprocal error.",
+      "from": "single51",
+      "to": "open51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Find assignments satisfying the joint requirements.",
+      "from": "detect51",
+      "to": "open51"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (7) with an exponent greater than two.",
+      "from": "open51",
+      "to": "dyad"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "detect51",
+        "open51"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "dyad"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "sources": {
+    "35": {
+      "title": "Prime descent from finitely many twin pairs",
+      "pages": 14,
+      "equations": 40,
+      "file": "35 - Prime descent from finitely many twin pairs.pdf",
+      "sha256": "ab7db023cb64914bd42bc2c07ef2cd98d8f47f401b2e9cc084d04986af78d612",
+      "status": "Working paper"
+    },
+    "48": {
+      "title": "Centered prime weights on a determinant of two",
+      "pages": 36,
+      "equations": 106,
+      "file": "48 - Centered prime weights on a determinant of two.pdf",
+      "sha256": "55cb02282cc058cecbde25db4c6384298027b9c21aec83acb9b351a80fb0a164",
+      "status": "Working paper"
+    },
+    "50": {
+      "title": "An almost covering criterion for twin primes",
+      "pages": 30,
+      "equations": 90,
+      "file": "50 - An almost covering criterion for twin primes.pdf",
+      "sha256": "3a7cc98620dd6653d8196e3f1e6c2bb4a80989f3f606bf585b38b66b1171a006",
+      "status": "Working paper"
+    },
+    "51": {
+      "title": "Detecting twin pairs on rough composite inputs",
+      "pages": 28,
+      "equations": 76,
+      "file": "51 - Detecting twin pairs on rough composite inputs.pdf",
+      "sha256": "daf2a94b17d6af9c5e23731f51acd989e048fd3ca01951bc4d8cd8fdaded5639",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}

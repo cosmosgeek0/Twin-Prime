@@ -6,13 +6,23 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–50, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,120 entries with 3,326 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–51, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,136 entries with 3,350 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 50](50-prime-cover.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 51](51-composite-detection.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 51 · Detecting twin pairs on rough composite inputs
+
+[Working paper, 28 pages](51-composite-detection.pdf) · [Typst source](51-composite-detection.typ) · [Research map](51-research-map.json)
+
+Choose a set of primes and give an integer value zero if it has a prime factor in that set, one otherwise. [Theorem 1](51-composite-detection.pdf#page=2) asks how often the value can change across a pair of composite integers two apart while changing very rarely at prime inputs. [Theorem 6](51-composite-detection.pdf#page=19) treats the case of two prime factors in the first composite and two or three in the second.
+
+**The missing step** is [equation (76)](51-composite-detection.pdf#page=27). The construction that meets both requirements starts from an existing twin pair and needs arbitrarily large pairs. [Proposition 7](51-composite-detection.pdf#page=26) shows why counting the number of errors alone cannot resolve the problem. A single error with a larger reciprocal weight can already produce the composite count.
+
+[Section 5](51-composite-detection.pdf#page=11) identifies the optimum of a fractional version of the covering problem up to arbitrary logarithmic precision. [Section 6](51-composite-detection.pdf#page=15) rules out an attempt based on multiplying and reflecting residues. Neither section proves the required existence statement.
 
 ### Paper 50 · An almost covering criterion for twin primes
 
