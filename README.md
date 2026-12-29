@@ -6,13 +6,25 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–49, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,098 entries with 3,292 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–50, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,120 entries with 3,326 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 49](49-positive-shifts.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 50](50-prime-cover.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 50 · An almost covering criterion for twin primes
+
+[Working paper, 30 pages](50-prime-cover.pdf) · [Typst source](50-prime-cover.typ) · [Research map](50-research-map.json)
+
+For a prime $p$ above three, let $T(p)$ be whichever of $p-2$ and $p+2$ is coprime to six. In a set of primes $S$, call $p$ covered when some member of $S$ divides $T(p)$.
+
+[Theorem 1](50-prime-cover.pdf#page=2) gives a criterion that requires no lower bound on how often twin primes occur. For example, take primes in $[\sqrt{\log X},X]$. The total reciprocal sum must be at least one, and the uncovered members may have total reciprocal sum at most $\exp(- (\log\log X)^3)$. **The open step is to construct such sets at arbitrarily large scales without already assuming new twin pairs.** [Proposition 8](50-prime-cover.pdf#page=22) shows why allowing an unspecified vanishing error fails.
+
+[Theorem 2](50-prime-cover.pdf#page=2) controls the primes that can reach a sparse set by repeatedly taking a proper prime divisor of the neighbor. [Section 7](50-prime-cover.pdf#page=17) gives a height bound for these paths and an extension to ordinary Pratt trees. These are research claims requiring independent review.
+
+[Theorem 7](50-prime-cover.pdf#page=20) explains how allowing a prime neighbor as the next step changes the long-path question. [Theorem 10](50-prime-cover.pdf#page=27) constructs binary trees of strict steps with distinct vertices. Their depth falls short of the length required in (75).
 
 ### Paper 49 · Positive correlations on prime and semiprime shifts
 

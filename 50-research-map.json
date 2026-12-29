@@ -1,0 +1,606 @@
+{
+  "goal": "inf",
+  "paper": "An almost covering criterion for twin primes",
+  "status": "Research draft. None of (4), (75) or an intermediate assignment in Theorem 9 has been independently forced on unbounded scales.",
+  "source": "50-prime-cover.typ",
+  "predecessor": "49-research-map.json",
+  "start": [
+    "force50",
+    "cover50",
+    "sparse50",
+    "walk50",
+    "mass50",
+    "height50",
+    "obstruction50",
+    "color50",
+    "interior50",
+    "tree50",
+    "pratt50"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "cubic33",
+      "title": "Rule out exceptional cubic characters",
+      "claim": "Every nontrivial cubic projection of the recursive labels has divergent pretentious distance from every Dirichlet character. The real character modulo twelve is not cubic.",
+      "page": 3,
+      "anchor": "(6)–(8)",
+      "role": "Manuscript",
+      "source": "33",
+      "branch": "Prime neighbors and cubes"
+    },
+    {
+      "id": "prod34",
+      "title": "Allow arbitrary selected divisor products",
+      "claim": "Direct multiplicative large sieve and small-conductor estimates permit one unrestricted complementary factor of logarithmic length.",
+      "page": 3,
+      "anchor": "(7)–(10)",
+      "role": "Manuscript",
+      "source": "34",
+      "branch": "Distribution in the prime descent"
+    },
+    {
+      "id": "defect35",
+      "title": "Keep only the terminal comparison",
+      "claim": "Counting visits at a single internal prime can give the desired apparent growth. The inputs 851 and 863 have identical terminal labels but different counts at 23.",
+      "page": 14,
+      "anchor": "(38)–(40)",
+      "role": "Obstruction",
+      "source": "35",
+      "branch": "Prime descent from a finite list"
+    },
+    {
+      "id": "branch40",
+      "title": "Require avoidance on every branch",
+      "claim": "S_h requires every vertex at depths 0 through h−1 to exceed B. R_h also requires a composite mate through depth h−2. Under a last pair below B the two sets coincide.",
+      "page": 1,
+      "anchor": "(1)–(2)",
+      "role": "Manuscript",
+      "source": "40",
+      "branch": "Avoidance through all branches"
+    },
+    {
+      "id": "lower49",
+      "title": "Bound the joint deficit",
+      "claim": "On an unbounded sequence show that the sum in (109) is at least its model minus (1−ε)𝔖X for a fixed ε > 0. This remains open.",
+      "source": "49",
+      "page": 35,
+      "anchor": "(111)",
+      "role": "Open test",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "cover50",
+      "title": "Cover all but a small reciprocal mass",
+      "claim": "For primes in S, test whether another member divides the neighbor coprime to six. For fixed 0 < α < α* and β > 0, conditions (4) and (5) each characterize infinitely many twin primes.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Theorem 1, (1)–(5)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "sparse50",
+      "title": "Bound the ancestors of an exceptional set",
+      "claim": "If the exceptional primes through X have reciprocal mass at most exp(−(log log X)^(2+β)), all primes that can reach them through composite neighbors together have mass smaller than every fixed inverse power of log X.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Theorem 2, (7)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "closure50",
+      "title": "Detect a pair inside the set",
+      "claim": "In a set without twins, every covered member has a strictly smaller child in the set. Iteration must end in the uncovered set.",
+      "source": "50",
+      "page": 3,
+      "anchor": "Equation (8)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "grow50",
+      "title": "Grow from any given prime",
+      "claim": "For 0 < λ < α* with α* = 2^(−α*), a seed through (log X)^λ produces a set of ancestors of reciprocal mass at least 3/2 through X^(1/4).",
+      "source": "50",
+      "page": 3,
+      "anchor": "Theorem 3, (9)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "product50",
+      "title": "Retain an arbitrary set of smaller primes",
+      "claim": "In a product of a selected prime and an unrestricted multiplier, a character expansion and the large sieve bound progression discrepancies with weights depending on the number of forms.",
+      "source": "50",
+      "page": 4,
+      "anchor": "Lemma 4, (10)–(18)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "square50",
+      "title": "Sieve all affine forms above a chosen edge",
+      "claim": "The square weight has normalization at least (c log U/(i log log U))^i. The rounded and product estimates retain the dependence on i.",
+      "source": "50",
+      "page": 6,
+      "anchor": "Lemma 5, (19)–(27)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "first50",
+      "title": "Stop at the first large multiplier",
+      "claim": "Choose a length and successive multiplier thresholds for each dyad. Fix all earlier multipliers and signs. The required higher vertices have distinct affine roots.",
+      "source": "50",
+      "page": 8,
+      "anchor": "(28)–(34)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "short50",
+      "title": "Account for a long run of small multipliers",
+      "claim": "Primality at every vertex pays for the sum over short choices. A path that reaches the exceptional set early is charged directly to its mass.",
+      "source": "50",
+      "page": 10,
+      "anchor": "(35)–(36)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "long50",
+      "title": "Keep the leading coefficient absolute",
+      "claim": "At the first large step, the prime below it ranges over the ancestor set. Only the first index contributes at the scale 1/log Y. The remaining coefficients sum to o(1/log Y).",
+      "source": "50",
+      "page": 11,
+      "anchor": "(37)–(41)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "sum50",
+      "title": "Sum with a fixed exponent loss",
+      "claim": "The dyadic recurrence multiplies earlier mass by at most 1+C/n with C independent of the requested accuracy. Arbitrary logarithmic savings survive summation.",
+      "source": "50",
+      "page": 12,
+      "anchor": "(42)–(43)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "growth50",
+      "title": "Count hits in two orientations",
+      "claim": "Bombieri–Vinogradov for the first moment and Brun–Titchmarsh for joint hits give a delayed growth inequality up to fixed reciprocal mass.",
+      "source": "50",
+      "page": 14,
+      "anchor": "(48)–(54)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "pair50",
+      "title": "Build the family from an existing twin pair",
+      "claim": "Start with both endpoints, grow to reciprocal mass one and then add uncovered primes. This implication starts from arbitrarily large pairs.",
+      "source": "50",
+      "page": 15,
+      "anchor": "(55)–(58)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "force50",
+      "title": "Construct sets with the required coverage",
+      "claim": "Produce sets satisfying (4) on arbitrarily large scales without assuming a new pair. The construction in (55) presupposes one.",
+      "source": "50",
+      "page": 2,
+      "anchor": "Equation (4)",
+      "role": "Open test",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "height50",
+      "title": "Bound strict path lengths",
+      "claim": "Above Z = exp((log log X)^(2+β)), paths longer than C_J log log X have exceptional starting mass O((log X)^(−J)). Below Z strict decrease gives the full height bound.",
+      "source": "50",
+      "page": 17,
+      "anchor": "Theorem 6, (59)–(61)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "weight50",
+      "title": "Cap the exponential of the height",
+      "claim": "A maximizing suffix preserves the required inequality for the capped weight. Integrate over its level sets. Only the dispersion error pays for the full cap.",
+      "source": "50",
+      "page": 18,
+      "anchor": "(62)–(67)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "pratt50",
+      "title": "Check the ordinary prime chain case",
+      "claim": "The argument also gives an almost-all upper bound O((log log p)^(2+β)) for ordinary Pratt tree height. This draft claim requires independent review.",
+      "source": "50",
+      "page": 19,
+      "anchor": "Section 7.2",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "walk50",
+      "title": "Distinguish one continuing path from strict descent",
+      "claim": "Allow the whole neighbor as a child when it is prime. A final pair implies a negligible proportion of paths of length (68) above the cutoff. Infinitely many pairs imply upper limit one.",
+      "source": "50",
+      "page": 20,
+      "anchor": "Theorem 7, (68)–(74)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "mass50",
+      "title": "Force long paths above the cutoff",
+      "claim": "Show that an inverse power of log X of the starting primes have a continuation of the specified length on an unbounded sequence. Strict paths alone cannot reach this threshold.",
+      "source": "50",
+      "page": 21,
+      "anchor": "Equation (75)",
+      "role": "Open test",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "obstruction50",
+      "title": "One uncovered prime can support substantial mass",
+      "claim": "Choosing a nonterminal seed of size (log X)^λ yields sets containing no twin pair with reciprocal mass at least one. A vanishing boundary without a rate is insufficient.",
+      "source": "50",
+      "page": 22,
+      "anchor": "Proposition 8, (76)–(77)",
+      "role": "Obstruction",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "color50",
+      "title": "Repair imperfect integer assignments",
+      "claim": "The ancestor estimate repairs errors in additive substitutions. Under finiteness the fraction of disagreeing composite pairs tends uniformly toward the set {0,1}. Under infinitude every intermediate limit is possible.",
+      "source": "50",
+      "page": 23,
+      "anchor": "Theorem 9, (78)–(86)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "interior50",
+      "title": "Force an intermediate disagreement rate",
+      "claim": "Produce additive integer assignments satisfying the small defect bound and having a disagreement rate bounded away from zero and one on an unbounded sequence.",
+      "source": "50",
+      "page": 23,
+      "anchor": "Equation (80)",
+      "role": "Open test",
+      "branch": "An almost covering criterion for twin primes"
+    },
+    {
+      "id": "tree50",
+      "title": "Construct a binary tree of strict steps",
+      "claim": "Almost every starting prime has a binary tree of depth proportional to log log X, with both orientations and distinct vertices above Z. This matches the order in (60), below the length required in (75).",
+      "source": "50",
+      "page": 27,
+      "anchor": "Theorem 10, (87)–(90)",
+      "role": "Manuscript",
+      "branch": "An almost covering criterion for twin primes"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Remove the need for a positive normalized twin count.",
+      "from": "lower49",
+      "to": "cover50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep only edges with a proper factor.",
+      "from": "defect35",
+      "to": "closure50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Allow weights from a growing number of forms.",
+      "from": "prod34",
+      "to": "product50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use unit residue discrepancies in the square.",
+      "from": "product50",
+      "to": "square50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Fix every short multiplier above the bottom vertex.",
+      "from": "first50",
+      "to": "short50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (26) in one free variable.",
+      "from": "square50",
+      "to": "short50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the first large multiplier free.",
+      "from": "first50",
+      "to": "long50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (27) to the product.",
+      "from": "square50",
+      "to": "long50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Charge the early hits and the all-short tail.",
+      "from": "short50",
+      "to": "sum50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the remaining terms with an absolute leading constant.",
+      "from": "long50",
+      "to": "sum50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose the saving after the recurrence exponent.",
+      "from": "sum50",
+      "to": "sparse50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound every path ending at an uncovered prime.",
+      "from": "sparse50",
+      "to": "closure50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Exclude a family without pairs.",
+      "from": "closure50",
+      "to": "cover50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Iterate the delayed inequality.",
+      "from": "growth50",
+      "to": "grow50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Grow the given pair to mass one.",
+      "from": "grow50",
+      "to": "pair50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Prove necessity.",
+      "from": "pair50",
+      "to": "cover50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek an independent construction.",
+      "from": "cover50",
+      "to": "force50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use (7) and (8) above each cutoff.",
+      "from": "force50",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Start instead from a nonterminal prime.",
+      "from": "grow50",
+      "to": "obstruction50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "An unspecified rate does not suffice.",
+      "from": "obstruction50",
+      "to": "force50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the main coefficient independent of the cap.",
+      "from": "sum50",
+      "to": "weight50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply Markov at the cap.",
+      "from": "weight50",
+      "to": "height50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the forms with translation one.",
+      "from": "height50",
+      "to": "pratt50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Any long path must use a prime neighbor outside the exceptional set.",
+      "from": "height50",
+      "to": "walk50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Amplify an existing pair by the second moment.",
+      "from": "grow50",
+      "to": "walk50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Require only one continuing branch at growing depth.",
+      "from": "branch40",
+      "to": "walk50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek the inverse logarithmic lower bound.",
+      "from": "walk50",
+      "to": "mass50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Exclude any final twin pair using (70).",
+      "from": "mass50",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use odd-order characters after repair.",
+      "from": "cubic33",
+      "to": "color50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control the set affected by a changed prime.",
+      "from": "sparse50",
+      "to": "color50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Seek agreement and disagreement of positive proportion.",
+      "from": "color50",
+      "to": "interior50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (80) under finiteness.",
+      "from": "interior50",
+      "to": "dyad"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Populate successive bands in both orientations.",
+      "from": "growth50",
+      "to": "tree50"
+    },
+    {
+      "kind": "feeds",
+      "detail": "The construction falls short of the necessary length.",
+      "from": "tree50",
+      "to": "mass50"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "cover50",
+        "force50"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "walk50",
+        "mass50"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "color50",
+        "interior50"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "dyad"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "sources": {
+    "33": {
+      "title": "Twin primes and products of rational numbers modulo cubes",
+      "pages": 8,
+      "equations": 19,
+      "file": "33 - Twin primes and products of rational numbers modulo cubes.pdf",
+      "sha256": "62bffeb1d8a3b4c8d9e78983b90d8c0a55404e36ea618edd24e8390c9326b0ba",
+      "status": "Working paper"
+    },
+    "34": {
+      "title": "The distribution of prime factors in the descent to twin pairs",
+      "pages": 14,
+      "equations": 42,
+      "file": "34 - The distribution of prime factors in the descent to twin pairs.pdf",
+      "sha256": "12b733c346365fb939139d9fae43f2a0a0e5720f2b5762692946d2394fde3f51",
+      "status": "Working paper"
+    },
+    "35": {
+      "title": "Prime descent from finitely many twin pairs",
+      "pages": 14,
+      "equations": 40,
+      "file": "35 - Prime descent from finitely many twin pairs.pdf",
+      "sha256": "ab7db023cb64914bd42bc2c07ef2cd98d8f47f401b2e9cc084d04986af78d612",
+      "status": "Working paper"
+    },
+    "40": {
+      "title": "Avoiding small primes along every branch of the descent",
+      "pages": 12,
+      "equations": 34,
+      "file": "40 - Avoiding small primes along every branch of the descent.pdf",
+      "sha256": "94d84ccc6927f5a5d6a329409003fd557f3bb7691798acabeec0df69025b9fc1",
+      "status": "Working paper"
+    },
+    "49": {
+      "title": "Positive correlations on prime and semiprime shifts",
+      "pages": 36,
+      "equations": 112,
+      "file": "49 - Positive correlations on prime and semiprime shifts.pdf",
+      "sha256": "1c01c53a2fea38fa6ff3053bc71072887255983bcfd9a4a4fb599eee01bd9ef6",
+      "status": "Working paper"
+    },
+    "50": {
+      "title": "An almost covering criterion for twin primes",
+      "pages": 30,
+      "equations": 90,
+      "file": "50 - An almost covering criterion for twin primes.pdf",
+      "sha256": "3a7cc98620dd6653d8196e3f1e6c2bb4a80989f3f606bf585b38b66b1171a006",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}
