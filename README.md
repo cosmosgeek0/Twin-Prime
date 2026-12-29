@@ -6,13 +6,23 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 ## Complete research archive
 
-The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–48, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,078 entries with 3,263 links. Earlier editions and source files remain available in this repository.
+The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–49, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,098 entries with 3,292 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 48](48-centered-determinants.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 49](49-positive-shifts.pdf).
 
 ## Where to resume
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
+
+### Paper 49 · Positive correlations on prime and semiprime shifts
+
+[Working paper, 36 pages](49-positive-shifts.pdf) · [Typst source](49-positive-shifts.typ) · [Research map](49-research-map.json)
+
+[Page 35](49-positive-shifts.pdf#page=35) states the outstanding inequality (111). Equation (110) relates the weighted twin count to a count in which **both labels are composite**. The thresholds for their least prime factors depend on the two cofactors. Bounding the deficit in this joint count by a fixed fraction of $\mathfrak S X$ strictly less than one on an unbounded sequence would prove infinitude.
+
+[Theorem 4](49-positive-shifts.pdf#page=22) retains the sign of the discrepancy across disjoint intervals on a common progression. [Theorem 5](49-positive-shifts.pdf#page=30) shows that only tuples with exactly one position where both composites lack a small prime factor can contribute a discrepancy of order $X$. Changing the gaps between windows has too little effect to settle (111).
+
+[Theorem 1](49-positive-shifts.pdf#page=2) is a separate consequence of assuming finitely many twin pairs. It recovers positive fourfold correlations at the same shifts in two cofactor families. Each shift lies between a semiprime and a prime. These results do not establish the required lower bound.
 
 ### Paper 48 · Centered prime weights on a determinant of two
 
@@ -298,7 +308,7 @@ Under [Hughes’s Theorems 12 and 36](https://arxiv.org/pdf/2612.15815v1#page=40
 
 [Page 12](38-balanced-products.pdf#page=12) gives the key test. One winning coordinate at multiplier two in a common class of the required size on unbounded scales would imply Paper 37 (16). The same prescribed differences can all occur without such a win. The [finite example](38-balanced-products.pdf#page=13) still has a small witness through a different test. **What needs control is the common vector left after the difference is taken.**
 
-[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,078 local residue tests and the three-prime example.
+[Source](38-balanced-products.typ) · [Finite checks](38-balanced-products-checks.py) · [Research map](38-research-map.json). The script checks 5,256 unit relations, 1,512 choices of coefficients, 2,098 local residue tests and the three-prime example.
 
 ## The least witness
 

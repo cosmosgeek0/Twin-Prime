@@ -1,0 +1,517 @@
+{
+  "goal": "inf",
+  "paper": "Positive correlations on prime and semiprime shifts",
+  "status": "Research draft. Equation (111) remains open. Theorem 1 assumes finiteness. Theorems 4 and 5 are unconditional comparisons.",
+  "source": "49-positive-shifts.typ",
+  "predecessor": "48-research-map.json",
+  "start": [
+    "two49",
+    "lower49",
+    "one49",
+    "cov49",
+    "gaploss49",
+    "windows49",
+    "positive49",
+    "bias49"
+  ],
+  "nodes": [
+    {
+      "id": "inf",
+      "role": "Goal",
+      "title": "Infinitely many twins",
+      "claim": "π₂(X) tends to infinity. There is no prescribed density.",
+      "source": "goal",
+      "page": null,
+      "anchor": "Target",
+      "branch": "Goal"
+    },
+    {
+      "id": "dyad",
+      "role": "Equivalence",
+      "title": "One pair on unbounded scales",
+      "claim": "For arbitrarily large X, at least one prime p in (X,2X] has p+2 prime.",
+      "source": "7",
+      "page": 1,
+      "anchor": "§1, (3)",
+      "branch": "Goal"
+    },
+    {
+      "id": "ident48",
+      "title": "The centered sum equals the twin discrepancy",
+      "claim": "The sum of g(u)g(v) over the determinant equals T−𝔖X+O(X log^−0.09 X), with no signed weights on the cofactors. T uses the two prime logarithms.",
+      "source": "48",
+      "page": 2,
+      "anchor": "Theorem 1, (9)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "triangle48",
+      "title": "Subtract a triangular region on both sides",
+      "claim": "Poisson summation and the trilinear bound handle the two large prime labels with product at most X^1.025. The corresponding reciprocal cofactor area agrees before averaging the position.",
+      "source": "48",
+      "page": 8,
+      "anchor": "(24)–(34)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "marginal48",
+      "title": "Remove both individual prime terms",
+      "claim": "The mixed prime and sieve averages in both orientations, and the double sieve, have the same main term with arbitrary fixed logarithmic accuracy in harmonic mean square. The joint term remains.",
+      "source": "48",
+      "page": 12,
+      "anchor": "Theorem 1, (35)–(45)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "minor48",
+      "title": "Control the minor arcs after splitting each modulus",
+      "claim": "Keep the first residue in the outer Cauchy index. The product of scales after (95) has denominator g₀³. The resulting g₀² in the tolerance costs only logarithmic powers.",
+      "source": "48",
+      "page": 29,
+      "anchor": "(85)–(95)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "major48",
+      "title": "Match the two principal terms at the same frequency",
+      "claim": "The density factor in (78) makes the switched integral constant. The local distributions for j+1 and j−1 agree, so the Fourier lower bound holds uniformly.",
+      "source": "48",
+      "page": 33,
+      "anchor": "(96)–(101)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "chen48",
+      "title": "Force many shifts with a prime and at most two factors",
+      "claim": "Under a fixed discrepancy there are ≫ H/log^42 X shifts with j+1 prime, j−1 squarefree with at most two factors above H^(1/8), and large absolute correlation. The square is needed for the signed sieve.",
+      "source": "48",
+      "page": 21,
+      "anchor": "Theorem 6, (71)–(72) and (102)–(104)",
+      "role": "Manuscript",
+      "branch": "Centered prime weights on a determinant of two"
+    },
+    {
+      "id": "positive49",
+      "title": "Positive correlations at the same shifts",
+      "claim": "Under finiteness, both correlation sums exceed cX/(log X)^(3/2) on a common set of shifts j between a semiprime and a prime. A single probability there has small point masses and small prime-factor marginals, with its cosine transform bounded below by −h.",
+      "source": "49",
+      "page": 2,
+      "anchor": "Theorem 1, (7)–(10)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "pad49",
+      "title": "Preserve the displacement exactly",
+      "claim": "Pad each row with H zeros. Up to displacement H the cyclic sum equals its original correlation. The zero frequency has mass at least the square of the signed sum divided by the padded length.",
+      "source": "49",
+      "page": 3,
+      "anchor": "(11)–(14)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "zero49",
+      "title": "Use finiteness to control real zeros",
+      "claim": "Theorem 1.3 of Matomäki and Merikoski at shift two would contradict finiteness along any sequence with (1−β) log q tending to zero. Under finiteness the resulting lower bound allows exponential precision for small conductors.",
+      "source": "49",
+      "page": 4,
+      "anchor": "Lemma 2, (15)–(18)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "envelope49",
+      "title": "Compare three weighted sums",
+      "claim": "The signed lower estimate, its nonnegative envelope and the upper estimate for a selected set of prime factors have the same Fourier profile up to scalar multiples and the specified error.",
+      "source": "49",
+      "page": 6,
+      "anchor": "(19)–(33)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "arcs49",
+      "title": "Check the dispersion estimate off the arcs",
+      "claim": "Small-prime truncation, the inverse estimate for monomials and the allocation of modulus factors allow each requested fixed power of exp(−U₀²) when U₀ ≤ (log X)^σ with σ < 1/4.",
+      "source": "49",
+      "page": 10,
+      "anchor": "(34)–(41)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "progression49",
+      "title": "Keep an unrestricted prime in the extra sum",
+      "claim": "The free prime supplies the exact mean on every product interval for an arbitrary set of selected factors. The large sieve controls larger conductors.",
+      "source": "49",
+      "page": 13,
+      "anchor": "(42)–(49)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "moments49",
+      "title": "Recover the positive sign simultaneously",
+      "claim": "Select separate even exponents where ratios change little. A product with odd powers then restricts all tests to the positive orthant while preserving a positive portion of the tilted mass.",
+      "source": "49",
+      "page": 16,
+      "anchor": "Lemma 3, (50)–(58)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "caps49",
+      "title": "Control exceptional prime factors together",
+      "claim": "Apply the estimate uniform over all factor sets to the set of overloaded primes. Remove large single atoms by the square sum, then normalize.",
+      "source": "49",
+      "page": 19,
+      "anchor": "(59)–(60)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "dual49",
+      "title": "Use one probability for all frequencies",
+      "claim": "Add the cosine transform of an arbitrary probability with a small atom at zero. Separation in finite dimensions and compactness give a common lower bound at all frequencies.",
+      "source": "49",
+      "page": 20,
+      "anchor": "(61)–(62)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "bias49",
+      "title": "Account for compulsory periodicity",
+      "claim": "Every shift in (7) is a multiple of six. For a nonnegative weight requiring a prime first label, the six corresponding Fourier modes contribute at least three times the naive mean-square term.",
+      "source": "49",
+      "page": 21,
+      "anchor": "(63)",
+      "role": "Obstruction",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "windows49",
+      "title": "Retain the sign using composite counts",
+      "claim": "Use up to (log X)^(2/5) disjoint intervals on each progression. The signed difference between the product of normalized counts and its model equals the weighted twin discrepancy up to o(X) after summation and division by k.",
+      "source": "49",
+      "page": 22,
+      "anchor": "Theorem 4, (64)–(69)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "uniform49",
+      "title": "Compare every full interval",
+      "claim": "The maximal estimate controls the two mixed prime terms and the two roughness indicators. A separate sieve square bounds the mean product of the prime logarithms in every full interval.",
+      "source": "49",
+      "page": 23,
+      "anchor": "(70)–(78)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "linear49",
+      "title": "Bound the contribution of higher powers",
+      "claim": "The error in one interval has bounded mean square over all starts. The upper bound (86) controls partial products even when individual negative errors are large. The Taylor remainder is o(X).",
+      "source": "49",
+      "page": 27,
+      "anchor": "(79)–(89)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "mark49",
+      "title": "Choose two factor thresholds",
+      "claim": "Mark a pair of composite labels when either has a prime divisor below or at its threshold. The two thresholds depend on the dyadic sizes of the respective cofactors.",
+      "source": "49",
+      "page": 29,
+      "anchor": "(90)–(92)",
+      "role": "Definition",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "extend49",
+      "title": "Retain the reciprocal divisor weight",
+      "claim": "In the maximal large sieve argument the reciprocal weight saves the apparent loss from the growing divisor range. Harmonic averaging controls the unmarked model fraction.",
+      "source": "49",
+      "page": 30,
+      "anchor": "(95)–(102)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "one49",
+      "title": "Only one unmarked position can carry the discrepancy",
+      "claim": "All terms except the term with exactly one unmarked pair have total absolute discrepancy o(X) when grouped by the number of unmarked positions. This concerns errors, not the size of the counts.",
+      "source": "49",
+      "page": 30,
+      "anchor": "Theorem 5, (93)–(94), (103)–(106)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "gaploss49",
+      "title": "Changing the gaps has too little effect",
+      "claim": "Moving the windows by the allowed gaps changes the comparison by O(X^0.999 log^24 X). Removing common factors across sampled labels also costs o(X).",
+      "source": "49",
+      "page": 34,
+      "anchor": "(107)–(108)",
+      "role": "Obstruction",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "two49",
+      "title": "Keep two composite labels with no small factor",
+      "claim": "In each row count the squarefree composite labels passing both enlarged thresholds and coprime to the cofactors. The difference between their weighted sum and its explicit model is T−𝔖X+O(X log^−0.09 X).",
+      "source": "49",
+      "page": 35,
+      "anchor": "(109)–(110)",
+      "role": "Manuscript",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "lower49",
+      "title": "Bound the joint deficit",
+      "claim": "On an unbounded sequence show that the sum in (109) is at least its model minus (1−ε)𝔖X for a fixed ε > 0. This remains open.",
+      "source": "49",
+      "page": 35,
+      "anchor": "(111)",
+      "role": "Open test",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    },
+    {
+      "id": "cov49",
+      "title": "Complementation preserves covariance",
+      "claim": "The two individual prime counts and eligible population leave their intersection undetermined. Evidence about simultaneous factorization in the same position is still required.",
+      "source": "49",
+      "page": 36,
+      "anchor": "(112)",
+      "role": "Obstruction",
+      "branch": "Positive correlations on prime and semiprime shifts"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "feeds",
+      "detail": "Use the signed input at the zero frequency.",
+      "from": "ident48",
+      "to": "pad49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep both comparison weights for the switch.",
+      "from": "chen48",
+      "to": "envelope49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Track the effect of the new precision.",
+      "from": "minor48",
+      "to": "arcs49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Control the small conductors under finiteness.",
+      "from": "zero49",
+      "to": "progression49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Retain the product endpoints and exact scalar.",
+      "from": "major48",
+      "to": "progression49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the transforms off the arcs.",
+      "from": "arcs49",
+      "to": "envelope49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compute all three transforms on the arcs.",
+      "from": "progression49",
+      "to": "envelope49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Compare the tilted signed and positive sums.",
+      "from": "envelope49",
+      "to": "moments49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Choose the exponents before deleting factors.",
+      "from": "moments49",
+      "to": "caps49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep a fixed compact convex family.",
+      "from": "caps49",
+      "to": "dual49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Obtain (10).",
+      "from": "dual49",
+      "to": "positive49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply (50) to both cyclic correlations.",
+      "from": "pad49",
+      "to": "positive49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Examine the six forced frequencies.",
+      "from": "positive49",
+      "to": "bias49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use disjoint windows to separate the periodic effect.",
+      "from": "bias49",
+      "to": "windows49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use maximal intervals and the exact window lengths.",
+      "from": "marginal48",
+      "to": "uniform49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Bound the second moment of the remaining error.",
+      "from": "uniform49",
+      "to": "linear49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use the exact prime product identity (34) in Paper 48.",
+      "from": "triangle48",
+      "to": "linear49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the linear terms and bound the remainder.",
+      "from": "linear49",
+      "to": "windows49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Separate samples by the two size thresholds.",
+      "from": "windows49",
+      "to": "mark49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Apply the sieve through the larger thresholds.",
+      "from": "mark49",
+      "to": "extend49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Keep the divisor weight in Cauchy.",
+      "from": "uniform49",
+      "to": "extend49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Charge each extra unmarked sample by its model fraction.",
+      "from": "extend49",
+      "to": "one49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Subtract the controlled terms.",
+      "from": "windows49",
+      "to": "one49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Quantify the shift sensitivity.",
+      "from": "windows49",
+      "to": "gaploss49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Sum the single remaining term without window endpoints.",
+      "from": "one49",
+      "to": "two49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Remove common factors in the single-position comparison.",
+      "from": "gaploss49",
+      "to": "two49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "A lower bound would give a positive weighted twin count.",
+      "from": "two49",
+      "to": "lower49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Individual counts cannot prove the desired joint bound.",
+      "from": "cov49",
+      "to": "lower49"
+    },
+    {
+      "kind": "feeds",
+      "detail": "Use (110) to deduce T ≥ ε𝔖X + o(X) on the sequence.",
+      "from": "lower49",
+      "to": "dyad"
+    }
+  ],
+  "rules": [
+    {
+      "allOf": [
+        "two49",
+        "lower49"
+      ],
+      "conclusion": "dyad"
+    },
+    {
+      "allOf": [
+        "dyad"
+      ],
+      "conclusion": "inf"
+    }
+  ],
+  "sources": {
+    "48": {
+      "title": "Centered prime weights on a determinant of two",
+      "pages": 36,
+      "equations": 106,
+      "file": "48 - Centered prime weights on a determinant of two.pdf",
+      "sha256": "55cb02282cc058cecbde25db4c6384298027b9c21aec83acb9b351a80fb0a164",
+      "status": "Working paper"
+    },
+    "49": {
+      "title": "Positive correlations on prime and semiprime shifts",
+      "pages": 36,
+      "equations": 112,
+      "file": "49 - Positive correlations on prime and semiprime shifts.pdf",
+      "sha256": "1c01c53a2fea38fa6ff3053bc71072887255983bcfd9a4a4fb599eee01bd9ef6",
+      "status": "Working paper"
+    },
+    "7": {
+      "title": "A signed determinant sum on rough composite pairs",
+      "file": "07 - A signed determinant sum on rough composite pairs.pdf",
+      "pages": 16,
+      "sha256": "74c8cb5448efedd0d72dce5ef76c44be01d465a478de8e6c33b7236fed19aa8d"
+    },
+    "goal": {
+      "title": "Twin prime conjecture"
+    }
+  }
+}
