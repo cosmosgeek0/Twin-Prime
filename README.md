@@ -8,9 +8,35 @@ These papers study pairs of integers two apart. They were prepared with OpenAI C
 
 The [offline research tree](twin%20prime%20tree/README.md) contains the numbered editions of Papers 01–51, the [knowledge graph](twin%20prime%20tree/graph.json), its viewer, and the verification script. The graph connects 2,136 entries with 3,350 links. Earlier editions and source files remain available in this repository.
 
-To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The latest draft is [Paper 51](51-composite-detection.pdf).
+To use the viewer, [download the repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/refs/heads/main.zip), extract it, and open `twin prime tree/00 - Twin prime tree.html`. Keep the PDFs in that folder. The numbered archive ends with [Paper 51](51-composite-detection.pdf).
+
+## Current research
+
+[Draft 52 · Twin pairs and failures of unique factorization](52-factorization.pdf) ([Typst source](52-factorization.typ)) expresses the existence of another pair as a strict inequality in equation (37). Equation (38) identifies the step still missing. We have no proof that the inequality holds for arbitrarily large cutoffs.
+
+The [research record](twin%20prime%20tree/graph.json) also contains the rank criterion for Dirichlet zeros (`narrowRank`), the bound on polynomial tests (`polynomialOrder`) and the limits of retaining only some residues of the same integer (`shortLaw`). These are working arguments. The rank criterion still needs a lower bound for every matrix size.
+
+| Working notes | Arithmetic checks |
+| --- | --- |
+| [P1 · Primes at both ends of a factored midpoint](P1.md) | [P1_check.py](P1_check.py) |
+| [P2 · Zeta moments and signed products at gap two](P2.md) | [P2_check.py](P2_check.py) |
+| [P3 · Isolating a prime at distance two](P3.md) | [P3_check.py](P3_check.py) |
+| [P4 · Dispersion at a fixed gap of two](P4.md) | [P4_check.py](P4_check.py) |
+| [P5 · Composite pairs at distance two](P5.md) | [P5_check.py](P5_check.py) |
+
+The scripts check finite calculations and identities. The estimates needed for infinitude remain open.
 
 ## Where to resume
+
+**P3 checkpoint · 29 December.** Goal is twins above every cutoff. [P3 (194)–(216)](P3.md#four-factors-at-each-input-and-room-for-a-third-specified-divisor) retain a .00008 discrepancy and fix three primes. [P3 (217)–(229)](P3.md#testing-the-remaining-cofactor-with-arbitrary-divisors) control rough divisor tests through $X^{1/24}$ before conditioning, then use [P4 (200)–(202)](P4.md#divisor-approximation-to-a-marked-column) to exclude small primes from both cofactors. Finiteness forces a fixed positive covariance on many actual progressions $p'Du-pq'v=e(p'-p)$. Full [P3_check.py](P3_check.py) passed including 8,984 composite residues and 4,096 recombinations. Next estimate the genuine joint excess in (229) using the prime factors left in $u,v$. This upper bound is open.
+
+**P4 checkpoint · 29 December.** For twins above every cutoff [P4 (236)–(247)](P4.md#restricting-both-translated-inputs-to-primes-strictly-below-the-square-root) uses [P3 (182)–(189)](P3.md#a-half-power-cutoff-using-both-variables-in-the-first-moment) and [P1 (93)](P1.md). Finiteness forces the same prime-factor pattern at $pm+e,p'm+e$, with $p,p'<X^{.16}$, all pattern primes below $X^{.4955}$, and many ordinary gaps of order $L^2$. In (237) $m$ splits at exponents $.339$ to $.501$. [The alternative (255)–(264)](P4.md#both-least-primes-fixed-at-ordinary-differences-of-order-log-squared) drops that split but fixes both least primes on a single progression before measuring the two rates. [P4_check.py](P4_check.py) gives .004679 before the limiting errors and checks 4,096 slot tables, 612 determinants, 816 local roots, 23,304 shifts and 14,400 moving phases. Next bound the actual excess in (257) on the remaining two prime products. The sign is open.
+
+**P5 checkpoint · 29 December.** For twins above every cutoff, [P5 (209)–(216)](P5.md#four-separate-signs-using-the-same-two-short-divisors) gives separate counts on squarefree composites by the parity of their prime counts. Each same-parity sum equals the weighted twin count to $O(XL^{-1+3\beta+\epsilon})$. Each opposite-parity sum has complementary main term $2\mathfrak S X$. All use $h,k<\sqrt X e^{-2L^\beta}$ and $hk\le X^{6/7+\eta}$. Uses [BFI II via Fiorilli 1.1](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0008414X00009342#page=2), (163)–(166), (207), [P2 (120)](P2.md#a-test-supported-on-even-ranks-at-both-inputs). [P5_check.py](P5_check.py) at 3072 passed 5,806 identities, 18,524 signed pairs, 5,392 unfolded terms. The lower sign in (210) is open. Next isolate the adverse terms with at least four factors from the contributions of pairs of semiprimes.
+
+**P1 checkpoint · 29 December.** Goal is twins beyond every cutoff. [P1 (192)–(197)](P1.md#obtaining-the-auxiliary-factor-from-both-sides) controls full frequency ranges on selected boxes. [P1 (201)–(212)](P1.md#a-small-prime-on-the-opposite-input) combines [P5 (184)](P5.md#using-both-a-selected-product-and-its-complement) with [Wu, pp. 367, 370](https://matwbn.icm.edu.pl/ksiazki/aa/aa55/aa5546.pdf#page=4). Below $4/7-\delta$ one may require every prime of the opposite input to exceed a fixed power and a failed split in (211). [P1_check.py](P1_check.py) passed the (187), (194), (204), (208) identities. Rechecked the three complement enclosures in P5 including .858810. Next attack both moduli above $X^{5/8}$ and the residual sign in (212). The lower bound $-.14$ remains open.
+
+**P2 checkpoint · 29 December.** Goal is twins beyond every cutoff. [P2 (199)–(208)](P2.md#passing-the-quarter-power-by-changing-one-prime-quotient) changes the omitted prime in a rank-five list when the original split fails. Both moduli $D,E\ge X^{2/3}$ and $DE\ge X^{3/2}$. For some fixed $\eta>0$ the entire interval $0<|j|\le X^{1/4+\eta}$ and any $X^{.099}$ more frequencies are negligible. Need a lower bound −.214 on the remaining sum. Checked [P5 (193)](P5.md#a-split-using-the-total-number-of-selected-frequencies), [P1 (167)](P1.md#additional-cancellation-using-factors-from-both-moduli), Pascadi (5.35) and [P2_check.py](P2_check.py) at two mesh sizes. The earlier [two-sided estimate (187)](P2.md#charging-the-prime-and-one-part-of-the-triangle-together) has a different kernel. Next address the dense high frequencies by using more than one factor choice at once.
 
 The goal is to find a pair of primes two apart beyond every proposed cutoff. No density formula is required.
 
