@@ -1,6 +1,6 @@
 # Twin Prime research tree
 
-This folder preserves the numbered editions of Papers 01–50, covering 3,642 pages. The [research graph](graph.json) connects 2,120 entries with 3,326 links. The papers are working drafts. The project has not established the infinitude of twin primes.
+This folder preserves the numbered editions of Papers 01–51, covering 3,670 pages. The [research graph](graph.json) connects 2,136 entries with 3,350 links. The papers are working drafts. The project has not established the infinitude of twin primes.
 
 ## Open the tree offline
 
@@ -8,7 +8,9 @@ Download the [repository ZIP](https://github.com/cosmosgeek0/Twin-Prime/archive/
 
 ## Resume the argument
 
-Start with [Paper 50, Theorems 1–3](../50-prime-cover.pdf#page=2) and its [portable map](../50-research-map.json). A prime is covered when its neighbor two away that is coprime to six has a divisor in the chosen prime set. The missing construction is (4). [Section 8](../50-prime-cover.pdf#page=20) gives an equivalent question about a single path, and [Section 9](../50-prime-cover.pdf#page=22) shows why an unspecified error tending to zero is insufficient.
+Start with [Paper 51, Theorem 1](../51-composite-detection.pdf#page=2) and its [portable map](../51-research-map.json). The open requirement in [equation (76)](../51-composite-detection.pdf#page=27) combines rare errors at prime inputs with frequent disagreements at composite inputs. [Theorem 6](../51-composite-detection.pdf#page=19) limits the number of prime factors involved. The lower construction uses the existence of arbitrarily large twin pairs.
+
+For the covering problem see [Paper 50, Theorems 1–3](../50-prime-cover.pdf#page=2) and its [portable map](../50-research-map.json). A prime is covered when its neighbor two away that is coprime to six has a divisor in the chosen prime set. The missing construction is (4). [Section 8](../50-prime-cover.pdf#page=20) gives an equivalent question about a single path, and [Section 9](../50-prime-cover.pdf#page=22) shows why an unspecified error tending to zero is insufficient.
 
 For the signed deficit comparison, see [Paper 49, equations (109)–(112)](../49-positive-shifts.pdf#page=35) and its [portable map](../49-research-map.json). The joint lower estimate (111) remains open. [Theorem 5](../49-positive-shifts.pdf#page=30) identifies the only class of tuples whose discrepancy can have order $X$. The [positive correlations](../49-positive-shifts.pdf#page=2) follow under finiteness. They concern exact shifts. Equation (108) bounds how little the gap between averaging windows changes the other comparison.
 
